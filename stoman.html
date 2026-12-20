@@ -480,6 +480,9 @@ function setPray(arr) {
   updNext();
 }
 
+const SL = String.fromCharCode(47);
+const PROTO = "https:" + SL + SL;
+
 async function loadAll() {
   const [la, lo, tz, enCity] = CITIES[cKey], L = T[lang];
   $("hCity").textContent = L.c[cKey]; $("dCity").textContent = L.c[cKey];
@@ -498,7 +501,8 @@ async function loadAll() {
       forecast_days: "7",
       _: String(Date.now())
     });
-    const res = await fetch("https:" + "open-meteo.com?" + qs.toString(), { cache: "no-store" });
+    const wUrl = PROTO + "open-meteo.com" + SL + "v1" + SL + "forecast?" + qs.toString();
+    const res = await fetch(wUrl, { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const w = await res.json();
     const c = w.current, [desc, ico] = wmo(c.weather_code);
@@ -538,7 +542,7 @@ async function loadAll() {
 
   if (!loaded) {
     try {
-      const r2 = await fetch("https:" + "wttr.in" + encodeURIComponent(enCity) + "?format=j1", { cache: "no-store" });
+      const r2 = await fetch(PROTO + "wttr.in" + SL + encodeURIComponent(enCity) + "?format=j1", { cache: "no-store" });
       if (!r2.ok) throw new Error("HTTP " + r2.status);
       const j = await r2.json();
       const cc = j.current_condition[0];
@@ -563,7 +567,8 @@ async function loadAll() {
 
   try {
     const pqs = new URLSearchParams({ latitude: String(la), longitude: String(lo), method: "1", school: "1" });
-    const p = await (await fetch("https:" + "aladhan.com?" + pqs.toString(), { cache: "no-store" })).json();
+    const pUrl = PROTO + "aladhan.com" + SL + "v1" + SL + "timings?" + pqs.toString();
+    const p = await (await fetch(pUrl, { cache: "no-store" })).json();
     const t = p.data.timings;
     setPray([f12(t.Fajr), f12(t.Sunrise), f12(t.Dhuhr), f12(t.Asr), f12(t.Maghrib), f12(t.Isha)]);
   } catch (_) {}
