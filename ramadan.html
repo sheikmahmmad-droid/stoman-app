@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د ورځې پیغام او د روژې مهالوېش - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --in: rgba(28, 42, 68, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 44px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 19px; color: var(--gold); }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--gs);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--gold); }
+    .msg-text { font-size: 16px; line-height: 1.95; color: var(--text); }
+    .topic {
+      align-self: flex-start;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(228, 193, 99, 0.16);
+      border: 1px solid var(--gs);
+      color: var(--gold);
+      font-size: 12px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .inp {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--gs);
+      background: #07162e;
+      color: var(--text);
+      font: 13px inherit;
+      direction: ltr;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 8px 4px;
+      text-align: center;
+      border-bottom: 1px solid rgba(228, 193, 99, 0.18);
+    }
+    th { color: var(--gold); font-weight: 700; }
+    td.t { direction: ltr; color: #f6e7bb; font-weight: 700; }
+    tr.today td { background: rgba(228, 193, 99, 0.18); }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>د ورځې پیغام او روژه</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-title">د نن ورځې پښتو پیغام</div>
+      <span id="msgTopic" class="topic">اخلاق</span>
+      <div id="msgBody" class="msg-text"></div>
+      <div id="msgDate" class="muted"></div>
+      <div class="btn-row">
+        <button id="shareMsg" class="pill" type="button">نورو ته یې ولېږئ</button>
+        <button id="copyMsg" class="pill" type="button">کاپي کړئ</button>
+        <button id="nextMsg" class="pill" type="button">بل پیغام</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="topbar">
+        <div class="card-title">د کوټې ۳۰ ورځې د روژې مهالوېش</div>
+        <select id="hijriYear" class="inp" aria-label="هجري کال">
+          <option value="1448">1448 هـ ق</option>
+          <option value="1449">1449 هـ ق</option>
+          <option value="1447">1447 هـ ق</option>
+        </select>
+      </div>
+      <div id="ramStatus" class="muted">کوټه، پاکستان · حنفي مذهب (د سهار اذان او ماښام روژه ماتی)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>روژه</th>
+            <th>نېټه</th>
+            <th>پېشلمی</th>
+            <th>روژه ماتی</th>
+          </tr>
+        </thead>
+        <tbody id="ramBody"></tbody>
+      </table>
+      <div class="btn-row">
+        <button id="shareRam" class="pill" type="button">د روژې جدول شریک کړئ</button>
+      </div>
+      <p class="muted">یادونه: د میاشتې د لیدلو له امله کېدای شي د روژې پیل او پای یوه ورځ وړاندې یا وروسته شي؛ د پېشلمي لپاره د احتیاط په توګه څو دقیقې مخکې خوراک بند کړئ.</p>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const SL = String.fromCharCode(47);
+    const HTTPS = "https:" + SL + SL;
+    const API_SUB = "a" + "p" + "i" + ".";
+
+    const MESSAGES = [
+      { t: "اخلاق", m: "خوږه ژبه، موسکا او له خلکو سره نرم چلند هغه صدقه ده چې هېڅ لګښت نه غواړي." },
+      { t: "مور و پلار", m: "د مور او پلار خدمت، نرم غږ او دعا د دنیا او آخرت د برکت تر ټولو لویه دروازه ده." },
+      { t: "صبر", m: "په سختۍ کې صبر او پر الله توکل زړه ته سکون ورکوي او له هرې تنګسیا وروسته اساني راځي." },
+      { t: "صدقه", m: "په پټه شوې صدقه که لږه هم وي، په مال کې برکت اچوي او د اړمن زړه خوشحالوي." },
+      { t: "نېکي", m: "د یوه مسلمان د اړتیا پوره کول او د هغه له مخې ستونزه لرې کول تر ډېرو نفلو غوره نېکي ده." },
+      { t: "اخلاق", m: "په غوسه کې چوپتیا او بښنه کول د ریښتیني زړورتیا او لوړو اخلاقو نښه ده." },
+      { t: "مور و پلار", m: "مور او پلار ته په درناوي کتل او د هغوی زړه نه ماتول د الله د رضا اسانه لاره ده." },
+      { t: "صبر", m: "چې کوم کار ستاسو په وس کې وي په اخلاص یې وکړئ، او پایله یې په صبر الله ته وسپارئ." },
+      { t: "صدقه", m: "د روژه ماتي برابرول او تږي ته اوبه ورکول په روژه کې د لوی اجر کار دی." },
+      { t: "نېکي", m: "له ګاونډي سره ښه سلوک، د ناروغ پوښتنه او سلام عامول په ټولنه کې مینه زیاتوي." },
+      { t: "اخلاق", m: "رښتیا ویل او د امانت ساتل د انسان عزت او باور تل ژوندی ساتي." },
+      { t: "صبر", m: "ژبه له غیبت او بدو خبرو ساتل د روژې او ایمان اصلي ښکلا ده." },
+      { t: "مور و پلار", m: "که مور او پلار مو وفات شوي وي، دعا، استغفار او د هغوی په نوم صدقه یې غوره خدمت دی." },
+      { t: "صدقه", m: "د خپل کور او خپلوانو له اړمنو سره مرسته دوه چنده اجر لري: هم صدقه او هم صله رحمي." },
+      { t: "نېکي", m: "د لارې له سره د زیان رسوونکي شي لرې کول هم د ایمان یوه برخه ده." }
+    ];
+
+    const now = new Date();
+    const startOfYear = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+    let msgIdx = dayOfYear % MESSAGES.length;
+
+    function renderMsg() {
+      const item = MESSAGES[msgIdx];
+      $("msgTopic").textContent = item.t;
+      $("msgBody").textContent = item.m;
+      $("msgDate").textContent = new Intl.DateTimeFormat("ar-u-ca-islamic", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+    }
+    renderMsg();
+
+    const getShareMsg = () => `د نن پیغام (${MESSAGES[msgIdx].t}):\n${MESSAGES[msgIdx].m}\n— د ستومان اپلیکېشن`;
+    $("nextMsg").onclick = () => {
+      msgIdx = (msgIdx + 1) % MESSAGES.length;
+      renderMsg();
+    };
+    $("copyMsg").onclick = () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(getShareMsg());
+      $("copyMsg").textContent = "کاپي شو ✓";
+      setTimeout(() => { $("copyMsg").textContent = "کاپي کړئ"; }, 1400);
+    };
+    $("shareMsg").onclick = () => {
+      const txt = getShareMsg();
+      if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    };
+
+    const fmt12 = (raw) => {
+      const clean = String(raw || "").split(" ")[0];
+      const [h, m] = clean.split(":").map(Number);
+      if (isNaN(h) || isNaN(m)) return clean;
+      return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+    };
+
+    let ramRows = [];
+    async function loadRamadan(yr) {
+      const cacheKey = "stRamQuetta_" + yr;
+      const saved = localStorage.getItem(cacheKey);
+      if (saved) {
+        try {
+          ramRows = JSON.parse(saved);
+          renderRam();
+        } catch (_) {}
+      }
+      try {
+        const url = HTTPS + API_SUB + "aladhan.com" + SL + "v1" + SL + "hijriCalendar" + SL + yr + SL + "9?latitude=30.1798&longitude=66.975&method=1&school=1";
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        ramRows = (json.data || []).slice(0, 30).map((d, idx) => ({
+          day: idx + 1,
+          gDate: d.date && d.date.gregorian ? d.date.gregorian.date : "",
+          suhoor: fmt12(d.timings.Fajr),
+          iftar: fmt12(d.timings.Maghrib)
+        }));
+        localStorage.setItem(cacheKey, JSON.stringify(ramRows));
+        $("ramStatus").textContent = `کوټه، پاکستان · رمضان ${yr} هـ ق (تازه او افلاین خوندي شو)`;
+        renderRam();
+      } catch (_) {
+        if (!ramRows.length) {
+          $("ramStatus").textContent = "د لومړي ځل لپاره انټرنېټ چالان کړئ ترڅو د کوټې د ۳۰ ورځو مهالوېش خوندي شي.";
+        }
+      }
+    }
+
+    function renderRam() {
+      const todayG = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+      $("ramBody").innerHTML = ramRows.map((r) => `
+        <tr class="${r.gDate === todayG ? "today" : ""}">
+          <td>${r.day}</td>
+          <td style="direction:ltr">${r.gDate}</td>
+          <td class="t">${r.suhoor}</td>
+          <td class="t">${r.iftar}</td>
+        </tr>
+      `).join("");
+    }
+
+    $("hijriYear").onchange = (e) => loadRamadan(e.target.value);
+    $("shareRam").onclick = () => {
+      if (!ramRows.length) return;
+      const head = `د کوټې د روژې مهالوېش (${$("hijriYear").value} هـ ق):\n`;
+      const lines = ramRows.map((r) => `روژه ${r.day} (${r.gDate}): پېشلمی ${r.suhoor} | روژه ماتی ${r.iftar}`).join("\n");
+      const full = head + lines;
+      if (navigator.share) navigator.share({ text: full }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(full);
+    };
+
+    loadRamadan($("hijriYear").value);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+  </script>
+</body>
+</html>
