@@ -289,6 +289,11 @@
     let bookmarks = JSON.parse(localStorage.getItem("stQMarks") || "{}");
     let currentSurah = 1;
     let ayahs = [];
+    let tafsirMap = {};
+    let tafsirReady = fetch("./tafsir-ps.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => { tafsirMap = d || {}; })
+      .catch(() => {});
     let playIdx = -1;
     let isContinuous = false;
 
@@ -414,6 +419,7 @@
       window.scrollTo(0, 0);
 
       try {
+        await tafsirReady;
         let items = await fetchIndoPakText(num);
         try {
           const auUrl = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "ar.alafasy";
@@ -429,6 +435,7 @@
         renderAyahs();
       } catch (_) {
         try {
+          await tafsirReady;
           const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy";
           const res = await fetch(url);
           if (!res.ok) throw new Error("HTTP " + res.status);
@@ -454,6 +461,7 @@
       $("ayahContainer").innerHTML = ayahs.map((item, idx) => {
         const key = currentSurah + ":" + item.verse;
         const marked = !!bookmarks[key];
+        const tfText = tafsirMap[key] || "د دې آیت تفسیر لا په tafsir-ps.json کې نه دی زیات شوی.";
         return `
           <article class="ayah-block" id="ayah-${idx}">
             <div class="ar-line">${item.ar}<span class="anum">${item.verse}</span></div>
@@ -467,7 +475,7 @@
               <button class="chip ${marked ? "on" : ""}" type="button" data-bm="${idx}">${marked ? "نښه شو" : "نښه"}</button>
             </div>
             <div class="drawer" id="tr-${idx}">${item.ps}</div>
-            <div class="drawer" id="tf-${idx}">د دې آیت لپاره باوري پښتو تفسیر فایل لا نه دی نښلول شوی؛ د بشپړې مطالعې لپاره خپل تصحیح شوی تفسیر په پروژه کې ور اضافه کړئ.</div>
+            <div class="drawer" id="tf-${idx}">${tfText}</div>
           </article>
         `;
       }).join("");
