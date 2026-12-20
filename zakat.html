@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د زکات اسانه حسابګر - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --in: rgba(28, 42, 68, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+      --ok: #6ee7b7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 40px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 20px; color: var(--gold); }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--gs);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--gold); }
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--in);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+    .inp {
+      width: 135px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--gs);
+      background: #07162e;
+      color: var(--text);
+      font: 14px inherit;
+      text-align: center;
+      direction: ltr;
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(90deg, #123163, #1d4685);
+      color: #f6e7bb;
+      font: 16px inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .res-box {
+      background: var(--in);
+      border: 1px solid var(--gs);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .big-zakat { font-size: 24px; font-weight: 700; color: var(--gold); direction: ltr; }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.75; }
+    .status-ok { color: var(--ok); font-weight: 700; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>د زکات اسانه حسابګر</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-title">۱. د بازار نرخ او نصاب (په پاکستانیو روپیو یا ستاسو اسعارو)</div>
+      <div class="field">
+        <label for="nisabType">د نصاب معیار (حنفي)</label>
+        <select id="nisabType" class="inp">
+          <option value="silver">سپین زر (612.36g)</option>
+          <option value="gold">سره زر (87.48g)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="goldRate">د ۱ ګرام سرو زرو نرخ</label>
+        <input id="goldRate" class="inp" type="number" min="0" value="25000" />
+      </div>
+      <div class="field">
+        <label for="silverRate">د ۱ ګرام سپینو زرو نرخ</label>
+        <input id="silverRate" class="inp" type="number" min="0" value="300" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">۲. ستاسو شتمني او پورونه</div>
+      <div class="field">
+        <label for="cash">نغدې پیسې او بانک بیلانس</label>
+        <input id="cash" class="inp" type="number" min="0" value="0" />
+      </div>
+      <div class="field">
+        <label for="goldG">سره زر (په ګرامونو)</label>
+        <input id="goldG" class="inp" type="number" min="0" step="0.1" value="0" />
+      </div>
+      <div class="field">
+        <label for="silverG">سپین زر (په ګرامونو)</label>
+        <input id="silverG" class="inp" type="number" min="0" step="0.1" value="0" />
+      </div>
+      <div class="field">
+        <label for="trade">د سوداګرۍ مال او باوري طلب</label>
+        <input id="trade" class="inp" type="number" min="0" value="0" />
+      </div>
+      <div class="field">
+        <label for="debts">فوري پورونه (منفي کېږي)</label>
+        <input id="debts" class="inp" type="number" min="0" value="0" />
+      </div>
+      <button id="calcBtn" class="calc-btn" type="button">زکات حساب کړئ</button>
+    </section>
+
+    <section class="card" id="outCard">
+      <div class="card-title">۳. د زکات پایله</div>
+      <div id="statusMsg" class="status-ok"></div>
+      <div class="res-box">
+        <span>ټوله شتمني</span>
+        <strong id="vGross" style="direction:ltr">0</strong>
+      </div>
+      <div class="res-box">
+        <span>د زکات وړ خالصه شتمني</span>
+        <strong id="vNet" style="direction:ltr">0</strong>
+      </div>
+      <div class="res-box">
+        <span>د نصاب اندازه</span>
+        <strong id="vNisab" style="direction:ltr">0</strong>
+      </div>
+      <div class="res-box">
+        <span>واجب زکات (2.5%)</span>
+        <span id="vZakat" class="big-zakat">0</span>
+      </div>
+      <p class="muted">یادونه: نرخونه یوازې نمونه دي؛ د حساب پر ورځ د کوټې د صرافۍ دقیق نرخ ولیکئ. زکات هغه وخت فرضېږي چې خالصه شتمني تر نصاب ورسېږي او یو قمري کال پرې تېر شي.</p>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => Math.max(0, Number($(id).value) || 0);
+    const fmt = (v) => v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+    function calcZakat() {
+      const gRate = num("goldRate");
+      const sRate = num("silverRate");
+      const gross = num("cash") + num("goldG") * gRate + num("silverG") * sRate + num("trade");
+      const net = Math.max(0, gross - num("debts"));
+      const type = $("nisabType").value;
+      const nisab = type === "silver" ? 612.36 * sRate : 87.48 * gRate;
+      const due = nisab > 0 && net >= nisab ? net * 0.025 : 0;
+
+      $("vGross").textContent = fmt(gross);
+      $("vNet").textContent = fmt(net);
+      $("vNisab").textContent = fmt(nisab);
+      $("vZakat").textContent = fmt(due);
+      $("statusMsg").textContent = due > 0
+        ? "شتمني نصاب ته رسېدلې ده؛ زکات پرې واجب دی."
+        : "شتمني تر نصاب کمه ده؛ زکات پرې واجب نه دی.";
+    }
+
+    $("calcBtn").onclick = calcZakat;
+    document.querySelectorAll("input, select").forEach((el) => {
+      el.addEventListener("input", calcZakat);
+      el.addEventListener("change", calcZakat);
+    });
+    calcZakat();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+  </script>
+</body>
+</html>
