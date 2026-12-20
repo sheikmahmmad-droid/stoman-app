@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د قضايي لمونځونو او روژو شمېرګر - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --in: rgba(28, 42, 68, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+      --ok: #6ee7b7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 44px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 19px; color: var(--gold); }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--gs);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--gold); }
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: center;
+    }
+    .sum-box {
+      background: var(--in);
+      border: 1px solid var(--gs);
+      border-radius: 13px;
+      padding: 10px 8px;
+    }
+    .sum-num { font-size: 24px; font-weight: 700; color: var(--gold); direction: ltr; }
+    .q-row {
+      background: var(--in);
+      border: 1px solid rgba(228, 193, 99, 0.25);
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl { display: flex; align-items: center; gap: 7px; direction: ltr; }
+    .cbtn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.4px solid var(--gold);
+      background: #07162e;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cbtn.done { background: var(--gold); color: #07162e; }
+    .val {
+      min-width: 44px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .quick-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .inp {
+      width: 82px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--gs);
+      background: #07162e;
+      color: var(--text);
+      font: 14px inherit;
+      text-align: center;
+      direction: ltr;
+    }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.75; }
+    .ok { color: var(--ok); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>قضايي لمونځونه او روژې</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="summary">
+        <div class="sum-box">
+          <div class="muted">ټول پاتې لمونځونه</div>
+          <div id="totPray" class="sum-num">0</div>
+        </div>
+        <div class="sum-box">
+          <div class="muted">پاتې قضايي روژې</div>
+          <div id="totFast" class="sum-num">0</div>
+        </div>
+      </div>
+      <div id="lastMsg" class="ok"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">۱. د قضايي لمونځونو حساب (حنفي)</div>
+      <div id="prayList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="quick-row">
+        <span class="muted">د ورځو چټک زیاتول:</span>
+        <input id="daysInp" class="inp" type="number" min="1" max="3650" value="30" />
+        <button id="addDaysBtn" class="pill" type="button">+ پر ټولو زیات کړئ</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">۲. د قضايي روژو حساب</div>
+      <div class="q-row">
+        <div>
+          <strong>قضايي روژې</strong>
+          <div class="muted">د ادا کولو پر مهال (−) کېکاږئ</div>
+        </div>
+        <div class="ctrl">
+          <button id="fastMinus" class="cbtn done" type="button" title="یوه ادا شوه">−</button>
+          <span id="fastVal" class="val">0</span>
+          <button id="fastPlus" class="cbtn" type="button" title="یوه زیاته کړئ">+</button>
+        </div>
+      </div>
+      <div class="quick-row" style="justify-content:space-between">
+        <span class="muted">ټول شمېر په همدې مبایل کې خوندي پاتې کېږي.</span>
+        <button id="resetAll" class="pill" type="button">ټول صفر کول</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const ITEMS = [
+      { k: "fajr", label: "د سهار لمونځ (فجر)", sub: "۲ فرض" },
+      { k: "dhuhr", label: "د ماسپښین لمونځ (ظهر)", sub: "۴ فرض" },
+      { k: "asr", label: "د مازیګر لمونځ (عصر)", sub: "۴ فرض" },
+      { k: "maghrib", label: "د ماښام لمونځ (مغرب)", sub: "۳ فرض" },
+      { k: "isha", label: "د ماخستن لمونځ (عشاء)", sub: "۴ فرض" },
+      { k: "witr", label: "د وتر لمونځ (واجب)", sub: "۳ واجب" }
+    ];
+    const KEY = "stQazaDataV1";
+    const defData = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, fast: 0 };
+    let data = { ...defData };
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+      Object.keys(defData).forEach((k) => {
+        data[k] = Math.max(0, Math.floor(Number(saved[k]) || 0));
+      });
+    } catch (_) {}
+
+    function save(msg) {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (msg) $("lastMsg").textContent = msg;
+      render();
+    }
+
+    function render() {
+      const praySum = ITEMS.reduce((s, it) => s + data[it.k], 0);
+      $("totPray").textContent = praySum;
+      $("totFast").textContent = data.fast;
+      $("fastVal").textContent = data.fast;
+
+      $("prayList").innerHTML = ITEMS.map((it) => `
+        <div class="q-row">
+          <div>
+            <strong>${it.label}</strong>
+            <div class="muted">${it.sub}</div>
+          </div>
+          <div class="ctrl">
+            <button class="cbtn done" type="button" data-act="m" data-k="${it.k}" title="یو ادا شو">−</button>
+            <span class="val">${data[it.k]}</span>
+            <button class="cbtn" type="button" data-act="p" data-k="${it.k}" title="یو زیات کړئ">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      $("prayList").querySelectorAll(".cbtn").forEach((b) => {
+        b.onclick = () => {
+          const k = b.dataset.k;
+          if (b.dataset.act === "m") {
+            if (data[k] > 0) {
+              data[k]--;
+              save("تقبل الله — یو قضايي لمونځ کم شو.");
+            }
+          } else {
+            data[k]++;
+            save("شمېر تازه او خوندي شو.");
+          }
+        };
+      });
+    }
+
+    $("addDaysBtn").onclick = () => {
+      const d = Math.max(1, Math.min(3650, Math.floor(Number($("daysInp").value) || 0)));
+      ITEMS.forEach((it) => { data[it.k] += d; });
+      save(`د ${d} ورځو لمونځونه پر ټولو وختونو زیات شول.`);
+    };
+    $("fastMinus").onclick = () => {
+      if (data.fast > 0) {
+        data.fast--;
+        save("تقبل الله — یوه قضايي روژه کمه شوه.");
+      }
+    };
+    $("fastPlus").onclick = () => {
+      data.fast++;
+      save("د قضايي روژو شمېر تازه شو.");
+    };
+    $("resetAll").onclick = () => {
+      data = { ...defData };
+      save("ټولې شمېرې صفر شوې.");
+    };
+
+    render();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+  </script>
+</body>
+</html>
