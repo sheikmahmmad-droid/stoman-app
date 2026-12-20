@@ -1,706 +1,211 @@
 <!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07162e" />
-  <title>ستومان - وخت، لمونځ، هوا او جنتري</title>
-  <link rel="manifest" href="./manifest.json" />
-  <style>
-    :root {
-      --bg-top: #0c2347;
-      --bg-mid: #081833;
-      --bg-bot: #050f22;
-      --card: rgba(15, 29, 53, 0.88);
-      --inner: rgba(34, 43, 61, 0.72);
-      --gold: #e4c163;
-      --gold-soft: rgba(228, 193, 99, 0.34);
-      --gold-border: rgba(228, 193, 99, 0.55);
-      --text: #eef2f8;
-      --muted: #b0bccf;
-      --sky: #7cc4ff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
-      color: var(--text);
-      background: radial-gradient(circle at 50% 18%, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
-      display: flex;
-      justify-content: center;
-      padding: 12px 12px 28px;
-    }
-    .app { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
-    .view { display: none; flex-direction: column; gap: 12px; }
-    .view.active { display: flex; }
-    .brand-head { text-align: center; padding-top: 2px; }
-    .brand-title { font-size: 34px; font-weight: 700; color: var(--gold); display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .brand-sub { font-size: 13px; color: var(--muted); }
-    .top-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 15px; }
-    .meta-cell { display: flex; align-items: center; gap: 6px; }
-    .meta-cell.ltr { justify-content: flex-end; direction: ltr; }
-    .gold { color: var(--gold); }
-    .clock-wrap { display: flex; justify-content: center; margin: 2px 0; }
-    .clock-bezel {
-      width: 266px; height: 266px; border-radius: 50%; padding: 9px;
-      background: linear-gradient(145deg, #f5db86 0%, #c89d3b 38%, #8f681d 70%, #e7c565 100%);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
-    }
-    .clock-face {
-      position: relative; width: 100%; height: 100%; border-radius: 50%;
-      background: radial-gradient(circle at 50% 45%, #112d54 0%, #091d3b 65%, #051126 100%);
-      direction: ltr;
-    }
-    .dial-brand { position: absolute; top: 67%; left: 50%; transform: translate(-50%, -50%); font-size: 16px; color: var(--muted); }
-    .tick { position: absolute; width: 3px; height: 8px; background: var(--gold); border-radius: 2px; left: 50%; top: 7px; transform-origin: 50% 117px; }
-    .num-outer { position: absolute; transform: translate(-50%, -50%); font-size: 19px; color: var(--gold); font-family: "Segoe UI", sans-serif; }
-    .num-inner { position: absolute; transform: translate(-50%, -50%); font-size: 10px; color: #a9b8cf; font-family: "Segoe UI", sans-serif; }
-    .date-win {
-      position: absolute; top: 50%; right: 39px; transform: translateY(-50%);
-      background: #f4f6fa; color: #162235; border: 2px solid #c9a145; border-radius: 4px;
-      padding: 2px 6px; font-size: 11px; font-weight: 700; font-family: "Segoe UI", sans-serif; display: flex; gap: 4px;
-    }
-    .date-win .dnum { color: #d32f2f; }
-    .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: 4px; }
-    .hand.hour { width: 6px; height: 60px; margin-left: -3px; background: #fff; }
-    .hand.minute { width: 4px; height: 88px; margin-left: -2px; background: #f5f7fb; }
-    .hand.second { width: 2px; height: 104px; margin-left: -1px; background: #e62e2d; }
-    .center-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 2px solid #e62e2d; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-    .weekday { text-align: center; font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1.15; }
-    .dates-pill { align-self: center; padding: 8px 22px; border-radius: 999px; border: 1px solid var(--gold-border); background: rgba(7, 21, 43, 0.78); display: flex; gap: 12px; font-size: 15px; }
-    .action-btn {
-      width: 100%; padding: 11px 16px; border-radius: 14px; border: 1.5px solid var(--gold);
-      background: linear-gradient(90deg, #102b57 0%, #193b72 100%); color: #f3e4b8;
-      font-family: inherit; font-size: 15px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-    }
-    .page-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px; }
-    .page-title { font-size: 22px; font-weight: 700; color: var(--text); }
-    .back-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--card); color: var(--gold); font-family: inherit; font-size: 14px; cursor: pointer; }
-    .card { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 15px 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 10px; }
-    .card-title { font-size: 18px; font-weight: 700; color: var(--gold); display: flex; align-items: center; gap: 7px; }
-    .row-pill { background: var(--inner); border-radius: 14px; padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
-    .row-right { display: flex; align-items: center; gap: 8px; }
-    .round-icon { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold-border); background: rgba(11, 25, 48, 0.85); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; flex-shrink: 0; }
-    .city-select, .date-input {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--gold-border);
-      background: #0c1930; color: var(--text); font-family: inherit; font-size: 14px;
-    }
-    .hero-temp { text-align: center; padding: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .big-deg { font-size: 52px; font-weight: 700; line-height: 1.05; font-family: "Segoe UI", sans-serif; direction: ltr; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .metric-box { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; }
-    .metric-val { font-size: 16px; font-weight: 700; direction: ltr; margin-top: 2px; }
-    .hourly-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(78px, 1fr); gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-    .hour-box { background: var(--inner); border-radius: 14px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
-    .hour-temp { font-size: 17px; font-weight: 700; direction: ltr; }
-    .rain-prob { color: var(--sky); font-size: 12px; direction: ltr; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tab-btn { padding: 8px 6px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: var(--inner); color: var(--text); font-family: inherit; font-size: 13px; cursor: pointer; }
-    .tab-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(228, 193, 99, 0.12); }
-    .cal-nav { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px; text-align: center; }
-    .cal-main { font-size: 18px; font-weight: 700; }
-    .converter-body { display: none; flex-direction: column; gap: 10px; padding-top: 4px; }
-    .converter-body.open { display: flex; }
-    .dua-item { background: var(--inner); border-radius: 14px; overflow: hidden; }
-    .dua-head { width: 100%; padding: 12px 13px; background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: right; }
-    .dua-body { display: none; padding: 0 13px 12px; border-top: 1px solid rgba(228, 193, 99, 0.18); font-size: 14px; line-height: 1.8; }
-    .dua-item.open .dua-body { display: block; }
-    .dua-ar { color: var(--gold); font-size: 16px; margin: 8px 0 4px; direction: rtl; }
-    .note { font-size: 12px; color: var(--muted); line-height: 1.6; text-align: center; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#07162e" />
+<title>ستومان - وخت، لمونځ، هوا او جنتري</title>
+<link rel="manifest" href="./manifest.json" />
+<style>
+:root{--bg1:#0c2347;--bg2:#050f22;--card:rgba(15,29,53,.9);--in:rgba(34,43,61,.74);--gold:#e4c163;--gs:rgba(228,193,99,.34);--gb:rgba(228,193,99,.55);--txt:#eef2f8;--mut:#b0bccf;--sky:#7cc4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:"Noto Naskh Arabic","Tahoma",sans-serif;color:var(--txt);background:radial-gradient(circle at 50% 16%,var(--bg1),var(--bg2));display:flex;justify-content:center;padding:12px 12px 28px}
+.app{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.view{display:none;flex-direction:column;gap:12px}
+.view.active{display:flex}
+.brand-head{text-align:center}
+.brand-title{font-size:34px;font-weight:700;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:8px}
+.brand-sub,.muted{font-size:13px;color:var(--mut)}
+.top-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:15px}
+.meta-cell{display:flex;align-items:center;gap:6px}
+.meta-cell.ltr{justify-content:flex-end;direction:ltr}
+.gold{color:var(--gold)}
+.clock-wrap{display:flex;justify-content:center}
+.clock-bezel{width:262px;height:262px;border-radius:50%;padding:9px;background:linear-gradient(145deg,#f5db86,#c89d3b 40%,#8f681d 70%,#e7c565);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.clock-face{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#112d54,#051126);direction:ltr}
+.dial-brand{position:absolute;top:67%;left:50%;transform:translate(-50%,-50%);font-size:16px;color:var(--mut)}
+.tick{position:absolute;width:3px;height:8px;background:var(--gold);border-radius:2px;left:50%;top:7px;transform-origin:50% 115px}
+.num-outer{position:absolute;transform:translate(-50%,-50%);font-size:18px;color:var(--gold);font-family:sans-serif}
+.num-inner{position:absolute;transform:translate(-50%,-50%);font-size:10px;color:#a9b8cf;font-family:sans-serif}
+.date-win{position:absolute;top:50%;right:38px;transform:translateY(-50%);background:#f4f6fa;color:#162235;border:2px solid #c9a145;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;display:flex;gap:4px}
+.dnum{color:#d32f2f}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px}
+.hour{width:6px;height:58px;margin-left:-3px;background:#fff}
+.minute{width:4px;height:86px;margin-left:-2px;background:#f5f7fb}
+.second{width:2px;height:102px;margin-left:-1px;background:#e62e2d}
+.center-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #e62e2d;top:50%;left:50%;transform:translate(-50%,-50%)}
+.weekday{text-align:center;font-size:34px;font-weight:700;color:var(--gold)}
+.dates-pill{align-self:center;padding:8px 18px;border-radius:999px;border:1px solid var(--gb);background:rgba(7,21,43,.8);display:flex;gap:10px;font-size:14px}
+.action-btn{width:100%;padding:11px 15px;border-radius:14px;border:1.5px solid var(--gold);background:linear-gradient(90deg,#102b57,#193b72);color:#f3e4b8;font:15px inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-decoration:none}
+.page-bar{display:flex;align-items:center;justify-content:space-between}
+.back-btn{padding:6px 14px;border-radius:999px;border:1px solid var(--gb);background:var(--card);color:var(--gold);font:14px inherit;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--gs);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.card-title{font-size:17px;font-weight:700;color:var(--gold)}
+.row-pill{background:var(--in);border-radius:13px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.row-right{display:flex;align-items:center;gap:8px}
+.round-icon{width:34px;height:34px;border-radius:50%;border:1px solid var(--gb);background:rgba(11,25,48,.85);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.sel,.date-input{width:100%;padding:9px 11px;border-radius:12px;border:1px solid var(--gb);background:#0c1930;color:var(--txt);font:14px inherit}
+.hero-temp{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.big-deg{font-size:50px;font-weight:700;direction:ltr}
+.metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metric-box{background:var(--card);border:1px solid var(--gs);border-radius:15px;padding:11px;display:flex;align-items:center;justify-content:space-between}
+.metric-val{font-size:15px;font-weight:700;direction:ltr}
+.hourly-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);gap:8px;overflow-x:auto}
+.hour-box{background:var(--in);border-radius:13px;padding:9px 6px;text-align:center;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.rain-prob{color:var(--sky);font-size:12px;direction:ltr}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab-btn{padding:8px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:var(--in);color:var(--txt);font:13px inherit;cursor:pointer}
+.tab-btn.active{border-color:var(--gold);color:var(--gold)}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;text-align:center}
+.dua-item{background:var(--in);border-radius:13px;overflow:hidden}
+.dua-head{width:100%;padding:11px 12px;background:transparent;border:none;color:var(--txt);font:14px inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:right}
+.dua-body{display:none;padding:0 12px 11px;border-top:1px solid rgba(228,193,99,.2);font-size:14px;line-height:1.8}
+.dua-item.open .dua-body{display:block}
+.dua-ar{color:var(--gold);font-size:16px;margin:6px 0}
+.note{font-size:12px;color:var(--mut);text-align:center}
+</style>
 </head>
 <body>
 <main class="app">
-  <section id="vHome" class="view active">
-    <header class="brand-head">
-      <h1 class="brand-title"><span>★</span> <span id="tBrand">ستومان</span></h1>
-      <p class="brand-sub" id="tSub"></p>
-    </header>
-    <div class="top-meta">
-      <div class="meta-cell"><span class="gold">◎</span><span id="hCity"></span></div>
-      <div class="meta-cell ltr"><span id="hTemp">--°C</span><span id="hIco">☁</span></div>
-      <div class="meta-cell"><span class="gold">◷</span><span id="hPray">-</span></div>
-      <div class="meta-cell ltr"><span>◷</span><span id="hCnt">00:00</span></div>
-    </div>
-    <div class="clock-wrap">
-      <div class="clock-bezel">
-        <div class="clock-face" id="cFace">
-          <div class="dial-brand" id="dBrand">ستومان</div>
-          <div class="date-win"><span id="mSh">DEC</span><span class="dnum" id="dNum">20</span></div>
-          <div class="hand hour" id="hrH"></div>
-          <div class="hand minute" id="mnH"></div>
-          <div class="hand second" id="scH"></div>
-          <div class="center-dot"></div>
-        </div>
-      </div>
-    </div>
-    <div class="weekday" id="hWday"></div>
-    <div class="dates-pill"><span id="pHij">-</span><span class="gold">|</span><span id="pSha">-</span></div>
-    <button class="action-btn" id="goDet" type="button"><span class="gold">☁</span><span id="tOpen"></span><span style="color:var(--sky)">&lt;</span></button>
-    <button class="action-btn" id="langBtn" type="button"><span class="gold">🌐</span><span id="tLang"></span><span id="tCode" style="color:var(--sky);direction:ltr">&gt; PS</span></button>
-  <a class="action-btn" href="./quran.html" style="text-decoration:none"><span class="gold">📖</span><span>قرآن کریم · پښتو ژباړه</span><span style="color:var(--sky)">&lt;</span></a>
-<a class="action-btn" href="./miras.html" style="text-decoration:none"><span class="gold">⚖</span><span>د میراث اسانه وېش</span><span style="color:var(--sky)">&lt;</span></a>
-<a class="action-btn" href="./portal.html" style="text-decoration:none"><span class="gold">★</span><span>اسلامي پورټل (تفهم التفاسیر، شرعي دمونه، حج او عمره)</span><span style="color:var(--sky)">&lt;</span></a>
-    
-  </section>
-  
+<section id="vHome" class="view active">
+  <header class="brand-head"><h1 class="brand-title"><span>★</span><span id="tBrand">ستومان</span></h1><p class="brand-sub" id="tSub"></p></header>
+  <div class="top-meta">
+    <div class="meta-cell"><span class="gold">◎</span><span id="hCity"></span></div>
+    <div class="meta-cell ltr"><span id="hTemp">--°C</span><span id="hIco">☁</span></div>
+    <div class="meta-cell"><span class="gold">◷</span><span id="hPray">-</span></div>
+    <div class="meta-cell ltr"><span>◷</span><span id="hCnt">00:00</span></div>
+  </div>
+  <div class="clock-wrap"><div class="clock-bezel"><div class="clock-face" id="cFace"><div class="dial-brand" id="dBrand">ستومان</div><div class="date-win"><span id="mSh">DEC</span><span class="dnum" id="dNum">20</span></div><div class="hand hour" id="hrH"></div><div class="hand minute" id="mnH"></div><div class="hand second" id="scH"></div><div class="center-dot"></div></div></div></div>
+  <div class="weekday" id="hWday"></div>
+  <div class="dates-pill"><span id="pHij">-</span><span class="gold">|</span><span id="pSha">-</span></div>
+  <button class="action-btn" id="goDet" type="button"><span class="gold">☁</span><span id="tOpen"></span><span style="color:var(--sky)">&lt;</span></button>
+  <button class="action-btn" id="langBtn" type="button"><span class="gold">🌐</span><span id="tLang"></span><span id="tCode" style="color:var(--sky);direction:ltr">&gt; PS</span></button>
+  <a class="action-btn" href="./quran.html"><span class="gold">📖</span><span>قرآن کریم · پښتو ژباړه</span><span style="color:var(--sky)">&lt;</span></a>
+  <a class="action-btn" href="./miras.html"><span class="gold">⚖</span><span>د میراث اسانه وېش</span><span style="color:var(--sky)">&lt;</span></a>
+  <a class="action-btn" href="./portal.html"><span class="gold">★</span><span>اسلامي پورټل (تفهم التفاسیر، شرعي دمونه، حج او عمره)</span><span style="color:var(--sky)">&lt;</span></a>
+</section>
 
-  <section id="vDet" class="view">
-    <div class="page-bar">
-      <h2 class="page-title" id="tDet"></h2>
-      <button class="back-btn" id="goHome" type="button"></button>
-    </div>
-
-    <div class="card">
-      <div class="row-pill">
-        <div class="row-right">
-          <span class="round-icon">◎</span>
-          <div><div id="dCity"></div><div class="muted" id="dTz">Asia/Karachi</div></div>
-        </div>
-        <button class="round-icon" id="refBtn" type="button">↻</button>
-      </div>
-      <select class="city-select" id="citySel"></select>
-      <div class="hero-temp">
-        <span class="round-icon" id="nIcoBox" style="width:46px;height:46px;font-size:22px">☁</span>
-        <div class="big-deg" id="nTemp">--°</div>
-        <div id="nDesc">...</div>
-        <div class="muted" id="nFeel"></div>
-      </div>
-      <div class="row-pill" style="display:block">
-        <div class="card-title" style="font-size:15px;margin-bottom:4px" id="tAdv"></div>
-        <div id="vAdv" style="font-size:14px"></div>
-      </div>
-    </div>
-
-    <div class="metrics-grid">
-      <div class="metric-box"><div><div class="muted" id="lHum"></div><div class="metric-val" id="vHum">--%</div></div><span class="round-icon">💧</span></div>
-      <div class="metric-box"><div><div class="muted" id="lRain"></div><div class="metric-val" id="vRain">-- mm</div></div><span class="round-icon">🌧</span></div>
-      <div class="metric-box"><div><div class="muted" id="lWind"></div><div class="metric-val" id="vWind">-- km/h</div></div><span class="round-icon">🌬</span></div>
-      <div class="metric-box"><div><div class="muted" id="lPres"></div><div class="metric-val" id="vPres">-- hPa</div></div><span class="round-icon">⏱</span></div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tHr"></h3>
-      <div class="hourly-strip" id="hrList"></div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tDy"></h3>
-      <div id="dyList" style="display:flex;flex-direction:column;gap:8px"></div>
-      <p class="note" id="wSrc">Open-Meteo</p>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tPr"></h3>
-      <div id="prList" style="display:flex;flex-direction:column;gap:8px"></div>
-      <p class="note" id="pSrc"></p>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tAd"></h3>
-      <div class="row-pill">
-        <div><div id="adLbl"></div><div class="muted" id="adStat"></div></div>
-        <button class="back-btn" id="adEn" type="button"></button>
-      </div>
-      <div class="row-pill">
-        <label for="adFile" class="muted" id="adFileLbl"></label>
-        <input id="adFile" type="file" accept="audio/*" style="max-width:165px;font-size:12px;color:var(--text)" />
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="back-btn" id="adTest" type="button"></button>
-        <button class="back-btn" id="adStop" type="button"></button>
-      </div>
-      <audio id="adAud" preload="none"></audio>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tQb"></h3>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0">
-        <div style="width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);position:relative;display:flex;align-items:center;justify-content:center;background:#07162e">
-          <div id="qNdl" style="width:4px;height:112px;background:linear-gradient(to bottom,#e4c163 50%,#475569 50%);border-radius:4px;transform:rotate(257deg);transition:transform 0.15s"></div>
-          <span style="position:absolute;top:6px;font-size:12px;color:var(--muted)">N</span>
-        </div>
-        <div id="qTxt" class="muted"></div>
-        <button class="back-btn" id="qBtn" type="button"></button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tSun"></h3>
-      <div class="row-pill"><span id="lSr"></span><strong id="vSr">07:17 AM</strong></div>
-      <div class="row-pill"><span id="lSs"></span><strong id="vSs">05:41 PM</strong></div>
-      <div class="row-pill"><span id="lDl"></span><strong id="vDl">10h 24m</strong></div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tSea"></h3>
-      <div class="row-pill"><span id="lSea"></span><strong id="vSea"></strong></div>
-      <div class="row-pill"><span id="lMo"></span><strong id="vMo"></strong></div>
-      <div class="row-pill"><span id="lDl2"></span><strong id="vDl2">10h 24m</strong></div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tMoon"></h3>
-      <div class="row-pill"><span id="lMph"></span><strong id="vMph">74%</strong></div>
-      <div class="row-pill"><span id="lMr"></span><strong>01:28 PM</strong></div>
-      <div class="row-pill"><span id="lMs"></span><strong>02:00 AM</strong></div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tCal"></h3>
-      <div class="tabs">
-        <button class="tab-btn active" data-c="h" id="tbH" type="button"></button>
-        <button class="tab-btn" data-c="s" id="tbS" type="button"></button>
-        <button class="tab-btn" data-c="g" id="tbG" type="button"></button>
-      </div>
-      <div class="cal-nav">
-        <button class="round-icon" id="pDay" type="button">&gt;</button>
-        <div><div class="cal-main" id="cMain">-</div><div class="muted" id="cSub">-</div></div>
-        <button class="round-icon" id="nDay" type="button">&lt;</button>
-      </div>
-      <div class="row-pill"><span id="rHL"></span><strong id="rHV">-</strong></div>
-      <div class="row-pill"><span id="rSL"></span><strong id="rSV">-</strong></div>
-      <div class="row-pill"><span id="rGL"></span><strong id="rGV">-</strong></div>
-    </div>
-
-    <div class="card">
-      <button class="dua-head" id="togConv" type="button" style="padding:0">
-        <span class="card-title" id="tConv"></span>
-        <span class="gold">&lt;</span>
-      </button>
-      <div class="converter-body" id="convBody">
-        <input class="date-input" id="dPick" type="date" />
-        <div class="row-pill"><span id="cHL"></span><strong id="cHV">-</strong></div>
-        <div class="row-pill"><span id="cSL"></span><strong id="cSV">-</strong></div>
-        <div class="row-pill"><span id="cGL"></span><strong id="cGV">-</strong></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title" id="tDu"></h3>
-      <div id="duList" style="display:flex;flex-direction:column;gap:8px"></div>
-    </div>
-  </section>
+<section id="vDet" class="view">
+  <div class="page-bar"><h2 id="tDet"></h2><button class="back-btn" id="goHome" type="button"></button></div>
+  <div class="card">
+    <div class="row-pill"><div class="row-right"><span class="round-icon">◎</span><div><div id="dCity"></div><div class="muted" id="dTz">Asia/Karachi</div></div></div><button class="round-icon" id="refBtn" type="button">↻</button></div>
+    <select class="sel" id="citySel"></select>
+    <div class="hero-temp"><span class="round-icon" id="nIcoBox" style="width:44px;height:44px;font-size:20px">☁</span><div class="big-deg" id="nTemp">--°</div><div id="nDesc">...</div><div class="muted" id="nFeel"></div></div>
+    <div class="row-pill" style="display:block"><div class="card-title" style="font-size:15px" id="tAdv"></div><div id="vAdv"></div></div>
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-box"><div><div class="muted" id="lHum"></div><div class="metric-val" id="vHum">--%</div></div><span>💧</span></div>
+    <div class="metric-box"><div><div class="muted" id="lRain"></div><div class="metric-val" id="vRain">-- mm</div></div><span>🌧</span></div>
+    <div class="metric-box"><div><div class="muted" id="lWind"></div><div class="metric-val" id="vWind">-- km/h</div></div><span>🌬</span></div>
+    <div class="metric-box"><div><div class="muted" id="lPres"></div><div class="metric-val" id="vPres">-- hPa</div></div><span>⏱</span></div>
+  </div>
+  <div class="card"><h3 class="card-title" id="tHr"></h3><div class="hourly-strip" id="hrList"></div></div>
+  <div class="card"><h3 class="card-title" id="tDy"></h3><div id="dyList" style="display:flex;flex-direction:column;gap:8px"></div><p class="note" id="wSrc">Open-Meteo</p></div>
+  <div class="card"><h3 class="card-title" id="tPr"></h3><div id="prList" style="display:flex;flex-direction:column;gap:8px"></div><p class="note" id="pSrc"></p></div>
+  <div class="card">
+    <h3 class="card-title" id="tAd"></h3>
+    <div class="row-pill"><div><div id="adLbl"></div><div class="muted" id="adStat"></div></div><button class="back-btn" id="adEn" type="button"></button></div>
+    <div class="row-pill"><label for="adVoice" class="muted">د اذان غږ:</label><select id="adVoice" class="sel" style="max-width:175px;padding:6px 8px"><option value="./adhan-makkah.mp3">د مکې مکرمې اذان</option><option value="./adhan-madinah.mp3">د مدینې منورې اذان</option><option value="./adhan-aqsa.mp3">د مسجد اقصی اذان</option><option value="custom">زما خپل MP3 فایل</option><option value="takbir">ارامه غږیز تکبیر</option></select></div>
+    <div class="row-pill"><label for="adFile" class="muted" id="adFileLbl"></label><input id="adFile" type="file" accept="audio/*" style="max-width:165px;font-size:12px;color:var(--txt)" /></div>
+    <div style="display:flex;gap:8px"><button class="back-btn" id="adTest" type="button"></button><button class="back-btn" id="adStop" type="button"></button></div>
+    <audio id="adAud" preload="none"></audio>
+  </div>
+  <div class="card">
+    <h3 class="card-title" id="tQb"></h3>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><div style="width:144px;height:144px;border-radius:50%;border:2px solid var(--gold);position:relative;display:flex;align-items:center;justify-content:center;background:#07162e"><div id="qNdl" style="width:4px;height:108px;background:linear-gradient(to bottom,#e4c163 50%,#475569 50%);border-radius:4px;transform:rotate(257deg)"></div><span style="position:absolute;top:5px;font-size:12px;color:var(--mut)">N</span></div><div id="qTxt" class="muted"></div><button class="back-btn" id="qBtn" type="button"></button></div>
+  </div>
+  <div class="card"><h3 class="card-title" id="tSun"></h3><div class="row-pill"><span id="lSr"></span><strong id="vSr">07:23 AM</strong></div><div class="row-pill"><span id="lSs"></span><strong id="vSs">05:36 PM</strong></div><div class="row-pill"><span id="lDl"></span><strong id="vDl">10h 13m</strong></div></div>
+  <div class="card">
+    <h3 class="card-title" id="tCal"></h3>
+    <div class="tabs"><button class="tab-btn active" data-c="h" id="tbH" type="button"></button><button class="tab-btn" data-c="s" id="tbS" type="button"></button><button class="tab-btn" data-c="g" id="tbG" type="button"></button></div>
+    <div class="cal-nav"><button class="round-icon" id="pDay" type="button">&gt;</button><div><strong id="cMain">-</strong><div class="muted" id="cSub">-</div></div><button class="round-icon" id="nDay" type="button">&lt;</button></div>
+    <div class="row-pill"><span id="rHL"></span><strong id="rHV">-</strong></div>
+    <div class="row-pill"><span id="rSL"></span><strong id="rSV">-</strong></div>
+    <div class="row-pill"><span id="rGL"></span><strong id="rGV">-</strong></div>
+  </div>
+  <div class="card"><h3 class="card-title" id="tDu"></h3><div id="duList" style="display:flex;flex-direction:column;gap:8px"></div></div>
+</section>
 </main>
 <script>
-const $ = id => document.getElementById(id);
-const LANGS = ["ps", "ur", "ar", "en"];
-const T = {
-  ps: {
-    dir:"rtl", code:"PS", brand:"ستومان", sub:"د وخت او لمانځه اپلیکېشن",
-    open:"هوا، لمونځونه، قبله، جنتري او دعاوې", lang:"ژبه وټاکئ",
-    det:"د هوا حالات", back:"→ بېرته", adv:"💡 د نن مشوره",
-    advOk:"نن هوا ارامه ده؛ د شپې تودې جامې وکاروئ.", advRn:"اوس باران یا د باران احتمال سته؛ چمتووالی ولرئ.",
-    hum:"رطوبت", rain:"باران", wind:"باد", pres:"د هوا فشار", feel:"محسوسېدونکې تودوخه",
-    hr:"د راتلونکو ۱۲ ساعتونو وړاندوینه", dy:"د راتلونکو ۷ ورځو وړاندوینه",
-    pr:"🕌 د پنځو لمونځونو جدول", prNote:"د حنفي مذهب له مخې",
-    ad:"🔔 د اذان غږ او خبرتیا", adLbl:"د لمانځه خبرتیاوې", adFile:"د اذان MP3 فایل:",
-    enBtn:"فعالول", on:"فعال دی ✓", off:"غیر فعال دي", test:"د غږ ازموینه", stop:"درول",
-    qb:"🧭 قبله‌نما", qbtn:"د مبایل قطب‌نما فعاله کړئ",
-    sun:"د لمر معلومات", sr:"🌅 د لمر ختل", ss:"🌇 د لمر لوېدل", dl:"⏳ د ورځې اوږدوالی",
-    sea:"د موسم معلومات", sL:"اوسنی موسم", sV:"ژمی", mL:"اوسنۍ میاشت", mV:"قوس",
-    moon:"د سپوږمۍ معلومات", mph:"🌙 د سپوږمۍ مرحله", mr:"د سپوږمۍ ختل", ms:"د سپوږمۍ لوېدل",
-    cal:"📅 درې جنتریانې", conv:"📅 د نېټې اړوونکی", h:"هجري قمري", s:"هجري شمسي", g:"میلادي",
-    du:"اسلامي دعاوې او آداب",
-    p:["سهار (فجر)","لمر ختل","ماسپښین (ظهر)","مازیګر (عصر)","ماښام (مغرب)","ماسخوتن (عشاء)"],
-    w:["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],
-    wd:["لمر","ورېځې","لړه","باران","واوره","تندر"],
-    c:{quetta:"کوټه، پاکستان",kandahar:"کندهار، افغانستان",kabul:"کابل، افغانستان",peshawar:"پېښور، پاکستان",jalalabad:"جلال‌آباد، افغانستان",herat:"هرات، افغانستان"}
-  },
-  ur: {
-    dir:"rtl", code:"UR", brand:"ستومان", sub:"وقت اور نماز کی ایپ",
-    open:"موسم، نمازیں، قبلہ، کیلنڈر اور دعائیں", lang:"زبان منتخب کریں",
-    det:"موسم کے حالات", back:"→ واپس", adv:"💡 آج کا مشورہ",
-    advOk:"آج موسم معتدل ہے؛ رات کو گرم کپڑے پہنیں۔", advRn:"بارش یا بارش کا امکان ہے؛ باہر نکلتے وقت احتیاط کریں۔",
-    hum:"نمی", rain:"بارش", wind:"ہوا", pres:"ہوا کا دباؤ", feel:"محسوس درجہ حرارت",
-    hr:"اگلے 12 گھنٹوں کی پیشگوئی", dy:"اگلے 7 دنوں کی پیشگوئی",
-    pr:"🕌 پانچ نمازوں کے اوقات", prNote:"حنفی مسلک کے مطابق",
-    ad:"🔔 اذان کی آواز اور الرٹ", adLbl:"نماز کے الرٹس", adFile:"اذان MP3 فائل:",
-    enBtn:"فعال کریں", on:"فعال ہے ✓", off:"غیر فعال", test:"آواز چیک کریں", stop:"بند کریں",
-    qb:"🧭 قبلہ نما", qbtn:"موبائل کمپاس فعال کریں",
-    sun:"سورج کی معلومات", sr:"🌅 طلوع آفتاب", ss:"🌇 غروب آفتاب", dl:"⏳ دن کی لمبائی",
-    sea:"موسم کی معلومات", sL:"موجودہ موسم", sV:"سردی", mL:"موجودہ مہینہ", mV:"قوس",
-    moon:"چاند کی معلومات", mph:"🌙 چاند کا مرحلہ", mr:"طلوع قمر", ms:"غروب قمر",
-    cal:"📅 تین کیلنڈر", conv:"📅 تاریخ کی تبدیلی", h:"ہجری قمری", s:"ہجری شمسی", g:"عیسوی",
-    du:"اسلامی دعائیں اور آداب",
-    p:["فجر","طلوع آفتاب","ظہر","عصر","مغرب","عشاء"],
-    w:["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"],
-    wd:["دھوپ","بادل","دھند","بارش","برف","گرج چمک"],
-    c:{quetta:"کوئٹہ، پاکستان",kandahar:"قندھار، افغانستان",kabul:"کابل، افغانستان",peshawar:"پشاور، پاکستان",jalalabad:"جلال آباد، افغانستان",herat:"ہرات، افغانستان"}
-  },
-  ar: {
-    dir:"rtl", code:"AR", brand:"ستومان", sub:"تطبيق الوقت والصلاة",
-    open:"الطقس والصلاة والقبلة والتقويم والأدعية", lang:"اختر اللغة",
-    det:"أحوال الطقس", back:"→ رجوع", adv:"💡 نصيحة اليوم",
-    advOk:"الطقس مستقر اليوم؛ ارتدِ ملابس دافئة ليلاً.", advRn:"يوجد مطر أو احتمال لهطول الأمطار اليوم.",
-    hum:"الرطوبة", rain:"المطر", wind:"الرياح", pres:"الضغط الجوي", feel:"الحرارة المحسوسة",
-    hr:"توقعات 12 ساعة القادمة", dy:"توقعات 7 أيام القادمة",
-    pr:"🕌 مواقيت الصلوات الخمس", prNote:"حسب المذهب الحنفي",
-    ad:"🔔 الأذان والتنبيهات", adLbl:"تنبيهات الصلاة", adFile:"ملف أذان MP3:",
-    enBtn:"تفعيل", on:"مفعّل ✓", off:"غير مفعّل", test:"تجربة الصوت", stop:"إيقاف",
-    qb:"🧭 اتجاه القبلة", qbtn:"تفعيل بوصلة الهاتف",
-    sun:"معلومات الشمس", sr:"🌅 الشروق", ss:"🌇 الغروب", dl:"⏳ طول النهار",
-    sea:"معلومات الفصل", sL:"الفصل الحالي", sV:"الشتاء", mL:"الشهر الحالي", mV:"قوس",
-    moon:"معلومات القمر", mph:"🌙 طور القمر", mr:"شروق القمر", ms:"غروب القمر",
-    cal:"📅 التقاويم الثلاثة", conv:"📅 محول التاريخ", h:"هجري قمري", s:"هجري شمسي", g:"ميلادي",
-    du:"الأدعية الإسلامية والآداب",
-    p:["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"],
-    w:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
-    wd:["مشمس","غائم","ضباب","مطر","ثلج","عاصفة"],
-    c:{quetta:"كويتا، باكستان",kandahar:"قندهار، أفغانستان",kabul:"كابل، أفغانستان",peshawar:"بيشاور، باكستان",jalalabad:"جلال آباد، أفغانستان",herat:"هرات، أفغانستان"}
-  },
-  en: {
-    dir:"ltr", code:"EN", brand:"Stoman", sub:"Time & Prayer App",
-    open:"Weather, Prayers, Qibla, Calendar & Duas", lang:"Language",
-    det:"Weather & Prayers", back:"← Back", adv:"💡 Today's Tip",
-    advOk:"Calm weather today; wear warm clothes tonight.", advRn:"Rain or high rain chance now; stay prepared.",
-    hum:"Humidity", rain:"Rain", wind:"Wind", pres:"Pressure", feel:"Feels like",
-    hr:"Next 12 Hours", dy:"Next 7 Days",
-    pr:"🕌 5 Daily Prayers", prNote:"Hanafi calculation",
-    ad:"🔔 Adhan & Alerts", adLbl:"Prayer Alerts", adFile:"Custom MP3:",
-    enBtn:"Enable", on:"Active ✓", off:"Off", test:"Test Sound", stop:"Stop",
-    qb:"🧭 Qibla Compass", qbtn:"Enable Phone Compass",
-    sun:"Sun Info", sr:"🌅 Sunrise", ss:"🌇 Sunset", dl:"⏳ Day Length",
-    sea:"Season Info", sL:"Current Season", sV:"Winter", mL:"Current Month", mV:"Qaws",
-    moon:"Moon Info", mph:"🌙 Moon Phase", mr:"Moonrise", ms:"Moonset",
-    cal:"📅 Three Calendars", conv:"📅 Date Converter", h:"Hijri", s:"Shamsi", g:"Gregorian",
-    du:"Islamic Duas",
-    p:["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"],
-    w:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    wd:["Clear","Cloudy","Fog","Rain","Snow","Storm"],
-    c:{quetta:"Quetta, Pakistan",kandahar:"Kandahar, Afghanistan",kabul:"Kabul, Afghanistan",peshawar:"Peshawar, Pakistan",jalalabad:"Jalalabad, Afghanistan",herat:"Herat, Afghanistan"}
-  }
+const $=id=>document.getElementById(id),SL=String.fromCharCode(47),PRO="https:"+SL+SL,LANGS=["ps","ur","ar","en"];
+const T={
+ps:{dir:"rtl",code:"PS",brand:"ستومان",sub:"د وخت او لمانځه اپلیکېشن",open:"هوا، لمونځونه، قبله، جنتري او دعاوې",lang:"ژبه وټاکئ",det:"د هوا حالات",back:"→ بېرته",adv:"💡 د نن مشوره",advOk:"نن هوا ارامه ده؛ د شپې تودې جامې وکاروئ.",advRn:"باران یا د باران احتمال سته؛ چمتووالی ولرئ.",hum:"رطوبت",rain:"باران",wind:"باد",pres:"د هوا فشار",feel:"محسوسېدونکې تودوخه",hr:"د راتلونکو ۱۲ ساعتونو وړاندوینه",dy:"د راتلونکو ۷ ورځو وړاندوینه",pr:"🕌 د پنځو لمونځونو جدول",prNote:"د حنفي مذهب له مخې",ad:"🔔 د اذان غږ او خبرتیا",adLbl:"د لمانځه خبرتیاوې",adFile:"خپل MP3 فایل:",enBtn:"فعالول",on:"فعال دی ✓",off:"غیر فعال دي",test:"د غږ ازموینه",stop:"درول",qb:"🧭 قبله‌نما",qbtn:"د مبایل قطب‌نما فعاله کړئ",sun:"د لمر معلومات",sr:"🌅 د لمر ختل",ss:"🌇 د لمر لوېدل",dl:"⏳ د ورځې اوږدوالی",cal:"📅 درې جنتریانې",h:"هجري قمري",s:"هجري شمسي",g:"میلادي",du:"اسلامي دعاوې او آداب",p:["سهار (فجر)","لمر ختل","ماسپښین (ظهر)","مازیګر (عصر)","ماښام (مغرب)","ماسخوتن (عشاء)"],w:["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],wd:["لمر","ورېځې","لړه","باران","واوره","تندر"],c:{quetta:"کوټه، پاکستان",kandahar:"کندهار، افغانستان",kabul:"کابل، افغانستان",peshawar:"پېښور، پاکستان",jalalabad:"جلال‌آباد، افغانستان",herat:"هرات، افغانستان"}},
+ur:{dir:"rtl",code:"UR",brand:"ستومان",sub:"وقت اور نماز کی ایپ",open:"موسم، نمازیں، قبلہ، کیلنڈر اور دعائیں",lang:"زبان منتخب کریں",det:"موسم کے حالات",back:"→ واپس",adv:"💡 آج کا مشورہ",advOk:"موسم معتدل ہے۔",advRn:"بارش کا امکان ہے۔",hum:"نمی",rain:"بارش",wind:"ہوا",pres:"دباؤ",feel:"محسوس درجہ حرارت",hr:"اگلے 12 گھنٹے",dy:"اگلے 7 دن",pr:"🕌 نمازوں کے اوقات",prNote:"حنفی مسلک",ad:"🔔 اذان اور الرٹ",adLbl:"نماز کے الرٹس",adFile:"اپنی MP3 فائل:",enBtn:"فعال کریں",on:"فعال ہے ✓",off:"غیر فعال",test:"آواز چیک کریں",stop:"بند کریں",qb:"🧭 قبلہ نما",qbtn:"کمپاس فعال کریں",sun:"سورج کی معلومات",sr:"🌅 طلوع",ss:"🌇 غروب",dl:"⏳ دن کی لمبائی",cal:"📅 تین کیلنڈر",h:"ہجری قمری",s:"ہجری شمسی",g:"عیسوی",du:"اسلامی دعائیں",p:["فجر","طلوع","ظہر","عصر","مغرب","عشاء"],w:["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"],wd:["دھوپ","بادل","دھند","بارش","برف","طوفان"],c:{quetta:"کوئٹہ، پاکستان",kandahar:"قندھار، افغانستان",kabul:"کابل، افغانستان",peshawar:"پشاور، پاکستان",jalalabad:"جلال آباد، افغانستان",herat:"ہرات، افغانستان"}},
+ar:{dir:"rtl",code:"AR",brand:"ستومان",sub:"تطبيق الوقت والصلاة",open:"الطقس والصلاة والقبلة والتقويم والأدعية",lang:"اختر اللغة",det:"أحوال الطقس",back:"→ رجوع",adv:"💡 نصيحة اليوم",advOk:"الطقس مستقر اليوم.",advRn:"يوجد احتمال للأمطار.",hum:"الرطوبة",rain:"المطر",wind:"الرياح",pres:"الضغط",feel:"المحسوسة",hr:"12 ساعة القادمة",dy:"7 أيام القادمة",pr:"🕌 مواقيت الصلاة",prNote:"المذهب الحنفي",ad:"🔔 الأذان والتنبيهات",adLbl:"تنبيهات الصلاة",adFile:"ملف MP3:",enBtn:"تفعيل",on:"مفعّل ✓",off:"غير مفعّل",test:"تجربة الصوت",stop:"إيقاف",qb:"🧭 القبلة",qbtn:"تفعيل البوصلة",sun:"الشمس",sr:"🌅 الشروق",ss:"🌇 الغروب",dl:"⏳ طول النهار",cal:"📅 التقاويم",h:"هجري قمري",s:"هجري شمسي",g:"ميلادي",du:"الأدعية",p:["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"],w:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],wd:["مشمس","غائم","ضباب","مطر","ثلج","عاصفة"],c:{quetta:"كويتا، باكستان",kandahar:"قندهار، أفغانستان",kabul:"كابل، أفغانستان",peshawar:"بيشاور، باكستان",jalalabad:"جلال آباد، أفغانستان",herat:"هرات، أفغانستان"}},
+en:{dir:"ltr",code:"EN",brand:"Stoman",sub:"Time & Prayer App",open:"Weather, Prayers, Qibla, Calendar & Duas",lang:"Language",det:"Weather & Prayers",back:"← Back",adv:"💡 Today's Tip",advOk:"Calm weather today.",advRn:"Rain expected today.",hum:"Humidity",rain:"Rain",wind:"Wind",pres:"Pressure",feel:"Feels like",hr:"Next 12 Hours",dy:"Next 7 Days",pr:"🕌 5 Daily Prayers",prNote:"Hanafi",ad:"🔔 Adhan & Alerts",adLbl:"Prayer Alerts",adFile:"Custom MP3:",enBtn:"Enable",on:"Active ✓",off:"Off",test:"Test Sound",stop:"Stop",qb:"🧭 Qibla",qbtn:"Enable Compass",sun:"Sun Info",sr:"🌅 Sunrise",ss:"🌇 Sunset",dl:"⏳ Day Length",cal:"📅 Calendars",h:"Hijri",s:"Shamsi",g:"Gregorian",du:"Islamic Duas",p:["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"],w:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],wd:["Clear","Cloudy","Fog","Rain","Snow","Storm"],c:{quetta:"Quetta, Pakistan",kandahar:"Kandahar, Afghanistan",kabul:"Kabul, Afghanistan",peshawar:"Peshawar, Pakistan",jalalabad:"Jalalabad, Afghanistan",herat:"Herat, Afghanistan"}}
 };
-const CITIES = {
-  quetta:[30.1798,66.975,"Asia/Karachi","Quetta"],
-  kandahar:[31.6289,65.7372,"Asia/Kabul","Kandahar"],
-  kabul:[34.5553,69.2075,"Asia/Kabul","Kabul"],
-  peshawar:[34.0151,71.5249,"Asia/Karachi","Peshawar"],
-  jalalabad:[34.4341,70.4478,"Asia/Kabul","Jalalabad"],
-  herat:[34.3529,62.204,"Asia/Kabul","Herat"]
-};
-let lang = localStorage.getItem("stLang") || "ps";
-if (!T[lang]) lang = "ps";
-let cKey = localStorage.getItem("stCity") || "quetta";
-if (!CITIES[cKey]) cKey = "quetta";
-let calTab = "h", calOff = 0, adOn = localStorage.getItem("stAdOn") === "1", lastAd = localStorage.getItem("stLastAd") || "", pTimes = [], pMap = {}, qDeg = 257;
-
-const face = $("cFace");
-for (let i = 1; i <= 12; i++) {
-  const a = (i * 30 - 90) * Math.PI / 180;
-  const tk = document.createElement("div");
-  tk.className = "tick";
-  tk.style.transform = `translateX(-50%) rotate(${i * 30}deg)`;
-  face.appendChild(tk);
-  const o = document.createElement("div");
-  o.className = "num-outer"; o.textContent = i;
-  o.style.left = (124 + Math.cos(a) * 93) + "px"; o.style.top = (124 + Math.sin(a) * 93) + "px";
-  face.appendChild(o);
-  if (i !== 3) {
-    const n = document.createElement("div");
-    n.className = "num-inner"; n.textContent = i + 12;
-    n.style.left = (124 + Math.cos(a) * 67) + "px"; n.style.top = (124 + Math.sin(a) * 67) + "px";
-    face.appendChild(n);
-  }
+const CITIES={quetta:[30.1798,66.975,"Asia/Karachi"],kandahar:[31.6289,65.7372,"Asia/Kabul"],kabul:[34.5553,69.2075,"Asia/Kabul"],peshawar:[34.0151,71.5249,"Asia/Karachi"],jalalabad:[34.4341,70.4478,"Asia/Kabul"],herat:[34.3529,62.204,"Asia/Kabul"]};
+let lang=T[localStorage.getItem("stLang")]?localStorage.getItem("stLang"):"ps";
+let cKey=CITIES[localStorage.getItem("stCity")]?localStorage.getItem("stCity"):"quetta";
+let calTab="h",calOff=0,adOn=localStorage.getItem("stAdOn")==="1",savedVoice=localStorage.getItem("stAdVoice")||"./adhan-makkah.mp3",lastAd=localStorage.getItem("stLastAd")||"",pTimes=[],pMap={},qDeg=257;
+const face=$("cFace");
+for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180,tk=document.createElement("div");tk.className="tick";tk.style.transform=`translateX(-50%) rotate(${i*30}deg)`;face.appendChild(tk);const o=document.createElement("div");o.className="num-outer";o.textContent=i;o.style.left=(122+Math.cos(a)*91)+"px";o.style.top=(122+Math.sin(a)*91)+"px";face.appendChild(o);if(i!==3){const n=document.createElement("div");n.className="num-inner";n.textContent=i+12;n.style.left=(122+Math.cos(a)*66)+"px";n.style.top=(122+Math.sin(a)*66)+"px";face.appendChild(n)}}
+const MOS=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const DUAS=[["۱. د باران دعا","اللَّهُمَّ صَيِّبًا نَافِعًا","ای الله! دا باران گټور وگرځوه."],["۲. د باران وروسته","مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ","د الله په فضل پر موږ باران وشو."],["۳. د باد دعا","اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا","ای الله! له تا یې خیر غواړم."],["۴. د تندر دعا","سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ","پاک دی هغه ذات چې تندر یې تسبیح وايي."],["۵. د سهار دعا","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ","موږ سهار کړ او ملک د الله دی."],["۶. د ماښام دعا","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ","موږ ماښام کړ او ملک د الله دی."]];
+$("duList").innerHTML=DUAS.map(([t,a,m])=>`<div class="dua-item"><button class="dua-head" type="button"><span>☾ ${t}</span><span>⌄</span></button><div class="dua-body"><div class="dua-ar">${a}</div><div>${m}</div></div></div>`).join("");
+$("duList").querySelectorAll(".dua-head").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+const f12=t=>{const[h,m]=t.slice(0,5).split(":").map(Number);return`${String(h%12||12).padStart(2,"0")}:${String(m).padStart(2,"0")} ${h>=12?"PM":"AM"}`};
+const fmtC=(d,c)=>new Intl.DateTimeFormat(lang==="en"?"en-u-ca-"+c:"ar-u-ca-"+c,{day:"numeric",month:"long",year:"numeric"}).format(d);
+const wmo=k=>{const w=T[lang].wd;return k===0?[w[0],"☀"]:k<=3?[w[1],"☁"]:k<=48?[w[2],"🌫"]:k<=67||(k>=80&&k<=82)?[w[3],"🌧"]:k<=77?[w[4],"❄"]:[w[5],"⛈"]};
+function updCal(){const L=T[lang],d=new Date();d.setDate(d.getDate()+calOff);const h=fmtC(d,"islamic"),s=fmtC(d,"persian"),g=fmtC(d,"gregory");$("rHV").textContent=h;$("rSV").textContent=s;$("rGV").textContent=g;$("pHij").textContent=h;$("pSha").textContent=s;$("cMain").textContent=calTab==="h"?h:calTab==="s"?s:g;$("cSub").textContent=`${L.w[d.getDay()]} · ${CITIES[cKey][2]}`;$("hWday").textContent=L.w[new Date().getDay()]}
+function updQibla(){const[la,lo]=CITIES[cKey],r=Math.PI/180,dl=(39.8262-lo)*r;qDeg=Math.round((Math.atan2(Math.sin(dl),Math.cos(la*r)*Math.tan(21.4225*r)-Math.sin(la*r)*Math.cos(dl))/r+360)%360);$("qNdl").style.transform=`rotate(${qDeg}deg)`;$("qTxt").textContent=`${T[lang].c[cKey]}: ${qDeg}°`}
+function updNext(){if(!pTimes.length)return;const n=new Date(),ns=n.getHours()*3600+n.getMinutes()*60+n.getSeconds();let nx=pTimes.find(x=>x.s>ns),df=nx?nx.s-ns:86400-ns+pTimes[0].s;if(!nx)nx=pTimes[0];$("hPray").textContent=`${nx.n.split(" ")[0]} ${nx.t}`;$("hCnt").textContent=`${String(Math.floor(df/3600)).padStart(2,"0")}:${String(Math.floor((df%3600)/60)).padStart(2,"0")}`}
+function setPray(arr){const L=T[lang];pTimes=[];pMap={};$("prList").innerHTML=arr.map((t,i)=>`<div class="row-pill"><span>${L.p[i]}</span><strong style="direction:ltr">${t}</strong></div>`).join("");arr.forEach((t,i)=>{if(i===1)return;const m=t.match(/^(\d{2}):(\d{2}) (AM|PM)$/);if(!m)return;let h=+m[1]%12;if(m[3]==="PM")h+=12;pMap[`${String(h).padStart(2,"0")}:${m[2]}`]=L.p[i];pTimes.push({n:L.p[i],t,s:h*3600+ +m[2]*60})});updNext()}
+async function loadAll(){
+  const[la,lo,tz]=CITIES[cKey],L=T[lang];
+  $("hCity").textContent=L.c[cKey];$("dCity").textContent=L.c[cKey];$("dTz").textContent=tz;$("pSrc").textContent=`${L.c[cKey]} · ${L.prNote}`;updQibla();
+  try{
+    const qs=new URLSearchParams({latitude:String(la),longitude:String(lo),current:"temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m",hourly:"temperature_2m,precipitation_probability,weather_code",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,daylight_duration",timezone:"auto",forecast_days:"7"});
+    const w=await(await fetch(PRO+"open-meteo.com"+SL+"v1"+SL+"forecast?"+qs,{cache:"no-store"})).json();
+    const c=w.current,[desc,ico]=wmo(c.weather_code);
+    $("nTemp").textContent=Math.round(c.temperature_2m)+"°";$("hTemp").textContent=Math.round(c.temperature_2m)+"°C";$("hIco").textContent=ico;$("nIcoBox").textContent=ico;$("nDesc").textContent=desc;$("nFeel").textContent=`${L.feel}: ${Math.round(c.apparent_temperature)}°`;
+    $("vHum").textContent=c.relative_humidity_2m+"%";$("vRain").textContent=Number(c.precipitation||0).toFixed(1)+" mm";$("vWind").textContent=`${Math.round(c.wind_speed_10m)} km/h · ${c.wind_direction_10m}°`;$("vPres").textContent=Math.round(c.pressure_msl)+" hPa";
+    $("vSr").textContent=f12(w.daily.sunrise[0].slice(11,16));$("vSs").textContent=f12(w.daily.sunset[0].slice(11,16));
+    const dm=Math.round((w.daily.daylight_duration[0]||0)/60);$("vDl").textContent=`${Math.floor(dm/60)}h ${dm%60}m`;
+    $("vAdv").textContent=(c.precipitation>0||(w.daily.precipitation_probability_max[0]||0)>=30)?L.advRn:L.advOk;
+    let si=Math.max(0,w.hourly.time.findIndex(t=>t.slice(0,13)>=(c.time||"").slice(0,13)));
+    $("hrList").innerHTML=w.hourly.time.slice(si,si+12).map((t,k)=>{const i=si+k,[,hi]=wmo(w.hourly.weather_code[i]);return`<div class="hour-box"><div class="muted" style="direction:ltr">${f12(t.slice(11,16))}</div><div class="gold">${hi}</div><strong>${Math.round(w.hourly.temperature_2m[i])}°</strong><div class="rain-prob">☂ ${w.hourly.precipitation_probability[i]||0}%</div></div>`}).join("");
+    $("dyList").innerHTML=w.daily.time.map((ds,i)=>{const[dd,di]=wmo(w.daily.weather_code[i]);return`<div class="row-pill"><span class="row-right"><span class="gold">${di}</span><strong>${L.w[new Date(ds+"T12:00:00").getDay()]}</strong></span><span class="muted">${dd}</span><span style="direction:ltr"><span class="rain-prob">${w.daily.precipitation_probability_max[i]||0}%</span> <strong>${Math.round(w.daily.temperature_2m_min[i])}° / ${Math.round(w.daily.temperature_2m_max[i])}°</strong></span></div>`}).join("");
+    $("wSrc").textContent=`Open-Meteo Live · ${f12(c.time.slice(11,16))}`;
+  }catch(_){}
+  try{
+    const pqs=new URLSearchParams({latitude:String(la),longitude:String(lo),method:"1",school:"1"});
+    const t=(await(await fetch(PRO+"aladhan.com"+SL+"v1"+SL+"timings?"+pqs,{cache:"no-store"})).json()).data.timings;
+    setPray([f12(t.Fajr),f12(t.Sunrise),f12(t.Dhuhr),f12(t.Asr),f12(t.Maghrib),f12(t.Isha)]);
+  }catch(_){}
 }
-
-const MOS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-const DUAS = [
-  ["۱. د باران پر مهال","اللَّهُمَّ صَيِّبًا نَافِعًا","ای الله! دا باران گټور وگرځوه."],
-  ["۲. د باران وروسته","مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ","د الله په فضل او رحمت پر موږ باران وشو."],
-  ["۳. د باد پر مهال","اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَأَعُوذُ بِكَ مِنْ شَرِّهَا","ای الله! له تا یې خیر غواړم او له شره یې پناه دروړم."],
-  ["۴. د تندر پر مهال","سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ","پاک دی هغه ذات چې تندر او پرښتې یې تسبیح وايي."],
-  ["۵. د نوې میاشتې دعا","اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ","ای الله! دا میاشت په برکت او ایمان راوخیژوه."],
-  ["۶. د ماښام دعا","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ","موږ ماښام کړ او ټول ملک د الله لپاره دی."],
-  ["۷. د سهار دعا","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ","موږ سهار کړ او ټول ملک د الله لپاره دی."],
-  ["۸. د ډېر باران پر مهال","اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا","ای الله! زموږ پر شاوخوا یې واوروه، نه پر زیان."],
-  ["۹. د لمر تورېدو پر مهال","ذکر، دعا، تکبیر، لمونځ او صدقه کول سنت دي.","د کسوف پر مهال لمونځ او دعا غوره ده."],
-  ["۱۰. د سپوږمۍ تورېدو پر مهال","فَادْعُوا اللَّهَ وَكَبِّرُوا وَصَلُّوا وَتَصَدَّقُوا","د خسوف پر مهال دعا، تکبیر، لمونځ او صدقه وکړئ."]
-];
-$("duList").innerHTML = DUAS.map(([t, a, m]) => `
-  <div class="dua-item">
-    <button class="dua-head" type="button">
-      <span class="row-right"><span class="round-icon" style="width:28px;height:28px;font-size:13px">☾</span><span>${t}</span></span>
-      <span class="muted">⌄</span>
-    </button>
-    <div class="dua-body"><div class="dua-ar">${a}</div><div>${m}</div></div>
-  </div>`).join("");
-$("duList").querySelectorAll(".dua-head").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
-
-const f12 = t => {
-  const [h, m] = t.slice(0, 5).split(":").map(Number);
-  return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
-};
-const fmtC = (d, cal) => new Intl.DateTimeFormat(lang === "en" ? "en-u-ca-" + cal : "ar-u-ca-" + cal, { day:"numeric", month:"long", year:"numeric" }).format(d);
-const wmo = code => {
-  const wd = T[lang].wd;
-  if (code === 0) return [wd[0], "☀"];
-  if (code <= 3) return [wd[1], "☁"];
-  if (code <= 48) return [wd[2], "🌫"];
-  if (code <= 67 || (code >= 80 && code <= 82)) return [wd[3], "🌧"];
-  if (code <= 77) return [wd[4], "❄"];
-  return [wd[5], "⛈"];
-};
-const descLocal = txt => {
-  const wd = T[lang].wd, s = String(txt || "");
-  if (/thunder|storm/i.test(s)) return [wd[5], "⛈"];
-  if (/snow|sleet|ice/i.test(s)) return [wd[4], "❄"];
-  if (/rain|shower|drizzle/i.test(s)) return [wd[3], "🌧"];
-  if (/fog|mist|haze/i.test(s)) return [wd[2], "🌫"];
-  if (/cloud|overcast/i.test(s)) return [wd[1], "☁"];
-  if (/sun|clear/i.test(s)) return [wd[0], "☀"];
-  return [wd[1], "☁"];
-};
-
-function updCal() {
-  const L = T[lang], d = new Date();
-  d.setDate(d.getDate() + calOff);
-  const hv = fmtC(d, "islamic"), sv = fmtC(d, "persian"), gv = fmtC(d, "gregory");
-  $("rHV").textContent = hv; $("rSV").textContent = sv; $("rGV").textContent = gv;
-  $("pHij").textContent = hv; $("pSha").textContent = sv;
-  $("cMain").textContent = calTab === "h" ? hv : calTab === "s" ? sv : gv;
-  $("cSub").textContent = `${L.w[d.getDay()]} · ${CITIES[cKey][2]}`;
-  $("hWday").textContent = L.w[new Date().getDay()];
+function applyLang(){
+  const L=T[lang];document.documentElement.lang=lang;document.documentElement.dir=L.dir;
+  $("tBrand").textContent=L.brand;$("dBrand").textContent=L.brand;$("tSub").textContent=L.sub;$("tOpen").textContent=L.open;$("tLang").textContent=L.lang;$("tCode").textContent=`> ${L.code}`;
+  $("tDet").textContent=L.det;$("goHome").textContent=L.back;$("tAdv").textContent=L.adv;$("vAdv").textContent=L.advOk;
+  $("lHum").textContent=L.hum;$("lRain").textContent=L.rain;$("lWind").textContent=L.wind;$("lPres").textContent=L.pres;
+  $("tHr").textContent=L.hr;$("tDy").textContent=L.dy;$("tPr").textContent=L.pr;$("tAd").textContent=L.ad;$("adLbl").textContent=L.adLbl;$("adFileLbl").textContent=L.adFile;
+  $("adEn").textContent=adOn?L.on:L.enBtn;$("adStat").textContent=adOn?L.on:L.off;$("adTest").textContent=L.test;$("adStop").textContent=L.stop;
+  $("tQb").textContent=L.qb;$("qBtn").textContent=L.qbtn;$("tSun").textContent=L.sun;$("lSr").textContent=L.sr;$("lSs").textContent=L.ss;$("lDl").textContent=L.dl;
+  $("tCal").textContent=L.cal;$("tbH").textContent=L.h;$("tbS").textContent=L.s;$("tbG").textContent=L.g;$("rHL").textContent=L.h;$("rSL").textContent=L.s;$("rGL").textContent=L.g;$("tDu").textContent=L.du;
+  $("citySel").innerHTML=Object.keys(CITIES).map(k=>`<option value="${k}"${k===cKey?" selected":""}>${L.c[k]}</option>`).join("");
+  setPray(["05:58 AM","07:23 AM","12:30 PM","03:59 PM","05:36 PM","07:01 PM"]);updCal();loadAll();
 }
-
-function updQibla() {
-  const [la, lo] = CITIES[cKey], r = Math.PI / 180, dl = (39.8262 - lo) * r;
-  qDeg = Math.round((Math.atan2(Math.sin(dl), Math.cos(la * r) * Math.tan(21.4225 * r) - Math.sin(la * r) * Math.cos(dl)) / r + 360) % 360);
-  $("qNdl").style.transform = `rotate(${qDeg}deg)`;
-  $("qTxt").textContent = `${T[lang].c[cKey]}: ${qDeg}°`;
-}
-
-function updNext() {
-  if (!pTimes.length) return;
-  const now = new Date(), ns = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-  let nx = pTimes.find(x => x.s > ns), df = nx ? nx.s - ns : 86400 - ns + pTimes[0].s;
-  if (!nx) nx = pTimes[0];
-  $("hPray").textContent = `${nx.n.split(" ")[0]} ${nx.t}`;
-  $("hCnt").textContent = `${String(Math.floor(df / 3600)).padStart(2, "0")}:${String(Math.floor((df % 3600) / 60)).padStart(2, "0")}`;
-}
-
-function setPray(arr) {
-  const L = T[lang]; pTimes = []; pMap = {};
-  $("prList").innerHTML = arr.map((t12, i) => `<div class="row-pill"><span>${L.p[i]}</span><strong style="direction:ltr">${t12}</strong></div>`).join("");
-  arr.forEach((t12, i) => {
-    if (i === 1) return;
-    const m = t12.match(/^(\d{2}):(\d{2}) (AM|PM)$/);
-    if (!m) return;
-    let h = +m[1] % 12;
-    if (m[3] === "PM") h += 12;
-    pMap[`${String(h).padStart(2, "0")}:${m[2]}`] = L.p[i];
-    pTimes.push({ n: L.p[i], t: t12, s: h * 3600 + +m[2] * 60 });
-  });
-  updNext();
-}
-
-const SL = String.fromCharCode(47);
-const PROTO = "https:" + SL + SL;
-
-async function loadAll() {
-  const [la, lo, tz, enCity] = CITIES[cKey], L = T[lang];
-  $("hCity").textContent = L.c[cKey]; $("dCity").textContent = L.c[cKey];
-  $("dTz").textContent = tz; $("pSrc").textContent = `${L.c[cKey]} · ${L.prNote}`;
-  $("wSrc").textContent = "...";
-  updQibla();
-  let loaded = false;
-  try {
-    const qs = new URLSearchParams({
-      latitude: String(la),
-      longitude: String(lo),
-      current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m",
-      hourly: "temperature_2m,precipitation_probability,weather_code",
-      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,daylight_duration",
-      timezone: "auto",
-      forecast_days: "7",
-      _: String(Date.now())
-    });
-    const wUrl = PROTO + "api." + "open-meteo.com" + SL + "v1" + SL + "forecast?" + qs.toString();
-    const res = await fetch(wUrl, { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const w = await res.json();
-    const c = w.current, [desc, ico] = wmo(c.weather_code);
-    const rainNow = Number(c.precipitation ?? ((c.rain || 0) + (c.showers || 0)));
-    $("nTemp").textContent = Math.round(c.temperature_2m) + "°";
-    $("hTemp").textContent = Math.round(c.temperature_2m) + "°C";
-    $("hIco").textContent = ico; $("nIcoBox").textContent = ico; $("nDesc").textContent = desc;
-    $("nFeel").textContent = `${L.feel}: ${Math.round(c.apparent_temperature)}°`;
-    $("vHum").textContent = c.relative_humidity_2m + "%";
-    $("vRain").textContent = rainNow.toFixed(1) + " mm";
-    $("vWind").textContent = `${Math.round(c.wind_speed_10m)} km/h · ${c.wind_direction_10m}°`;
-    $("vPres").textContent = Math.round(c.pressure_msl) + " hPa";
-    $("vSr").textContent = f12(w.daily.sunrise[0].slice(11, 16));
-    $("vSs").textContent = f12(w.daily.sunset[0].slice(11, 16));
-    if (w.daily.daylight_duration) {
-      const dm = Math.round(w.daily.daylight_duration[0] / 60);
-      const dlTxt = `${Math.floor(dm / 60)}h ${dm % 60}m`;
-      $("vDl").textContent = dlTxt; $("vDl2").textContent = dlTxt;
-    }
-    const maxRain = w.daily.precipitation_probability_max[0] ?? 0;
-    $("vAdv").textContent = (rainNow > 0 || maxRain >= 30) ? L.advRn : L.advOk;
-    const nowHour = (c.time || "").slice(0, 13);
-    let sIdx = w.hourly.time.findIndex(t => t.slice(0, 13) >= nowHour);
-    if (sIdx < 0) sIdx = 0;
-    $("hrList").innerHTML = w.hourly.time.slice(sIdx, sIdx + 12).map((t, k) => {
-      const i = sIdx + k;
-      const [, hi] = wmo(w.hourly.weather_code[i]);
-      return `<div class="hour-box"><div class="muted" style="direction:ltr">${f12(t.slice(11, 16))}</div><div style="font-size:18px" class="gold">${hi}</div><div class="hour-temp">${Math.round(w.hourly.temperature_2m[i])}°</div><div class="rain-prob">☂ ${w.hourly.precipitation_probability[i] ?? 0}%</div></div>`;
-    }).join("");
-    $("dyList").innerHTML = w.daily.time.map((ds, i) => {
-      const [dd, di] = wmo(w.daily.weather_code[i]);
-      return `<div class="row-pill"><span class="row-right"><span class="gold">${di}</span><strong>${L.w[new Date(ds + "T12:00:00").getDay()]}</strong></span><span class="muted">${dd}</span><span style="direction:ltr"><span class="rain-prob">${w.daily.precipitation_probability_max[i] ?? 0}%</span> &nbsp; <strong>${Math.round(w.daily.temperature_2m_min[i])}° / ${Math.round(w.daily.temperature_2m_max[i])}°</strong></span></div>`;
-    }).join("");
-    $("wSrc").textContent = `Open-Meteo Live · ${f12(c.time.slice(11, 16))}`;
-    loaded = true;
-  } catch (_) {}
-
-  if (!loaded) {
-    try {
-      const r2 = await fetch(PROTO + "wttr.in" + SL + encodeURIComponent(enCity) + "?format=j1", { cache: "no-store" });
-      if (!r2.ok) throw new Error("HTTP " + r2.status);
-      const j = await r2.json();
-      const cc = j.current_condition[0];
-      const mm = Number(cc.precipMM || 0);
-      const [lDesc, lIco] = descLocal(cc.weatherDesc[0].value);
-      const isRain = mm > 0 || lIco === "🌧" || lIco === "⛈";
-      $("nTemp").textContent = cc.temp_C + "°";
-      $("hTemp").textContent = cc.temp_C + "°C";
-      $("hIco").textContent = lIco;
-      $("nIcoBox").textContent = lIco;
-      $("nDesc").textContent = lDesc;
-      $("nFeel").textContent = `${L.feel}: ${cc.FeelsLikeC}°`;
-      $("vHum").textContent = cc.humidity + "%";
-      $("vRain").textContent = mm.toFixed(1) + " mm";
-      $("vWind").textContent = `${cc.windspeedKmph} km/h · ${cc.winddirDegree}°`;
-      $("vPres").textContent = cc.pressure + " hPa";
-      $("vAdv").textContent = isRain ? L.advRn : L.advOk;
-      if (j.weather && j.weather[0] && j.weather[0].astronomy && j.weather[0].astronomy[0]) {
-        $("vSr").textContent = j.weather[0].astronomy[0].sunrise;
-        $("vSs").textContent = j.weather[0].astronomy[0].sunset;
-      }
-      const slots = (j.weather || []).flatMap(d => d.hourly || []).slice(0, 12);
-      if (slots.length) {
-        $("hrList").innerHTML = slots.map(h => {
-          const hh = String(Math.floor(Number(h.time || 0) / 100)).padStart(2, "0") + ":00";
-          const [, hi] = descLocal(h.weatherDesc && h.weatherDesc[0] ? h.weatherDesc[0].value : "");
-          return `<div class="hour-box"><div class="muted" style="direction:ltr">${f12(hh)}</div><div style="font-size:18px" class="gold">${hi}</div><div class="hour-temp">${h.tempC}°</div><div class="rain-prob">☂ ${h.chanceofrain || 0}%</div></div>`;
-        }).join("");
-      }
-      if (j.weather && j.weather.length) {
-        $("dyList").innerHTML = j.weather.map(dw => {
-          const dObj = new Date(dw.date + "T12:00:00");
-          const mid = dw.hourly && dw.hourly[4] && dw.hourly[4].weatherDesc ? dw.hourly[4].weatherDesc[0].value : "";
-          const [dd, di] = descLocal(mid);
-          const maxR = Math.max(...(dw.hourly || []).map(x => Number(x.chanceofrain || 0)), 0);
-          return `<div class="row-pill"><span class="row-right"><span class="gold">${di}</span><strong>${L.w[dObj.getDay()]}</strong></span><span class="muted">${dd}</span><span style="direction:ltr"><span class="rain-prob">${maxR}%</span> &nbsp; <strong>${dw.mintempC}° / ${dw.maxtempC}°</strong></span></div>`;
-        }).join("");
-      }
-      $("wSrc").textContent = "wttr.in Live";
-    } catch (_) {
-      $("wSrc").textContent = "Offline / Network blocked";
-    }
-  }
-
-  try {
-    const pqs = new URLSearchParams({ latitude: String(la), longitude: String(lo), method: "1", school: "1" });
-    const pUrl = PROTO + "api." + "aladhan.com" + SL + "v1" + SL + "timings?" + pqs.toString();
-    const p = await (await fetch(pUrl, { cache: "no-store" })).json();
-    const t = p.data.timings;
-    setPray([f12(t.Fajr), f12(t.Sunrise), f12(t.Dhuhr), f12(t.Asr), f12(t.Maghrib), f12(t.Isha)]);
-  } catch (_) {}
-}
-
-function applyLang() {
-  const L = T[lang];
-  document.documentElement.lang = lang; document.documentElement.dir = L.dir;
-  $("tBrand").textContent = L.brand; $("dBrand").textContent = L.brand; $("tSub").textContent = L.sub;
-  $("tOpen").textContent = L.open; $("tLang").textContent = L.lang; $("tCode").textContent = `> ${L.code}`;
-  $("tDet").textContent = L.det; $("goHome").textContent = L.back;
-  $("tAdv").textContent = L.adv; $("vAdv").textContent = L.advOk;
-  $("lHum").textContent = L.hum; $("lRain").textContent = L.rain; $("lWind").textContent = L.wind; $("lPres").textContent = L.pres;
-  $("tHr").textContent = L.hr; $("tDy").textContent = L.dy; $("tPr").textContent = L.pr;
-  $("tAd").textContent = L.ad; $("adLbl").textContent = L.adLbl; $("adFileLbl").textContent = L.adFile;
-  $("adEn").textContent = adOn ? L.on : L.enBtn; $("adStat").textContent = adOn ? L.on : L.off;
-  $("adTest").textContent = L.test; $("adStop").textContent = L.stop;
-  $("tQb").textContent = L.qb; $("qBtn").textContent = L.qbtn;
-  $("tSun").textContent = L.sun; $("lSr").textContent = L.sr; $("lSs").textContent = L.ss; $("lDl").textContent = L.dl;
-  $("tSea").textContent = L.sea; $("lSea").textContent = L.sL; $("vSea").textContent = L.sV; $("lMo").textContent = L.mL; $("vMo").textContent = L.mV; $("lDl2").textContent = L.dl;
-  $("tMoon").textContent = L.moon; $("lMph").textContent = L.mph; $("lMr").textContent = L.mr; $("lMs").textContent = L.ms;
-  $("tCal").textContent = L.cal; $("tConv").textContent = L.conv;
-  $("tbH").textContent = L.h; $("tbS").textContent = L.s; $("tbG").textContent = L.g;
-  $("rHL").textContent = L.h; $("rSL").textContent = L.s; $("rGL").textContent = L.g;
-  $("cHL").textContent = L.h; $("cSL").textContent = L.s; $("cGL").textContent = L.g;
-  $("tDu").textContent = L.du;
-  $("citySel").innerHTML = Object.keys(CITIES).map(k => `<option value="${k}"${k === cKey ? " selected" : ""}>${L.c[k]}</option>`).join("");
-  setPray(["05:49 AM","07:17 AM","12:29 PM","03:49 PM","05:41 PM","07:09 PM"]);
-  updCal();
-  loadAll();
-}
-
-$("langBtn").onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % 4]; localStorage.setItem("stLang", lang); applyLang(); };
-$("citySel").onchange = e => { cKey = e.target.value; localStorage.setItem("stCity", cKey); updCal(); loadAll(); };
-$("refBtn").onclick = loadAll;
-$("goDet").onclick = () => { $("vHome").classList.remove("active"); $("vDet").classList.add("active"); scrollTo(0, 0); loadAll(); };
-$("goHome").onclick = () => { $("vDet").classList.remove("active"); $("vHome").classList.add("active"); scrollTo(0, 0); };
-document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
-  document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
-  b.classList.add("active"); calTab = b.dataset.c; updCal();
-});
-$("pDay").onclick = () => { calOff--; updCal(); };
-$("nDay").onclick = () => { calOff++; updCal(); };
-$("togConv").onclick = () => $("convBody").classList.toggle("open");
-$("dPick").value = new Date().toISOString().slice(0, 10);
-const updConv = val => {
-  const d = new Date(val + "T12:00:00");
-  if (!isNaN(d)) { $("cHV").textContent = fmtC(d, "islamic"); $("cSV").textContent = fmtC(d, "persian"); $("cGV").textContent = fmtC(d, "gregory"); }
-};
-updConv($("dPick").value);
-$("dPick").onchange = e => updConv(e.target.value);
-
-const beep = () => {
-  const C = window.AudioContext || window.webkitAudioContext;
-  if (!C) return;
-  const x = new C(), o = x.createOscillator(), g = x.createGain();
-  o.frequency.value = 587;
-  g.gain.setValueAtTime(0.3, x.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, x.currentTime + 1.5);
-  o.connect(g); g.connect(x.destination); o.start(); o.stop(x.currentTime + 1.5);
-};
-$("adFile").onchange = e => { if (e.target.files[0]) $("adAud").src = URL.createObjectURL(e.target.files[0]); };
-$("adEn").onclick = () => {
-  adOn = !adOn;
-  localStorage.setItem("stAdOn", adOn ? "1" : "0");
-  applyLang();
-};
-$("adTest").onclick = () => { $("adAud").src ? $("adAud").play().catch(beep) : beep(); };
-$("adStop").onclick = () => { $("adAud").pause(); $("adAud").currentTime = 0; };
-$("qBtn").onclick = async () => {
-  if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission();
-  window.addEventListener("deviceorientation", e => {
-    const h = e.webkitCompassHeading ?? (e.alpha != null ? (360 - e.alpha) % 360 : null);
-    if (h != null) $("qNdl").style.transform = `rotate(${(qDeg - h + 360) % 360}deg)`;
-  }, true);
-};
-setInterval(() => {
-  const n = new Date();
-  $("scH").style.transform = `rotate(${n.getSeconds() * 6}deg)`;
-  $("mnH").style.transform = `rotate(${n.getMinutes() * 6 + n.getSeconds() * 0.1}deg)`;
-  $("hrH").style.transform = `rotate(${(n.getHours() % 12) * 30 + n.getMinutes() * 0.5}deg)`;
-  $("mSh").textContent = MOS[n.getMonth()];
-  $("dNum").textContent = String(n.getDate()).padStart(2, "0");
-  updNext();
-  const k = `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`, dk = n.toDateString() + k;
-  if (adOn && pMap[k] && lastAd !== dk) {
-    lastAd = dk;
-    localStorage.setItem("stLastAd", dk);
-    $("adTest").click();
-  }
-}, 1000);
-setInterval(loadAll, 600000);
-
+const playChime=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const x=new C();if(x.state==="suspended")x.resume();[293.66,329.63,392,440,392,329.63,293.66].forEach((f,i)=>{const o=x.createOscillator(),g=x.createGain(),s=x.currentTime+i*.52;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.28,s+.08);g.gain.exponentialRampToValueAtTime(.001,s+.5);o.connect(g);g.connect(x.destination);o.start(s);o.stop(s+.52)})};
+const playAdhan=()=>{const a=$("adAud");if(savedVoice==="takbir")return playChime();if(savedVoice!=="custom")a.src=savedVoice;a.src?(a.currentTime=0,a.play().catch(playChime)):playChime()};
+$("adVoice").value=savedVoice;
+$("adVoice").onchange=()=>{savedVoice=$("adVoice").value;localStorage.setItem("stAdVoice",savedVoice);if(savedVoice!=="custom"&&savedVoice!=="takbir")$("adAud").src=savedVoice};
+$("adFile").onchange=e=>{if(e.target.files[0]){savedVoice="custom";$("adVoice").value="custom";$("adAud").src=URL.createObjectURL(e.target.files[0])}};
+$("adEn").onclick=()=>{adOn=!adOn;localStorage.setItem("stAdOn",adOn?"1":"0");if(adOn)playChime();applyLang()};
+$("adTest").onclick=playAdhan;
+$("adStop").onclick=()=>{$("adAud").pause();$("adAud").currentTime=0};
+$("langBtn").onclick=()=>{lang=LANGS[(LANGS.indexOf(lang)+1)%4];localStorage.setItem("stLang",lang);applyLang()};
+$("citySel").onchange=e=>{cKey=e.target.value;localStorage.setItem("stCity",cKey);updCal();loadAll()};
+$("refBtn").onclick=loadAll;
+$("goDet").onclick=()=>{$("vHome").classList.remove("active");$("vDet").classList.add("active");scrollTo(0,0);loadAll()};
+$("goHome").onclick=()=>{$("vDet").classList.remove("active");$("vHome").classList.add("active");scrollTo(0,0)};
+document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");calTab=b.dataset.c;updCal()});
+$("pDay").onclick=()=>{calOff--;updCal()};$("nDay").onclick=()=>{calOff++;updCal()};
+$("qBtn").onclick=async()=>{if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();window.addEventListener("deviceorientation",e=>{const h=e.webkitCompassHeading??(e.alpha!=null?(360-e.alpha)%360:null);if(h!=null)$("qNdl").style.transform=`rotate(${(qDeg-h+360)%360}deg)`},true)};
+setInterval(()=>{const n=new Date();$("scH").style.transform=`rotate(${n.getSeconds()*6}deg)`;$("mnH").style.transform=`rotate(${n.getMinutes()*6+n.getSeconds()*.1}deg)`;$("hrH").style.transform=`rotate(${(n.getHours()%12)*30+n.getMinutes()*.5}deg)`;$("mSh").textContent=MOS[n.getMonth()];$("dNum").textContent=String(n.getDate()).padStart(2,"0");updNext();const k=`${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`,dk=n.toDateString()+k;if(adOn&&pMap[k]&&lastAd!==dk){lastAd=dk;localStorage.setItem("stLastAd",dk);playAdhan()}},1000);
+setInterval(loadAll,600000);
 applyLang();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
 </html>
