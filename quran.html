@@ -93,11 +93,11 @@
     .row-start { display: flex; align-items: center; }
     .muted { color: var(--muted); font-size: 13px; }
     .bismillah {
-      font-family: "IndoPakReal", "Noto Nastaliq Urdu", "Amiri", serif;
+      font-family: "IndoPakQuran", "Amiri", "Traditional Arabic", serif;
       text-align: center;
       color: var(--gold);
-      font-size: 22px;
-      line-height: 2.6;
+      font-size: 25px;
+      line-height: 2.3;
       padding: 8px 4px;
       border-bottom: 1px solid rgba(228, 193, 99, 0.25);
     }
@@ -111,9 +111,9 @@
       gap: 8px;
     }
     .ar {
-      font-family: "IndoPakReal", "Noto Nastaliq Urdu", "Amiri", serif;
-      font-size: 22px;
-      line-height: 2.6;
+      font-family: "IndoPakQuran", "Amiri", "Traditional Arabic", serif;
+      font-size: 25px;
+      line-height: 2.35;
       font-weight: 400;
       color: var(--gold);
       text-align: right;
@@ -179,12 +179,19 @@
 
     (function loadQuranFont() {
       if (typeof FontFace === "undefined") return;
-      const fontUrl = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "google" + SL + "fonts@main" + SL + "ofl" + SL + "notonastaliqurdu" + SL + "NotoNastaliqUrdu%5Bwght%5D.ttf";
-      const face = new FontFace("IndoPakReal", "url(" + fontUrl + ")");
+      const fontUrl = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "google" + SL + "fonts@main" + SL + "ofl" + SL + "amiri" + SL + "Amiri-Regular.ttf";
+      const face = new FontFace("IndoPakQuran", "url(" + fontUrl + ")");
       face.load().then((loaded) => {
         document.fonts.add(loaded);
       }).catch(() => {});
     })();
+
+    function cleanArabic(txt) {
+      return String(txt || "")
+        .replace(/[\u06D6-\u06ED\u08D4-\u08FF\uFD3E\uFD3F]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
     function renderList(filter = "") {
       const q = filter.trim();
@@ -219,7 +226,7 @@
       const psMap = new Map((psData.chapter || []).map((p) => [Number(p.verse), p.text]));
       return (arData.chapter || []).map((a) => ({
         verse: a.verse,
-        ar: a.text,
+        ar: cleanArabic(a.text),
         ps: psMap.get(Number(a.verse)) || ""
       }));
     }
@@ -233,7 +240,7 @@
       const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
       return arAyahs.map((a) => ({
         verse: a.numberInSurah,
-        ar: a.text,
+        ar: cleanArabic(a.text),
         ps: psMap.get(Number(a.numberInSurah)) || ""
       }));
     }
