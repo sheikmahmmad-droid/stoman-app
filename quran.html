@@ -6,11 +6,6 @@
   <meta name="theme-color" content="#07162e" />
   <title>قرآن کریم او پښتو ژباړه - ستومان</title>
   <style>
-    @font-face {
-      font-family: "AmiriQuranLive";
-      src: url("https://jsdelivr.net") format("truetype");
-      font-display: swap;
-    }
     :root {
       --bg1: #0c2347;
       --bg2: #050f22;
@@ -98,11 +93,10 @@
     .row-start { display: flex; align-items: center; }
     .muted { color: var(--muted); font-size: 13px; }
     .bismillah {
-      font-family: "AmiriQuranLive", serif;
       text-align: center;
       color: var(--gold);
-      font-size: 24px;
-      line-height: 2.2;
+      font-size: 23px;
+      line-height: 2.1;
       padding: 8px 4px;
       border-bottom: 1px solid rgba(228, 193, 99, 0.25);
     }
@@ -116,9 +110,8 @@
       gap: 8px;
     }
     .ar {
-      font-family: "AmiriQuranLive", serif;
-      font-size: 26px;
-      line-height: 2.35;
+      font-size: 24px;
+      line-height: 2.2;
       font-weight: 400;
       color: var(--gold);
       text-align: right;
@@ -156,7 +149,7 @@
         <button class="btn" id="nextSurah" type="button">راتلونکی سورت</button>
       </div>
       <div id="statusText" class="muted" style="text-align:center"></div>
-      <div id="bismillahBox" class="bismillah hidden">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div id="bismillahBox" class="bismillah hidden">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
       <div id="ayahList" style="display:flex;flex-direction:column;gap:10px"></div>
     </section>
   </main>
@@ -203,25 +196,8 @@
       });
     }
 
-    async function fetchFromCdn(num) {
-      const base = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "fawazahmed0" + SL + "quran-api@1" + SL + "editions" + SL;
-      const [arRes, psRes] = await Promise.all([
-        fetch(base + "ara-quranuthmanihaf" + SL + num + ".json"),
-        fetch(base + "pus-abdulwalikhan" + SL + num + ".json")
-      ]);
-      if (!arRes.ok || !psRes.ok) throw new Error("CDN failed");
-      const arData = await arRes.json();
-      const psData = await psRes.json();
-      const psMap = new Map((psData.chapter || []).map((p) => [Number(p.verse), p.text]));
-      return (arData.chapter || []).map((a) => ({
-        verse: a.verse,
-        ar: a.text,
-        ps: psMap.get(Number(a.verse)) || ""
-      }));
-    }
-
-    async function fetchFromAlquranCloud(num) {
-      const url = HTTPS + "api.alquran.cloud" + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-uthmani,ps.abdulwali";
+    async function fetchSimple(num) {
+      const url = HTTPS + "api.alquran.cloud" + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali";
       const res = await fetch(url);
       if (!res.ok) throw new Error("API failed");
       const json = await res.json();
@@ -249,15 +225,8 @@
       window.scrollTo(0, 0);
 
       try {
-        let ayahs;
-        let sourceLabel = "پښتو ژباړه · عبدالولي خان (عثماني خط)";
-        try {
-          ayahs = await fetchFromCdn(num);
-        } catch (_) {
-          ayahs = await fetchFromAlquranCloud(num);
-          sourceLabel = "پښتو ژباړه · AlQuran Cloud (عثماني خط)";
-        }
-        $("statusText").textContent = sourceLabel;
+        const ayahs = await fetchSimple(num);
+        $("statusText").textContent = "پښتو ژباړه · عبدالولي خان (ساده املائي رسم‌الخط)";
         $("ayahList").innerHTML = ayahs.map((item) => `
           <article class="ayah">
             <div class="badge">آیت ${item.verse}</div>
