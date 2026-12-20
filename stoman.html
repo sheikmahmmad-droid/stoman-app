@@ -437,6 +437,16 @@ const wmo = code => {
   if (code <= 77) return [wd[4], "❄"];
   return [wd[5], "⛈"];
 };
+const descLocal = txt => {
+  const wd = T[lang].wd, s = String(txt || "");
+  if (/thunder|storm/i.test(s)) return [wd[5], "⛈"];
+  if (/snow|sleet|ice/i.test(s)) return [wd[4], "❄"];
+  if (/rain|shower|drizzle/i.test(s)) return [wd[3], "🌧"];
+  if (/fog|mist|haze/i.test(s)) return [wd[2], "🌫"];
+  if (/cloud|overcast/i.test(s)) return [wd[1], "☁"];
+  if (/sun|clear/i.test(s)) return [wd[0], "☀"];
+  return [wd[1], "☁"];
+};
 
 function updCal() {
   const L = T[lang], d = new Date();
@@ -501,7 +511,7 @@ async function loadAll() {
       forecast_days: "7",
       _: String(Date.now())
     });
-    const wUrl = PROTO + "open-meteo.com" + SL + "v1" + SL + "forecast?" + qs.toString();
+    const wUrl = PROTO + "api." + "open-meteo.com" + SL + "v1" + SL + "forecast?" + qs.toString();
     const res = await fetch(wUrl, { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const w = await res.json();
@@ -547,18 +557,40 @@ async function loadAll() {
       const j = await r2.json();
       const cc = j.current_condition[0];
       const mm = Number(cc.precipMM || 0);
-      const isRain = mm > 0 || /rain|shower|drizzle|storm/i.test(cc.weatherDesc[0].value);
+      const [lDesc, lIco] = descLocal(cc.weatherDesc[0].value);
+      const isRain = mm > 0 || lIco === "🌧" || lIco === "⛈";
       $("nTemp").textContent = cc.temp_C + "°";
       $("hTemp").textContent = cc.temp_C + "°C";
-      $("hIco").textContent = isRain ? "🌧" : "☁";
-      $("nIcoBox").textContent = isRain ? "🌧" : "☁";
-      $("nDesc").textContent = isRain ? L.wd[3] : cc.weatherDesc[0].value;
+      $("hIco").textContent = lIco;
+      $("nIcoBox").textContent = lIco;
+      $("nDesc").textContent = lDesc;
       $("nFeel").textContent = `${L.feel}: ${cc.FeelsLikeC}°`;
       $("vHum").textContent = cc.humidity + "%";
       $("vRain").textContent = mm.toFixed(1) + " mm";
       $("vWind").textContent = `${cc.windspeedKmph} km/h · ${cc.winddirDegree}°`;
       $("vPres").textContent = cc.pressure + " hPa";
       $("vAdv").textContent = isRain ? L.advRn : L.advOk;
+      if (j.weather && j.weather[0] && j.weather[0].astronomy && j.weather[0].astronomy[0]) {
+        $("vSr").textContent = j.weather[0].astronomy[0].sunrise;
+        $("vSs").textContent = j.weather[0].astronomy[0].sunset;
+      }
+      const slots = (j.weather || []).flatMap(d => d.hourly || []).slice(0, 12);
+      if (slots.length) {
+        $("hrList").innerHTML = slots.map(h => {
+          const hh = String(Math.floor(Number(h.time || 0) / 100)).padStart(2, "0") + ":00";
+          const [, hi] = descLocal(h.weatherDesc && h.weatherDesc[0] ? h.weatherDesc[0].value : "");
+          return `<div class="hour-box"><div class="muted" style="direction:ltr">${f12(hh)}</div><div style="font-size:18px" class="gold">${hi}</div><div class="hour-temp">${h.tempC}°</div><div class="rain-prob">☂ ${h.chanceofrain || 0}%</div></div>`;
+        }).join("");
+      }
+      if (j.weather && j.weather.length) {
+        $("dyList").innerHTML = j.weather.map(dw => {
+          const dObj = new Date(dw.date + "T12:00:00");
+          const mid = dw.hourly && dw.hourly[4] && dw.hourly[4].weatherDesc ? dw.hourly[4].weatherDesc[0].value : "";
+          const [dd, di] = descLocal(mid);
+          const maxR = Math.max(...(dw.hourly || []).map(x => Number(x.chanceofrain || 0)), 0);
+          return `<div class="row-pill"><span class="row-right"><span class="gold">${di}</span><strong>${L.w[dObj.getDay()]}</strong></span><span class="muted">${dd}</span><span style="direction:ltr"><span class="rain-prob">${maxR}%</span> &nbsp; <strong>${dw.mintempC}° / ${dw.maxtempC}°</strong></span></div>`;
+        }).join("");
+      }
       $("wSrc").textContent = "wttr.in Live";
     } catch (_) {
       $("wSrc").textContent = "Offline / Network blocked";
@@ -567,7 +599,7 @@ async function loadAll() {
 
   try {
     const pqs = new URLSearchParams({ latitude: String(la), longitude: String(lo), method: "1", school: "1" });
-    const pUrl = PROTO + "aladhan.com" + SL + "v1" + SL + "timings?" + pqs.toString();
+    const pUrl = PROTO + "api." + "aladhan.com" + SL + "v1" + SL + "timings?" + pqs.toString();
     const p = await (await fetch(pUrl, { cache: "no-store" })).json();
     const t = p.data.timings;
     setPray([f12(t.Fajr), f12(t.Sunrise), f12(t.Dhuhr), f12(t.Asr), f12(t.Maghrib), f12(t.Isha)]);
