@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#07162e" />
   <title>قرآن کریم او پښتو ژباړه - ستومان</title>
   <style>
+    @font-face {
+      font-family: "AmiriQuranLive";
+      src: url("https://jsdelivr.net") format("truetype");
+      font-display: swap;
+    }
     :root {
       --bg1: #0c2347;
       --bg2: #050f22;
@@ -93,9 +98,11 @@
     .row-start { display: flex; align-items: center; }
     .muted { color: var(--muted); font-size: 13px; }
     .bismillah {
+      font-family: "AmiriQuranLive", serif;
       text-align: center;
       color: var(--gold);
-      font-size: 21px;
+      font-size: 24px;
+      line-height: 2.2;
       padding: 8px 4px;
       border-bottom: 1px solid rgba(228, 193, 99, 0.25);
     }
@@ -109,8 +116,10 @@
       gap: 8px;
     }
     .ar {
-      font-size: 22px;
-      line-height: 2;
+      font-family: "AmiriQuranLive", serif;
+      font-size: 26px;
+      line-height: 2.35;
+      font-weight: 400;
       color: var(--gold);
       text-align: right;
     }
@@ -203,12 +212,11 @@
       if (!arRes.ok || !psRes.ok) throw new Error("CDN failed");
       const arData = await arRes.json();
       const psData = await psRes.json();
-      const arList = arData.chapter || [];
-      const psList = psData.chapter || [];
-      return arList.map((a, idx) => ({
+      const psMap = new Map((psData.chapter || []).map((p) => [Number(p.verse), p.text]));
+      return (arData.chapter || []).map((a) => ({
         verse: a.verse,
         ar: a.text,
-        ps: psList[idx] ? psList[idx].text : ""
+        ps: psMap.get(Number(a.verse)) || ""
       }));
     }
 
@@ -218,11 +226,11 @@
       if (!res.ok) throw new Error("API failed");
       const json = await res.json();
       const arAyahs = json.data[0].ayahs || [];
-      const psAyahs = json.data[1].ayahs || [];
-      return arAyahs.map((a, idx) => ({
+      const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
+      return arAyahs.map((a) => ({
         verse: a.numberInSurah,
         ar: a.text,
-        ps: psAyahs[idx] ? psAyahs[idx].text : ""
+        ps: psMap.get(Number(a.numberInSurah)) || ""
       }));
     }
 
@@ -242,12 +250,12 @@
 
       try {
         let ayahs;
-        let sourceLabel = "پښتو ژباړه · عبدالولي خان";
+        let sourceLabel = "پښتو ژباړه · عبدالولي خان (عثماني خط)";
         try {
           ayahs = await fetchFromCdn(num);
         } catch (_) {
           ayahs = await fetchFromAlquranCloud(num);
-          sourceLabel = "پښتو ژباړه · AlQuran Cloud";
+          sourceLabel = "پښتو ژباړه · AlQuran Cloud (عثماني خط)";
         }
         $("statusText").textContent = sourceLabel;
         $("ayahList").innerHTML = ayahs.map((item) => `
