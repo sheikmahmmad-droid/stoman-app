@@ -244,7 +244,7 @@
       <div class="set-row">
         <label for="tfEd">د تفسیر ژبه</label>
         <select class="set-sel" id="tfEd">
-          <option value="ps.abdulwali">پښتو تشریح / ژباړه (عبدالولي خان)</option>
+          <option value="ps">پښتو تفسیر (خپل tafsir-ps.json)</option>
           <option value="ur.junagarhi">اردو تشریح (جوناګړهي)</option>
           <option value="ar.muyassar">تفسیر المیسر (عربي)</option>
           <option value="en.asad">انګلیسي تشریح (محمد اسد)</option>
@@ -310,9 +310,9 @@
         .trim();
     }
 
-    const VALID_TF = ["ps.abdulwali", "ur.junagarhi", "ar.muyassar", "en.asad"];
-    let savedTf = localStorage.getItem("stTfLangV2");
-    let tfEdition = VALID_TF.includes(savedTf) ? savedTf : "ps.abdulwali";
+    const VALID_TF = ["ps", "ur.junagarhi", "ar.muyassar", "en.asad"];
+    let savedTf = localStorage.getItem("stTfLangV3");
+    let tfEdition = VALID_TF.includes(savedTf) ? savedTf : "ps";
     let qSize = Number(localStorage.getItem("stQSize") || 26);
     let bookmarks = JSON.parse(localStorage.getItem("stQMarks") || "{}");
     let currentSurah = 1;
@@ -328,7 +328,7 @@
     $("tfEd").value = tfEdition;
     $("tfEd").onchange = () => {
       tfEdition = $("tfEd").value;
-      localStorage.setItem("stTfLangV2", tfEdition);
+      localStorage.setItem("stTfLangV3", tfEdition);
       if (!$("readerView").classList.contains("hidden")) openSurah(currentSurah);
     };
 
@@ -442,12 +442,15 @@
     }
 
     async function fetchExtras(num) {
-      const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "ar.alafasy," + tfEdition;
+      const eds = tfEdition === "ps" ? "ar.alafasy" : "ar.alafasy," + tfEdition;
+      const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + eds;
       const res = await fetch(url);
       if (!res.ok) return { auMap: new Map(), tfOnline: new Map() };
       const json = await res.json();
       const auMap = new Map((json.data[0].ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
-      const tfOnline = new Map((json.data[1].ayahs || []).map((t) => [Number(t.numberInSurah), t.text || ""]));
+      const tfOnline = tfEdition === "ps"
+        ? new Map()
+        : new Map((json.data[1].ayahs || []).map((t) => [Number(t.numberInSurah), t.text || ""]));
       return { auMap, tfOnline };
     }
 
@@ -481,14 +484,17 @@
       } catch (_) {
         try {
           await tafsirReady;
-          const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy," + tfEdition;
+          const extra = tfEdition === "ps" ? "" : "," + tfEdition;
+          const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy" + extra;
           const res = await fetch(url);
           if (!res.ok) throw new Error("HTTP " + res.status);
           const json = await res.json();
           const arList = json.data[0].ayahs || [];
           const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
           const auMap = new Map((json.data[2].ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
-          const tfOnline = new Map((json.data[3].ayahs || []).map((t) => [Number(t.numberInSurah), t.text || ""]));
+          const tfOnline = tfEdition === "ps"
+            ? new Map()
+            : new Map((json.data[3].ayahs || []).map((t) => [Number(t.numberInSurah), t.text || ""]));
           ayahs = arList.map((a) => {
             const v = Number(a.numberInSurah);
             return {
@@ -512,9 +518,9 @@
         const key = currentSurah + ":" + item.verse;
         const marked = !!bookmarks[key];
         const localTf = tafsirMap[key];
-        const tfText = tfEdition === "ps.abdulwali"
-          ? (localTf || item.ps || item.tf || "پښتو تشریح شتون نه لري.")
-          : (item.tf || localTf || item.ps || "تفسیر شتون نه لري.");
+        const tfText = tfEdition === "ps"
+          ? (localTf || "د دې آیت جلا پښتو تفسیر لا په tafsir-ps.json کې نه دی زیات شوی. د اصلي تفسیر لپاره پورته په (⚙) کې اردو یا عربي وټاکئ.")
+          : (item.tf || localTf || "د دې آیت تفسیر اوس مهال شتون نه لري.");
         const tfDir = tfEdition === "en.asad" ? "ltr" : "rtl";
         return `
           <article class="ayah-block" id="ayah-${idx}">
