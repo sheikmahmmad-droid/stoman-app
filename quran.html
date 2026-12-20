@@ -70,12 +70,25 @@
       color: #eef2f8;
       padding: 10px 14px;
       border-bottom: 1.5px solid var(--gold-ui);
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 10px;
       font-size: 14px;
     }
     .settings.open { display: flex; }
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .set-sel {
+      background: #071a38;
+      color: var(--gold-ui);
+      border: 1.2px solid var(--gold-ui);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font: 13px inherit;
+    }
     .list-wrap { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
     .search {
       width: 100%;
@@ -219,11 +232,21 @@
     </header>
 
     <div class="settings" id="setBar">
-      <span>د عربي خط اندازه</span>
-      <div style="display:flex;gap:8px;align-items:center">
-        <button class="circle-btn" id="fMinus" type="button" style="width:32px;height:32px">-</button>
-        <span id="fVal">26</span>
-        <button class="circle-btn" id="fPlus" type="button" style="width:32px;height:32px">+</button>
+      <div class="set-row">
+        <span>د عربي خط اندازه</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="circle-btn" id="fMinus" type="button" style="width:32px;height:32px">-</button>
+          <span id="fVal">26</span>
+          <button class="circle-btn" id="fPlus" type="button" style="width:32px;height:32px">+</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <label for="tfEd">د ۱۱۴ سورتونو اتومات تفسیر</label>
+        <select class="set-sel" id="tfEd">
+          <option value="ar.muyassar">تفسیر المیسر (عربي)</option>
+          <option value="ur.junagarhi">اردو تشریح (جوناګړهي)</option>
+          <option value="en.asad">انګلیسي تشریح (محمد اسد)</option>
+        </select>
       </div>
     </div>
 
@@ -286,16 +309,24 @@
     }
 
     let qSize = Number(localStorage.getItem("stQSize") || 26);
+    let tfEdition = localStorage.getItem("stTfEd") || "ar.muyassar";
     let bookmarks = JSON.parse(localStorage.getItem("stQMarks") || "{}");
     let currentSurah = 1;
     let ayahs = [];
     let tafsirMap = {};
-    let tafsirReady = fetch("./tafsir-ps.json", { cache: "no-store" })
+    let tafsirReady = fetch("./tafsir-ps.json")
       .then((r) => (r.ok ? r.json() : {}))
       .then((d) => { tafsirMap = d || {}; })
       .catch(() => {});
     let playIdx = -1;
     let isContinuous = false;
+
+    $("tfEd").value = tfEdition;
+    $("tfEd").onchange = () => {
+      tfEdition = $("tfEd").value;
+      localStorage.setItem("stTfEd", tfEdition);
+      if (!$("readerView").classList.contains("hidden")) openSurah(currentSurah);
+    };
 
     const applyFontSize = () => {
       document.documentElement.style.setProperty("--qsize", qSize + "px");
@@ -401,8 +432,19 @@
         verse: Number(a.verse),
         ar: cleanArabic(a.text),
         ps: psMap.get(Number(a.verse)) || "",
+        tf: "",
         audio: ""
       }));
+    }
+
+    async function fetchExtras(num) {
+      const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "ar.alafasy," + tfEdition;
+      const res = await fetch(url);
+      if (!res.ok) return { auMap: new Map(), tfOnline: new Map() };
+      const json = await res.json();
+      const auMap = new Map((json.data[0].ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
+      const tfOnline = new Map((json.data[1].ayahs || []).map((t) => [Number(t.numberInSurah), t.text || ""]));
+      return { auMap, tfOnline };
     }
 
     async function openSurah(num) {
@@ -414,7 +456,7 @@
       $("listBtn").classList.remove("hidden");
       $("playerBar").classList.add("show");
       $("topTitle").textContent = "سُورَةُ " + SURAHS[num - 1];
-      $("statusText").textContent = "آیتونه راوړل کېږي...";
+      $("statusText").textContent = "آیتونه او تفسیر راوړل کېږي...";
       $("ayahContainer").innerHTML = "";
       window.scrollTo(0, 0);
 
@@ -422,37 +464,41 @@
         await tafsirReady;
         let items = await fetchIndoPakText(num);
         try {
-          const auUrl = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "ar.alafasy";
-          const auRes = await fetch(auUrl);
-          if (auRes.ok) {
-            const auJson = await auRes.json();
-            const auMap = new Map((auJson.data.ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
-            items = items.map((it) => ({ ...it, audio: auMap.get(it.verse) || "" }));
-          }
+          const { auMap, tfOnline } = await fetchExtras(num);
+          items = items.map((it) => ({
+            ...it,
+            audio: auMap.get(it.verse) || "",
+            tf: tfOnline.get(it.verse) || ""
+          }));
         } catch (_) {}
         ayahs = items;
-        $("statusText").textContent = "برصغیري رسم‌الخط · پښتو ژباړه: عبدالولي خان | تلاوت: مشاري العفاسي";
+        $("statusText").textContent = "برصغیري رسم‌الخط · پښتو ژباړه: عبدالولي خان | بشپړ تفسیر فعال دی";
         renderAyahs();
       } catch (_) {
         try {
           await tafsirReady;
-          const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy";
+          const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy," + tfEdition;
           const res = await fetch(url);
           if (!res.ok) throw new Error("HTTP " + res.status);
           const json = await res.json();
           const arList = json.data[0].ayahs || [];
           const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
           const auMap = new Map((json.data[2].ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
-          ayahs = arList.map((a) => ({
-            verse: Number(a.numberInSurah),
-            ar: cleanArabic(a.text),
-            ps: psMap.get(Number(a.numberInSurah)) || "",
-            audio: auMap.get(Number(a.numberInSurah)) || ""
-          }));
-          $("statusText").textContent = "بدیل رسم‌الخط · پښتو ژباړه: عبدالولي خان | تلاوت: مشاري العفاسي";
+          const tfOnline = new Map((json.data[3].ayahs || []).map((t) => [Number(t.numberInSurah), t.text || ""]));
+          ayahs = arList.map((a) => {
+            const v = Number(a.numberInSurah);
+            return {
+              verse: v,
+              ar: cleanArabic(a.text),
+              ps: psMap.get(v) || "",
+              tf: tfOnline.get(v) || "",
+              audio: auMap.get(v) || ""
+            };
+          });
+          $("statusText").textContent = "بدیل رسم‌الخط · پښتو ژباړه: عبدالولي خان | بشپړ تفسیر فعال دی";
           renderAyahs();
         } catch (_) {
-          $("statusText").textContent = "انټرنېټ وصل نه دی؛ بیا هڅه وکړئ.";
+          $("statusText").textContent = "انټرنېټ وصل نه دی؛ مخکې خلاص شوي سورتونه افلاین خلاصېږي.";
         }
       }
     }
@@ -461,7 +507,9 @@
       $("ayahContainer").innerHTML = ayahs.map((item, idx) => {
         const key = currentSurah + ":" + item.verse;
         const marked = !!bookmarks[key];
-        const tfText = tafsirMap[key] || "د دې آیت تفسیر لا په tafsir-ps.json کې نه دی زیات شوی.";
+        const localTf = tafsirMap[key];
+        const tfText = localTf || item.tf || item.ps || "تفسیر شتون نه لري.";
+        const tfDir = !localTf && tfEdition === "en.asad" ? "ltr" : "rtl";
         return `
           <article class="ayah-block" id="ayah-${idx}">
             <div class="ar-line">${item.ar}<span class="anum">${item.verse}</span></div>
@@ -475,7 +523,7 @@
               <button class="chip ${marked ? "on" : ""}" type="button" data-bm="${idx}">${marked ? "نښه شو" : "نښه"}</button>
             </div>
             <div class="drawer" id="tr-${idx}">${item.ps}</div>
-            <div class="drawer" id="tf-${idx}">${tfText}</div>
+            <div class="drawer" id="tf-${idx}" dir="${tfDir}">${tfText}</div>
           </article>
         `;
       }).join("");
@@ -558,6 +606,7 @@
     };
 
     renderSurahs();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
   </script>
 </body>
 </html>
