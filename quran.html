@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
   <title>قرآن کریم او پښتو ژباړه - ستومان</title>
-  <link rel="stylesheet" href="https://googleapis.com" />
   <style>
     :root {
       --bg1: #0c2347;
@@ -94,11 +93,11 @@
     .row-start { display: flex; align-items: center; }
     .muted { color: var(--muted); font-size: 13px; }
     .bismillah {
-      font-family: "Noto Nastaliq Urdu", "Amiri", "Traditional Arabic", serif;
+      font-family: "IndoPakReal", "Noto Nastaliq Urdu", "Amiri", serif;
       text-align: center;
       color: var(--gold);
       font-size: 22px;
-      line-height: 2.5;
+      line-height: 2.6;
       padding: 8px 4px;
       border-bottom: 1px solid rgba(228, 193, 99, 0.25);
     }
@@ -112,9 +111,9 @@
       gap: 8px;
     }
     .ar {
-      font-family: "Noto Nastaliq Urdu", "Amiri", "Traditional Arabic", serif;
+      font-family: "IndoPakReal", "Noto Nastaliq Urdu", "Amiri", serif;
       font-size: 22px;
-      line-height: 2.5;
+      line-height: 2.6;
       font-weight: 400;
       color: var(--gold);
       text-align: right;
@@ -177,6 +176,15 @@
     const SL = String.fromCharCode(47);
     const HTTPS = "https:" + SL + SL;
     let activeNum = 1;
+
+    (function loadQuranFont() {
+      if (typeof FontFace === "undefined") return;
+      const fontUrl = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "google" + SL + "fonts@main" + SL + "ofl" + SL + "notonastaliqurdu" + SL + "NotoNastaliqUrdu%5Bwght%5D.ttf";
+      const face = new FontFace("IndoPakReal", "url(" + fontUrl + ")");
+      face.load().then((loaded) => {
+        document.fonts.add(loaded);
+      }).catch(() => {});
+    })();
 
     function renderList(filter = "") {
       const q = filter.trim();
