@@ -119,7 +119,7 @@
     </header>
     <div class="top-meta">
       <div class="meta-cell"><span class="gold">◎</span><span id="hCity"></span></div>
-      <div class="meta-cell ltr"><span id="hTemp">13°C</span><span id="hIco">☁</span></div>
+      <div class="meta-cell ltr"><span id="hTemp">--°C</span><span id="hIco">☁</span></div>
       <div class="meta-cell"><span class="gold">◷</span><span id="hPray">-</span></div>
       <div class="meta-cell ltr"><span>◷</span><span id="hCnt">00:00</span></div>
     </div>
@@ -158,8 +158,8 @@
       <select class="city-select" id="citySel"></select>
       <div class="hero-temp">
         <span class="round-icon" id="nIcoBox" style="width:46px;height:46px;font-size:22px">☁</span>
-        <div class="big-deg" id="nTemp">13°</div>
-        <div id="nDesc"></div>
+        <div class="big-deg" id="nTemp">--°</div>
+        <div id="nDesc">...</div>
         <div class="muted" id="nFeel"></div>
       </div>
       <div class="row-pill" style="display:block">
@@ -169,10 +169,10 @@
     </div>
 
     <div class="metrics-grid">
-      <div class="metric-box"><div><div class="muted" id="lHum"></div><div class="metric-val" id="vHum">68%</div></div><span class="round-icon">💧</span></div>
-      <div class="metric-box"><div><div class="muted" id="lRain"></div><div class="metric-val" id="vRain">0 mm</div></div><span class="round-icon">🌧</span></div>
-      <div class="metric-box"><div><div class="muted" id="lWind"></div><div class="metric-val" id="vWind">1 km/h · 53°</div></div><span class="round-icon">🌬</span></div>
-      <div class="metric-box"><div><div class="muted" id="lPres"></div><div class="metric-val" id="vPres">837 hPa</div></div><span class="round-icon">⏱</span></div>
+      <div class="metric-box"><div><div class="muted" id="lHum"></div><div class="metric-val" id="vHum">--%</div></div><span class="round-icon">💧</span></div>
+      <div class="metric-box"><div><div class="muted" id="lRain"></div><div class="metric-val" id="vRain">-- mm</div></div><span class="round-icon">🌧</span></div>
+      <div class="metric-box"><div><div class="muted" id="lWind"></div><div class="metric-val" id="vWind">-- km/h</div></div><span class="round-icon">🌬</span></div>
+      <div class="metric-box"><div><div class="muted" id="lPres"></div><div class="metric-val" id="vPres">-- hPa</div></div><span class="round-icon">⏱</span></div>
     </div>
 
     <div class="card">
@@ -286,7 +286,7 @@ const T = {
     dir:"rtl", code:"PS", brand:"ستومان", sub:"د وخت او لمانځه اپلیکېشن",
     open:"هوا، لمونځونه، قبله، جنتري او دعاوې", lang:"ژبه وټاکئ",
     det:"د هوا حالات", back:"→ بېرته", adv:"💡 د نن مشوره",
-    advOk:"نن هوا ارامه ده؛ د شپې تودې جامې وکاروئ.", advRn:"نن د باران احتمال سته؛ د وتلو پر مهال چمتووالی ولرئ.",
+    advOk:"نن هوا ارامه ده؛ د شپې تودې جامې وکاروئ.", advRn:"اوس باران یا د باران احتمال سته؛ چمتووالی ولرئ.",
     hum:"رطوبت", rain:"باران", wind:"باد", pres:"د هوا فشار", feel:"محسوسېدونکې تودوخه",
     hr:"د راتلونکو ۱۲ ساعتونو وړاندوینه", dy:"د راتلونکو ۷ ورځو وړاندوینه",
     pr:"🕌 د پنځو لمونځونو جدول", prNote:"د حنفي مذهب له مخې",
@@ -307,7 +307,7 @@ const T = {
     dir:"rtl", code:"UR", brand:"ستومان", sub:"وقت اور نماز کی ایپ",
     open:"موسم، نمازیں، قبلہ، کیلنڈر اور دعائیں", lang:"زبان منتخب کریں",
     det:"موسم کے حالات", back:"→ واپس", adv:"💡 آج کا مشورہ",
-    advOk:"آج موسم معتدل ہے؛ رات کو گرم کپڑے پہنیں۔", advRn:"آج بارش کا امکان ہے؛ باہر نکلتے وقت احتیاط کریں۔",
+    advOk:"آج موسم معتدل ہے؛ رات کو گرم کپڑے پہنیں۔", advRn:"بارش یا بارش کا امکان ہے؛ باہر نکلتے وقت احتیاط کریں۔",
     hum:"نمی", rain:"بارش", wind:"ہوا", pres:"ہوا کا دباؤ", feel:"محسوس درجہ حرارت",
     hr:"اگلے 12 گھنٹوں کی پیشگوئی", dy:"اگلے 7 دنوں کی پیشگوئی",
     pr:"🕌 پانچ نمازوں کے اوقات", prNote:"حنفی مسلک کے مطابق",
@@ -328,7 +328,7 @@ const T = {
     dir:"rtl", code:"AR", brand:"ستومان", sub:"تطبيق الوقت والصلاة",
     open:"الطقس والصلاة والقبلة والتقويم والأدعية", lang:"اختر اللغة",
     det:"أحوال الطقس", back:"→ رجوع", adv:"💡 نصيحة اليوم",
-    advOk:"الطقس مستقر اليوم؛ ارتدِ ملابس دافئة ليلاً.", advRn:"يوجد احتمال لهطول الأمطار اليوم.",
+    advOk:"الطقس مستقر اليوم؛ ارتدِ ملابس دافئة ليلاً.", advRn:"يوجد مطر أو احتمال لهطول الأمطار اليوم.",
     hum:"الرطوبة", rain:"المطر", wind:"الرياح", pres:"الضغط الجوي", feel:"الحرارة المحسوسة",
     hr:"توقعات 12 ساعة القادمة", dy:"توقعات 7 أيام القادمة",
     pr:"🕌 مواقيت الصلوات الخمس", prNote:"حسب المذهب الحنفي",
@@ -349,7 +349,7 @@ const T = {
     dir:"ltr", code:"EN", brand:"Stoman", sub:"Time & Prayer App",
     open:"Weather, Prayers, Qibla, Calendar & Duas", lang:"Language",
     det:"Weather & Prayers", back:"← Back", adv:"💡 Today's Tip",
-    advOk:"Calm weather today; wear warm clothes tonight.", advRn:"Chance of rain today; stay prepared.",
+    advOk:"Calm weather today; wear warm clothes tonight.", advRn:"Rain or high rain chance now; stay prepared.",
     hum:"Humidity", rain:"Rain", wind:"Wind", pres:"Pressure", feel:"Feels like",
     hr:"Next 12 Hours", dy:"Next 7 Days",
     pr:"🕌 5 Daily Prayers", prNote:"Hanafi calculation",
@@ -368,12 +368,12 @@ const T = {
   }
 };
 const CITIES = {
-  quetta:[30.1798,66.975,"Asia/Karachi"],
-  kandahar:[31.6289,65.7372,"Asia/Kabul"],
-  kabul:[34.5553,69.2075,"Asia/Kabul"],
-  peshawar:[34.0151,71.5249,"Asia/Karachi"],
-  jalalabad:[34.4341,70.4478,"Asia/Kabul"],
-  herat:[34.3529,62.204,"Asia/Kabul"]
+  quetta:[30.1798,66.975,"Asia/Karachi","Quetta"],
+  kandahar:[31.6289,65.7372,"Asia/Kabul","Kandahar"],
+  kabul:[34.5553,69.2075,"Asia/Kabul","Kabul"],
+  peshawar:[34.0151,71.5249,"Asia/Karachi","Peshawar"],
+  jalalabad:[34.4341,70.4478,"Asia/Kabul","Jalalabad"],
+  herat:[34.3529,62.204,"Asia/Kabul","Herat"]
 };
 let lang = localStorage.getItem("stLang") || "ps";
 if (!T[lang]) lang = "ps";
@@ -438,14 +438,6 @@ const wmo = code => {
   return [wd[5], "⛈"];
 };
 
-function renderDefaultForecast() {
-  const L = T[lang];
-  const hrs = [["06:00 PM","☁","13°","43%"],["07:00 PM","⛅","12°","54%"],["08:00 PM","☁","11°","57%"],["09:00 PM","☁","10°","46%"]];
-  $("hrList").innerHTML = hrs.map(([t, i, tmp, r]) => `<div class="hour-box"><div class="muted" style="direction:ltr">${t}</div><div style="font-size:18px" class="gold">${i}</div><div class="hour-temp">${tmp}</div><div class="rain-prob">☂ ${r}</div></div>`).join("");
-  const dys = [[6,L.wd[1],"☁","57%","8° / 17°"],[0,L.wd[3],"🌧","100%","2° / 14°"],[1,L.wd[3],"🌧","25%","-2° / 5°"],[2,L.wd[2],"🌫","0%","-3° / 6°"],[3,L.wd[2],"🌫","0%","-3° / 6°"],[4,L.wd[1],"☁","0%","-3° / 6°"],[5,L.wd[2],"🌫","2%","-2° / 4°"]];
-  $("dyList").innerHTML = dys.map(([di, d, i, r, rg]) => `<div class="row-pill"><span class="row-right"><span class="gold">${i}</span><strong>${L.w[di]}</strong></span><span class="muted">${d}</span><span style="direction:ltr"><span class="rain-prob">${r}</span> &nbsp; <strong>${rg}</strong></span></div>`).join("");
-}
-
 function updCal() {
   const L = T[lang], d = new Date();
   d.setDate(d.getDate() + calOff);
@@ -489,20 +481,34 @@ function setPray(arr) {
 }
 
 async function loadAll() {
-  const [la, lo, tz] = CITIES[cKey], L = T[lang];
+  const [la, lo, tz, enCity] = CITIES[cKey], L = T[lang];
   $("hCity").textContent = L.c[cKey]; $("dCity").textContent = L.c[cKey];
   $("dTz").textContent = tz; $("pSrc").textContent = `${L.c[cKey]} · ${L.prNote}`;
+  $("wSrc").textContent = "...";
   updQibla();
+  let loaded = false;
   try {
-    const wUrl = `https://open-meteo.com{la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,daylight_duration&timezone=auto&forecast_days=7`;
-    const w = await (await fetch(wUrl)).json();
+    const qs = new URLSearchParams({
+      latitude: String(la),
+      longitude: String(lo),
+      current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m",
+      hourly: "temperature_2m,precipitation_probability,weather_code",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,daylight_duration",
+      timezone: "auto",
+      forecast_days: "7",
+      _: String(Date.now())
+    });
+    const res = await fetch("https:" + "open-meteo.com?" + qs.toString(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const w = await res.json();
     const c = w.current, [desc, ico] = wmo(c.weather_code);
+    const rainNow = Number(c.precipitation ?? ((c.rain || 0) + (c.showers || 0)));
     $("nTemp").textContent = Math.round(c.temperature_2m) + "°";
     $("hTemp").textContent = Math.round(c.temperature_2m) + "°C";
     $("hIco").textContent = ico; $("nIcoBox").textContent = ico; $("nDesc").textContent = desc;
     $("nFeel").textContent = `${L.feel}: ${Math.round(c.apparent_temperature)}°`;
     $("vHum").textContent = c.relative_humidity_2m + "%";
-    $("vRain").textContent = c.precipitation + " mm";
+    $("vRain").textContent = rainNow.toFixed(1) + " mm";
     $("vWind").textContent = `${Math.round(c.wind_speed_10m)} km/h · ${c.wind_direction_10m}°`;
     $("vPres").textContent = Math.round(c.pressure_msl) + " hPa";
     $("vSr").textContent = f12(w.daily.sunrise[0].slice(11, 16));
@@ -512,8 +518,13 @@ async function loadAll() {
       const dlTxt = `${Math.floor(dm / 60)}h ${dm % 60}m`;
       $("vDl").textContent = dlTxt; $("vDl2").textContent = dlTxt;
     }
-    $("vAdv").textContent = (w.daily.precipitation_probability_max[0] ?? 0) >= 30 ? L.advRn : L.advOk;
-    $("hrList").innerHTML = w.hourly.time.slice(0, 12).map((t, i) => {
+    const maxRain = w.daily.precipitation_probability_max[0] ?? 0;
+    $("vAdv").textContent = (rainNow > 0 || maxRain >= 30) ? L.advRn : L.advOk;
+    const nowHour = (c.time || "").slice(0, 13);
+    let sIdx = w.hourly.time.findIndex(t => t.slice(0, 13) >= nowHour);
+    if (sIdx < 0) sIdx = 0;
+    $("hrList").innerHTML = w.hourly.time.slice(sIdx, sIdx + 12).map((t, k) => {
+      const i = sIdx + k;
       const [, hi] = wmo(w.hourly.weather_code[i]);
       return `<div class="hour-box"><div class="muted" style="direction:ltr">${f12(t.slice(11, 16))}</div><div style="font-size:18px" class="gold">${hi}</div><div class="hour-temp">${Math.round(w.hourly.temperature_2m[i])}°</div><div class="rain-prob">☂ ${w.hourly.precipitation_probability[i] ?? 0}%</div></div>`;
     }).join("");
@@ -521,10 +532,38 @@ async function loadAll() {
       const [dd, di] = wmo(w.daily.weather_code[i]);
       return `<div class="row-pill"><span class="row-right"><span class="gold">${di}</span><strong>${L.w[new Date(ds + "T12:00:00").getDay()]}</strong></span><span class="muted">${dd}</span><span style="direction:ltr"><span class="rain-prob">${w.daily.precipitation_probability_max[i] ?? 0}%</span> &nbsp; <strong>${Math.round(w.daily.temperature_2m_min[i])}° / ${Math.round(w.daily.temperature_2m_max[i])}°</strong></span></div>`;
     }).join("");
-    $("wSrc").textContent = `Open-Meteo · ${f12(c.time.slice(11, 16))}`;
+    $("wSrc").textContent = `Open-Meteo Live · ${f12(c.time.slice(11, 16))}`;
+    loaded = true;
   } catch (_) {}
+
+  if (!loaded) {
+    try {
+      const r2 = await fetch("https:" + "wttr.in" + encodeURIComponent(enCity) + "?format=j1", { cache: "no-store" });
+      if (!r2.ok) throw new Error("HTTP " + r2.status);
+      const j = await r2.json();
+      const cc = j.current_condition[0];
+      const mm = Number(cc.precipMM || 0);
+      const isRain = mm > 0 || /rain|shower|drizzle|storm/i.test(cc.weatherDesc[0].value);
+      $("nTemp").textContent = cc.temp_C + "°";
+      $("hTemp").textContent = cc.temp_C + "°C";
+      $("hIco").textContent = isRain ? "🌧" : "☁";
+      $("nIcoBox").textContent = isRain ? "🌧" : "☁";
+      $("nDesc").textContent = isRain ? L.wd[3] : cc.weatherDesc[0].value;
+      $("nFeel").textContent = `${L.feel}: ${cc.FeelsLikeC}°`;
+      $("vHum").textContent = cc.humidity + "%";
+      $("vRain").textContent = mm.toFixed(1) + " mm";
+      $("vWind").textContent = `${cc.windspeedKmph} km/h · ${cc.winddirDegree}°`;
+      $("vPres").textContent = cc.pressure + " hPa";
+      $("vAdv").textContent = isRain ? L.advRn : L.advOk;
+      $("wSrc").textContent = "wttr.in Live";
+    } catch (_) {
+      $("wSrc").textContent = "Offline / Network blocked";
+    }
+  }
+
   try {
-    const p = await (await fetch(`https://aladhan.com{la}&longitude=${lo}&method=1&school=1`)).json();
+    const pqs = new URLSearchParams({ latitude: String(la), longitude: String(lo), method: "1", school: "1" });
+    const p = await (await fetch("https:" + "aladhan.com?" + pqs.toString(), { cache: "no-store" })).json();
     const t = p.data.timings;
     setPray([f12(t.Fajr), f12(t.Sunrise), f12(t.Dhuhr), f12(t.Asr), f12(t.Maghrib), f12(t.Isha)]);
   } catch (_) {}
@@ -536,7 +575,7 @@ function applyLang() {
   $("tBrand").textContent = L.brand; $("dBrand").textContent = L.brand; $("tSub").textContent = L.sub;
   $("tOpen").textContent = L.open; $("tLang").textContent = L.lang; $("tCode").textContent = `> ${L.code}`;
   $("tDet").textContent = L.det; $("goHome").textContent = L.back;
-  $("tAdv").textContent = L.adv; $("vAdv").textContent = L.advOk; $("nDesc").textContent = L.wd[1]; $("nFeel").textContent = `${L.feel}: 12°`;
+  $("tAdv").textContent = L.adv; $("vAdv").textContent = L.advOk;
   $("lHum").textContent = L.hum; $("lRain").textContent = L.rain; $("lWind").textContent = L.wind; $("lPres").textContent = L.pres;
   $("tHr").textContent = L.hr; $("tDy").textContent = L.dy; $("tPr").textContent = L.pr;
   $("tAd").textContent = L.ad; $("adLbl").textContent = L.adLbl; $("adFileLbl").textContent = L.adFile;
@@ -552,7 +591,6 @@ function applyLang() {
   $("cHL").textContent = L.h; $("cSL").textContent = L.s; $("cGL").textContent = L.g;
   $("tDu").textContent = L.du;
   $("citySel").innerHTML = Object.keys(CITIES).map(k => `<option value="${k}"${k === cKey ? " selected" : ""}>${L.c[k]}</option>`).join("");
-  renderDefaultForecast();
   setPray(["05:49 AM","07:17 AM","12:29 PM","03:49 PM","05:41 PM","07:09 PM"]);
   updCal();
   loadAll();
@@ -561,7 +599,7 @@ function applyLang() {
 $("langBtn").onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % 4]; localStorage.setItem("stLang", lang); applyLang(); };
 $("citySel").onchange = e => { cKey = e.target.value; localStorage.setItem("stCity", cKey); updCal(); loadAll(); };
 $("refBtn").onclick = loadAll;
-$("goDet").onclick = () => { $("vHome").classList.remove("active"); $("vDet").classList.add("active"); scrollTo(0, 0); };
+$("goDet").onclick = () => { $("vHome").classList.remove("active"); $("vDet").classList.add("active"); scrollTo(0, 0); loadAll(); };
 $("goHome").onclick = () => { $("vDet").classList.remove("active"); $("vHome").classList.add("active"); scrollTo(0, 0); };
 document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
@@ -617,6 +655,7 @@ setInterval(() => {
     $("adTest").click();
   }
 }, 1000);
+setInterval(loadAll, 600000);
 
 applyLang();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
