@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
   <title>ستومان - اسلامي پورټل</title>
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg1: #0d254c;
@@ -154,8 +155,9 @@
       flex-direction: column;
       gap: 8px;
       font-size: 14px;
-      line-height: 1.8;
+      line-height: 1.85;
     }
+    .ar { color: var(--gold); font-size: 18px; line-height: 2; }
     .bnav {
       position: fixed;
       bottom: 10px;
@@ -209,6 +211,14 @@
           <span class="ico">◷</span>
           <span>د لمانځه او روژې وختونه</span>
         </button>
+        <button class="tile" data-k="تفهم التفاسیر تفسیر اصول شان نزول ناسخ منسوخ" type="button" id="openTafsir">
+          <span class="ico">📜</span>
+          <span>تفهم التفاسیر</span>
+        </button>
+        <button class="tile" data-k="شرعي دمونه رقیه دعا شفا معوذات" type="button" id="openRuqyah">
+          <span class="ico">🤲</span>
+          <span>شرعي دمونه</span>
+        </button>
         <button class="tile wide" data-k="حج عمره طواف سعی احرام" type="button" id="openHajj">
           <span class="ico">🕋</span>
           <span>د حج او عمرې لارښود</span>
@@ -235,6 +245,46 @@
         </div>
       </div>
       <div id="pRows" style="display:flex;flex-direction:column;gap:9px"></div>
+    </section>
+
+    <section id="vTafsir" class="view">
+      <div class="topbar">
+        <strong style="color:var(--gold)">تفهم التفاسیر</strong>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">د تفسیر اساسي مأخذونه</strong>
+        <div>۱. د قرآن تفسیر په قرآن سره (یو آیت بل آیت روښانه کوي).</div>
+        <div>۲. د قرآن تفسیر په نبوي سنتو او صحیحو احادیثو سره.</div>
+        <div>۳. د صحابه‌وو او تابعینو اقوال او د عربي ژبې کره قواعد.</div>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">د مطالعې مهم اصول</strong>
+        <div>• مکی او مدني سورتونه پېژندل او د آیت د نازلېدو شالید (شان نزول) کتل.</div>
+        <div>• د آیت مخکني او وروستني تړاو (سیاق او سباق) ته پام کول.</div>
+        <div class="muted">د بشپړ کتاب د لوستلو لپاره کولی شئ وروسته خپل تصحیح شوی PDF یا JSON فایل په همدې پروژه کې ونښلوئ.</div>
+      </div>
+    </section>
+
+    <section id="vRuqyah" class="view">
+      <div class="topbar">
+        <strong style="color:var(--gold)">مسنون شرعي دمونه</strong>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">۱. سورت الفاتحه او معوذات</strong>
+        <div>سورت الفاتحه، آیت الکرسي، او سورت الإخلاص، الفلق او الناس درې درې ځله لوستل او پر لاسونو چوف کول سنت دي.</div>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">۲. د ناروغ د شفا نبوي دعا</strong>
+        <div class="ar">اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا</div>
+        <div>ای الله! د انسانانو پالونکیه! تکلیف لرې کړه، شفا ورکړه، ته یوازې شفا ورکوونکی یې؛ داسې شفا چې هېڅ ناروغي پرې نه ږدي.</div>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">۳. د پناه غوښتلو دعا</strong>
+        <div class="ar">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div>
+        <div>د الله په بشپړو کلمو سره د هغه څه له شره پناه غواړم چې پیدا کړي یې دي.</div>
+      </div>
     </section>
 
     <section id="vHajj" class="view">
@@ -276,6 +326,8 @@
     }
 
     $("openPray").onclick = () => show("vPray");
+    $("openTafsir").onclick = () => show("vTafsir");
+    $("openRuqyah").onclick = () => show("vRuqyah");
     $("openHajj").onclick = () => show("vHajj");
     $("navHome").onclick = () => show("vPortal");
     $("navPray").onclick = () => show("vPray");
