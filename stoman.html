@@ -379,7 +379,7 @@ let lang = localStorage.getItem("stLang") || "ps";
 if (!T[lang]) lang = "ps";
 let cKey = localStorage.getItem("stCity") || "quetta";
 if (!CITIES[cKey]) cKey = "quetta";
-let calTab = "h", calOff = 0, adOn = false, lastAd = "", pTimes = [], pMap = {}, qDeg = 257;
+let calTab = "h", calOff = 0, adOn = localStorage.getItem("stAdOn") === "1", lastAd = localStorage.getItem("stLastAd") || "", pTimes = [], pMap = {}, qDeg = 257;
 
 const face = $("cFace");
 for (let i = 1; i <= 12; i++) {
@@ -588,7 +588,11 @@ const beep = () => {
   o.connect(g); g.connect(x.destination); o.start(); o.stop(x.currentTime + 1.5);
 };
 $("adFile").onchange = e => { if (e.target.files[0]) $("adAud").src = URL.createObjectURL(e.target.files[0]); };
-$("adEn").onclick = () => { adOn = !adOn; applyLang(); };
+$("adEn").onclick = () => {
+  adOn = !adOn;
+  localStorage.setItem("stAdOn", adOn ? "1" : "0");
+  applyLang();
+};
 $("adTest").onclick = () => { $("adAud").src ? $("adAud").play().catch(beep) : beep(); };
 $("adStop").onclick = () => { $("adAud").pause(); $("adAud").currentTime = 0; };
 $("qBtn").onclick = async () => {
@@ -607,7 +611,11 @@ setInterval(() => {
   $("dNum").textContent = String(n.getDate()).padStart(2, "0");
   updNext();
   const k = `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`, dk = n.toDateString() + k;
-  if (adOn && pMap[k] && lastAd !== dk) { lastAd = dk; $("adTest").click(); }
+  if (adOn && pMap[k] && lastAd !== dk) {
+    lastAd = dk;
+    localStorage.setItem("stLastAd", dk);
+    $("adTest").click();
+  }
 }, 1000);
 
 applyLang();
