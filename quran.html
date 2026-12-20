@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>قرآن کریم او پښتو ژباړه - ستومان</title>
+  <style>
+    :root {
+      --bg1: #0c2347;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.9);
+      --in: rgba(34, 43, 61, 0.72);
+      --gold: #e4c163;
+      --border: rgba(228, 193, 99, 0.45);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 14%, var(--bg1), var(--bg2));
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 32px;
+    }
+    .app { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px;
+    }
+    h1 { font-size: 22px; color: var(--gold); }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--gold);
+      font: 14px inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font: 15px inherit;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .surah-row {
+      width: 100%;
+      border: 1px solid rgba(228, 193, 99, 0.25);
+      border-radius: 14px;
+      background: var(--in);
+      color: var(--text);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 15px inherit;
+      cursor: pointer;
+      text-align: right;
+    }
+    .num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+    .row-start { display: flex; align-items: center; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .bismillah {
+      text-align: center;
+      color: var(--gold);
+      font-size: 21px;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(228, 193, 99, 0.25);
+    }
+    .ayah {
+      background: var(--in);
+      border: 1px solid rgba(228, 193, 99, 0.2);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ar {
+      font-size: 22px;
+      line-height: 2;
+      color: var(--gold);
+      text-align: right;
+    }
+    .ps {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text);
+      text-align: right;
+    }
+    .badge {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none; }
+    .nav-pair { display: flex; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1 id="pageTitle">قرآن کریم · پښتو</h1>
+      <a class="btn" id="homeLink" href="./stoman.html">اصلي پاڼه</a>
+      <button class="btn hidden" id="backListBtn" type="button">سورتونه</button>
+    </header>
+
+    <section id="listView" class="card">
+      <input id="searchBox" class="search" type="search" placeholder="د سورت نوم یا شمېره ولټوئ..." />
+      <div id="surahList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </section>
+
+    <section id="readerView" class="card hidden">
+      <div class="nav-pair">
+        <button class="btn" id="prevSurah" type="button">مخکنی سورت</button>
+        <button class="btn" id="nextSurah" type="button">راتلونکی سورت</button>
+      </div>
+      <div id="statusText" class="muted" style="text-align:center"></div>
+      <div id="bismillahBox" class="bismillah hidden">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div id="ayahList" style="display:flex;flex-direction:column;gap:10px"></div>
+    </section>
+  </main>
+
+  <script>
+    const SURAHS = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const SL = String.fromCharCode(47);
+    const HTTPS = "https:" + SL + SL;
+    let activeNum = 1;
+
+    function renderList(filter = "") {
+      const q = filter.trim();
+      const items = SURAHS
+        .map((name, i) => ({ num: i + 1, name }))
+        .filter((s) => !q || s.name.includes(q) || String(s.num) === q);
+
+      $("surahList").innerHTML = items.map((s) => `
+        <button class="surah-row" type="button" data-num="${s.num}">
+          <span class="row-start">
+            <span class="num">${s.num}</span>
+            <span>سورت ${s.name}</span>
+          </span>
+          <span class="muted">لوستل &lt;</span>
+        </button>
+      `).join("");
+
+      $("surahList").querySelectorAll(".surah-row").forEach((btn) => {
+        btn.onclick = () => openSurah(Number(btn.dataset.num));
+      });
+    }
+
+    async function fetchFromCdn(num) {
+      const base = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "fawazahmed0" + SL + "quran-api@1" + SL + "editions" + SL;
+      const [arRes, psRes] = await Promise.all([
+        fetch(base + "ara-quranuthmanihaf" + SL + num + ".json"),
+        fetch(base + "pus-abdulwalikhan" + SL + num + ".json")
+      ]);
+      if (!arRes.ok || !psRes.ok) throw new Error("CDN failed");
+      const arData = await arRes.json();
+      const psData = await psRes.json();
+      const arList = arData.chapter || [];
+      const psList = psData.chapter || [];
+      return arList.map((a, idx) => ({
+        verse: a.verse,
+        ar: a.text,
+        ps: psList[idx] ? psList[idx].text : ""
+      }));
+    }
+
+    async function fetchFromAlquranCloud(num) {
+      const url = HTTPS + "api.alquran.cloud" + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-uthmani,ps.abdulwali";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("API failed");
+      const json = await res.json();
+      const arAyahs = json.data[0].ayahs || [];
+      const psAyahs = json.data[1].ayahs || [];
+      return arAyahs.map((a, idx) => ({
+        verse: a.numberInSurah,
+        ar: a.text,
+        ps: psAyahs[idx] ? psAyahs[idx].text : ""
+      }));
+    }
+
+    async function openSurah(num) {
+      activeNum = num;
+      $("listView").classList.add("hidden");
+      $("readerView").classList.remove("hidden");
+      $("homeLink").classList.add("hidden");
+      $("backListBtn").classList.remove("hidden");
+      $("pageTitle").textContent = "سورت " + SURAHS[num - 1];
+      $("bismillahBox").classList.toggle("hidden", num === 1 || num === 9);
+      $("prevSurah").disabled = num <= 1;
+      $("nextSurah").disabled = num >= 114;
+      $("ayahList").innerHTML = "";
+      $("statusText").textContent = "آیتونه او پښتو ژباړه راوړل کېږي...";
+      window.scrollTo(0, 0);
+
+      try {
+        let ayahs;
+        let sourceLabel = "پښتو ژباړه · عبدالولي خان";
+        try {
+          ayahs = await fetchFromCdn(num);
+        } catch (_) {
+          ayahs = await fetchFromAlquranCloud(num);
+          sourceLabel = "پښتو ژباړه · AlQuran Cloud";
+        }
+        $("statusText").textContent = sourceLabel;
+        $("ayahList").innerHTML = ayahs.map((item) => `
+          <article class="ayah">
+            <div class="badge">آیت ${item.verse}</div>
+            <div class="ar">${item.ar}</div>
+            <div class="ps">${item.ps}</div>
+          </article>
+        `).join("");
+      } catch (_) {
+        $("statusText").textContent = "انټرنېټ وصل نه دی یا سرچینه بند ده؛ بیا هڅه وکړئ.";
+      }
+    }
+
+    $("searchBox").oninput = (e) => renderList(e.target.value);
+    $("backListBtn").onclick = () => {
+      $("readerView").classList.add("hidden");
+      $("listView").classList.remove("hidden");
+      $("backListBtn").classList.add("hidden");
+      $("homeLink").classList.remove("hidden");
+      $("pageTitle").textContent = "قرآن کریم · پښتو";
+    };
+    $("prevSurah").onclick = () => { if (activeNum > 1) openSurah(activeNum - 1); };
+    $("nextSurah").onclick = () => { if (activeNum < 114) openSurah(activeNum + 1); };
+
+    renderList();
+  </script>
+</body>
+</html>
