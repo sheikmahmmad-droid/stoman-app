@@ -1,1 +1,285 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د میراث اسانه وېش - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --in: rgba(28, 42, 68, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 40px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 21px; color: var(--gold); }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--gs);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--gold); }
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--in);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    .inp {
+      width: 112px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--gs);
+      background: #07162e;
+      color: var(--text);
+      font: 14px inherit;
+      text-align: center;
+      direction: ltr;
+    }
+    .inp.wide { width: 150px; }
+    .calc-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(90deg, #123163, #1d4685);
+      color: #f6e7bb;
+      font: 16px inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .res-row {
+      background: var(--in);
+      border: 1px solid rgba(228, 193, 99, 0.28);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .amt { color: var(--gold); font-weight: 700; direction: ltr; text-align: left; }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.75; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>⚖ د میراث اسانه وېش</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
 
+    <section class="card">
+      <div class="card-title">۱. د ترکې (مال) او لګښتونو اندازه</div>
+      <div class="field">
+        <label for="estate">ټول پاتې مال / پیسې</label>
+        <input id="estate" class="inp wide" type="number" min="0" value="120000" />
+      </div>
+      <div class="field">
+        <label for="burial">د کفن او دفن لګښت</label>
+        <input id="burial" class="inp wide" type="number" min="0" value="0" />
+      </div>
+      <div class="field">
+        <label for="debt">د مړي پورونه (قرض)</label>
+        <input id="debt" class="inp wide" type="number" min="0" value="0" />
+      </div>
+      <div class="field">
+        <label for="wasiyat">جایز وصیت (تر ۱/۳ پورې)</label>
+        <input id="wasiyat" class="inp wide" type="number" min="0" value="0" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">۲. ژوندي وارثان وټاکئ</div>
+      <div class="field">
+        <label for="spouse">مېړه یا مېرمن</label>
+        <select id="spouse" class="inp wide">
+          <option value="none">هېڅ يو</option>
+          <option value="husband">مېړه (۱)</option>
+          <option value="wife1">۱ مېرمن</option>
+          <option value="wife2">۲ مېرمنې</option>
+          <option value="wife3">۳ مېرمنې</option>
+          <option value="wife4">۴ مېرمنې</option>
+        </select>
+      </div>
+      <div class="field"><label for="sons">زامن (شمېر)</label><input id="sons" class="inp" type="number" min="0" value="1" /></div>
+      <div class="field"><label for="daughters">لوڼې (شمېر)</label><input id="daughters" class="inp" type="number" min="0" value="2" /></div>
+      <div class="field"><label for="father">پلار (۰ یا ۱)</label><input id="father" class="inp" type="number" min="0" max="1" value="1" /></div>
+      <div class="field"><label for="mother">مور (۰ یا ۱)</label><input id="mother" class="inp" type="number" min="0" max="1" value="1" /></div>
+      <div class="field"><label for="fullBros">سکه وروڼه (شمېر)</label><input id="fullBros" class="inp" type="number" min="0" value="0" /></div>
+      <div class="field"><label for="fullSis">سکه خویندې (شمېر)</label><input id="fullSis" class="inp" type="number" min="0" value="0" /></div>
+      <button id="calcBtn" class="calc-btn" type="button">میراث حساب کړئ</button>
+    </section>
+
+    <section id="resCard" class="card hidden">
+      <div class="card-title">۳. د وېش پایله</div>
+      <div id="netInfo" class="muted"></div>
+      <div id="resList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <p class="muted">یادونه: دا محاسبه د حنفي فقهې د عامو اصولو (فروض، عول، رد او عصبه) پر بنسټ لومړنۍ اسانتیا ده؛ د پیچلو قضیو (لکه نیکه، انا، لمسیان او د اخیافي/علاتي وروڼو مسئلې) لپاره له باوري مفتي یا شرعي محکمې سره مشوره وکړئ.</p>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => Math.max(0, Number($(id).value) || 0);
+    const int = (id) => Math.max(0, Math.floor(num(id)));
+    const fmt = (v) => v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+    function calculate() {
+      const gross = num("estate");
+      const burial = num("burial");
+      const debt = num("debt");
+      const afterDebt = Math.max(0, gross - burial - debt);
+      const maxWasiyat = afterDebt / 3;
+      const reqWasiyat = num("wasiyat");
+      const usedWasiyat = Math.min(reqWasiyat, maxWasiyat);
+      const net = Math.max(0, afterDebt - usedWasiyat);
+
+      const spouse = $("spouse").value;
+      const husband = spouse === "husband" ? 1 : 0;
+      const wives = spouse.startsWith("wife") ? Number(spouse.replace("wife", "")) : 0;
+      const sons = int("sons");
+      const daughters = int("daughters");
+      const father = Math.min(1, int("father"));
+      const mother = Math.min(1, int("mother"));
+      const hasMaleDesc = sons > 0;
+      const hasDesc = sons > 0 || daughters > 0;
+      const fullBros = (hasMaleDesc || father > 0) ? 0 : int("fullBros");
+      const fullSis = (hasMaleDesc || father > 0) ? 0 : int("fullSis");
+      const sibTotal = int("fullBros") + int("fullSis");
+
+      const entries = [];
+      const add = (label, count, frac, note) => {
+        if (frac > 1e-9) entries.push({ label, count, frac, note });
+      };
+
+      if (husband) add("مېړه", 1, hasDesc ? 1 / 4 : 1 / 2, hasDesc ? "۱/۴ (د اولاد شتون)" : "۱/۲ (بې اولاده)");
+      if (wives) add(wives === 1 ? "مېرمن" : `مېرمنې (${wives})`, wives, hasDesc ? 1 / 8 : 1 / 4, hasDesc ? "۱/۸ (د اولاد شتون)" : "۱/۴ (بې اولاده)");
+
+      if (mother) {
+        const mFrac = (hasDesc || sibTotal >= 2) ? 1 / 6 : 1 / 3;
+        add("مور", 1, mFrac, mFrac === 1 / 6 ? "۱/۶" : "۱/۳");
+      }
+
+      if (father && hasDesc) add("پلار", 1, 1 / 6, "۱/۶ فرض");
+      if (!hasMaleDesc && daughters === 1) add("لور", 1, 1 / 2, "۱/۲ فرض");
+      if (!hasMaleDesc && daughters >= 2) add(`لوڼې (${daughters})`, daughters, 2 / 3, "۲/۳ فرض");
+
+      if (!hasDesc && !father && fullBros === 0) {
+        if (fullSis === 1) add("سکه خور", 1, 1 / 2, "۱/۲ فرض");
+        else if (fullSis >= 2) add(`سکه خویندې (${fullSis})`, fullSis, 2 / 3, "۲/۳ فرض");
+      }
+
+      const fixedSum = entries.reduce((s, e) => s + e.frac, 0);
+      let rem = Math.max(0, 1 - fixedSum);
+      let modeNote = "";
+
+      if (fixedSum > 1 + 1e-9) {
+        modeNote = "د عول مسئله (برخې تر ۱ زیاتې شوې او په تناسب برابرې شوې).";
+        entries.forEach((e) => { e.frac = e.frac / fixedSum; });
+        rem = 0;
+      } else if (rem > 1e-9) {
+        if (hasMaleDesc) {
+          const units = sons * 2 + daughters;
+          if (sons) add(sons === 1 ? "زوی" : `زامن (${sons})`, sons, rem * (sons * 2 / units), "عصبه (نر ته دوه چنده)");
+          if (daughters) add(daughters === 1 ? "لور" : `لوڼې (${daughters})`, daughters, rem * (daughters / units), "عصبه بالغیره");
+          rem = 0;
+        } else if (father) {
+          const existingF = entries.find((e) => e.label === "پلار");
+          if (existingF) {
+            existingF.frac += rem;
+            existingF.note = "۱/۶ فرض + پاتې عصبه";
+          } else {
+            add("پلار", 1, rem, "پاتې ټول مال (عصبه)");
+          }
+          rem = 0;
+        } else if (fullBros > 0) {
+          const units = fullBros * 2 + fullSis;
+          add(fullBros === 1 ? "سکه ورور" : `سکه وروڼه (${fullBros})`, fullBros, rem * (fullBros * 2 / units), "عصبه");
+          if (fullSis) add(fullSis === 1 ? "سکه خور" : `سکه خویندې (${fullSis})`, fullSis, rem * (fullSis / units), "عصبه بالغیره");
+          rem = 0;
+        } else if (daughters > 0 && fullSis > 0) {
+          add(fullSis === 1 ? "سکه خور" : `سکه خویندې (${fullSis})`, fullSis, rem, "عصبه مع الغیر");
+          rem = 0;
+        } else {
+          const raddEligible = entries.filter((e) => e.label !== "مېړه" && !e.label.startsWith("مېرمن"));
+          const rSum = raddEligible.reduce((s, e) => s + e.frac, 0);
+          if (rSum > 0) {
+            modeNote = "د رد مسئله (پاتې مال پر ذوي الفروضو پرته له مېړه/مېرمنې بېرته ووېشل شو).";
+            raddEligible.forEach((e) => { e.frac += rem * (e.frac / rSum); });
+            rem = 0;
+          }
+        }
+      }
+
+      $("resCard").classList.remove("hidden");
+      const wWarn = reqWasiyat > maxWasiyat ? ` (وصیت تر ۱/۳ زیات و؛ یوازې ${fmt(usedWasiyat)} وشو)` : "";
+      $("netInfo").textContent = `د وېش وړ خالص مال: ${fmt(net)}${wWarn}${modeNote ? " · " + modeNote : ""}`;
+
+      if (!entries.length) {
+        $("resList").innerHTML = `<div class="res-row"><span>کوم وارث نه دی ټاکل شوی.</span></div>`;
+        return;
+      }
+
+      $("resList").innerHTML = entries.map((e) => {
+        const shareAmt = net * e.frac;
+        const pct = (e.frac * 100).toFixed(2);
+        const each = e.count > 1 ? ` · هر یو: ${fmt(shareAmt / e.count)}` : "";
+        return `
+          <div class="res-row">
+            <div>
+              <strong>${e.label}</strong>
+              <div class="muted">${e.note}${each}</div>
+            </div>
+            <div class="amt">${fmt(shareAmt)}<div class="muted">${pct}%</div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    $("calcBtn").onclick = calculate;
+    calculate();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+  </script>
+</body>
+</html>
