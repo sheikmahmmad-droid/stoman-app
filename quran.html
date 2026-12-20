@@ -68,7 +68,7 @@
       display: none;
       background: #0d254a;
       color: #eef2f8;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-bottom: 1.5px solid var(--gold-ui);
       flex-direction: column;
       gap: 10px;
@@ -83,11 +83,12 @@
     }
     .set-sel {
       background: #071a38;
-      color: var(--gold-ui);
-      border: 1.2px solid var(--gold-ui);
+      color: #f3e4b8;
+      border: 1.4px solid var(--gold-ui);
       border-radius: 10px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       font: 13px inherit;
+      max-width: 210px;
     }
     .list-wrap { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
     .search {
@@ -241,10 +242,11 @@
         </div>
       </div>
       <div class="set-row">
-        <label for="tfEd">د ۱۱۴ سورتونو اتومات تفسیر</label>
+        <label for="tfEd">د تفسیر ژبه</label>
         <select class="set-sel" id="tfEd">
-          <option value="ar.muyassar">تفسیر المیسر (عربي)</option>
+          <option value="ps.abdulwali">پښتو تشریح / ژباړه (عبدالولي خان)</option>
           <option value="ur.junagarhi">اردو تشریح (جوناګړهي)</option>
+          <option value="ar.muyassar">تفسیر المیسر (عربي)</option>
           <option value="en.asad">انګلیسي تشریح (محمد اسد)</option>
         </select>
       </div>
@@ -308,8 +310,10 @@
         .trim();
     }
 
+    const VALID_TF = ["ps.abdulwali", "ur.junagarhi", "ar.muyassar", "en.asad"];
+    let savedTf = localStorage.getItem("stTfLangV2");
+    let tfEdition = VALID_TF.includes(savedTf) ? savedTf : "ps.abdulwali";
     let qSize = Number(localStorage.getItem("stQSize") || 26);
-    let tfEdition = localStorage.getItem("stTfEd") || "ar.muyassar";
     let bookmarks = JSON.parse(localStorage.getItem("stQMarks") || "{}");
     let currentSurah = 1;
     let ayahs = [];
@@ -324,7 +328,7 @@
     $("tfEd").value = tfEdition;
     $("tfEd").onchange = () => {
       tfEdition = $("tfEd").value;
-      localStorage.setItem("stTfEd", tfEdition);
+      localStorage.setItem("stTfLangV2", tfEdition);
       if (!$("readerView").classList.contains("hidden")) openSurah(currentSurah);
     };
 
@@ -472,7 +476,7 @@
           }));
         } catch (_) {}
         ayahs = items;
-        $("statusText").textContent = "برصغیري رسم‌الخط · پښتو ژباړه: عبدالولي خان | بشپړ تفسیر فعال دی";
+        $("statusText").textContent = "برصغیري رسم‌الخط · پښتو ژباړه: عبدالولي خان";
         renderAyahs();
       } catch (_) {
         try {
@@ -495,7 +499,7 @@
               audio: auMap.get(v) || ""
             };
           });
-          $("statusText").textContent = "بدیل رسم‌الخط · پښتو ژباړه: عبدالولي خان | بشپړ تفسیر فعال دی";
+          $("statusText").textContent = "بدیل رسم‌الخط · پښتو ژباړه: عبدالولي خان";
           renderAyahs();
         } catch (_) {
           $("statusText").textContent = "انټرنېټ وصل نه دی؛ مخکې خلاص شوي سورتونه افلاین خلاصېږي.";
@@ -508,8 +512,10 @@
         const key = currentSurah + ":" + item.verse;
         const marked = !!bookmarks[key];
         const localTf = tafsirMap[key];
-        const tfText = localTf || item.tf || item.ps || "تفسیر شتون نه لري.";
-        const tfDir = !localTf && tfEdition === "en.asad" ? "ltr" : "rtl";
+        const tfText = tfEdition === "ps.abdulwali"
+          ? (localTf || item.ps || item.tf || "پښتو تشریح شتون نه لري.")
+          : (item.tf || localTf || item.ps || "تفسیر شتون نه لري.");
+        const tfDir = tfEdition === "en.asad" ? "ltr" : "rtl";
         return `
           <article class="ayah-block" id="ayah-${idx}">
             <div class="ar-line">${item.ar}<span class="anum">${item.verse}</span></div>
