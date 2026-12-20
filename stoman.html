@@ -207,14 +207,17 @@ function applyLang(){
   $("citySel").innerHTML=Object.keys(CITIES).map(k=>`<option value="${k}"${k===cKey?" selected":""}>${L.c[k]}</option>`).join("");
   setPray(["05:58 AM","07:23 AM","12:30 PM","03:59 PM","05:36 PM","07:01 PM"]);updCal();loadAll();
 }
+const VOICE_STYLES={"./adhan-makkah.mp3":{rate:.78,pitch:.85},"./adhan-madinah.mp3":{rate:.72,pitch:.96},"./adhan-aqsa.mp3":{rate:.75,pitch:.78}};
+const ADHAN_LINES=["اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ","اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ","أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ","أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ","أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ","أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ","حَيَّ عَلَى الصَّلَاةِ","حَيَّ عَلَى الصَّلَاةِ","حَيَّ عَلَى الْفَلَاحِ","حَيَّ عَلَى الْفَلَاحِ","اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ","لَا إِلَهَ إِلَّا اللَّهُ"];
 const playChime=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const x=new C();if(x.state==="suspended")x.resume();[293.66,329.63,392,440,392,329.63,293.66].forEach((f,i)=>{const o=x.createOscillator(),g=x.createGain(),s=x.currentTime+i*.52;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.28,s+.08);g.gain.exponentialRampToValueAtTime(.001,s+.5);o.connect(g);g.connect(x.destination);o.start(s);o.stop(s+.52)})};
-const playAdhan=()=>{const a=$("adAud");if(savedVoice==="takbir")return playChime();if(savedVoice!=="custom")a.src=savedVoice;a.src?(a.currentTime=0,a.play().catch(playChime)):playChime()};
+const speakAdhan=k=>{playChime();if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const cfg=VOICE_STYLES[k]||{rate:.76,pitch:.88},ar=(window.speechSynthesis.getVoices()||[]).find(v=>/^ar/i.test(v.lang));ADHAN_LINES.forEach(line=>{const u=new SpeechSynthesisUtterance(line);u.lang="ar-SA";if(ar)u.voice=ar;u.rate=cfg.rate;u.pitch=cfg.pitch;u.volume=1;window.speechSynthesis.speak(u)})};
+const playAdhan=()=>{const a=$("adAud");if(savedVoice==="takbir")return playChime();if(savedVoice==="custom"&&a.src){a.currentTime=0;a.play().catch(()=>speakAdhan(savedVoice));return}speakAdhan(savedVoice)};
 $("adVoice").value=savedVoice;
-$("adVoice").onchange=()=>{savedVoice=$("adVoice").value;localStorage.setItem("stAdVoice",savedVoice);if(savedVoice!=="custom"&&savedVoice!=="takbir")$("adAud").src=savedVoice};
+$("adVoice").onchange=()=>{savedVoice=$("adVoice").value;localStorage.setItem("stAdVoice",savedVoice)};
 $("adFile").onchange=e=>{if(e.target.files[0]){savedVoice="custom";$("adVoice").value="custom";$("adAud").src=URL.createObjectURL(e.target.files[0])}};
 $("adEn").onclick=()=>{adOn=!adOn;localStorage.setItem("stAdOn",adOn?"1":"0");if(adOn)playChime();applyLang()};
 $("adTest").onclick=playAdhan;
-$("adStop").onclick=()=>{$("adAud").pause();$("adAud").currentTime=0};
+$("adStop").onclick=()=>{$("adAud").pause();$("adAud").currentTime=0;if("speechSynthesis"in window)window.speechSynthesis.cancel()};
 $("langBtn").onclick=()=>{lang=LANGS[(LANGS.indexOf(lang)+1)%4];localStorage.setItem("stLang",lang);applyLang()};
 $("citySel").onchange=e=>{cKey=e.target.value;localStorage.setItem("stCity",cKey);updCal();loadAll()};
 $("refBtn").onclick=loadAll;
