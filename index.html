@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <meta http-equiv="refresh" content="0; url=./portal.html" />
+  <title>ستومان - اسلامي اپلیکېشن</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #0d254c, #050f22);
+      color: #e4c163;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+    a {
+      color: #07162e;
+      background: #e4c163;
+      padding: 9px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div style="font-size:28px;font-weight:700">★ ستومان</div>
+  <a href="./portal.html">اپلیکېشن خلاص کړئ</a>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    window.location.replace("./portal.html");
+  </script>
+</body>
+</html>
