@@ -1,9 +1,24 @@
-const CACHE_NAME = "stoman-v1";
-const APP_FILES = ["./", "./stoman.html", "./manifest.json"];
+const CACHE_NAME = "stoman-offline-v3";
+const CORE_FILES = [
+  "./",
+  "./portal.html",
+  "./stoman.html",
+  "./quran.html",
+  "./miras.html",
+  "./tafsir-ps.json",
+  "./manifest.json",
+  "./icon.png"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_FILES.map((file) =>
+          cache.add(file).catch(() => {})
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -22,17 +37,33 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response.ok && event.request.url.startsWith(self.location.origin)) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+    fetch(req)
+      .then((res) => {
+        if (res && (res.ok || res.type === "opaque")) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(req, copy).catch(() => {});
+          });
         }
-        return response;
-      });
-    })
+        return res;
+      })
+      .catch(async () => {
+        const cached = await caches.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        if (req.mode === "navigate") {
+          const fallbackPortal = await caches.match("./portal.html");
+          if (fallbackPortal) return fallbackPortal;
+          const fallbackHome = await caches.match("./stoman.html");
+          if (fallbackHome) return fallbackHome;
+        }
+        return new Response("", { status: 504, statusText: "Offline" });
+      })
   );
 });
