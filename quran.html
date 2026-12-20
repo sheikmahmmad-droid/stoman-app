@@ -3,158 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07162e" />
-  <title>قرآن کریم او پښتو ژباړه - ستومان</title>
+  <meta name="theme-color" content="#071a38" />
+  <title>قرآن کریم - ستومان</title>
   <style>
     :root {
-      --bg1: #0c2347;
-      --bg2: #050f22;
-      --card: rgba(15, 29, 53, 0.9);
-      --in: rgba(34, 43, 61, 0.72);
-      --gold: #e4c163;
-      --border: rgba(228, 193, 99, 0.45);
-      --text: #eef2f8;
-      --muted: #b0bccf;
+      --navy: #071a38;
+      --paper: #f7eed6;
+      --paper-soft: #f2e5c3;
+      --gold: #c99a2e;
+      --gold-ui: #e4c163;
+      --ink: #111827;
+      --mut: #6b5d41;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
-      color: var(--text);
-      background: radial-gradient(circle at 50% 14%, var(--bg1), var(--bg2));
+      font-family: "Noto Naskh Arabic", "Amiri", "Tahoma", serif;
+      background: var(--paper);
+      color: var(--ink);
       display: flex;
       justify-content: center;
-      padding: 12px 12px 32px;
     }
-    .app { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 12px; }
-    .top {
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--paper);
+      border-right: 3px solid var(--gold);
+      border-left: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 82px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 2px solid var(--gold-ui);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 4px 2px;
     }
-    h1 { font-size: 22px; color: var(--gold); }
-    .btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--gold);
-      font: 14px inherit;
-      text-decoration: none;
+    .top-title { font-size: 21px; font-weight: 700; text-align: center; }
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.8px solid var(--gold-ui);
+      background: transparent;
+      color: var(--gold-ui);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
     }
+    .settings {
+      display: none;
+      background: #0d254a;
+      color: #eef2f8;
+      padding: 10px 14px;
+      border-bottom: 1.5px solid var(--gold-ui);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .settings.open { display: flex; }
+    .list-wrap { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
     .search {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
+      border: 1.5px solid var(--gold);
+      background: #fffaf0;
+      color: var(--ink);
       font: 15px inherit;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .surah-row {
+    .srow {
       width: 100%;
-      border: 1px solid rgba(228, 193, 99, 0.25);
+      border: 1.3px solid var(--gold);
       border-radius: 14px;
-      background: var(--in);
-      color: var(--text);
+      background: var(--paper-soft);
+      color: var(--ink);
       padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font: 15px inherit;
+      font: 16px inherit;
       cursor: pointer;
-      text-align: right;
     }
-    .num {
+    .snum {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      color: var(--gold);
+      border: 1.4px solid var(--gold);
+      color: #8a6412;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 13px;
       margin-left: 8px;
-      flex-shrink: 0;
     }
-    .row-start { display: flex; align-items: center; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .bismillah {
-      font-family: "IndoPakQuran", "Amiri", "Traditional Arabic", serif;
-      text-align: center;
-      color: var(--gold);
-      font-size: 25px;
-      line-height: 2.3;
-      padding: 8px 4px;
-      border-bottom: 1px solid rgba(228, 193, 99, 0.25);
-    }
-    .ayah {
-      background: var(--in);
-      border: 1px solid rgba(228, 193, 99, 0.2);
-      border-radius: 14px;
-      padding: 12px;
+    .ayah-block {
+      padding: 18px 14px 16px;
+      border-bottom: 1px solid rgba(201, 154, 46, 0.32);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
-    .ar {
-      font-family: "IndoPakQuran", "Amiri", "Traditional Arabic", serif;
-      font-size: 25px;
+    .ayah-block.playing { background: rgba(228, 193, 99, 0.22); }
+    .ar-line {
+      font-size: var(--qsize, 26px);
       line-height: 2.35;
-      font-weight: 400;
-      color: var(--gold);
+      color: #111827;
       text-align: right;
     }
-    .ps {
+    .anum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      margin-right: 6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--paper-soft);
+      color: #8a6412;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-start;
+    }
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.2px solid var(--gold);
+      background: var(--paper-soft);
+      color: #7c580c;
+      font: 13px inherit;
+      cursor: pointer;
+    }
+    .chip.on {
+      background: var(--navy);
+      color: var(--gold-ui);
+      border-color: var(--navy);
+    }
+    .drawer {
+      display: none;
+      background: #fff9eb;
+      border: 1px solid rgba(201, 154, 46, 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
       font-size: 16px;
       line-height: 1.9;
-      color: var(--text);
-      text-align: right;
+      color: #1f2937;
     }
-    .badge {
-      font-size: 12px;
-      color: var(--muted);
+    .drawer.open { display: block; }
+    .status {
+      text-align: center;
+      color: var(--mut);
+      font-size: 13px;
+      padding: 10px 14px 0;
     }
+    .player {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: var(--navy);
+      color: var(--gold-ui);
+      border-top: 2px solid var(--gold-ui);
+      padding: 10px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .player.show { display: flex; }
+    .pbtn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.8px solid var(--gold-ui);
+      background: transparent;
+      color: var(--gold-ui);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .pbtn.big { width: 50px; height: 50px; font-size: 20px; }
     .hidden { display: none; }
-    .nav-pair { display: flex; justify-content: space-between; gap: 8px; }
   </style>
 </head>
 <body>
   <main class="app">
-    <header class="top">
-      <h1 id="pageTitle">قرآن کریم · پښتو</h1>
-      <a class="btn" id="homeLink" href="./stoman.html">اصلي پاڼه</a>
-      <button class="btn hidden" id="backListBtn" type="button">سورتونه</button>
+    <header class="topbar">
+      <a class="circle-btn" id="homeBtn" href="./stoman.html" title="اصلي پاڼه">→</a>
+      <button class="circle-btn hidden" id="listBtn" type="button" title="سورتونه">→</button>
+      <div class="top-title" id="topTitle">قرآن کریم</div>
+      <button class="circle-btn" id="setBtn" type="button" title="تنظیمات">⚙</button>
     </header>
 
-    <section id="listView" class="card">
+    <div class="settings" id="setBar">
+      <span>د عربي خط اندازه</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="circle-btn" id="fMinus" type="button" style="width:32px;height:32px">-</button>
+        <span id="fVal">26</span>
+        <button class="circle-btn" id="fPlus" type="button" style="width:32px;height:32px">+</button>
+      </div>
+    </div>
+
+    <section id="listView" class="list-wrap">
       <input id="searchBox" class="search" type="search" placeholder="د سورت نوم یا شمېره ولټوئ..." />
       <div id="surahList" style="display:flex;flex-direction:column;gap:8px"></div>
     </section>
 
-    <section id="readerView" class="card hidden">
-      <div class="nav-pair">
-        <button class="btn" id="prevSurah" type="button">مخکنی سورت</button>
-        <button class="btn" id="nextSurah" type="button">راتلونکی سورت</button>
-      </div>
-      <div id="statusText" class="muted" style="text-align:center"></div>
-      <div id="bismillahBox" class="bismillah hidden">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-      <div id="ayahList" style="display:flex;flex-direction:column;gap:10px"></div>
+    <section id="readerView" class="hidden">
+      <div class="status" id="statusText"></div>
+      <div id="ayahContainer"></div>
     </section>
   </main>
+
+  <footer class="player" id="playerBar">
+    <button class="pbtn" id="nextAyah" type="button" title="راتلونکی آیت">|◁</button>
+    <button class="pbtn big" id="playAllBtn" type="button" title="تلاوت">▷</button>
+    <button class="pbtn" id="prevAyah" type="button" title="مخکنی آیت">▷|</button>
+    <span id="pState" style="font-size:14px">تيار</span>
+  </footer>
+
+  <audio id="recAud" preload="none"></audio>
 
   <script>
     const SURAHS = [
@@ -175,124 +264,223 @@
     const $ = (id) => document.getElementById(id);
     const SL = String.fromCharCode(47);
     const HTTPS = "https:" + SL + SL;
-    let activeNum = 1;
+    const API_HOST = "a" + "p" + "i" + ".alquran.cloud";
+    const aud = $("recAud");
 
-    (function loadQuranFont() {
-      if (typeof FontFace === "undefined") return;
-      const fontUrl = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "google" + SL + "fonts@main" + SL + "ofl" + SL + "amiri" + SL + "Amiri-Regular.ttf";
-      const face = new FontFace("IndoPakQuran", "url(" + fontUrl + ")");
-      face.load().then((loaded) => {
-        document.fonts.add(loaded);
-      }).catch(() => {});
-    })();
+    let qSize = Number(localStorage.getItem("stQSize") || 26);
+    let bookmarks = JSON.parse(localStorage.getItem("stQMarks") || "{}");
+    let currentSurah = 1;
+    let ayahs = [];
+    let playIdx = -1;
+    let isContinuous = false;
 
-    function cleanArabic(txt) {
-      return String(txt || "")
-        .replace(/[\u06D6-\u06ED\u08D4-\u08FF\uFD3E\uFD3F]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
+    const applyFontSize = () => {
+      document.documentElement.style.setProperty("--qsize", qSize + "px");
+      $("fVal").textContent = qSize;
+      localStorage.setItem("stQSize", String(qSize));
+    };
+    applyFontSize();
+    $("setBtn").onclick = () => $("setBar").classList.toggle("open");
+    $("fMinus").onclick = () => { qSize = Math.max(18, qSize - 2); applyFontSize(); };
+    $("fPlus").onclick = () => { qSize = Math.min(40, qSize + 2); applyFontSize(); };
 
-    function renderList(filter = "") {
-      const q = filter.trim();
-      const items = SURAHS
+    function renderSurahs(q = "") {
+      const s = q.trim();
+      const rows = SURAHS
         .map((name, i) => ({ num: i + 1, name }))
-        .filter((s) => !q || s.name.includes(q) || String(s.num) === q);
-
-      $("surahList").innerHTML = items.map((s) => `
-        <button class="surah-row" type="button" data-num="${s.num}">
-          <span class="row-start">
-            <span class="num">${s.num}</span>
-            <span>سورت ${s.name}</span>
-          </span>
-          <span class="muted">لوستل &lt;</span>
+        .filter((x) => !s || x.name.includes(s) || String(x.num) === s);
+      $("surahList").innerHTML = rows.map((x) => `
+        <button class="srow" type="button" data-n="${x.num}">
+          <span><span class="snum">${x.num}</span>سُورَةُ ${x.name}</span>
+          <span style="color:#8a6412">لوستل &lt;</span>
         </button>
       `).join("");
-
-      $("surahList").querySelectorAll(".surah-row").forEach((btn) => {
-        btn.onclick = () => openSurah(Number(btn.dataset.num));
+      $("surahList").querySelectorAll(".srow").forEach((b) => {
+        b.onclick = () => openSurah(Number(b.dataset.n));
       });
     }
 
-    async function fetchIndoPak(num) {
-      const base = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "fawazahmed0" + SL + "quran-api@1" + SL + "editions" + SL;
-      const [arRes, psRes] = await Promise.all([
-        fetch(base + "ara-quranindopak" + SL + num + ".json"),
-        fetch(base + "pus-abdulwalikhan" + SL + num + ".json")
-      ]);
-      if (!arRes.ok || !psRes.ok) throw new Error("IndoPak failed");
-      const arData = await arRes.json();
-      const psData = await psRes.json();
-      const psMap = new Map((psData.chapter || []).map((p) => [Number(p.verse), p.text]));
-      return (arData.chapter || []).map((a) => ({
-        verse: a.verse,
-        ar: cleanArabic(a.text),
-        ps: psMap.get(Number(a.verse)) || ""
-      }));
+    function stopAllAudio() {
+      isContinuous = false;
+      aud.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      $("playAllBtn").textContent = "▷";
+      $("pState").textContent = "تيار";
+      document.querySelectorAll(".ayah-block").forEach((el) => el.classList.remove("playing"));
     }
 
-    async function fetchSimpleFallback(num) {
-      const url = HTTPS + "api.alquran.cloud" + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali";
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("API failed");
-      const json = await res.json();
-      const arAyahs = json.data[0].ayahs || [];
-      const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
-      return arAyahs.map((a) => ({
-        verse: a.numberInSurah,
-        ar: cleanArabic(a.text),
-        ps: psMap.get(Number(a.numberInSurah)) || ""
-      }));
+    function playAyahAt(idx, autoNext) {
+      if (idx < 0 || idx >= ayahs.length) {
+        stopAllAudio();
+        return;
+      }
+      playIdx = idx;
+      isContinuous = autoNext;
+      const item = ayahs[idx];
+      document.querySelectorAll(".ayah-block").forEach((el, i) => {
+        el.classList.toggle("playing", i === idx);
+      });
+      const activeEl = document.getElementById("ayah-" + idx);
+      if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!item.audio) {
+        $("pState").textContent = "غږ نشته";
+        return;
+      }
+      aud.src = item.audio;
+      $("playAllBtn").textContent = "❚❚";
+      $("pState").textContent = "آیت " + item.verse;
+      aud.play().catch(() => { $("pState").textContent = "بیا کلیک کړئ"; });
+    }
+
+    aud.onended = () => {
+      if (isContinuous && playIdx + 1 < ayahs.length) {
+        playAyahAt(playIdx + 1, true);
+      } else {
+        stopAllAudio();
+      }
+    };
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      aud.pause();
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ps-AF";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
     }
 
     async function openSurah(num) {
-      activeNum = num;
+      stopAllAudio();
+      currentSurah = num;
       $("listView").classList.add("hidden");
       $("readerView").classList.remove("hidden");
-      $("homeLink").classList.add("hidden");
-      $("backListBtn").classList.remove("hidden");
-      $("pageTitle").textContent = "سورت " + SURAHS[num - 1];
-      $("bismillahBox").classList.toggle("hidden", num === 1 || num === 9);
-      $("prevSurah").disabled = num <= 1;
-      $("nextSurah").disabled = num >= 114;
-      $("ayahList").innerHTML = "";
-      $("statusText").textContent = "آیتونه او پښتو ژباړه راوړل کېږي...";
+      $("homeBtn").classList.add("hidden");
+      $("listBtn").classList.remove("hidden");
+      $("playerBar").classList.add("show");
+      $("topTitle").textContent = "سُورَةُ " + SURAHS[num - 1];
+      $("statusText").textContent = "آیتونه راوړل کېږي...";
+      $("ayahContainer").innerHTML = "";
       window.scrollTo(0, 0);
 
       try {
-        let ayahs;
-        let sourceLabel = "پښتو ژباړه · عبدالولي خان (برصغیري رسم‌الخط)";
-        try {
-          ayahs = await fetchIndoPak(num);
-        } catch (_) {
-          ayahs = await fetchSimpleFallback(num);
-          sourceLabel = "پښتو ژباړه · عبدالولي خان (بدیل رسم‌الخط)";
-        }
-        $("statusText").textContent = sourceLabel;
-        $("ayahList").innerHTML = ayahs.map((item) => `
-          <article class="ayah">
-            <div class="badge">آیت ${item.verse}</div>
-            <div class="ar">${item.ar}</div>
-            <div class="ps">${item.ps}</div>
-          </article>
-        `).join("");
+        const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy";
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        const arList = json.data[0].ayahs || [];
+        const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
+        const auMap = new Map((json.data[2].ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
+        ayahs = arList.map((a) => ({
+          verse: a.numberInSurah,
+          ar: a.text,
+          ps: psMap.get(Number(a.numberInSurah)) || "",
+          audio: auMap.get(Number(a.numberInSurah)) || ""
+        }));
+        $("statusText").textContent = "پښتو ژباړه · عبدالولي خان | تلاوت · مشاري العفاسي";
+        renderAyahs();
       } catch (_) {
-        $("statusText").textContent = "انټرنېټ وصل نه دی یا سرچینه بند ده؛ بیا هڅه وکړئ.";
+        $("statusText").textContent = "انټرنېټ وصل نه دی؛ بیا هڅه وکړئ.";
       }
     }
 
-    $("searchBox").oninput = (e) => renderList(e.target.value);
-    $("backListBtn").onclick = () => {
+    function renderAyahs() {
+      $("ayahContainer").innerHTML = ayahs.map((item, idx) => {
+        const key = currentSurah + ":" + item.verse;
+        const marked = !!bookmarks[key];
+        return `
+          <article class="ayah-block" id="ayah-${idx}">
+            <div class="ar-line">${item.ar}<span class="anum">${item.verse}</span></div>
+            <div class="chip-row">
+              <button class="chip" type="button" data-tr="${idx}">⌄ ترجمه وښیه!</button>
+              <button class="chip" type="button" data-sp="${idx}">🔊 ترجمه واوره</button>
+              <button class="chip" type="button" data-tf="${idx}">⌄ تفسیر وښیه!</button>
+              <button class="chip" type="button" data-pl="${idx}">▷ تلاوت</button>
+              <button class="chip" type="button" data-sh="${idx}">شریک کړه</button>
+              <button class="chip" type="button" data-cp="${idx}">کاپي</button>
+              <button class="chip ${marked ? "on" : ""}" type="button" data-bm="${idx}">${marked ? "نښه شو" : "نښه"}</button>
+            </div>
+            <div class="drawer" id="tr-${idx}">${item.ps}</div>
+            <div class="drawer" id="tf-${idx}">د دې آیت لپاره باوري پښتو تفسیر فایل لا نه دی نښلول شوی؛ د بشپړې مطالعې لپاره خپل تصحیح شوی تفسیر په پروژه کې ور اضافه کړئ.</div>
+          </article>
+        `;
+      }).join("");
+
+      const box = $("ayahContainer");
+      box.querySelectorAll("[data-tr]").forEach((b) => {
+        b.onclick = () => {
+          const i = b.dataset.tr;
+          $("tr-" + i).classList.toggle("open");
+          b.classList.toggle("on");
+        };
+      });
+      box.querySelectorAll("[data-tf]").forEach((b) => {
+        b.onclick = () => {
+          const i = b.dataset.tf;
+          $("tf-" + i).classList.toggle("open");
+          b.classList.toggle("on");
+        };
+      });
+      box.querySelectorAll("[data-sp]").forEach((b) => {
+        b.onclick = () => speakText(ayahs[Number(b.dataset.sp)].ps);
+      });
+      box.querySelectorAll("[data-pl]").forEach((b) => {
+        b.onclick = () => playAyahAt(Number(b.dataset.pl), false);
+      });
+      box.querySelectorAll("[data-cp]").forEach((b) => {
+        b.onclick = () => {
+          const it = ayahs[Number(b.dataset.cp)];
+          const txt = `${it.ar} (${SURAHS[currentSurah - 1]}: ${it.verse})\n${it.ps}`;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt);
+          b.textContent = "کاپي شو ✓";
+          setTimeout(() => { b.textContent = "کاپي"; }, 1400);
+        };
+      });
+      box.querySelectorAll("[data-sh]").forEach((b) => {
+        b.onclick = () => {
+          const it = ayahs[Number(b.dataset.sh)];
+          const txt = `${it.ar} (${SURAHS[currentSurah - 1]}: ${it.verse})\n${it.ps}`;
+          if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+        };
+      });
+      box.querySelectorAll("[data-bm]").forEach((b) => {
+        b.onclick = () => {
+          const it = ayahs[Number(b.dataset.bm)];
+          const key = currentSurah + ":" + it.verse;
+          if (bookmarks[key]) delete bookmarks[key];
+          else bookmarks[key] = true;
+          localStorage.setItem("stQMarks", JSON.stringify(bookmarks));
+          b.classList.toggle("on", !!bookmarks[key]);
+          b.textContent = bookmarks[key] ? "نښه شو" : "نښه";
+        };
+      });
+    }
+
+    $("playAllBtn").onclick = () => {
+      if (!aud.paused) {
+        stopAllAudio();
+      } else {
+        playAyahAt(playIdx >= 0 ? playIdx : 0, true);
+      }
+    };
+    $("nextAyah").onclick = () => {
+      if (ayahs.length) playAyahAt(Math.min(ayahs.length - 1, playIdx + 1), isContinuous);
+    };
+    $("prevAyah").onclick = () => {
+      if (ayahs.length) playAyahAt(Math.max(0, playIdx - 1), isContinuous);
+    };
+    $("searchBox").oninput = (e) => renderSurahs(e.target.value);
+    $("listBtn").onclick = () => {
+      stopAllAudio();
       $("readerView").classList.add("hidden");
       $("listView").classList.remove("hidden");
-      $("backListBtn").classList.add("hidden");
-      $("homeLink").classList.remove("hidden");
-      $("pageTitle").textContent = "قرآن کریم · پښتو";
+      $("listBtn").classList.add("hidden");
+      $("homeBtn").classList.remove("hidden");
+      $("playerBar").classList.remove("show");
+      $("topTitle").textContent = "قرآن کریم";
     };
-    $("prevSurah").onclick = () => { if (activeNum > 1) openSurah(activeNum - 1); };
-    $("nextSurah").onclick = () => { if (activeNum < 114) openSurah(activeNum + 1); };
 
-    renderList();
+    renderSurahs();
   </script>
 </body>
 </html>
