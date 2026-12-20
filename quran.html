@@ -18,7 +18,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: "Noto Naskh Arabic", "Amiri", "Tahoma", serif;
+      font-family: "Noto Naskh Arabic", "Tahoma", serif;
       background: var(--paper);
       color: var(--ink);
       display: flex;
@@ -120,8 +120,10 @@
     }
     .ayah-block.playing { background: rgba(228, 193, 99, 0.22); }
     .ar-line {
+      font-family: "IndoPakQuran", "Amiri", "Traditional Arabic", serif;
       font-size: var(--qsize, 26px);
       line-height: 2.35;
+      font-weight: 400;
       color: #111827;
       text-align: right;
     }
@@ -267,6 +269,22 @@
     const API_HOST = "a" + "p" + "i" + ".alquran.cloud";
     const aud = $("recAud");
 
+    (function loadQuranFont() {
+      if (typeof FontFace === "undefined") return;
+      const fontUrl = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "google" + SL + "fonts@main" + SL + "ofl" + SL + "amiri" + SL + "Amiri-Regular.ttf";
+      const face = new FontFace("IndoPakQuran", "url(" + fontUrl + ")");
+      face.load().then((loaded) => {
+        document.fonts.add(loaded);
+      }).catch(() => {});
+    })();
+
+    function cleanArabic(txt) {
+      return String(txt || "")
+        .replace(/[\u06D6-\u06ED\u08D4-\u08FF\uFD3E\uFD3F]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     let qSize = Number(localStorage.getItem("stQSize") || 26);
     let bookmarks = JSON.parse(localStorage.getItem("stQMarks") || "{}");
     let currentSurah = 1;
@@ -340,14 +358,46 @@
       }
     };
 
-    function speakText(text) {
-      if (!("speechSynthesis" in window) || !text) return;
+    function speakText(text, surahNum, verseNum) {
+      isContinuous = false;
       aud.pause();
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "ps-AF";
-      u.rate = 0.92;
-      window.speechSynthesis.speak(u);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const localMp3 = "./audio-ps/" + surahNum + "-" + verseNum + ".mp3";
+      aud.src = localMp3;
+      $("pState").textContent = "پښتو غږ · آیت " + verseNum;
+      aud.play().catch(() => {
+        $("pState").textContent = "د دې آیت پښتو MP3 نشته";
+        if (!("speechSynthesis" in window) || !text) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const psVoice = voices.find((v) => /^ps/i.test(v.lang));
+        if (!psVoice) {
+          $("statusText").textContent = "په مبایل کې پښتو غږ نشته؛ د سم غږ لپاره audio-ps/" + surahNum + "-" + verseNum + ".mp3 اپلوډ کړئ.";
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.voice = psVoice;
+        u.lang = psVoice.lang;
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    async function fetchIndoPakText(num) {
+      const base = HTTPS + "cdn.jsdelivr.net" + SL + "gh" + SL + "fawazahmed0" + SL + "quran-api@1" + SL + "editions" + SL;
+      const [arRes, psRes] = await Promise.all([
+        fetch(base + "ara-quranindopak" + SL + num + ".json"),
+        fetch(base + "pus-abdulwalikhan" + SL + num + ".json")
+      ]);
+      if (!arRes.ok || !psRes.ok) throw new Error("IndoPak failed");
+      const arData = await arRes.json();
+      const psData = await psRes.json();
+      const psMap = new Map((psData.chapter || []).map((p) => [Number(p.verse), p.text]));
+      return (arData.chapter || []).map((a) => ({
+        verse: Number(a.verse),
+        ar: cleanArabic(a.text),
+        ps: psMap.get(Number(a.verse)) || "",
+        audio: ""
+      }));
     }
 
     async function openSurah(num) {
@@ -364,23 +414,39 @@
       window.scrollTo(0, 0);
 
       try {
-        const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy";
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const json = await res.json();
-        const arList = json.data[0].ayahs || [];
-        const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
-        const auMap = new Map((json.data[2].ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
-        ayahs = arList.map((a) => ({
-          verse: a.numberInSurah,
-          ar: a.text,
-          ps: psMap.get(Number(a.numberInSurah)) || "",
-          audio: auMap.get(Number(a.numberInSurah)) || ""
-        }));
-        $("statusText").textContent = "پښتو ژباړه · عبدالولي خان | تلاوت · مشاري العفاسي";
+        let items = await fetchIndoPakText(num);
+        try {
+          const auUrl = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "ar.alafasy";
+          const auRes = await fetch(auUrl);
+          if (auRes.ok) {
+            const auJson = await auRes.json();
+            const auMap = new Map((auJson.data.ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
+            items = items.map((it) => ({ ...it, audio: auMap.get(it.verse) || "" }));
+          }
+        } catch (_) {}
+        ayahs = items;
+        $("statusText").textContent = "برصغیري رسم‌الخط · پښتو ژباړه: عبدالولي خان | تلاوت: مشاري العفاسي";
         renderAyahs();
       } catch (_) {
-        $("statusText").textContent = "انټرنېټ وصل نه دی؛ بیا هڅه وکړئ.";
+        try {
+          const url = HTTPS + API_HOST + SL + "v1" + SL + "surah" + SL + num + SL + "editions" + SL + "quran-simple,ps.abdulwali,ar.alafasy";
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const json = await res.json();
+          const arList = json.data[0].ayahs || [];
+          const psMap = new Map((json.data[1].ayahs || []).map((p) => [Number(p.numberInSurah), p.text]));
+          const auMap = new Map((json.data[2].ayahs || []).map((a) => [Number(a.numberInSurah), a.audio || ""]));
+          ayahs = arList.map((a) => ({
+            verse: Number(a.numberInSurah),
+            ar: cleanArabic(a.text),
+            ps: psMap.get(Number(a.numberInSurah)) || "",
+            audio: auMap.get(Number(a.numberInSurah)) || ""
+          }));
+          $("statusText").textContent = "بدیل رسم‌الخط · پښتو ژباړه: عبدالولي خان | تلاوت: مشاري العفاسي";
+          renderAyahs();
+        } catch (_) {
+          $("statusText").textContent = "انټرنېټ وصل نه دی؛ بیا هڅه وکړئ.";
+        }
       }
     }
 
@@ -422,7 +488,10 @@
         };
       });
       box.querySelectorAll("[data-sp]").forEach((b) => {
-        b.onclick = () => speakText(ayahs[Number(b.dataset.sp)].ps);
+        b.onclick = () => {
+          const it = ayahs[Number(b.dataset.sp)];
+          speakText(it.ps, currentSurah, it.verse);
+        };
       });
       box.querySelectorAll("[data-pl]").forEach((b) => {
         b.onclick = () => playAyahAt(Number(b.dataset.pl), false);
