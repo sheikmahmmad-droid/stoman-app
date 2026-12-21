@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د حج او عمرې لارښود - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --inner: rgba(24, 39, 66, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 44px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 17px; color: var(--gold); }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      text-decoration: none;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tab {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 1.3px solid var(--gs);
+      background: var(--card);
+      color: var(--text);
+      font: 13px inherit;
+      cursor: pointer;
+    }
+    .tab.on {
+      background: var(--gold);
+      color: #07162e;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+    .panel { display: none; flex-direction: column; gap: 10px; }
+    .panel.on { display: flex; }
+    .card {
+      background: var(--card);
+      border: 1.4px solid var(--gs);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .card strong { color: var(--gold); font-size: 15px; }
+    .ar {
+      background: var(--inner);
+      border: 1px solid var(--gs);
+      border-radius: 12px;
+      padding: 9px 11px;
+      color: var(--gold);
+      font-size: 17px;
+      line-height: 2;
+    }
+    .muted { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>د حج او عمرې لارښود</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="برخې">
+      <button class="tab on" data-t="pUmrah" type="button">عمره</button>
+      <button class="tab" data-t="pHajj" type="button">د حج ورځې</button>
+      <button class="tab" data-t="pDuas" type="button">دعاوې</button>
+    </nav>
+
+    <section id="pUmrah" class="panel on">
+      <div class="card">
+        <strong>د عمرې فرضونه او واجبات (حنفي مذهب)</strong>
+        <div>• <strong>فرضونه:</strong> احرام (نیت او تلبیه) او د بیت الله طواف (لږ تر لږه څلور چکره فرض، او اووه چکره پوره کول واجب دي).</div>
+        <div>• <strong>واجبات:</strong> د صفا او مروه تر منځ اووه چکره سعی کول، او سر خرییل (حلق) یا وېښتان لنډول (قصر).</div>
+      </div>
+
+      <div class="card">
+        <strong>د عمرې ګام په ګام ترتیب</strong>
+        <div>۱. تر میقات مخکې غسل یا اودس وکړئ؛ نارینه دې دوه بې‌ګنډلي سپین څادرونه وتړي او ښځې به خپلې عادي سترپټې جامې اغوندي.</div>
+        <div>۲. د عمرې نیت وکړئ او تلبیه ووایئ؛ تر بیت الله پورې تلبیه جاري وساتئ.</div>
+        <div>۳. له حجر اسود څخه اووه چکره طواف وکړئ (په پیل کې تلبیه بنده کړئ)، بیا تر مقام ابراهیم شاته دوه رکعته واجب الطواف لمونځ وکړئ او د زمزم اوبه وڅښئ.</div>
+        <div>۴. له صفا څخه پیل او پر مروه پای ته اووه چکره سعی وکړئ (له صفا تر مروه یو چکر، او له مروه تر صفا دوهم چکر شمېرل کېږي).</div>
+        <div>۵. نارینه دې سر وخریي یا وېښتان برابر لنډ کړي، او ښځې دې د وېښتانو له څوکو د ګوتې د بند په اندازه پرې کړي؛ عمره بشپړه شوه.</div>
+      </div>
+    </section>
+
+    <section id="pHajj" class="panel">
+      <div class="card">
+        <strong>د حج درې فرضونه (حنفي مذهب)</strong>
+        <div>۱. احرام (نیت او تلبیه). · ۲. وقوف عرفات (د ذوالحجې په نهمه له زواله وروسته په عرفات کې تم کېدل). · ۳. طواف زیارت (د اختر په ورځو کې).</div>
+      </div>
+
+      <div class="card">
+        <strong>د حج د پنځو ورځو لنډ ترتیب</strong>
+        <div>• <strong>۸ ذوالحجه (یوم الترویه):</strong> د حج احرام وتړئ او منیٰ ته لاړ شئ؛ هلته ماسپښین، مازیګر، ماښام، ماخستن او د نهمې سهار لمونځونه ادا کړئ.</div>
+        <div>• <strong>۹ ذوالحجه (یوم عرفه):</strong> له لمر خاته وروسته عرفات ته لاړ شئ، تر لمر لوېدو پورې په دعا او استغفار بوخت اوسئ، بیا مزدلفې ته لاړ شئ او هلته ماښام او ماخستن یوځای (په ماخستن کې) ادا کړئ.</div>
+        <div>• <strong>۱۰ ذوالحجه (د لوی اختر ورځ):</strong> تر سهار لمانځه او دعا وروسته منیٰ ته راشئ؛ یوازې لویه جمره (جمره عقبه) په اوو کاڼو وولئ، قرباني وکړئ (د تمتع او قران حاجیان)، سر وخریئ یا لنډ کړئ (لومړی حلالوالی)، او طواف زیارت وکړئ.</div>
+        <div>• <strong>۱۱ او ۱۲ ذوالحجه (د تشریق ورځې):</strong> له زواله وروسته درې واړه جمرې (لومړی وړه، بیا منځنۍ، بیا لویه) هره یوه په اوو کاڼو وولئ؛ که تر لمر لوېدو مخکې منیٰ پرېږدئ نو بس ده، کنه ۱۳مه هم پاتې شئ.</div>
+        <div>• <strong>طواف وداع:</strong> له مکې مکرمې څخه تر روانېدو مخکې د بهرنیو (آفاقي) حاجیانو لپاره طواف وداع واجب دی.</div>
+      </div>
+    </section>
+
+    <section id="pDuas" class="panel">
+      <div class="card">
+        <strong>تلبیه</strong>
+        <div class="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</div>
+        <div>حاضر یم ای الله، حاضر یم! ته هېڅ شریک نه لرې؛ ټوله ستاینه، نعمت او واکمني یوازې ستا ده.</div>
+        <div class="muted">مأخذ: صحیح البخاري (۱۵۴۹)، صحیح مسلم (۱۱۸۴).</div>
+      </div>
+
+      <div class="card">
+        <strong>د رکن یماني او حجر اسود تر منځ دعا</strong>
+        <div class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+        <div>ای زموږ پالونکیه! موږ ته په دنیا او آخرت کې نېکي راکړه او د اور له عذابه مو وساته.</div>
+        <div class="muted">مأخذ: سنن أبي داود (۱۸۹۲).</div>
+      </div>
+
+      <div class="card">
+        <strong>صفا او مروه ته د نږدې کېدو آیت</strong>
+        <div class="ar">إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ ۖ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ</div>
+        <div class="muted">مأخذ: صحیح مسلم (۱۲۱۸) — یوازې لومړی ځل صفا ته د ختلو پر مهال لوستل کېږي.</div>
+      </div>
+
+      <div class="card">
+        <strong>د عرفې د ورځې غوره دعا</strong>
+        <div class="ar">لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</div>
+        <div class="muted">مأخذ: جامع الترمذي (۳۵۸۵).</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("on"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("on"));
+        btn.classList.add("on");
+        document.getElementById(btn.dataset.t).classList.add("on");
+        window.scrollTo(0, 0);
+      };
+    });
+  </script>
+</body>
+</html>
