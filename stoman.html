@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-  <title>ستومان - هوا او لمونځونه</title>
+  <title>ستومان - د وخت او لمانځه اپلیکېشن</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -29,7 +29,8 @@
     }
     .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { font-size: 22px; font-weight: 700; color: var(--gold); }
+    .brand { font-size: 28px; font-weight: 700; color: var(--gold); text-align: center; }
+    .sub { font-size: 13px; color: var(--muted); text-align: center; }
     .pill {
       padding: 6px 14px;
       border-radius: 999px;
@@ -39,6 +40,36 @@
       font: 13px inherit;
       cursor: pointer;
       text-decoration: none;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 13px;
+      color: var(--text);
+      text-align: center;
+      padding: 2px 4px;
+    }
+    .clock-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0 8px;
+    }
+    .day-big {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .date-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1.4px solid var(--gs);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
     }
     .card {
       background: var(--card);
@@ -164,9 +195,41 @@
 <body>
   <main class="app">
     <header class="topbar">
+      <div style="width:84px"></div>
       <div class="brand">★ ستومان</div>
       <a class="pill" href="./portal.html">اسلامي پورټل</a>
     </header>
+    <div class="sub">د وخت او لمانځه اپلیکېشن</div>
+
+    <div class="mini-stats">
+      <span id="topCity">کوټه، پاکستان</span>
+      <span id="topTemp" style="direction:ltr">--°C</span>
+      <span id="topNextPray">راتلونکی لمونځ: --:--</span>
+      <span id="topLeft" style="direction:ltr">--:--</span>
+    </div>
+
+    <section class="clock-wrap">
+      <svg id="analogClock" viewBox="0 0 300 300" width="268" height="268" aria-label="ګرد ساعت">
+        <defs>
+          <radialGradient id="dialGrad" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#112b54" />
+            <stop offset="100%" stop-color="#061329" />
+          </radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="142" fill="url(#dialGrad)" stroke="#d7b152" stroke-width="6" />
+        <circle cx="150" cy="150" r="134" fill="none" stroke="rgba(228,193,99,0.28)" stroke-width="1" />
+        <g id="dialMarks"></g>
+        <text x="150" y="138" text-anchor="middle" fill="#c7d2e4" font-size="24" font-family="Noto Naskh Arabic, Tahoma, serif">ستومان</text>
+        <rect x="180" y="138" width="58" height="24" rx="4" fill="#eef2f8" stroke="#d7b152" stroke-width="1.5" />
+        <text id="dialDate" x="209" y="155" text-anchor="middle" fill="#0d254c" font-size="13" font-weight="700" font-family="Tahoma, sans-serif">DEC 21</text>
+        <line id="hHand" x1="150" y1="150" x2="150" y2="86" stroke="#f5f7fb" stroke-width="7" stroke-linecap="round" />
+        <line id="mHand" x1="150" y1="150" x2="150" y2="54" stroke="#f5f7fb" stroke-width="5" stroke-linecap="round" />
+        <line id="sHand" x1="150" y1="168" x2="150" y2="38" stroke="#d93829" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="150" cy="150" r="6" fill="#d93829" stroke="#f5f7fb" stroke-width="2" />
+      </svg>
+      <div id="arDay" class="day-big">الإثنين</div>
+      <div id="dualDate" class="date-pill">-- | --</div>
+    </section>
 
     <section class="card">
       <div class="row">
@@ -250,6 +313,107 @@
     const SL = String.fromCharCode(47);
     const HTTPS = "https:" + SL + SL;
     const API_SUB = "a" + "p" + "i" + ".";
+    const SVG_NS = "http:" + SL + SL + "www.w3.org" + SL + "2000" + SL + "svg";
+
+    (function buildDial() {
+      const g = $("dialMarks");
+      for (let i = 1; i <= 12; i++) {
+        const ang = (i * 30 - 90) * (Math.PI / 180);
+        const tx1 = 150 + Math.cos(ang) * 124;
+        const ty1 = 150 + Math.sin(ang) * 124;
+        const tx2 = 150 + Math.cos(ang) * 132;
+        const ty2 = 150 + Math.sin(ang) * 132;
+        const line = document.createElementNS(SVG_NS, "line");
+        line.setAttribute("x1", tx1);
+        line.setAttribute("y1", ty1);
+        line.setAttribute("x2", tx2);
+        line.setAttribute("y2", ty2);
+        line.setAttribute("stroke", "#e4c163");
+        line.setAttribute("stroke-width", "3.2");
+        line.setAttribute("stroke-linecap", "round");
+        g.appendChild(line);
+
+        const ox = 150 + Math.cos(ang) * 106;
+        const oy = 150 + Math.sin(ang) * 106 + 7;
+        const tOut = document.createElementNS(SVG_NS, "text");
+        tOut.setAttribute("x", ox);
+        tOut.setAttribute("y", oy);
+        tOut.setAttribute("text-anchor", "middle");
+        tOut.setAttribute("fill", "#e4c163");
+        tOut.setAttribute("font-size", "20");
+        tOut.setAttribute("font-family", "Tahoma, sans-serif");
+        tOut.textContent = String(i);
+        g.appendChild(tOut);
+
+        const innerNum = i === 12 ? 24 : i + 12;
+        if (i !== 3) {
+          const ix = 150 + Math.cos(ang) * 78;
+          const iy = 150 + Math.sin(ang) * 78 + 4;
+          const tIn = document.createElementNS(SVG_NS, "text");
+          tIn.setAttribute("x", ix);
+          tIn.setAttribute("y", iy);
+          tIn.setAttribute("text-anchor", "middle");
+          tIn.setAttribute("fill", "#9fb0c8");
+          tIn.setAttribute("font-size", "12");
+          tIn.setAttribute("font-family", "Tahoma, sans-serif");
+          tIn.textContent = String(innerNum);
+          g.appendChild(tIn);
+        }
+      }
+    })();
+
+    let currentTimings = { Fajr: "05:58", Sunrise: "07:23", Dhuhr: "12:30", Asr: "15:59", Maghrib: "17:36", Isha: "19:01" };
+
+    const fmt12 = (hhmm) => {
+      const clean = String(hhmm || "").split(" ")[0];
+      const [h, m] = clean.split(":").map(Number);
+      if (isNaN(h) || isNaN(m)) return clean;
+      return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "سهار" : "ماښام"}`;
+    };
+
+    function updateAnalogAndDates() {
+      const now = new Date();
+      const s = now.getSeconds();
+      const m = now.getMinutes() + s / 60;
+      const h = (now.getHours() % 12) + m / 60;
+      $("sHand").setAttribute("transform", `rotate(${s * 6} 150 150)`);
+      $("mHand").setAttribute("transform", `rotate(${m * 6} 150 150)`);
+      $("hHand").setAttribute("transform", `rotate(${h * 30} 150 150)`);
+
+      const mon = now.toLocaleString("en-US", { month: "short" }).toUpperCase();
+      $("dialDate").textContent = `${mon} ${now.getDate()}`;
+
+      try {
+        $("arDay").textContent = new Intl.DateTimeFormat("ar", { weekday: "long" }).format(now);
+        const hijri = new Intl.DateTimeFormat("ar-u-ca-islamic", { day: "numeric", month: "long" }).format(now);
+        const solar = new Intl.DateTimeFormat("fa-AF-u-ca-persian", { day: "numeric", month: "long" }).format(now);
+        $("dualDate").textContent = `${hijri} | ${solar}`;
+      } catch (_) {}
+
+      const prayOrder = [
+        ["سهار", currentTimings.Fajr],
+        ["ماسپښین", currentTimings.Dhuhr],
+        ["مازیګر", currentTimings.Asr],
+        ["ماښام", currentTimings.Maghrib],
+        ["ماخستن", currentTimings.Isha]
+      ];
+      const nm = now.getHours() * 60 + now.getMinutes();
+      let pick = prayOrder[0];
+      let bestDiff = 1440;
+      for (const [label, raw] of prayOrder) {
+        const [ph, pm] = String(raw || "00:00").split(" ")[0].split(":").map(Number);
+        let d = ph * 60 + pm - nm;
+        if (d <= 0) d += 1440;
+        if (d < bestDiff) {
+          bestDiff = d;
+          pick = [label, raw];
+        }
+      }
+      $("topNextPray").textContent = `${pick[0]} ${fmt12(pick[1])}`;
+      $("topLeft").textContent = `${String(Math.floor(bestDiff / 60)).padStart(2, "0")}:${String(bestDiff % 60).padStart(2, "0")}`;
+    }
+    updateAnalogAndDates();
+    setInterval(updateAnalogAndDates, 1000);
 
     function codeInfo(code) {
       const c = Number(code);
@@ -289,6 +453,7 @@
 
     function renderWeather(data, label, tz) {
       $("cityTitle").textContent = label;
+      $("topCity").textContent = label;
       $("tzText").textContent = tz;
       const cur = data.current || {};
       const temp = Math.round(Number(cur.temperature_2m ?? 0));
@@ -300,6 +465,7 @@
       const windDir = Math.round(Number(cur.wind_direction_10m ?? 0));
       const info = codeInfo(cur.weather_code);
 
+      $("topTemp").textContent = `${temp}°C ${info.ico}`;
       $("wIcon").textContent = info.ico;
       $("wTemp").textContent = temp + "°";
       $("wDesc").textContent = info.txt;
@@ -338,14 +504,8 @@
       $("wTip").textContent = buildAdvice(temp, rain, maxProb, wind, cur.weather_code);
     }
 
-    const fmt12 = (hhmm) => {
-      const clean = String(hhmm || "").split(" ")[0];
-      const [h, m] = clean.split(":").map(Number);
-      if (isNaN(h) || isNaN(m)) return clean;
-      return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "سهار" : "ماښام"}`;
-    };
-
     function renderPrayers(timings) {
+      currentTimings = timings;
       const rows = [
         ["سهار (فجر)", timings.Fajr],
         ["لمر خاته", timings.Sunrise],
@@ -360,6 +520,7 @@
           <strong style="color:var(--gold);direction:ltr">${fmt12(t)}</strong>
         </div>
       `).join("");
+      updateAnalogAndDates();
     }
 
     async function loadCity() {
@@ -375,7 +536,7 @@
       if (savedP) {
         try { renderPrayers(JSON.parse(savedP)); } catch (_) {}
       } else {
-        renderPrayers({ Fajr: "05:58", Sunrise: "07:23", Dhuhr: "12:30", Asr: "15:59", Maghrib: "17:36", Isha: "19:01" });
+        renderPrayers(currentTimings);
       }
 
       try {
