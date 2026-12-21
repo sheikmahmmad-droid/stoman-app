@@ -34,7 +34,7 @@ body{min-height:100vh;font-family:"Noto Naskh Arabic","Tahoma",sans-serif;color:
 .minute{width:4px;height:86px;margin-left:-2px;background:#f5f7fb}
 .second{width:2px;height:102px;margin-left:-1px;background:#e62e2d}
 .center-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #e62e2d;top:50%;left:50%;transform:translate(-50%,-50%)}
-.weekday{text-align:center;font-size:34px;font-weight:700;color:var(--gold)}
+  .weekday{text-align:center;font-size:34px;font-weight:700;color:var(--gold)}
 .dates-pill{align-self:center;padding:8px 18px;border-radius:999px;border:1px solid var(--gb);background:rgba(7,21,43,.8);display:flex;gap:10px;font-size:14px}
 .action-btn{width:100%;padding:11px 15px;border-radius:14px;border:1.5px solid var(--gold);background:linear-gradient(90deg,#102b57,#193b72);color:#f3e4b8;font:15px inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-decoration:none}
 .page-bar{display:flex;align-items:center;justify-content:space-between}
@@ -234,6 +234,26 @@ setInterval(()=>{const n=new Date();$("scH").style.transform=`rotate(${n.getSeco
 setInterval(loadAll,600000);
 applyLang();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
-</script>
+</script>   <script>
+    (function () {
+      function updateSkyIcon() {
+        var h = new Date().getHours();
+        var icon = h >= 6 && h < 18 ? "☀️" : "🌙";
+        document.querySelectorAll("span, div").forEach(function (el) {
+          if (el.children.length === 0 && /°C/.test(el.textContent)) {
+            if (/[☀🌙]/.test(el.textContent)) {
+              el.textContent = el.textContent.replace(/[☀🌙]\uFE0F?/g, icon);
+            } else if (el.previousElementSibling && /[☀🌙]/.test(el.previousElementSibling.textContent)) {
+              el.previousElementSibling.textContent = icon;
+            } else if (el.nextElementSibling && /[☀🌙]/.test(el.nextElementSibling.textContent)) {
+              el.nextElementSibling.textContent = icon;
+            }
+          }
+        });
+      }
+      updateSkyIcon();
+      setInterval(updateSkyIcon, 60000);
+    })();
+  </script>
 </body>
 </html>
