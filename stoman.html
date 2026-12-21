@@ -4,322 +4,933 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-  <title>ستومان - د وخت او لمانځه اپلیکېشن</title>
+  <title>ستومان - وخت، لمونځ، هوا او جنتري</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg1: #0d254c;
-      --bg2: #050f22;
-      --card: rgba(15, 29, 53, 0.92);
+      --bg-top: #0c2347;
+      --bg-mid: #081833;
+      --bg-bot: #050f22;
+      --card: rgba(15, 29, 53, 0.88);
+      --inner: rgba(34, 43, 61, 0.72);
       --gold: #e4c163;
-      --gs: rgba(228, 193, 99, 0.45);
+      --gold-soft: rgba(228, 193, 99, 0.34);
+      --gold-border: rgba(228, 193, 99, 0.55);
       --text: #eef2f8;
       --muted: #b0bccf;
+      --sky: #7cc4ff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
       color: var(--text);
-      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      background: radial-gradient(circle at 50% 18%, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
       display: flex;
       justify-content: center;
-      padding: 14px 12px 36px;
+      padding: 14px 12px 34px;
     }
-    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
-    .mini-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      font-size: 13px;
-      color: var(--text);
-      text-align: center;
-      padding: 2px 6px;
+    .app { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
+    .view { display: none; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; }
+    .brand-head { text-align: center; padding-top: 6px; }
+    .brand-title { font-size: 36px; font-weight: 700; color: var(--gold); display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .brand-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .top-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+    .meta-cell { display: flex; align-items: center; gap: 6px; }
+    .meta-cell.ltr { justify-content: flex-end; direction: ltr; }
+    .gold { color: var(--gold); }
+    .clock-wrap { display: flex; justify-content: center; margin: 6px 0; }
+    .clock-bezel {
+      width: 280px; height: 280px; border-radius: 50%; padding: 10px;
+      background: linear-gradient(145deg, #f5db86 0%, #c89d3b 38%, #8f681d 70%, #e7c565 100%);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
     }
-    .clock-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 0 6px;
+    .clock-face {
+      position: relative; width: 100%; height: 100%; border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #112d54 0%, #091d3b 65%, #051126 100%);
+      direction: ltr;
     }
-    .day-big {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.2;
+    .dial-brand { position: absolute; top: 66%; left: 50%; transform: translate(-50%, -50%); font-size: 17px; color: var(--muted); direction: rtl; }
+    .tick { position: absolute; width: 3px; height: 9px; background: var(--gold); border-radius: 2px; left: 50%; top: 7px; transform-origin: 50% 123px; }
+    .num-outer { position: absolute; transform: translate(-50%, -50%); font-size: 20px; color: var(--gold); font-family: "Segoe UI", sans-serif; }
+    .num-inner { position: absolute; transform: translate(-50%, -50%); font-size: 11px; color: #a9b8cf; font-family: "Segoe UI", sans-serif; }
+    .date-win {
+      position: absolute; top: 50%; right: 42px; transform: translateY(-50%);
+      background: #f4f6fa; color: #162235; border: 2px solid #c9a145; border-radius: 4px;
+      padding: 2px 6px; font-size: 11px; font-weight: 700; font-family: "Segoe UI", sans-serif; display: flex; gap: 4px;
     }
-    .date-pill {
-      padding: 8px 20px;
-      border-radius: 999px;
-      border: 1.4px solid var(--gs);
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-      text-align: center;
+    .date-win .dnum { color: #d32f2f; }
+    .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: 4px; }
+    .hand.hour { width: 6px; height: 64px; margin-left: -3px; background: #fff; }
+    .hand.minute { width: 4px; height: 94px; margin-left: -2px; background: #f5f7fb; }
+    .hand.second { width: 2px; height: 110px; margin-left: -1px; background: #e62e2d; }
+    .center-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 2px solid #e62e2d; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .weekday { text-align: center; font-size: 40px; font-weight: 700; color: var(--gold); }
+    .dates-pill { align-self: center; padding: 9px 22px; border-radius: 999px; border: 1px solid var(--gold-border); background: rgba(7, 21, 43, 0.78); display: flex; gap: 12px; font-size: 15px; }
+    .action-btn {
+      width: 100%; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--gold);
+      background: linear-gradient(90deg, #102b57 0%, #193b72 100%); color: #f3e4b8;
+      font-family: inherit; font-size: 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      margin-top: 4px;
-    }
-    .menu-btn {
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 16px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(90deg, rgba(16, 36, 68, 0.92), rgba(10, 24, 48, 0.92));
-      color: var(--text);
-      font: 16px inherit;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .menu-btn:active { transform: scale(0.99); }
-    .m-ico { color: var(--gold); font-size: 19px; width: 26px; text-align: center; flex-shrink: 0; }
-    .m-txt { flex: 1; text-align: center; }
-    .m-arrow { color: var(--gold); font-size: 14px; direction: ltr; min-width: 28px; text-align: left; }
+    .page-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px; }
+    .page-title { font-size: 22px; font-weight: 700; color: var(--text); }
+    .back-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--card); color: var(--gold); font-family: inherit; font-size: 14px; cursor: pointer; }
+    .card { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 15px 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 10px; }
+    .card-title { font-size: 18px; font-weight: 700; color: var(--gold); display: flex; align-items: center; gap: 7px; }
+    .row-pill { background: var(--inner); border-radius: 14px; padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+    .row-right { display: flex; align-items: center; gap: 8px; }
+    .round-icon { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold-border); background: rgba(11, 25, 48, 0.85); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+    .switch { width: 46px; height: 25px; border-radius: 999px; background: #2c3a54; border: 1px solid var(--gold-border); position: relative; cursor: pointer; flex-shrink: 0; }
+    .switch::after { content: ""; width: 19px; height: 19px; border-radius: 50%; background: var(--gold); position: absolute; top: 2px; right: 2px; transition: transform 0.2s; }
+    .switch.on { background: #1d4e89; }
+    .switch.on::after { transform: translateX(-21px); }
+    .hero-temp { text-align: center; padding: 10px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .big-deg { font-size: 52px; font-weight: 700; line-height: 1.05; font-family: "Segoe UI", sans-serif; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box { background: var(--card); border: 1px solid var(--gold-soft); border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .metric-val { font-size: 16px; font-weight: 700; direction: ltr; margin-top: 2px; }
+    .hourly-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(76px, 1fr); gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .hour-box { background: var(--inner); border-radius: 14px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+    .hour-temp { font-size: 17px; font-weight: 700; direction: ltr; }
+    .rain-prob { color: var(--sky); font-size: 12px; direction: ltr; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tab-btn { padding: 8px 6px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: var(--inner); color: var(--text); font-family: inherit; font-size: 13px; cursor: pointer; }
+    .tab-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(228, 193, 99, 0.12); }
+    .cal-nav { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px; text-align: center; }
+    .cal-main { font-size: 18px; font-weight: 700; }
+    .converter-body { display: none; flex-direction: column; gap: 10px; padding-top: 4px; }
+    .converter-body.open { display: flex; }
+    .date-input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--gold-border); background: #0c1930; color: var(--text); font-family: "Segoe UI", sans-serif; font-size: 14px; }
+    .dua-item { background: var(--inner); border-radius: 14px; overflow: hidden; }
+    .dua-head { width: 100%; padding: 12px 13px; background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: right; }
+    .dua-body { display: none; padding: 0 13px 12px; border-top: 1px solid rgba(228, 193, 99, 0.18); font-size: 14px; line-height: 1.8; }
+    .dua-item.open .dua-body { display: block; }
+    .dua-ar { color: var(--gold); font-size: 16px; margin: 8px 0 4px; }
+    .note { font-size: 12px; color: var(--muted); line-height: 1.6; text-align: center; }
   </style>
 </head>
 <body>
   <main class="app">
-    <div class="mini-stats">
-      <span id="topCity">کوټه، پاکستان</span>
-      <span id="topTemp" style="direction:ltr">--°C</span>
-      <span id="topNextPray">ماسپښین 12:30 PM</span>
-      <span id="topLeft" style="direction:ltr">--:--</span>
-    </div>
+    <section id="homeView" class="view active">
+      <header class="brand-head">
+        <h1 class="brand-title"><span>★</span> <span id="brandText">ستومان</span></h1>
+        <p class="brand-sub" id="subtitleText">د وخت او لمانځه اپلیکېشن</p>
+      </header>
 
-    <section class="clock-wrap">
-      <svg id="analogClock" viewBox="0 0 300 300" width="272" height="272" aria-label="ګرد ساعت">
-        <defs>
-          <radialGradient id="dialGrad" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#112b54" />
-            <stop offset="100%" stop-color="#061329" />
-          </radialGradient>
-        </defs>
-        <circle cx="150" cy="150" r="142" fill="url(#dialGrad)" stroke="#d7b152" stroke-width="6" />
-        <circle cx="150" cy="150" r="134" fill="none" stroke="rgba(228,193,99,0.28)" stroke-width="1" />
-        <g id="dialMarks"></g>
-        <text x="150" y="176" text-anchor="middle" fill="#c7d2e4" font-size="18" font-family="Noto Naskh Arabic, Tahoma, serif">ستومان</text>
-        <line id="hHand" x1="150" y1="150" x2="150" y2="86" stroke="#f5f7fb" stroke-width="7" stroke-linecap="round" />
-        <line id="mHand" x1="150" y1="150" x2="150" y2="54" stroke="#f5f7fb" stroke-width="5" stroke-linecap="round" />
-        <line id="sHand" x1="150" y1="168" x2="150" y2="38" stroke="#d93829" stroke-width="2.2" stroke-linecap="round" />
-        <circle cx="150" cy="150" r="6" fill="#d93829" stroke="#f5f7fb" stroke-width="2" />
-        <rect x="180" y="138" width="58" height="24" rx="4" fill="#eef2f8" stroke="#d7b152" stroke-width="1.5" />
-        <text id="dialDate" x="209" y="155" text-anchor="middle" fill="#0d254c" font-size="13" font-weight="700" font-family="Tahoma, sans-serif">DEC 21</text>
-      </svg>
-      <div id="dayLabel" class="day-big">دوشنبه</div>
-      <div id="dualDate" class="date-pill">-- | --</div>
+      <div class="top-meta">
+        <div class="meta-cell">
+          <span class="gold">◎</span>
+          <span id="homeCity">کوټه، پاکستان</span>
+        </div>
+        <div class="meta-cell ltr">
+          <span id="homeTemp">13°C</span>
+          <span id="homeTempIcon">☁</span>
+        </div>
+        <div class="meta-cell">
+          <span class="gold">◷</span>
+          <span id="prayerText">ماسخوتن 07:09 PM</span>
+        </div>
+        <div class="meta-cell ltr">
+          <span>◷</span>
+          <span id="countdownText">00:00</span>
+        </div>
+      </div>
+
+      <div class="clock-wrap">
+        <div class="clock-bezel">
+          <div class="clock-face" id="clockFace">
+            <div class="dial-brand">ستومان</div>
+            <div class="date-win">
+              <span id="monthShort">DEC</span>
+              <span class="dnum" id="dayNumber">19</span>
+            </div>
+            <div class="hand hour" id="hourHand"></div>
+            <div class="hand minute" id="minuteHand"></div>
+            <div class="hand second" id="secondHand"></div>
+            <div class="center-dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="weekday" id="homeWeekday">شنبه</div>
+
+      <div class="dates-pill">
+        <span id="pillHijri">۱۰ رجب</span>
+        <span class="gold">|</span>
+        <span id="pillShamsi">۲۸ قوس</span>
+      </div>
+
+      <button class="action-btn" id="openWeatherBtn" type="button">
+        <span class="gold">☁</span>
+        <span>هوا، لمونځونه، قبله، جنتري او دعاوې</span>
+        <span style="color:var(--sky)">&lt;</span>
+      </button>
+
+      <button class="action-btn" id="langBtn" type="button">
+        <span class="gold">🌐</span>
+        <span id="langLabel">ژبه وټاکئ</span>
+        <span id="langCode" style="color:var(--sky);direction:ltr">&gt; PS</span>
+      </button>
     </section>
 
-    <nav class="menu-list">
-      <a class="menu-btn" href="./portal.html">
-        <span class="m-ico">☁</span>
-        <span class="m-txt" id="lblPortal">هوا، لمونځونه، قبله، جنتري او دعاوې</span>
-        <span class="m-arrow">&gt;</span>
-      </a>
-      <button class="menu-btn" id="langBtn" type="button">
-        <span class="m-ico">🌐</span>
-        <span class="m-txt" id="lblLang">ژبه وټاکئ</span>
-        <span class="m-arrow" id="langCode">&gt; PS</span>
-      </button>
-      <a class="menu-btn" href="./quran.html">
-        <span class="m-ico">📖</span>
-        <span class="m-txt" id="lblQuran">قرآن کریم · پښتو ژباړه</span>
-        <span class="m-arrow">&gt;</span>
-      </a>
-      <a class="menu-btn" href="./miras.html">
-        <span class="m-ico">⚖</span>
-        <span class="m-txt" id="lblMiras">د میراث اسانه وېش</span>
-        <span class="m-arrow">&gt;</span>
-      </a>
-    </nav>
+    <section id="detailsView" class="view">
+      <div class="page-bar">
+        <h2 class="page-title">د هوا حالات</h2>
+        <button class="back-btn" id="backHomeBtn" type="button">→ بېرته</button>
+      </div>
+
+      <div class="card">
+        <div class="row-pill">
+          <div class="row-right">
+            <span class="round-icon">◎</span>
+            <div>
+              <div id="locName">Quetta, Pakistan</div>
+              <div class="muted" id="locZone">Asia/Karachi</div>
+            </div>
+          </div>
+          <button class="round-icon" id="refreshWeather" type="button" title="تازه کول">↻</button>
+        </div>
+
+        <div class="row-pill">
+          <div>
+            <div>اتومات موقعیت</div>
+            <div class="muted" id="gpsStatus">د اتومات موقعیت لپاره سویچ فعال کړئ.</div>
+          </div>
+          <button class="switch" id="gpsToggle" type="button" aria-label="اتومات موقعیت"></button>
+        </div>
+
+        <div class="hero-temp">
+          <span class="round-icon" id="nowIconBox" style="width:46px;height:46px;font-size:22px">☁</span>
+          <div class="big-deg" id="nowTemp">13°</div>
+          <div id="nowDesc">ورېځې</div>
+          <div class="muted" id="feelsLike">محسوسېدونکې تودوخه: 12°</div>
+        </div>
+
+        <div class="row-pill" style="display:block">
+          <div class="card-title" style="font-size:15px;margin-bottom:4px">💡 د نن مشوره</div>
+          <div id="todayAdvice" style="font-size:14px">معلومات تازه کېږي...</div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div>
+            <div class="muted">رطوبت</div>
+            <div class="metric-val" id="humidityVal">68%</div>
+          </div>
+          <span class="round-icon">💧</span>
+        </div>
+        <div class="metric-box">
+          <div>
+            <div class="muted">باران</div>
+            <div class="metric-val" id="rainVal">0 mm</div>
+          </div>
+          <span class="round-icon">🌧</span>
+        </div>
+        <div class="metric-box">
+          <div>
+            <div class="muted">باد</div>
+            <div class="metric-val" id="windVal">1 km/h · 53°</div>
+          </div>
+          <span class="round-icon">🌬</span>
+        </div>
+        <div class="metric-box">
+          <div>
+            <div class="muted">د هوا فشار</div>
+            <div class="metric-val" id="pressureVal">837 hPa</div>
+          </div>
+          <span class="round-icon">⏱</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">د راتلونکو ۱۲ ساعتونو وړاندوینه</h3>
+        <div class="hourly-strip" id="hourlyList"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">د راتلونکو ۷ ورځو وړاندوینه</h3>
+        <div id="dailyList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <p class="note" id="weatherSource">Open-Meteo</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🕌 د پنځو لمونځونو جدول</h3>
+        <div id="prayerTable" style="display:flex;flex-direction:column;gap:8px"></div>
+        <p class="note" id="prayerSource">کوټه، پاکستان · د حنفي مذهب له مخې</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🔔 د اذان غږ او خبرتیا</h3>
+        <div class="row-pill">
+          <div>
+            <div>د لمانځه خبرتیاوې</div>
+            <div class="muted" id="adhanStatus">غیر فعال دي</div>
+          </div>
+          <button class="back-btn" id="enableAdhanBtn" type="button">فعالول</button>
+        </div>
+        <div class="row-pill">
+          <label for="adhanFile" class="muted">خپل د اذان MP3 فایل (اختیاري):</label>
+          <input id="adhanFile" type="file" accept="audio/*" style="max-width:170px;font-size:12px;color:var(--text)" />
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="back-btn" id="testAdhanBtn" type="button">د غږ ازموینه</button>
+          <button class="back-btn" id="stopAdhanBtn" type="button">درول</button>
+        </div>
+        <audio id="adhanAudio" preload="none"></audio>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🧭 قبله‌نما</h3>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0">
+          <div style="width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);position:relative;display:flex;align-items:center;justify-content:center;background:#07162e">
+            <div id="qiblaNeedle" style="width:4px;height:112px;background:linear-gradient(to bottom,#e4c163 50%,#475569 50%);border-radius:4px;transform:rotate(257deg);transition:transform 0.15s"></div>
+            <span style="position:absolute;top:6px;font-size:12px;color:var(--muted)">N</span>
+          </div>
+          <div id="qiblaAngleText" class="muted">د قبلې لوری: ۲۵۷° (له شمال څخه)</div>
+          <div id="compassStatus" class="note"></div>
+          <button class="back-btn" id="enableCompassBtn" type="button">د مبایل قطب‌نما فعاله کړئ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">د لمر معلومات</h3>
+        <div class="row-pill">
+          <span>🌅 د لمر ختل</span>
+          <strong id="sunriseVal">۷:۲۳ سهار</strong>
+        </div>
+        <div class="row-pill">
+          <span>🌇 د لمر لوېدل</span>
+          <strong id="sunsetVal">۵:۳۵ ماښام</strong>
+        </div>
+        <div class="row-pill">
+          <span>⏳ د ورځې اوږدوالی</span>
+          <strong id="daylenVal">۱۰ ساعته او ۱۲ دقیقې</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">د موسم معلومات</h3>
+        <div class="row-pill">
+          <span>اوسنی موسم</span>
+          <strong id="seasonVal">ژمی</strong>
+        </div>
+        <div class="row-pill">
+          <span>اوسنۍ میاشت</span>
+          <strong id="shamsiMonthVal">قوس</strong>
+        </div>
+        <div class="row-pill">
+          <span>د ورځې اوږدوالی</span>
+          <strong id="seasonDaylenVal">۱۰ ساعته او ۱۲ دقیقې</strong>
+        </div>
+        <div class="row-pill">
+          <span id="dayTrendVal">ورځ کرار کرار لنډېږي.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">د سپوږمۍ معلومات</h3>
+        <div class="row-pill">
+          <span>🌙 د سپوږمۍ مرحله</span>
+          <strong id="moonPhaseVal">مخ پر پوره کېدو · ۷۴٪</strong>
+        </div>
+        <div class="row-pill">
+          <span>د سپوږمۍ ختل</span>
+          <strong>۱:۲۸ ماښام</strong>
+        </div>
+        <div class="row-pill">
+          <span>د سپوږمۍ لوېدل</span>
+          <strong>۲:۰۰ سهار</strong>
+        </div>
+        <p class="note">دا فلکي محاسبه ده؛ د شرعي میاشتې ثبوت د معتبر رؤیت له مخې کېږي.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📅 درې جنتریانې</h3>
+        <div class="tabs">
+          <button class="tab-btn active" data-cal="hijri" type="button">هجري قمري</button>
+          <button class="tab-btn" data-cal="shamsi" type="button">هجري شمسي</button>
+          <button class="tab-btn" data-cal="greg" type="button">میلادي</button>
+        </div>
+        <div class="cal-nav">
+          <button class="round-icon" id="prevDayBtn" type="button">&gt;</button>
+          <div>
+            <div class="cal-main" id="calActiveText">-</div>
+            <div class="muted" id="calSubText">Asia/Karachi</div>
+          </div>
+          <button class="round-icon" id="nextDayBtn" type="button">&lt;</button>
+        </div>
+        <div class="row-pill"><span>هجري قمري</span><strong id="calHijriRow">-</strong></div>
+        <div class="row-pill"><span>هجري شمسي</span><strong id="calShamsiRow">-</strong></div>
+        <div class="row-pill"><span>میلادي</span><strong id="calGregRow">-</strong></div>
+        <p class="note">قمري نېټه حسابي ده؛ د روژې، اختر او نورو شرعي مناسبتونو وروستی ثبوت د معتبرې رؤیت پرېکړې له مخې کېږي.</p>
+      </div>
+
+      <div class="card">
+        <button class="dua-head" id="toggleConverter" type="button" style="padding:0">
+          <span class="card-title">📅 د نېټې اړوونکی</span>
+          <span class="gold">&lt;</span>
+        </button>
+        <div class="converter-body" id="converterBody">
+          <label class="muted" for="datePicker">میلادي نېټه وټاکئ ترڅو درې واړه جنتریانې وښودل شي:</label>
+          <input class="date-input" id="datePicker" type="date" />
+          <div class="row-pill"><span>هجري قمري</span><strong id="convHijri">-</strong></div>
+          <div class="row-pill"><span>هجري شمسي</span><strong id="convShamsi">-</strong></div>
+          <div class="row-pill"><span>میلادي</span><strong id="convGreg">-</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">اسلامي دعاوې او آداب</h3>
+        <div id="duasList" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </section>
   </main>
 
   <script>
-    const $ = (id) => document.getElementById(id);
-    const SL = String.fromCharCode(47);
-    const HTTPS = "https:" + SL + SL;
-    const API_SUB = "a" + "p" + "i" + ".";
-    const SVG_NS = "http:" + SL + SL + "www.w3.org" + SL + "2000" + SL + "svg";
+    const toFa = (v) => String(v).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    let currentLat = 30.1798;
+    let currentLon = 66.9750;
+    let currentLabel = "Quetta, Pakistan";
 
-    (function buildDial() {
-      const g = $("dialMarks");
-      for (let i = 1; i <= 12; i++) {
-        const ang = (i * 30 - 90) * (Math.PI / 180);
-        const line = document.createElementNS(SVG_NS, "line");
-        line.setAttribute("x1", 150 + Math.cos(ang) * 124);
-        line.setAttribute("y1", 150 + Math.sin(ang) * 124);
-        line.setAttribute("x2", 150 + Math.cos(ang) * 132);
-        line.setAttribute("y2", 150 + Math.sin(ang) * 132);
-        line.setAttribute("stroke", "#e4c163");
-        line.setAttribute("stroke-width", "3.2");
-        line.setAttribute("stroke-linecap", "round");
-        g.appendChild(line);
+    const face = document.getElementById("clockFace");
+    const center = 130;
+    for (let i = 1; i <= 12; i++) {
+      const a = (i * 30 - 90) * (Math.PI / 180);
+      const tick = document.createElement("div");
+      tick.className = "tick";
+      tick.style.transform = `translateX(-50%) rotate(${i * 30}deg)`;
+      face.appendChild(tick);
 
-        const tOut = document.createElementNS(SVG_NS, "text");
-        tOut.setAttribute("x", 150 + Math.cos(ang) * 106);
-        tOut.setAttribute("y", 150 + Math.sin(ang) * 106 + 7);
-        tOut.setAttribute("text-anchor", "middle");
-        tOut.setAttribute("fill", "#e4c163");
-        tOut.setAttribute("font-size", "20");
-        tOut.setAttribute("font-family", "Tahoma, sans-serif");
-        tOut.textContent = String(i);
-        g.appendChild(tOut);
+      const outer = document.createElement("div");
+      outer.className = "num-outer";
+      outer.textContent = i;
+      outer.style.left = `${center + Math.cos(a) * 98}px`;
+      outer.style.top = `${center + Math.sin(a) * 98}px`;
+      face.appendChild(outer);
 
-        if (i !== 3) {
-          const tIn = document.createElementNS(SVG_NS, "text");
-          tIn.setAttribute("x", 150 + Math.cos(ang) * 78);
-          tIn.setAttribute("y", 150 + Math.sin(ang) * 78 + 4);
-          tIn.setAttribute("text-anchor", "middle");
-          tIn.setAttribute("fill", "#9fb0c8");
-          tIn.setAttribute("font-size", "12");
-          tIn.setAttribute("font-family", "Tahoma, sans-serif");
-          tIn.textContent = String(i === 12 ? 24 : i + 12);
-          g.appendChild(tIn);
-        }
+      if (i !== 3) {
+        const inner = document.createElement("div");
+        inner.className = "num-inner";
+        inner.textContent = i + 12;
+        inner.style.left = `${center + Math.cos(a) * 70}px`;
+        inner.style.top = `${center + Math.sin(a) * 70}px`;
+        face.appendChild(inner);
       }
-    })();
-
-    const LANGS = [
-      {
-        code: "PS",
-        city: "کوټه، پاکستان",
-        portal: "هوا، لمونځونه، قبله، جنتري او دعاوې",
-        lang: "ژبه وټاکئ",
-        quran: "قرآن کریم · پښتو ژباړه",
-        miras: "د میراث اسانه وېش",
-        days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
-        prays: ["سهار", "ماسپښین", "مازیګر", "ماښام", "ماسخوتن"]
-      },
-      {
-        code: "UR",
-        city: "کوئٹہ، پاکستان",
-        portal: "موسم، نمازیں، قبلہ، کیلنڈر اور دعائیں",
-        lang: "زبان منتخب کریں",
-        quran: "قرآن کریم · ترجمہ اور تفسیر",
-        miras: "وراثت کی آسان تقسیم",
-        days: ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"],
-        prays: ["فجر", "ظہر", "عصر", "مغرب", "عشاء"]
-      }
-    ];
-    let langIdx = Number(localStorage.getItem("stHomeLang") || 0) % LANGS.length;
-
-    function applyLang() {
-      const L = LANGS[langIdx];
-      $("topCity").textContent = L.city;
-      $("lblPortal").textContent = L.portal;
-      $("lblLang").textContent = L.lang;
-      $("langCode").textContent = "> " + L.code;
-      $("lblQuran").textContent = L.quran;
-      $("lblMiras").textContent = L.miras;
-    }
-    $("langBtn").onclick = () => {
-      langIdx = (langIdx + 1) % LANGS.length;
-      localStorage.setItem("stHomeLang", String(langIdx));
-      applyLang();
-      tick();
-    };
-    applyLang();
-
-    let timings = { Fajr: "05:58", Dhuhr: "12:30", Asr: "15:59", Maghrib: "17:36", Isha: "19:02" };
-    const savedP = localStorage.getItem("stPray_30.1798_66.975");
-    if (savedP) {
-      try { timings = Object.assign(timings, JSON.parse(savedP)); } catch (_) {}
     }
 
-    function fmtAmPm(raw) {
-      const clean = String(raw || "00:00").split(" ")[0];
-      const [h, m] = clean.split(":").map(Number);
-      const p = h < 12 ? "AM" : "PM";
-      return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${p}`;
-    }
-
-    function tick() {
+    const shortMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    function tickClock() {
       const now = new Date();
       const s = now.getSeconds();
-      const m = now.getMinutes() + s / 60;
-      const h = (now.getHours() % 12) + m / 60;
-      $("sHand").setAttribute("transform", `rotate(${s * 6} 150 150)`);
-      $("mHand").setAttribute("transform", `rotate(${m * 6} 150 150)`);
-      $("hHand").setAttribute("transform", `rotate(${h * 30} 150 150)`);
-
-      const mon = now.toLocaleString("en-US", { month: "short" }).toUpperCase();
-      $("dialDate").textContent = `${mon} ${now.getDate()}`;
-
-      const L = LANGS[langIdx];
-      $("dayLabel").textContent = L.days[now.getDay()];
-
-      try {
-        const hijri = new Intl.DateTimeFormat("ar-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(now);
-        const solar = new Intl.DateTimeFormat("en-u-ca-persian", { day: "numeric", month: "short", year: "numeric" }).format(now);
-        $("dualDate").textContent = `${hijri} | ${solar}`;
-      } catch (_) {}
-
-      const list = [
-        [L.prays[0], timings.Fajr],
-        [L.prays[1], timings.Dhuhr],
-        [L.prays[2], timings.Asr],
-        [L.prays[3], timings.Maghrib],
-        [L.prays[4], timings.Isha]
-      ];
-      const nm = now.getHours() * 60 + now.getMinutes();
-      let pick = list[0];
-      let best = 1440;
-      for (const item of list) {
-        const [ph, pm] = String(item[1]).split(" ")[0].split(":").map(Number);
-        let d = ph * 60 + pm - nm;
-        if (d <= 0) d += 1440;
-        if (d < best) {
-          best = d;
-          pick = item;
-        }
-      }
-      $("topNextPray").textContent = `${pick[0]} ${fmtAmPm(pick[1])}`;
-      $("topLeft").textContent = `${String(Math.floor(best / 60)).padStart(2, "0")}:${String(best % 60).padStart(2, "0")}`;
+      const m = now.getMinutes();
+      const h = now.getHours() % 12;
+      document.getElementById("secondHand").style.transform = `rotate(${s * 6}deg)`;
+      document.getElementById("minuteHand").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+      document.getElementById("hourHand").style.transform = `rotate(${h * 30 + m * 0.5}deg)`;
+      document.getElementById("monthShort").textContent = shortMonths[now.getMonth()];
+      document.getElementById("dayNumber").textContent = String(now.getDate()).padStart(2, "0");
+      updateNextPrayerCountdown(now);
     }
-    tick();
-    setInterval(tick, 1000);
 
-    async function loadLive() {
+    const homeView = document.getElementById("homeView");
+    const detailsView = document.getElementById("detailsView");
+    document.getElementById("openWeatherBtn").addEventListener("click", () => {
+      homeView.classList.remove("active");
+      detailsView.classList.add("active");
+      window.scrollTo(0, 0);
+    });
+    document.getElementById("backHomeBtn").addEventListener("click", () => {
+      detailsView.classList.remove("active");
+      homeView.classList.add("active");
+      window.scrollTo(0, 0);
+    });
+
+    const psWeekdays = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
+    const langs = [
+      { code: "PS", sub: "د وخت او لمانځه اپلیکېشن", city: "کوټه، پاکستان", btn: "ژبه وټاکئ" },
+      { code: "DR", sub: "برنامه وقت و نماز", city: "کویته، پاکستان", btn: "انتخاب زبان" },
+      { code: "AR", sub: "تطبيق الوقت والصلاة", city: "كويتا، باكستان", btn: "اختر اللغة" }
+    ];
+    let langIdx = 0;
+    document.getElementById("langBtn").addEventListener("click", () => {
+      langIdx = (langIdx + 1) % langs.length;
+      const t = langs[langIdx];
+      document.getElementById("subtitleText").textContent = t.sub;
+      document.getElementById("homeCity").textContent = t.city;
+      document.getElementById("langLabel").textContent = t.btn;
+      document.getElementById("langCode").textContent = `> ${t.code}`;
+    });
+
+    function formatIsoClock(isoStr) {
+      if (!isoStr || isoStr.length < 16) return "-";
+      const hr = Number(isoStr.slice(11, 13));
+      const mn = isoStr.slice(14, 16);
+      const period = hr < 12 ? "سهار" : "ماښام";
+      return `${toFa(hr % 12 || 12)}:${toFa(mn)} ${period}`;
+    }
+
+    function renderForecasts(hourly, daily) {
+      document.getElementById("hourlyList").innerHTML = hourly.map((h) => `
+        <div class="hour-box">
+          <div class="muted">${h.time}</div>
+          <div style="font-size:18px" class="gold">${h.icon}</div>
+          <div class="hour-temp">${h.temp}</div>
+          <div class="rain-prob">☂ ${h.rain}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("dailyList").innerHTML = daily.map((d) => `
+        <div class="row-pill">
+          <span class="row-right"><span class="gold">${d.icon}</span> <strong>${d.day}</strong></span>
+          <span class="muted">${d.desc}</span>
+          <span style="direction:ltr"><span class="rain-prob">${d.rain}</span> &nbsp; <strong>${d.range}</strong></span>
+        </div>
+      `).join("");
+    }
+
+    const wmoInfo = (code) => {
+      if (code === 0) return ["لمر", "☀"];
+      if (code <= 3) return ["ورېځې", "☁"];
+      if (code <= 48) return ["لړه", "🌫"];
+      if (code <= 67 || (code >= 80 && code <= 82)) return ["باران", "🌧"];
+      if (code <= 77) return ["واوره", "❄"];
+      return ["تندر او باران", "⛈"];
+    };
+
+    async function loadWeather(lat = currentLat, lon = currentLon, label = currentLabel) {
       try {
-        const wUrl = HTTPS + API_SUB + "open-meteo.com" + SL + "v1" + SL + "forecast?latitude=30.1798&longitude=66.975&current=temperature_2m,weather_code&timezone=Asia%2FKarachi";
-        const r = await fetch(wUrl);
-        if (r.ok) {
-          const j = await r.json();
-          const t = Math.round(Number(j.current.temperature_2m ?? 0));
-          const c = Number(j.current.weather_code ?? 0);
-          const ico = (c >= 51 && c <= 82) || c >= 95 ? "🌧" : (c === 0 ? "☀" : "☁");
-          $("topTemp").textContent = `${t}°C ${ico}`;
-          localStorage.setItem("stHomeTemp", $("topTemp").textContent);
+        document.getElementById("weatherSource").textContent = "د هوا معلومات تازه کېږي...";
+        const url = `https://open-meteo.com{lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,daylight_duration&timezone=auto&forecast_days=7`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const cur = data.current;
+        const [desc, icon] = wmoInfo(cur.weather_code);
+
+        document.getElementById("locName").textContent = label;
+        document.getElementById("locZone").textContent = data.timezone || "Asia/Karachi";
+        document.getElementById("nowTemp").textContent = `${Math.round(cur.temperature_2m)}°`;
+        document.getElementById("homeTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById("homeTempIcon").textContent = icon;
+        document.getElementById("nowIconBox").textContent = icon;
+        document.getElementById("nowDesc").textContent = desc;
+        document.getElementById("feelsLike").textContent = `محسوسېدونکې تودوخه: ${Math.round(cur.apparent_temperature)}°`;
+        document.getElementById("humidityVal").textContent = `${cur.relative_humidity_2m}%`;
+        document.getElementById("rainVal").textContent = `${cur.precipitation} mm`;
+        document.getElementById("windVal").textContent = `${Math.round(cur.wind_speed_10m)} km/h · ${cur.wind_direction_10m}°`;
+        document.getElementById("pressureVal").textContent = `${Math.round(cur.pressure_msl)} hPa`;
+
+        if (data.daily.sunrise && data.daily.sunrise[0]) {
+          document.getElementById("sunriseVal").textContent = formatIsoClock(data.daily.sunrise[0]);
         }
+        if (data.daily.sunset && data.daily.sunset[0]) {
+          document.getElementById("sunsetVal").textContent = formatIsoClock(data.daily.sunset[0]);
+        }
+        if (data.daily.daylight_duration && data.daily.daylight_duration[0]) {
+          const totalMin = Math.round(data.daily.daylight_duration[0] / 60);
+          const lenText = `${toFa(Math.floor(totalMin / 60))} ساعته او ${toFa(totalMin % 60)} دقیقې`;
+          document.getElementById("daylenVal").textContent = lenText;
+          document.getElementById("seasonDaylenVal").textContent = lenText;
+        }
+
+        const nowIsoHour = (cur.time || "").slice(0, 13);
+        let startIdx = data.hourly.time.findIndex((t) => t.slice(0, 13) >= nowIsoHour);
+        if (startIdx < 0) startIdx = 0;
+
+        const hourly = data.hourly.time.slice(startIdx, startIdx + 12).map((t, offset) => {
+          const i = startIdx + offset;
+          const hr = Number(t.slice(11, 13));
+          const period = hr < 12 ? "سهار" : "ماښام";
+          const [, hIcon] = wmoInfo(data.hourly.weather_code[i]);
+          return {
+            time: `${toFa(hr % 12 || 12)}:۰۰ ${period}`,
+            icon: hIcon,
+            temp: `${Math.round(data.hourly.temperature_2m[i])}°`,
+            rain: `${data.hourly.precipitation_probability[i] ?? 0}%`
+          };
+        });
+
+        const daily = data.daily.time.map((dStr, i) => {
+          const d = new Date(dStr + "T12:00:00");
+          const [dDesc, dIcon] = wmoInfo(data.daily.weather_code[i]);
+          return {
+            day: psWeekdays[d.getDay()],
+            desc: dDesc,
+            icon: dIcon,
+            rain: `${data.daily.precipitation_probability_max[i] ?? 0}%`,
+            range: `${Math.round(data.daily.temperature_2m_min[i])}° / ${Math.round(data.daily.temperature_2m_max[i])}°`
+          };
+        });
+        renderForecasts(hourly, daily);
+
+        const maxRain = data.daily.precipitation_probability_max[0] ?? 0;
+        document.getElementById("todayAdvice").textContent = maxRain >= 30
+          ? "نن د باران احتمال سته؛ د وتلو پر مهال چمتووالی ولرئ."
+          : "نن هوا نسبتا ارامه ده؛ د سفر او ورځنیو چارو لپاره مناسبه ده.";
+        document.getElementById("weatherSource").textContent = `Open-Meteo · ژوندي معلومات (${formatIsoClock(cur.time)})`;
       } catch (_) {
-        const st = localStorage.getItem("stHomeTemp");
-        if (st) $("topTemp").textContent = st;
+        document.getElementById("weatherSource").textContent = "انټرنېټ ته لاسرسی نسته؛ د تازه کولو لپاره ↻ ووهئ.";
       }
+    }
 
+    const fallbackPrayers = [
+      ["سهار (فجر)", "05:49 AM"],
+      ["لمر ختل", "07:17 AM"],
+      ["ماسپښین (ظهر)", "12:29 PM"],
+      ["مازیګر (عصر)", "03:49 PM"],
+      ["ماښام (مغرب)", "05:41 PM"],
+      ["ماسخوتن (عشاء)", "07:09 PM"]
+    ];
+
+    let activePrayerMap = {};
+    let orderedPrayers = [];
+
+    function renderPrayerRows(rows) {
+      document.getElementById("prayerTable").innerHTML = rows.map(([name, time]) => `
+        <div class="row-pill">
+          <span>${name}</span>
+          <strong style="direction:ltr">${time}</strong>
+        </div>
+      `).join("");
+    }
+
+    function syncPrayerSchedule(rows) {
+      activePrayerMap = {};
+      orderedPrayers = [];
+      rows.forEach(([name, time12]) => {
+        if (name === "لمر ختل") return;
+        const m = time12.match(/^(\d{2}):(\d{2})\s+(AM|PM)$/);
+        if (!m) return;
+        let h = Number(m[1]) % 12;
+        if (m[3] === "PM") h += 12;
+        const min = Number(m[2]);
+        activePrayerMap[`${String(h).padStart(2, "0")}:${m[2]}`] = name;
+        orderedPrayers.push({ name, shortName: name.split(" ")[0], time12, totalMin: h * 60 + min });
+      });
+      updateNextPrayerCountdown(new Date());
+    }
+
+    function updateNextPrayerCountdown(now) {
+      if (!orderedPrayers.length) return;
+      const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      let next = orderedPrayers.find((p) => p.totalMin * 60 > nowSec);
+      let diffSec = next ? next.totalMin * 60 - nowSec : 24 * 3600 - nowSec + orderedPrayers[0].totalMin * 60;
+      if (!next) next = orderedPrayers[0];
+      const hh = Math.floor(diffSec / 3600);
+      const mm = Math.floor((diffSec % 3600) / 60);
+      document.getElementById("prayerText").textContent = `${next.shortName} ${next.time12}`;
+      document.getElementById("countdownText").textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+    }
+
+    function to12Hour(t24) {
+      const [hStr, mStr] = t24.slice(0, 5).split(":");
+      const h = Number(hStr);
+      return `${String(h % 12 || 12).padStart(2, "0")}:${mStr} ${h >= 12 ? "PM" : "AM"}`;
+    }
+
+    async function fetchLivePrayers(lat = currentLat, lon = currentLon) {
       try {
-        const pUrl = HTTPS + API_SUB + "aladhan.com" + SL + "v1" + SL + "timings?latitude=30.1798&longitude=66.975&method=1&school=1";
-        const pr = await fetch(pUrl);
-        if (pr.ok) {
-          const pj = await pr.json();
-          if (pj.data && pj.data.timings) {
-            timings = pj.data.timings;
-            localStorage.setItem("stPray_30.1798_66.975", JSON.stringify(timings));
-            tick();
-          }
-        }
+        const res = await fetch(`https://aladhan.com{lat}&longitude=${lon}&method=1&school=1`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        const t = json.data.timings;
+        const liveRows = [
+          ["سهار (فجر)", to12Hour(t.Fajr)],
+          ["لمر ختل", to12Hour(t.Sunrise)],
+          ["ماسپښین (ظهر)", to12Hour(t.Dhuhr)],
+          ["مازیګر (عصر)", to12Hour(t.Asr)],
+          ["ماښام (مغرب)", to12Hour(t.Maghrib)],
+          ["ماسخوتن (عشاء)", to12Hour(t.Isha)]
+        ];
+        renderPrayerRows(liveRows);
+        syncPrayerSchedule(liveRows);
+        document.getElementById("prayerSource").textContent = "ژوندي وختونه · کراچۍ / حنفي حساب";
       } catch (_) {}
     }
-    const cachedT = localStorage.getItem("stHomeTemp");
-    if (cachedT) $("topTemp").textContent = cachedT;
-    loadLive();
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+
+    renderPrayerRows(fallbackPrayers);
+    syncPrayerSchedule(fallbackPrayers);
+    tickClock();
+    setInterval(tickClock, 1000);
+    fetchLivePrayers();
+
+    const adhanAudio = document.getElementById("adhanAudio");
+    const adhanStatus = document.getElementById("adhanStatus");
+    const enableAdhanBtn = document.getElementById("enableAdhanBtn");
+    let adhanEnabled = false;
+    let lastPlayedKey = "";
+
+    document.getElementById("adhanFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      adhanAudio.src = URL.createObjectURL(file);
+      adhanStatus.textContent = `ټاکل شوی فایل: ${file.name}`;
+    });
+
+    function playBeepFallback() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      if (ctx.state === "suspended") ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 587.33;
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1.8);
+    }
+
+    function triggerAdhan(prayerName) {
+      if (adhanAudio.src) {
+        adhanAudio.currentTime = 0;
+        adhanAudio.play().catch(() => playBeepFallback());
+      } else {
+        playBeepFallback();
+      }
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("ستومان - د لمانځه وخت", {
+          body: `اوس د ${prayerName} وخت دی.`
+        });
+      }
+    }
+
+    enableAdhanBtn.addEventListener("click", async () => {
+      adhanEnabled = !adhanEnabled;
+      if (adhanEnabled) {
+        enableAdhanBtn.textContent = "فعال دی ✓";
+        adhanStatus.textContent = "فعال دي (تر هغه چې اپلیکېشن خلاص وي)";
+        if ("Notification" in window && Notification.permission === "default") {
+          try { await Notification.requestPermission(); } catch (_) {}
+        }
+      } else {
+        enableAdhanBtn.textContent = "فعالول";
+        adhanStatus.textContent = "غیر فعال دي";
+      }
+    });
+    document.getElementById("testAdhanBtn").addEventListener("click", () => {
+      adhanStatus.textContent = "د غږ ازموینه وغږول شوه.";
+      triggerAdhan("ازموینې");
+    });
+    document.getElementById("stopAdhanBtn").addEventListener("click", () => {
+      adhanAudio.pause();
+      adhanAudio.currentTime = 0;
+      adhanStatus.textContent = adhanEnabled ? "فعال دي" : "ودرول شو";
+    });
+
+    setInterval(() => {
+      if (!adhanEnabled) return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const todayKey = `${now.toDateString()}-${hhmm}`;
+      if (activePrayerMap[hhmm] && lastPlayedKey !== todayKey) {
+        lastPlayedKey = todayKey;
+        triggerAdhan(activePrayerMap[hhmm]);
+      }
+    }, 15000);
+
+    function computeQibla(lat, lon) {
+      const rad = Math.PI / 180;
+      const kLat = 21.4225 * rad;
+      const kLon = 39.8262 * rad;
+      const uLat = lat * rad;
+      const dLon = kLon - lon * rad;
+      const y = Math.sin(dLon);
+      const x = Math.cos(uLat) * Math.tan(kLat) - Math.sin(uLat) * Math.cos(dLon);
+      return Math.round((Math.atan2(y, x) / rad + 360) % 360);
+    }
+
+    let qiblaBearing = computeQibla(currentLat, currentLon);
+    function updateQiblaUI(lat, lon) {
+      qiblaBearing = computeQibla(lat, lon);
+      document.getElementById("qiblaAngleText").textContent = `د قبلې لوری: ${toFa(qiblaBearing)}° (له شمال څخه)`;
+      document.getElementById("qiblaNeedle").style.transform = `rotate(${qiblaBearing}deg)`;
+    }
+    updateQiblaUI(currentLat, currentLon);
+
+    let compassActive = false;
+    function handleOrientation(e) {
+      const heading = e.webkitCompassHeading ?? (e.alpha != null ? (360 - e.alpha) % 360 : null);
+      if (heading == null) return;
+      const turn = (qiblaBearing - heading + 360) % 360;
+      document.getElementById("qiblaNeedle").style.transform = `rotate(${turn}deg)`;
+      document.getElementById("compassStatus").textContent = `قطب‌نما فعاله ده · ستاسو مخ: ${toFa(Math.round(heading))}°`;
+    }
+
+    document.getElementById("enableCompassBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("compassStatus");
+      if (typeof DeviceOrientationEvent === "undefined") {
+        statusEl.textContent = "ستاسو مبایل د قطب‌نما سینسر نه ملاتړ کوي.";
+        return;
+      }
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const perm = await DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") {
+            statusEl.textContent = "د سینسر اجازه رد شوه.";
+            return;
+          }
+        } catch (_) {}
+      }
+      if (!compassActive) {
+        compassActive = true;
+        window.addEventListener("deviceorientationabsolute", handleOrientation, true);
+        window.addEventListener("deviceorientation", handleOrientation, true);
+      }
+      statusEl.textContent = "مبایل افقي ونیسئ او لږ یې وګرځوئ (د ۸ شکل په ډول).";
+    });
+
+    document.getElementById("refreshWeather").addEventListener("click", () => {
+      loadWeather(currentLat, currentLon, currentLabel);
+      fetchLivePrayers(currentLat, currentLon);
+    });
+
+    const gpsToggle = document.getElementById("gpsToggle");
+    gpsToggle.addEventListener("click", () => {
+      const statusEl = document.getElementById("gpsStatus");
+      if (gpsToggle.classList.contains("on")) {
+        gpsToggle.classList.remove("on");
+        currentLat = 30.1798;
+        currentLon = 66.9750;
+        currentLabel = "Quetta, Pakistan";
+        statusEl.textContent = "د کوټې ثابت موقعیت فعال شو.";
+        loadWeather();
+        fetchLivePrayers();
+        updateQiblaUI(currentLat, currentLon);
+        return;
+      }
+      if (!navigator.geolocation) {
+        statusEl.textContent = "ستاسو وسیله د GPS ملاتړ نه کوي.";
+        return;
+      }
+      statusEl.textContent = "موقعیت لټول کېږي...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          gpsToggle.classList.add("on");
+          currentLat = pos.coords.latitude;
+          currentLon = pos.coords.longitude;
+          currentLabel = `GPS (${currentLat.toFixed(2)}, ${currentLon.toFixed(2)})`;
+          statusEl.textContent = "اتومات موقعیت فعال دی.";
+          loadWeather(currentLat, currentLon, currentLabel);
+          fetchLivePrayers(currentLat, currentLon);
+          updateQiblaUI(currentLat, currentLon);
+        },
+        () => {
+          gpsToggle.classList.remove("on");
+          statusEl.textContent = "اجازه نسته: د مبایل په Settings > Apps > ستومان > Permissions > Location کې اجازه Allow کړئ.";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+    loadWeather();
+
+    const hijriMonths = ["محرم", "صفر", "ربیع الاول", "ربیع الثاني", "جمادی الاول", "جمادی الثاني", "رجب", "شعبان", "رمضان", "شوال", "ذوالقعده", "ذوالحجه"];
+    const shamsiMonths = ["حمل", "ثور", "جوزا", "سرطان", "اسد", "سنبله", "میزان", "عقرب", "قوس", "جدي", "دلو", "حوت"];
+    const gregMonths = ["جنوري", "فبروري", "مارچ", "اپرېل", "مې", "جون", "جولای", "اګست", "سپتمبر", "اکتوبر", "نومبر", "دسمبر"];
+
+    function toHijri(date) {
+      const parts = new Intl.DateTimeFormat("en-u-ca-islamic", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(date);
+      const get = (k) => Number(parts.find((p) => p.type === k).value);
+      const d = get("day"), m = get("month"), y = get("year");
+      return { short: `${toFa(d)} ${hijriMonths[m - 1]}`, full: `${toFa(d)} ${hijriMonths[m - 1]} ${toFa(y)} هـ ق` };
+    }
+
+    function toShamsi(date) {
+      const parts = new Intl.DateTimeFormat("en-u-ca-persian", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(date);
+      const get = (k) => Number(parts.find((p) => p.type === k).value);
+      const d = get("day"), m = get("month"), y = get("year");
+      return { month: shamsiMonths[m - 1], short: `${toFa(d)} ${shamsiMonths[m - 1]}`, full: `${toFa(d)} ${shamsiMonths[m - 1]} ${toFa(y)} هـ ش` };
+    }
+
+    function toGreg(date) {
+      return `${toFa(date.getDate())} ${gregMonths[date.getMonth()]} ${toFa(date.getFullYear())} م`;
+    }
+
+    let calOffset = 0;
+    let activeCal = "hijri";
+
+    function updateCalendars() {
+      const d = new Date();
+      d.setDate(d.getDate() + calOffset);
+      const h = toHijri(d);
+      const s = toShamsi(d);
+      const g = toGreg(d);
+      document.getElementById("homeWeekday").textContent = psWeekdays[new Date().getDay()];
+      document.getElementById("calHijriRow").textContent = h.full;
+      document.getElementById("calShamsiRow").textContent = s.full;
+      document.getElementById("calGregRow").textContent = g;
+      document.getElementById("pillHijri").textContent = h.short;
+      document.getElementById("pillShamsi").textContent = s.short;
+      document.getElementById("shamsiMonthVal").textContent = s.month;
+      document.getElementById("calActiveText").textContent = activeCal === "hijri" ? h.full : activeCal === "shamsi" ? s.full : g;
+      document.getElementById("calSubText").textContent = `${psWeekdays[d.getDay()]} · Asia/Karachi`;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCal = btn.dataset.cal;
+        updateCalendars();
+      });
+    });
+    document.getElementById("prevDayBtn").addEventListener("click", () => { calOffset -= 1; updateCalendars(); });
+    document.getElementById("nextDayBtn").addEventListener("click", () => { calOffset += 1; updateCalendars(); });
+    updateCalendars();
+
+    const converterBody = document.getElementById("converterBody");
+    const datePicker = document.getElementById("datePicker");
+    document.getElementById("toggleConverter").addEventListener("click", () => {
+      converterBody.classList.toggle("open");
+    });
+    function runConverter(val) {
+      const d = new Date(val + "T12:00:00");
+      if (Number.isNaN(d.getTime())) return;
+      document.getElementById("convHijri").textContent = toHijri(d).full;
+      document.getElementById("convShamsi").textContent = toShamsi(d).full;
+      document.getElementById("convGreg").textContent = toGreg(d);
+    }
+    datePicker.value = new Date().toISOString().slice(0, 10);
+    runConverter(datePicker.value);
+    datePicker.addEventListener("change", (e) => runConverter(e.target.value));
+
+    const duas = [
+      { title: "۱. د باران پر مهال", tag: "د باران", ar: "اللَّهُمَّ صَيِّبًا نَافِعًا", ps: "ای الله! دا باران گټور وگرځوه." },
+      { title: "۲. د باران وروسته", tag: "د باران وروسته", ar: "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ", ps: "د الله په فضل او رحمت پر موږ باران وشو." },
+      { title: "۳. د باد پر مهال", tag: "د باد", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَأَعُوذُ بِكَ مِنْ شَرِّهَا", ps: "ای الله! له تا یې خیر غواړم او له شره یې پناه دروړم." },
+      { title: "۴. د تندر پر مهال", tag: "د تندر", ar: "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ", ps: "پاک دی هغه ذات چې تندر یې له ستاینې سره او پرښتې یې له وېرې تسبیح وايي." },
+      { title: "۵. د نوې میاشتې د لیدلو پر مهال", tag: "د هلال", ar: "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ", ps: "ای الله! دا میاشت پر موږ په برکت، ایمان، سلامتیا او اسلام راوخیژوه." },
+      { title: "۶. د شپې د داخلېدو پر مهال", tag: "د شپې", ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ", ps: "موږ ماښام کړ او ټول ملک د الله لپاره دی او ټولې ستاینې الله لره دي." },
+      { title: "۷. د ورځې د داخلېدو پر مهال", tag: "د سهار", ar: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ", ps: "موږ سهار کړ او ټول ملک د الله لپاره دی او ټولې ستاینې الله لره دي." },
+      { title: "۸. کله چې باران ډېر شي", tag: "د ډېر باران", ar: "اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا", ps: "ای الله! زموږ پر شاوخوا یې واوروه، نه زموږ پر زیان." },
+      { title: "۹. د لمر تورېدو پر مهال", tag: "د لمر", ar: "ذکر، دعا، تکبیر، لمونځ او صدقه کول سنت دي.", ps: "د کسوف پر مهال لمونځ، دعا، استغفار او صدقه کول غوره دي." },
+      { title: "۱۰. د سپوږمۍ تورېدو پر مهال", tag: "د سپوږمۍ", ar: "فَادْعُوا اللَّهَ وَكَبِّرُوا وَصَلُّوا وَتَصَدَّقُوا", ps: "د خسوف پر مهال الله ته دعا وکړئ، تکبیر ووایئ، لمونځ وکړئ او صدقه ورکړئ." }
+    ];
+    document.getElementById("duasList").innerHTML = duas.map((item) => `
+      <div class="dua-item">
+        <button class="dua-head" type="button">
+          <span class="row-right"><span class="round-icon" style="width:28px;height:28px;font-size:13px">☾</span> <span>${item.title}</span></span>
+          <span class="muted">${item.tag} ⌄</span>
+        </button>
+        <div class="dua-body">
+          <div class="dua-ar">${item.ar}</div>
+          <div>${item.ps}</div>
+        </div>
+      </div>
+    `).join("");
+    document.querySelectorAll(".dua-item .dua-head").forEach((btn) => {
+      btn.addEventListener("click", () => { btn.parentElement.classList.toggle("open"); });
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
   </script>
 </body>
 </html>
