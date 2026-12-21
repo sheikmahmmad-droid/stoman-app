@@ -244,9 +244,9 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
         document.querySelectorAll("span, div, p").forEach(function (el) {
           if (el.children.length === 0) {
             var t = el.textContent.trim();
-            if (/°C/.test(t) || t === "☀" || t === "☀️" || t === "🌙") {
-              if (/[☀🌙]/.test(t)) {
-                el.textContent = t.replace(/[☀🌙]\uFE0F?/g, icon);
+                        if (t === "☀" || t === "☀️" || t === "🌙" || t === "🌙🌙") {
+              el.textContent = icon;
+
               } else if (el.previousElementSibling && /[☀🌙]/.test(el.previousElementSibling.textContent)) {
                 el.previousElementSibling.textContent = icon;
               } else if (el.nextElementSibling && /[☀🌙]/.test(el.nextElementSibling.textContent)) {
