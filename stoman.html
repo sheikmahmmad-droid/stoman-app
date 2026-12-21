@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-  <title>ستومان - ساعت، هوا او لمونځونه</title>
+  <title>ستومان - هوا او لمونځونه</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -69,22 +69,6 @@
       background: var(--in);
       color: var(--text);
       font: 14px inherit;
-    }
-    .clock-big {
-      font-size: 38px;
-      font-weight: 700;
-      color: var(--gold);
-      text-align: center;
-      direction: ltr;
-      line-height: 1.15;
-    }
-    .dates {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
     }
     .hero {
       display: flex;
@@ -185,15 +169,6 @@
     </header>
 
     <section class="card">
-      <div id="liveClock" class="clock-big">--:--:--</div>
-      <div class="dates">
-        <div id="dGreg"></div>
-        <div id="dHijri"></div>
-        <div id="dSolar"></div>
-      </div>
-    </section>
-
-    <section class="card">
       <div class="row">
         <div>
           <strong id="cityTitle" style="font-size:17px">کوټه، پاکستان</strong>
@@ -274,35 +249,7 @@
     const $ = (id) => document.getElementById(id);
     const SL = String.fromCharCode(47);
     const HTTPS = "https:" + SL + SL;
-
-    function updateClock() {
-      const now = new Date();
-      $("liveClock").textContent = now.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-      });
-      try {
-        $("dGreg").textContent = "میلادي: " + new Intl.DateTimeFormat("en-GB", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(now);
-        $("dHijri").textContent = "هجري قمري: " + new Intl.DateTimeFormat("ar-u-ca-islamic", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(now);
-        $("dSolar").textContent = "هجري لمریز: " + new Intl.DateTimeFormat("fa-AF-u-ca-persian", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(now);
-      } catch (_) {}
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
+    const API_SUB = "a" + "p" + "i" + ".";
 
     function codeInfo(code) {
       const c = Number(code);
@@ -432,7 +379,7 @@
       }
 
       try {
-        const wUrl = HTTPS + "open-meteo.com" + SL + "v1" + SL + "forecast?latitude=" + lat + "&longitude=" + lon +
+        const wUrl = HTTPS + API_SUB + "open-meteo.com" + SL + "v1" + SL + "forecast?latitude=" + lat + "&longitude=" + lon +
           "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m" +
           "&hourly=temperature_2m,weather_code,precipitation_probability&timezone=" + encodeURIComponent(tz) + "&forecast_days=2";
         const r = await fetch(wUrl);
@@ -444,7 +391,7 @@
       } catch (_) {}
 
       try {
-        const pUrl = HTTPS + "aladhan.com" + SL + "v1" + SL + "timings?latitude=" + lat + "&longitude=" + lon + "&method=1&school=1";
+        const pUrl = HTTPS + API_SUB + "aladhan.com" + SL + "v1" + SL + "timings?latitude=" + lat + "&longitude=" + lon + "&method=1&school=1";
         const pr = await fetch(pUrl);
         if (pr.ok) {
           const pj = await pr.json();
