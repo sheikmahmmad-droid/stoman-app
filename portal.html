@@ -607,20 +607,11 @@
       <div class="guide-card">
         <strong style="color:var(--gold)">د حج مهمې ورځې</strong>
         <div>۸ ذوالحجه: منى ته تلل. · ۹ ذوالحجه: په عرفات کې وقوف او شپه په مزدلفه کې. · ۱۰ تر ۱۲ ذوالحجه: رمی جمرات، قرباني، حلق او طواف زیارت.</div>
-      </div>
-    </section>
+      </div> 
+          </section>
   </main>
-  <script>
-    document.addEventListener("click", function (e) {
-      var tile = e.target.closest && e.target.closest(".tile");
-      if (tile && tile.textContent.indexOf("د هوا حالات") !== -1) {
-        e.preventDefault();
-        e.stopPropagation();
-        window.location.assign("./stoman.html");
-      }
-    }, true);
-  </script>
-    <nav class="bnav" style="pointer-events:none">  
+  <nav class="bnav">
+    
     <button class="nbtn on" id="navHome" type="button" title="کور">⌂</button>
     <button class="nbtn" id="navTasbih" type="button" title="تسبیح">📿</button>
     <button class="nbtn" id="navPray" type="button" title="لمونځونه">◷</button>
