@@ -610,7 +610,16 @@
       </div>
     </section>
   </main>
-
+  <script>
+    document.addEventListener("click", function (e) {
+      var tile = e.target.closest && e.target.closest(".tile");
+      if (tile && tile.textContent.indexOf("د هوا حالات") !== -1) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.assign("./stoman.html");
+      }
+    }, true);
+  </script>
   <nav class="bnav">
     <button class="nbtn on" id="navHome" type="button" title="کور">⌂</button>
     <button class="nbtn" id="navTasbih" type="button" title="تسبیح">📿</button>
