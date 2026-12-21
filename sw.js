@@ -1,6 +1,7 @@
-const CACHE_NAME = "stoman-offline-v6";
+const CACHE_NAME = "stoman-offline-v7";
 const CORE_FILES = [
   "./",
+  "./index.html",
   "./portal.html",
   "./stoman.html",
   "./quran.html",
@@ -8,6 +9,7 @@ const CORE_FILES = [
   "./zakat.html",
   "./ramadan.html",
   "./qaza.html",
+  "./asma.html",
   "./tafsir-ps.json",
   "./manifest.json",
   "./icon.png"
@@ -61,10 +63,10 @@ self.addEventListener("fetch", (event) => {
         const cached = await caches.match(req, { ignoreSearch: true });
         if (cached) return cached;
         if (req.mode === "navigate") {
-          const fallbackPortal = await caches.match("./portal.html");
-          if (fallbackPortal) return fallbackPortal;
           const fallbackHome = await caches.match("./stoman.html");
           if (fallbackHome) return fallbackHome;
+          const fallbackPortal = await caches.match("./portal.html");
+          if (fallbackPortal) return fallbackPortal;
         }
         return new Response("", { status: 504, statusText: "Offline" });
       })
