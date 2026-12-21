@@ -235,19 +235,26 @@ setInterval(loadAll,600000);
 applyLang();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
 </script>   <script>
+      
     (function () {
       function updateSkyIcon() {
         var h = new Date().getHours();
-        var icon = h >= 6 && h < 18 ? "☀️" : "🌙";
-        document.querySelectorAll("span, div").forEach(function (el) {
-          if (el.children.length === 0 && /°C/.test(el.textContent)) {
-            if (/[☀🌙]/.test(el.textContent)) {
-              el.textContent = el.textContent.replace(/[☀🌙]\uFE0F?/g, icon);
-            } else if (el.previousElementSibling && /[☀🌙]/.test(el.previousElementSibling.textContent)) {
-              el.previousElementSibling.textContent = icon;
-            } else if (el.nextElementSibling && /[☀🌙]/.test(el.nextElementSibling.textContent)) {
-              el.nextElementSibling.textContent = icon;
+        var night = h < 6 || h >= 18;
+        var icon = night ? "🌙" : "☀️";
+        document.querySelectorAll("span, div, p").forEach(function (el) {
+          if (el.children.length === 0) {
+            var t = el.textContent.trim();
+            if (/°C/.test(t) || t === "☀" || t === "☀️" || t === "🌙") {
+              if (/[☀🌙]/.test(t)) {
+                el.textContent = t.replace(/[☀🌙]\uFE0F?/g, icon);
+              } else if (el.previousElementSibling && /[☀🌙]/.test(el.previousElementSibling.textContent)) {
+                el.previousElementSibling.textContent = icon;
+              } else if (el.nextElementSibling && /[☀🌙]/.test(el.nextElementSibling.textContent)) {
+                el.nextElementSibling.textContent = icon;
+              }
             }
+            if (night && t === "لمر") el.textContent = "شپه";
+            if (!night && t === "شپه") el.textContent = "لمر";
           }
         });
       }
@@ -255,5 +262,6 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
       setInterval(updateSkyIcon, 500);
     })();
   </script>
+
 </body>
 </html>
