@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د جنازې لمونځ او دعاوې - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --inner: rgba(24, 39, 66, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 44px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 17px; color: var(--gold); }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      text-decoration: none;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tab {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 1.3px solid var(--gs);
+      background: var(--card);
+      color: var(--text);
+      font: 13px inherit;
+      cursor: pointer;
+    }
+    .tab.on {
+      background: var(--gold);
+      color: #07162e;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+    .panel { display: none; flex-direction: column; gap: 10px; }
+    .panel.on { display: flex; }
+    .card {
+      background: var(--card);
+      border: 1.4px solid var(--gs);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .card strong { color: var(--gold); font-size: 15px; }
+    .ar {
+      background: var(--inner);
+      border: 1px solid var(--gs);
+      border-radius: 12px;
+      padding: 9px 11px;
+      color: var(--gold);
+      font-size: 17px;
+      line-height: 2;
+    }
+    .muted { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>د جنازې لمونځ او آداب</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="برخې">
+      <button class="tab on" data-t="pOrder" type="button">طریقه</button>
+      <button class="tab" data-t="pDuas" type="button">دعاوې</button>
+      <button class="tab" data-t="pBurial" type="button">غسل او دفن</button>
+    </nav>
+
+    <section id="pOrder" class="panel on">
+      <div class="card">
+        <strong>د جنازې د لمانځه دوه فرضونه (حنفي مذهب)</strong>
+        <div>۱. څلور ځله تکبیر (الله اکبر) ویل.</div>
+        <div>۲. په ولاړه (قیام کې) لمونځ کول — په دې لمانځه کې رکوع او سجده نشته.</div>
+      </div>
+
+      <div class="card">
+        <strong>د ادا کولو ګام په ګام ترتیب</strong>
+        <div>• لومړی نیت وکړئ: «نیت مې دی د الله تعالی د رضا لپاره په څلورو تکبیرونو د جنازې لمونځ کوم، ثنا الله ته، درود پر پیغمبر ﷺ او دعا دغه حاضر مړي ته، مخ مې پر قبله، اقتدا مې په دغه امام پسې، الله اکبر.»</div>
+        <div>• <strong>تر لومړي تکبیر وروسته:</strong> لاسونه تر نامه لاندې وتړئ (یوازې په لومړي تکبیر کې لاسونه تر غوږونو پورته کېږي) او ثنا ولولئ.</div>
+        <div>• <strong>تر دوهم تکبیر وروسته:</strong> درود ابراهیمي ولولئ.</div>
+        <div>• <strong>تر درېیم تکبیر وروسته:</strong> د مړي لپاره (د بالغ یا نابالغ له مخې) دعا ولولئ.</div>
+        <div>• <strong>تر څلورم تکبیر وروسته:</strong> پرته له کومې دعا لومړی ښي خوا ته او بیا کیڼې خوا ته سلام وګرځوئ او لاسونه خوشې کړئ.</div>
+      </div>
+    </section>
+
+    <section id="pDuas" class="panel">
+      <div class="card">
+        <strong>ثنا (تر لومړي تکبیر وروسته)</strong>
+        <div class="ar">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَجَلَّ ثَنَاؤُكَ، وَلَا إِلٰهَ غَيْرُكَ</div>
+        <div class="muted">په جنازه کې «وَجَلَّ ثَنَاؤُكَ» هم ویل کېږي.</div>
+      </div>
+
+      <div class="card">
+        <strong>درود ابراهیمي (تر دوهم تکبیر وروسته)</strong>
+        <div class="ar">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ ۝ اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
+      </div>
+
+      <div class="card">
+        <strong>د بالغ سړي او ښځې دعا (تر درېیم تکبیر وروسته)</strong>
+        <div class="ar">اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا ۝ اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ</div>
+        <div>ای الله! زموږ ژوندي او مړه، حاضر او غایب، واړه او لویان، نارینه او ښځې وبښه؛ چا ته چې ژوند ورکوې پر اسلام یې ژوندی وساته او څوک چې وفات کوې پر ایمان یې وفات کړه.</div>
+        <div class="muted">مأخذ: سنن أبي داود (۳۲۰۱)، جامع الترمذي (۱۰۲۴).</div>
+      </div>
+
+      <div class="card">
+        <strong>د نابالغ هلک دعا</strong>
+        <div class="ar">اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطًا، وَاجْعَلْهُ لَنَا أَجْرًا وَذُخْرًا، وَاجْعَلْهُ لَنَا شَافِعًا وَمُشَفَّعًا</div>
+        <div>ای الله! دی زموږ لپاره مخکې تلونکی، اجر او زېرمه، او داسې شفاعت کوونکی وګرځوه چې شفاعت یې قبول شي.</div>
+      </div>
+
+      <div class="card">
+        <strong>د نابالغې نجلۍ دعا</strong>
+        <div class="ar">اللَّهُمَّ اجْعَلْهَا لَنَا فَرَطًا، وَاجْعَلْهَا لَنَا أَجْرًا وَذُخْرًا، وَاجْعَلْهَا لَنَا شَافِعَةً وَمُشَفَّعَةً</div>
+      </div>
+    </section>
+
+    <section id="pBurial" class="panel">
+      <div class="card">
+        <strong>غسل او کفن (فرض کفایه)</strong>
+        <div>• مړی په پاکو (غوره ده تړمو) اوبو او سدر/صابون سره په ادب، سترپټوالي او له اودس ورکولو وروسته درې ځله مینځل کېږي.</div>
+        <div>• د نارینه مسنون کفن درې ټوټې دی: لفافه (لوی څادر)، ازار (لنګ) او قمیص (کفني کمیس).</div>
+        <div>• د ښځې مسنون کفن پنځه ټوټې دی: لفافه، ازار، قمیص، خمار (ټکری) او سینه‌بند.</div>
+      </div>
+
+      <div class="card">
+        <strong>قبر ته د ښکته کولو او تدفین دعاوې</strong>
+        <div class="ar">بِسْمِ اللَّهِ وَعَلَىٰ مِلَّةِ رَسُولِ اللَّهِ ﷺ</div>
+        <div>د الله په نوم او د الله د رسول ﷺ پر ملت (قبر ته د ښکته کولو پر مهال).</div>
+        <div class="ar">مِنْهَا خَلَقْنَاكُمْ وَفِيهَا نُعِيدُكُمْ وَمِنْهَا نُخْرِجُكُمْ تَارَةً أُخْرَىٰ</div>
+        <div class="muted">تر تدفین وروسته د مړي لپاره د بښنې او ثابت‌قدمۍ دعا کول سنت دي (سنن أبي داود: ۳۲۲۱).</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("on"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("on"));
+        btn.classList.add("on");
+        document.getElementById(btn.dataset.t).classList.add("on");
+        window.scrollTo(0, 0);
+      };
+    });
+  </script>
+</body>
+</html>
