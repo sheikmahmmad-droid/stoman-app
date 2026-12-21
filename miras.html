@@ -283,3 +283,146 @@
   </script>
 </body>
 </html>
+  <script>
+    (function () {
+      var origChildren = Array.prototype.slice.call(document.body.children).filter(function (el) {
+        return el.tagName !== "SCRIPT" && el.tagName !== "STYLE";
+      });
+      var origWrap = document.createElement("div");
+      origWrap.id = "mirasOrigWrap";
+      origWrap.style.display = "none";
+      origWrap.style.width = "100%";
+      origChildren.forEach(function (el) { origWrap.appendChild(el); });
+      document.body.insertBefore(origWrap, document.body.firstChild);
+
+      var st = document.createElement("style");
+      st.textContent =
+        "#mirasHub{width:100%;max-width:430px;margin:0 auto;padding-bottom:24px;color:#eef2f8}" +
+        "#mirasHub .mh-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1.5px solid rgba(228,193,99,.55);background:#07162e;position:sticky;top:0;z-index:20}" +
+        "#mirasHub .mh-back{width:38px;height:38px;border-radius:50%;border:1.5px solid #e4c163;color:#e4c163;background:rgba(15,29,53,.92);display:flex;align-items:center;justify-content:center;font-size:19px;text-decoration:none;cursor:pointer}" +
+        "#mirasHub h1{font-size:18px;color:#f5f0dc;margin:0}" +
+        "#mirasHub .mh-wrap{padding:14px;display:flex;flex-direction:column;gap:12px}" +
+        "#mirasHub .mh-tile{background:rgba(15,29,53,.92);border:1.2px solid rgba(228,193,99,.45);border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px}" +
+        "#mirasHub .mh-ico{width:46px;height:46px;border-radius:50%;border:1.3px solid rgba(228,193,99,.65);display:flex;align-items:center;justify-content:center;font-size:20px;color:#e4c163;background:rgba(228,193,99,.08)}" +
+        "#mirasHub .mh-tile strong{font-size:15.5px;color:#f5f0dc}" +
+        "#mirasHub .mh-tile small{font-size:12px;color:#e4c163}" +
+        "#mirasHub .mh-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}" +
+        "#mirasHub .mh-panel{display:none;background:rgba(15,29,53,.94);border:1.2px solid rgba(228,193,99,.5);border-radius:16px;padding:14px;flex-direction:column;gap:10px;line-height:1.85;font-size:14px}" +
+        "#mirasHub .mh-panel.on{display:flex}" +
+        "#mirasHub input{width:100%;padding:9px 10px;border-radius:10px;border:1px solid rgba(228,193,99,.45);background:#0a1426;color:#fff;font-size:14px}" +
+        "#mirasHub .mh-btn{padding:10px;border-radius:12px;border:1.4px solid #e4c163;background:#e4c163;color:#07162e;font-weight:700;font-size:14.5px;cursor:pointer}" +
+        "#mirasHub .mh-btn.alt{background:transparent;color:#e4c163}" +
+        "#mirasHub .mh-out{background:#0a1426;border:1px solid rgba(228,193,99,.35);border-radius:12px;padding:10px}";
+      document.head.appendChild(st);
+
+      var hub = document.createElement("div");
+      hub.id = "mirasHub";
+      hub.innerHTML =
+        '<div class="mh-top">' +
+          '<a class="mh-back" id="mhBack" href="./portal.html">→</a>' +
+          '<h1 id="mhTitle">د میراث شرعي وېش</h1>' +
+          '<span style="width:38px"></span>' +
+        '</div>' +
+        '<div class="mh-wrap" id="mhMenu">' +
+          '<div class="mh-tile" data-open="easy"><div class="mh-ico">⚖️</div><strong>د میراث اسانه وېش</strong><small>ذوو الفروض او عصبات</small></div>' +
+          '<div class="mh-tile" data-open="debts"><div class="mh-ico">①</div><strong>د پورونو او مخکنیو حقوقو حساب</strong></div>' +
+          '<div class="mh-tile" data-open="munasakha"><div class="mh-ico">🔄</div><strong>د مناسخې وېش</strong></div>' +
+          '<div class="mh-row2">' +
+            '<div class="mh-tile" data-open="arham"><div class="mh-ico">👥</div><strong>د ذوو الارحامو میراث</strong></div>' +
+            '<div class="mh-tile" data-open="siraji"><div class="mh-ico">📖</div><strong>الکافي شرح سراجي</strong></div>' +
+          '</div>' +
+          '<div class="mh-tile" data-open="calc"><div class="mh-ico">🧮</div><strong>د حساب ماشین</strong></div>' +
+        '</div>' +
+        '<div class="mh-wrap" id="mhPanels" style="display:none">' +
+          '<div class="mh-panel" id="mh-debts">' +
+            '<label>ټوله پرېښودل شوې ترکه</label><input type="number" id="mhGross" value="200000" min="0">' +
+            '<label>۱. د کفن او دفن لګښت</label><input type="number" id="mhBurial" value="15000" min="0">' +
+            '<label>۲. د مړي پورونه</label><input type="number" id="mhDebt" value="25000" min="0">' +
+            '<label>۳. جائز وصیت (تر ۱/۳ پورې)</label><input type="number" id="mhWill" value="20000" min="0">' +
+            '<button class="mh-btn" id="mhDebtBtn">خالص میراث وباسئ</button>' +
+            '<div class="mh-out" id="mhDebtOut">پایله به دلته ښکاره شي.</div>' +
+          '</div>' +
+          '<div class="mh-panel" id="mh-munasakha"><div class="mh-out">' +
+            'کله چې د لومړي مړي تر وېش مخکې یو وارث هم وفات شي:<br>' +
+            '۱. لومړی د لومړي مړي مسأله جوړه او د هر وارث ونډه معلومه شي.<br>' +
+            '۲. بیا د دویم مړي جلا مسأله د هغه د وارثانو له مخې جوړه شي.<br>' +
+            '۳. د دویم مړي د ونډې او مسألې تر منځ توافق یا تباین وکتل شي او جامعه مسأله جوړه شي.' +
+          '</div></div>' +
+          '<div class="mh-panel" id="mh-arham"><div class="mh-out">' +
+            'که ذوو الفروض (بې له زوجینو) او عصبات نه وي، د حنفي مذهب له مخې ذوو الارحام په څلورو صنفونو کې میراث وړي:<br>' +
+            '۱. د مړي اولاد (د لور اولاد، د زوی د لور اولاد).<br>' +
+            '۲. د مړي اصول (فاسد نیکه او فاسده نیا).<br>' +
+            '۳. د مور او پلار اولاد (د خور اولاد، د ورور لوڼې).<br>' +
+            '۴. د نیکه او نیا اولاد (ترورګانې، ماماګان، خاله ګانې).' +
+          '</div></div>' +
+          '<div class="mh-panel" id="mh-siraji"><div class="mh-out">' +
+            '• د میراث اسباب: قرابت، نکاح، او ولاء.<br>' +
+            '• د میراث موانع: غلامي، عمدي/موجب قصاص یا کفارې قتل، د دین اختلاف، او د دارینو اختلاف.<br>' +
+            '• فروض مقدره شپږ دي: نصف (۱/۲)، ربع (۱/۴)، ثمن (۱/۸)، ثلثان (۲/۳)، ثلث (۱/۳)، او سدس (۱/۶).<br>' +
+            '• هغه شپږ وارثان چې هېڅکله بیخي نه محرومېږي: پلار، مور، زوی، لور، مېړه او ښځه.' +
+          '</div></div>' +
+          '<div class="mh-panel" id="mh-calc">' +
+            '<input type="text" id="mhExpr" dir="ltr" placeholder="120000 / 8">' +
+            '<button class="mh-btn" id="mhCalcBtn">حساب کړئ</button>' +
+            '<div class="mh-out" id="mhCalcOut" dir="ltr">0</div>' +
+          '</div>' +
+          '<button class="mh-btn alt" id="mhHomeBtn">د میراث مینو ته بېرته</button>' +
+        '</div>';
+      document.body.insertBefore(hub, origWrap);
+
+      function showMenu() {
+        origWrap.style.display = "none";
+        document.getElementById("mhPanels").style.display = "none";
+        document.getElementById("mhMenu").style.display = "flex";
+        document.getElementById("mhTitle").textContent = "د میراث شرعي وېش";
+        var b = document.getElementById("mhBack");
+        b.onclick = null;
+        b.setAttribute("href", "./portal.html");
+      }
+
+      hub.querySelectorAll(".mh-tile").forEach(function (tile) {
+        tile.onclick = function () {
+          var key = tile.getAttribute("data-open");
+          var title = tile.querySelector("strong").textContent;
+          document.getElementById("mhMenu").style.display = "none";
+          document.getElementById("mhTitle").textContent = title;
+          var b = document.getElementById("mhBack");
+          b.removeAttribute("href");
+          b.onclick = function (e) { e.preventDefault(); showMenu(); };
+          if (key === "easy") {
+            document.getElementById("mhPanels").style.display = "none";
+            origWrap.style.display = "block";
+          } else {
+            origWrap.style.display = "none";
+            document.getElementById("mhPanels").style.display = "flex";
+            hub.querySelectorAll(".mh-panel").forEach(function (p) { p.classList.remove("on"); });
+            document.getElementById("mh-" + key).classList.add("on");
+          }
+        };
+      });
+
+      document.getElementById("mhHomeBtn").onclick = showMenu;
+      document.getElementById("mhDebtBtn").onclick = function () {
+        var g = Math.max(0, +document.getElementById("mhGross").value || 0);
+        var br = Math.max(0, +document.getElementById("mhBurial").value || 0);
+        var d = Math.max(0, +document.getElementById("mhDebt").value || 0);
+        var w = Math.max(0, +document.getElementById("mhWill").value || 0);
+        var afterBD = Math.max(0, g - br - d);
+        var maxW = afterBD / 3;
+        var appW = Math.min(w, maxW);
+        document.getElementById("mhDebtOut").innerHTML =
+          "تر تکفین او پور وروسته: <b>" + (Math.round(afterBD * 100) / 100) + "</b><br>" +
+          "د وصیت حد (۱/۳): <b>" + (Math.round(maxW * 100) / 100) + "</b> (مجرا شوی: " + (Math.round(appW * 100) / 100) + ")<br>" +
+          "د وېش وړ خالص میراث: <b>" + (Math.round((afterBD - appW) * 100) / 100) + "</b>";
+      };
+      document.getElementById("mhCalcBtn").onclick = function () {
+        var raw = document.getElementById("mhExpr").value.replace(/[^0-9+\-*/(). ]/g, "");
+        try {
+          var r = Function("return (" + raw + ")")();
+          document.getElementById("mhCalcOut").textContent = isFinite(r) ? (Math.round(r * 100) / 100) : "تېروتنه";
+        } catch (e) {
+          document.getElementById("mhCalcOut").textContent = "تېروتنه";
+        }
+      };
+    })();
+  </script>
