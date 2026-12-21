@@ -11,9 +11,8 @@
       --bg1: #0d254c;
       --bg2: #050f22;
       --card: rgba(15, 29, 53, 0.92);
-      --in: rgba(24, 39, 66, 0.85);
       --gold: #e4c163;
-      --gs: rgba(228, 193, 99, 0.35);
+      --gs: rgba(228, 193, 99, 0.45);
       --text: #eef2f8;
       --muted: #b0bccf;
     }
@@ -25,22 +24,9 @@
       background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
       display: flex;
       justify-content: center;
-      padding: 12px 12px 44px;
+      padding: 14px 12px 36px;
     }
     .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { font-size: 28px; font-weight: 700; color: var(--gold); text-align: center; }
-    .sub { font-size: 13px; color: var(--muted); text-align: center; }
-    .pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: var(--card);
-      color: var(--gold);
-      font: 13px inherit;
-      cursor: pointer;
-      text-decoration: none;
-    }
     .mini-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -48,14 +34,14 @@
       font-size: 13px;
       color: var(--text);
       text-align: center;
-      padding: 2px 4px;
+      padding: 2px 6px;
     }
     .clock-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding: 4px 0 8px;
+      padding: 4px 0 6px;
     }
     .day-big {
       font-size: 32px;
@@ -64,152 +50,52 @@
       line-height: 1.2;
     }
     .date-pill {
-      padding: 6px 18px;
+      padding: 8px 20px;
       border-radius: 999px;
       border: 1.4px solid var(--gs);
       background: var(--card);
       color: var(--text);
       font-size: 14px;
+      text-align: center;
     }
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--gs);
-      border-radius: 20px;
-      padding: 15px 14px;
+    .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
+      margin-top: 4px;
     }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: var(--in);
-      color: var(--gold);
-      font-size: 16px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .sel {
+    .menu-btn {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 13px;
-      border: 1px solid var(--gs);
-      background: var(--in);
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(90deg, rgba(16, 36, 68, 0.92), rgba(10, 24, 48, 0.92));
       color: var(--text);
-      font: 14px inherit;
-    }
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-      padding: 6px 0;
-    }
-    .hero-ico {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle, rgba(228, 193, 99, 0.2), var(--in));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-    }
-    .temp-big { font-size: 52px; font-weight: 700; line-height: 1.05; direction: ltr; }
-    .tip-box {
-      background: var(--in);
-      border: 1px solid rgba(228, 193, 99, 0.28);
-      border-radius: 15px;
-      padding: 12px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .tip-title { color: var(--gold); font-weight: 700; font-size: 14px; }
-    .tip-text { font-size: 14px; line-height: 1.75; color: var(--text); }
-    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .mbox {
-      background: var(--card);
-      border: 1.4px solid var(--gs);
-      border-radius: 16px;
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .m-label { font-size: 12px; color: var(--muted); }
-    .m-val { font-size: 15px; font-weight: 700; direction: ltr; }
-    .hourly {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .hcard {
-      min-width: 78px;
-      background: var(--in);
-      border: 1px solid rgba(228, 193, 99, 0.28);
-      border-radius: 14px;
-      padding: 9px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-    .h-time { font-size: 12px; color: var(--muted); direction: ltr; }
-    .h-temp { font-weight: 700; direction: ltr; }
-    .prow {
-      background: var(--in);
-      border-radius: 12px;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-    .portal-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 16px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(90deg, #123163, #1d4685);
-      color: #f6e7bb;
       font: 16px inherit;
-      font-weight: 700;
-      text-align: center;
       text-decoration: none;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
     }
-    .muted { font-size: 12px; color: var(--muted); }
+    .menu-btn:active { transform: scale(0.99); }
+    .m-ico { color: var(--gold); font-size: 19px; width: 26px; text-align: center; flex-shrink: 0; }
+    .m-txt { flex: 1; text-align: center; }
+    .m-arrow { color: var(--gold); font-size: 14px; direction: ltr; min-width: 28px; text-align: left; }
   </style>
 </head>
 <body>
   <main class="app">
-    <header class="topbar">
-      <div style="width:84px"></div>
-      <div class="brand">★ ستومان</div>
-      <a class="pill" href="./portal.html">اسلامي پورټل</a>
-    </header>
-    <div class="sub">د وخت او لمانځه اپلیکېشن</div>
-
     <div class="mini-stats">
       <span id="topCity">کوټه، پاکستان</span>
       <span id="topTemp" style="direction:ltr">--°C</span>
-      <span id="topNextPray">راتلونکی لمونځ: --:--</span>
+      <span id="topNextPray">ماسپښین 12:30 PM</span>
       <span id="topLeft" style="direction:ltr">--:--</span>
     </div>
 
     <section class="clock-wrap">
-      <svg id="analogClock" viewBox="0 0 300 300" width="268" height="268" aria-label="ګرد ساعت">
+      <svg id="analogClock" viewBox="0 0 300 300" width="272" height="272" aria-label="ګرد ساعت">
         <defs>
           <radialGradient id="dialGrad" cx="50%" cy="45%" r="55%">
             <stop offset="0%" stop-color="#112b54" />
@@ -219,93 +105,40 @@
         <circle cx="150" cy="150" r="142" fill="url(#dialGrad)" stroke="#d7b152" stroke-width="6" />
         <circle cx="150" cy="150" r="134" fill="none" stroke="rgba(228,193,99,0.28)" stroke-width="1" />
         <g id="dialMarks"></g>
-        <text x="150" y="138" text-anchor="middle" fill="#c7d2e4" font-size="24" font-family="Noto Naskh Arabic, Tahoma, serif">ستومان</text>
-        <rect x="180" y="138" width="58" height="24" rx="4" fill="#eef2f8" stroke="#d7b152" stroke-width="1.5" />
-        <text id="dialDate" x="209" y="155" text-anchor="middle" fill="#0d254c" font-size="13" font-weight="700" font-family="Tahoma, sans-serif">DEC 21</text>
+        <text x="150" y="176" text-anchor="middle" fill="#c7d2e4" font-size="18" font-family="Noto Naskh Arabic, Tahoma, serif">ستومان</text>
         <line id="hHand" x1="150" y1="150" x2="150" y2="86" stroke="#f5f7fb" stroke-width="7" stroke-linecap="round" />
         <line id="mHand" x1="150" y1="150" x2="150" y2="54" stroke="#f5f7fb" stroke-width="5" stroke-linecap="round" />
         <line id="sHand" x1="150" y1="168" x2="150" y2="38" stroke="#d93829" stroke-width="2.2" stroke-linecap="round" />
         <circle cx="150" cy="150" r="6" fill="#d93829" stroke="#f5f7fb" stroke-width="2" />
+        <rect x="180" y="138" width="58" height="24" rx="4" fill="#eef2f8" stroke="#d7b152" stroke-width="1.5" />
+        <text id="dialDate" x="209" y="155" text-anchor="middle" fill="#0d254c" font-size="13" font-weight="700" font-family="Tahoma, sans-serif">DEC 21</text>
       </svg>
-      <div id="arDay" class="day-big">الإثنين</div>
+      <div id="dayLabel" class="day-big">دوشنبه</div>
       <div id="dualDate" class="date-pill">-- | --</div>
     </section>
 
-    <section class="card">
-      <div class="row">
-        <div>
-          <strong id="cityTitle" style="font-size:17px">کوټه، پاکستان</strong>
-          <div id="tzText" class="muted">Asia/Karachi</div>
-        </div>
-        <button id="refreshBtn" class="circle-btn" type="button" title="تازه کول">↻</button>
-      </div>
-      <select id="citySel" class="sel" aria-label="ښار وټاکئ">
-        <option value="30.1798,66.975,Asia/Karachi,کوټه، پاکستان">کوټه، پاکستان</option>
-        <option value="34.5553,69.2075,Asia/Kabul,کابل، افغانستان">کابل، افغانستان</option>
-        <option value="31.6289,65.7372,Asia/Kabul,کندهار، افغانستان">کندهار، افغانستان</option>
-        <option value="34.0151,71.5249,Asia/Karachi,پېښور، پاکستان">پېښور، پاکستان</option>
-        <option value="30.8619,66.4472,Asia/Karachi,چمن، پاکستان">چمن، پاکستان</option>
-        <option value="33.6844,73.0479,Asia/Karachi,اسلام‌اباد، پاکستان">اسلام‌اباد، پاکستان</option>
-      </select>
-
-      <div class="hero">
-        <div id="wIcon" class="hero-ico">☀</div>
-        <div id="wTemp" class="temp-big">--°</div>
-        <div id="wDesc" style="font-size:16px">راوړل کېږي...</div>
-        <div id="wFeels" class="muted">محسوسېدونکې تودوخه: --°</div>
-      </div>
-
-      <div class="tip-box">
-        <div class="tip-title">💡 د نن مشوره</div>
-        <div id="wTip" class="tip-text">د هوا حالات کتل کېږي...</div>
-      </div>
-    </section>
-
-    <section class="metrics">
-      <div class="mbox">
-        <div>
-          <div class="m-label">باران</div>
-          <div id="mRain" class="m-val">0.0 mm</div>
-        </div>
-        <span style="font-size:20px">🌧</span>
-      </div>
-      <div class="mbox">
-        <div>
-          <div class="m-label">رطوبت</div>
-          <div id="mHum" class="m-val">--%</div>
-        </div>
-        <span style="font-size:20px">💧</span>
-      </div>
-      <div class="mbox">
-        <div>
-          <div class="m-label">د هوا فشار</div>
-          <div id="mPress" class="m-val">-- hPa</div>
-        </div>
-        <span style="font-size:20px">◔</span>
-      </div>
-      <div class="mbox">
-        <div>
-          <div class="m-label">باد</div>
-          <div id="mWind" class="m-val">-- km/h</div>
-        </div>
-        <span style="font-size:20px">🌬</span>
-      </div>
-    </section>
-
-    <section class="card">
-      <strong style="color:var(--gold);font-size:15px">د راتلونکو ۱۲ ساعتونو وړاندوینه</strong>
-      <div id="hourlyRow" class="hourly"></div>
-    </section>
-
-    <section class="card">
-      <div class="row">
-        <strong style="color:var(--gold);font-size:15px">د نن د لمانځه وختونه (حنفي)</strong>
-        <span class="muted">قبله: ~258° لوېدیځ</span>
-      </div>
-      <div id="prayList" style="display:flex;flex-direction:column;gap:6px"></div>
-    </section>
-
-    <a class="portal-btn" href="./portal.html">قرآن، تفسیر، میراث، زکات، اذکار او تسبیح خلاص کړئ</a>
+    <nav class="menu-list">
+      <a class="menu-btn" href="./portal.html">
+        <span class="m-ico">☁</span>
+        <span class="m-txt" id="lblPortal">هوا، لمونځونه، قبله، جنتري او دعاوې</span>
+        <span class="m-arrow">&gt;</span>
+      </a>
+      <button class="menu-btn" id="langBtn" type="button">
+        <span class="m-ico">🌐</span>
+        <span class="m-txt" id="lblLang">ژبه وټاکئ</span>
+        <span class="m-arrow" id="langCode">&gt; PS</span>
+      </button>
+      <a class="menu-btn" href="./quran.html">
+        <span class="m-ico">📖</span>
+        <span class="m-txt" id="lblQuran">قرآن کریم · پښتو ژباړه</span>
+        <span class="m-arrow">&gt;</span>
+      </a>
+      <a class="menu-btn" href="./miras.html">
+        <span class="m-ico">⚖</span>
+        <span class="m-txt" id="lblMiras">د میراث اسانه وېش</span>
+        <span class="m-arrow">&gt;</span>
+      </a>
+    </nav>
   </main>
 
   <script>
@@ -319,25 +152,19 @@
       const g = $("dialMarks");
       for (let i = 1; i <= 12; i++) {
         const ang = (i * 30 - 90) * (Math.PI / 180);
-        const tx1 = 150 + Math.cos(ang) * 124;
-        const ty1 = 150 + Math.sin(ang) * 124;
-        const tx2 = 150 + Math.cos(ang) * 132;
-        const ty2 = 150 + Math.sin(ang) * 132;
         const line = document.createElementNS(SVG_NS, "line");
-        line.setAttribute("x1", tx1);
-        line.setAttribute("y1", ty1);
-        line.setAttribute("x2", tx2);
-        line.setAttribute("y2", ty2);
+        line.setAttribute("x1", 150 + Math.cos(ang) * 124);
+        line.setAttribute("y1", 150 + Math.sin(ang) * 124);
+        line.setAttribute("x2", 150 + Math.cos(ang) * 132);
+        line.setAttribute("y2", 150 + Math.sin(ang) * 132);
         line.setAttribute("stroke", "#e4c163");
         line.setAttribute("stroke-width", "3.2");
         line.setAttribute("stroke-linecap", "round");
         g.appendChild(line);
 
-        const ox = 150 + Math.cos(ang) * 106;
-        const oy = 150 + Math.sin(ang) * 106 + 7;
         const tOut = document.createElementNS(SVG_NS, "text");
-        tOut.setAttribute("x", ox);
-        tOut.setAttribute("y", oy);
+        tOut.setAttribute("x", 150 + Math.cos(ang) * 106);
+        tOut.setAttribute("y", 150 + Math.sin(ang) * 106 + 7);
         tOut.setAttribute("text-anchor", "middle");
         tOut.setAttribute("fill", "#e4c163");
         tOut.setAttribute("font-size", "20");
@@ -345,33 +172,75 @@
         tOut.textContent = String(i);
         g.appendChild(tOut);
 
-        const innerNum = i === 12 ? 24 : i + 12;
         if (i !== 3) {
-          const ix = 150 + Math.cos(ang) * 78;
-          const iy = 150 + Math.sin(ang) * 78 + 4;
           const tIn = document.createElementNS(SVG_NS, "text");
-          tIn.setAttribute("x", ix);
-          tIn.setAttribute("y", iy);
+          tIn.setAttribute("x", 150 + Math.cos(ang) * 78);
+          tIn.setAttribute("y", 150 + Math.sin(ang) * 78 + 4);
           tIn.setAttribute("text-anchor", "middle");
           tIn.setAttribute("fill", "#9fb0c8");
           tIn.setAttribute("font-size", "12");
           tIn.setAttribute("font-family", "Tahoma, sans-serif");
-          tIn.textContent = String(innerNum);
+          tIn.textContent = String(i === 12 ? 24 : i + 12);
           g.appendChild(tIn);
         }
       }
     })();
 
-    let currentTimings = { Fajr: "05:58", Sunrise: "07:23", Dhuhr: "12:30", Asr: "15:59", Maghrib: "17:36", Isha: "19:01" };
+    const LANGS = [
+      {
+        code: "PS",
+        city: "کوټه، پاکستان",
+        portal: "هوا، لمونځونه، قبله، جنتري او دعاوې",
+        lang: "ژبه وټاکئ",
+        quran: "قرآن کریم · پښتو ژباړه",
+        miras: "د میراث اسانه وېش",
+        days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
+        prays: ["سهار", "ماسپښین", "مازیګر", "ماښام", "ماسخوتن"]
+      },
+      {
+        code: "UR",
+        city: "کوئٹہ، پاکستان",
+        portal: "موسم، نمازیں، قبلہ، کیلنڈر اور دعائیں",
+        lang: "زبان منتخب کریں",
+        quran: "قرآن کریم · ترجمہ اور تفسیر",
+        miras: "وراثت کی آسان تقسیم",
+        days: ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"],
+        prays: ["فجر", "ظہر", "عصر", "مغرب", "عشاء"]
+      }
+    ];
+    let langIdx = Number(localStorage.getItem("stHomeLang") || 0) % LANGS.length;
 
-    const fmt12 = (hhmm) => {
-      const clean = String(hhmm || "").split(" ")[0];
-      const [h, m] = clean.split(":").map(Number);
-      if (isNaN(h) || isNaN(m)) return clean;
-      return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "سهار" : "ماښام"}`;
+    function applyLang() {
+      const L = LANGS[langIdx];
+      $("topCity").textContent = L.city;
+      $("lblPortal").textContent = L.portal;
+      $("lblLang").textContent = L.lang;
+      $("langCode").textContent = "> " + L.code;
+      $("lblQuran").textContent = L.quran;
+      $("lblMiras").textContent = L.miras;
+    }
+    $("langBtn").onclick = () => {
+      langIdx = (langIdx + 1) % LANGS.length;
+      localStorage.setItem("stHomeLang", String(langIdx));
+      applyLang();
+      tick();
     };
+    applyLang();
 
-    function updateAnalogAndDates() {
+    let timings = { Fajr: "05:58", Dhuhr: "12:30", Asr: "15:59", Maghrib: "17:36", Isha: "19:02" };
+    const savedP = localStorage.getItem("stPray_30.1798_66.975");
+    if (savedP) {
+      try { timings = Object.assign(timings, JSON.parse(savedP)); } catch (_) {}
+    }
+
+    function fmtAmPm(raw) {
+      const clean = String(raw || "00:00").split(" ")[0];
+      const [h, m] = clean.split(":").map(Number);
+      const p = h < 12 ? "AM" : "PM";
+      return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${p}`;
+    }
+
+    function tick() {
       const now = new Date();
       const s = now.getSeconds();
       const m = now.getMinutes() + s / 60;
@@ -383,194 +252,73 @@
       const mon = now.toLocaleString("en-US", { month: "short" }).toUpperCase();
       $("dialDate").textContent = `${mon} ${now.getDate()}`;
 
+      const L = LANGS[langIdx];
+      $("dayLabel").textContent = L.days[now.getDay()];
+
       try {
-        $("arDay").textContent = new Intl.DateTimeFormat("ar", { weekday: "long" }).format(now);
-        const hijri = new Intl.DateTimeFormat("ar-u-ca-islamic", { day: "numeric", month: "long" }).format(now);
-        const solar = new Intl.DateTimeFormat("fa-AF-u-ca-persian", { day: "numeric", month: "long" }).format(now);
+        const hijri = new Intl.DateTimeFormat("ar-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(now);
+        const solar = new Intl.DateTimeFormat("en-u-ca-persian", { day: "numeric", month: "short", year: "numeric" }).format(now);
         $("dualDate").textContent = `${hijri} | ${solar}`;
       } catch (_) {}
 
-      const prayOrder = [
-        ["سهار", currentTimings.Fajr],
-        ["ماسپښین", currentTimings.Dhuhr],
-        ["مازیګر", currentTimings.Asr],
-        ["ماښام", currentTimings.Maghrib],
-        ["ماخستن", currentTimings.Isha]
+      const list = [
+        [L.prays[0], timings.Fajr],
+        [L.prays[1], timings.Dhuhr],
+        [L.prays[2], timings.Asr],
+        [L.prays[3], timings.Maghrib],
+        [L.prays[4], timings.Isha]
       ];
       const nm = now.getHours() * 60 + now.getMinutes();
-      let pick = prayOrder[0];
-      let bestDiff = 1440;
-      for (const [label, raw] of prayOrder) {
-        const [ph, pm] = String(raw || "00:00").split(" ")[0].split(":").map(Number);
+      let pick = list[0];
+      let best = 1440;
+      for (const item of list) {
+        const [ph, pm] = String(item[1]).split(" ")[0].split(":").map(Number);
         let d = ph * 60 + pm - nm;
         if (d <= 0) d += 1440;
-        if (d < bestDiff) {
-          bestDiff = d;
-          pick = [label, raw];
+        if (d < best) {
+          best = d;
+          pick = item;
         }
       }
-      $("topNextPray").textContent = `${pick[0]} ${fmt12(pick[1])}`;
-      $("topLeft").textContent = `${String(Math.floor(bestDiff / 60)).padStart(2, "0")}:${String(bestDiff % 60).padStart(2, "0")}`;
+      $("topNextPray").textContent = `${pick[0]} ${fmtAmPm(pick[1])}`;
+      $("topLeft").textContent = `${String(Math.floor(best / 60)).padStart(2, "0")}:${String(best % 60).padStart(2, "0")}`;
     }
-    updateAnalogAndDates();
-    setInterval(updateAnalogAndDates, 1000);
+    tick();
+    setInterval(tick, 1000);
 
-    function codeInfo(code) {
-      const c = Number(code);
-      if (c === 0) return { ico: "☀", txt: "لمر", rainy: false };
-      if (c === 1) return { ico: "🌤", txt: "لږ ورېځ", rainy: false };
-      if (c === 2) return { ico: "⛅", txt: "نیمه ورېځ", rainy: false };
-      if (c === 3) return { ico: "☁", txt: "ورېځ", rainy: false };
-      if (c === 45 || c === 48) return { ico: "🌫", txt: "لړه", rainy: false };
-      if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return { ico: "🌧", txt: "باران", rainy: true };
-      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { ico: "❄", txt: "واوره", rainy: true };
-      if (c >= 95) return { ico: "⛈", txt: "تالنده او باران", rainy: true };
-      return { ico: "🌤", txt: "معتدله هوا", rainy: false };
-    }
-
-    function buildAdvice(tempC, rainMm, maxProb, windKmh, code) {
-      const info = codeInfo(code);
-      if (info.rainy || rainMm >= 0.2 || maxProb >= 40) {
-        return "باران یا د باران قوي احتمال شته؛ چتۍ او چمتووالی ولرئ.";
-      }
-      if (windKmh >= 35) {
-        return "تېز باد لګېږي؛ د بهر تګ پر مهال احتیاط وکړئ.";
-      }
-      if (tempC <= 5) {
-        return "هوا سړه او صافه ده؛ تودې جامې واغوندئ.";
-      }
-      if (tempC >= 35) {
-        return "هوا ګرمه ده؛ ډېرې اوبه وڅښئ او سیوري ته پام وکړئ.";
-      }
-      return "هوا صافه او مناسبه ده؛ د باران نښه نه ښکاري.";
-    }
-
-    function fmtHourLabel(isoStr) {
-      const hh = Number(String(isoStr).split("T")[1].slice(0, 2));
-      const p = hh < 12 ? "AM" : "PM";
-      return `${hh % 12 || 12}:00 ${p}`;
-    }
-
-    function renderWeather(data, label, tz) {
-      $("cityTitle").textContent = label;
-      $("topCity").textContent = label;
-      $("tzText").textContent = tz;
-      const cur = data.current || {};
-      const temp = Math.round(Number(cur.temperature_2m ?? 0));
-      const feels = Math.round(Number(cur.apparent_temperature ?? temp));
-      const rain = Number(cur.precipitation ?? 0);
-      const hum = Math.round(Number(cur.relative_humidity_2m ?? 0));
-      const press = Math.round(Number(cur.pressure_msl ?? 0));
-      const wind = Math.round(Number(cur.wind_speed_10m ?? 0));
-      const windDir = Math.round(Number(cur.wind_direction_10m ?? 0));
-      const info = codeInfo(cur.weather_code);
-
-      $("topTemp").textContent = `${temp}°C ${info.ico}`;
-      $("wIcon").textContent = info.ico;
-      $("wTemp").textContent = temp + "°";
-      $("wDesc").textContent = info.txt;
-      $("wFeels").textContent = "محسوسېدونکې تودوخه: " + feels + "°";
-      $("mRain").textContent = rain.toFixed(1) + " mm";
-      $("mHum").textContent = hum + "%";
-      $("mPress").textContent = press + " hPa";
-      $("mWind").textContent = `${wind} km/h · ${windDir}°`;
-
-      const h = data.hourly || {};
-      const times = h.time || [];
-      const temps = h.temperature_2m || [];
-      const codes = h.weather_code || [];
-      const probs = h.precipitation_probability || [];
-
-      const curHourPrefix = String(cur.time || "").slice(0, 13);
-      let startIdx = times.findIndex((t) => String(t).slice(0, 13) >= curHourPrefix);
-      if (startIdx < 0) startIdx = 0;
-
-      const sliceEnd = Math.min(times.length, startIdx + 12);
-      let maxProb = 0;
-      const cards = [];
-      for (let i = startIdx; i < sliceEnd; i++) {
-        const p = Number(probs[i] ?? 0);
-        if (p > maxProb) maxProb = p;
-        const ci = codeInfo(codes[i]);
-        cards.push(`
-          <div class="hcard">
-            <span class="h-time">${fmtHourLabel(times[i])}</span>
-            <span style="font-size:20px">${ci.ico}</span>
-            <span class="h-temp">${Math.round(Number(temps[i] ?? 0))}°</span>
-          </div>
-        `);
-      }
-      $("hourlyRow").innerHTML = cards.join("");
-      $("wTip").textContent = buildAdvice(temp, rain, maxProb, wind, cur.weather_code);
-    }
-
-    function renderPrayers(timings) {
-      currentTimings = timings;
-      const rows = [
-        ["سهار (فجر)", timings.Fajr],
-        ["لمر خاته", timings.Sunrise],
-        ["ماسپښین (ظهر)", timings.Dhuhr],
-        ["مازیګر (عصر)", timings.Asr],
-        ["ماښام (مغرب)", timings.Maghrib],
-        ["ماخستن (عشاء)", timings.Isha]
-      ];
-      $("prayList").innerHTML = rows.map(([n, t]) => `
-        <div class="prow">
-          <span>${n}</span>
-          <strong style="color:var(--gold);direction:ltr">${fmt12(t)}</strong>
-        </div>
-      `).join("");
-      updateAnalogAndDates();
-    }
-
-    async function loadCity() {
-      const [lat, lon, tz, label] = $("citySel").value.split(",");
-      localStorage.setItem("stSelectedCity", $("citySel").value);
-      const cacheKey = "stWeather_" + lat + "_" + lon;
-      const savedW = localStorage.getItem(cacheKey);
-      if (savedW) {
-        try { renderWeather(JSON.parse(savedW), label, tz); } catch (_) {}
-      }
-      const pKey = "stPray_" + lat + "_" + lon;
-      const savedP = localStorage.getItem(pKey);
-      if (savedP) {
-        try { renderPrayers(JSON.parse(savedP)); } catch (_) {}
-      } else {
-        renderPrayers(currentTimings);
-      }
-
+    async function loadLive() {
       try {
-        const wUrl = HTTPS + API_SUB + "open-meteo.com" + SL + "v1" + SL + "forecast?latitude=" + lat + "&longitude=" + lon +
-          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m" +
-          "&hourly=temperature_2m,weather_code,precipitation_probability&timezone=" + encodeURIComponent(tz) + "&forecast_days=2";
+        const wUrl = HTTPS + API_SUB + "open-meteo.com" + SL + "v1" + SL + "forecast?latitude=30.1798&longitude=66.975&current=temperature_2m,weather_code&timezone=Asia%2FKarachi";
         const r = await fetch(wUrl);
         if (r.ok) {
           const j = await r.json();
-          localStorage.setItem(cacheKey, JSON.stringify(j));
-          renderWeather(j, label, tz);
+          const t = Math.round(Number(j.current.temperature_2m ?? 0));
+          const c = Number(j.current.weather_code ?? 0);
+          const ico = (c >= 51 && c <= 82) || c >= 95 ? "🌧" : (c === 0 ? "☀" : "☁");
+          $("topTemp").textContent = `${t}°C ${ico}`;
+          localStorage.setItem("stHomeTemp", $("topTemp").textContent);
         }
-      } catch (_) {}
+      } catch (_) {
+        const st = localStorage.getItem("stHomeTemp");
+        if (st) $("topTemp").textContent = st;
+      }
 
       try {
-        const pUrl = HTTPS + API_SUB + "aladhan.com" + SL + "v1" + SL + "timings?latitude=" + lat + "&longitude=" + lon + "&method=1&school=1";
+        const pUrl = HTTPS + API_SUB + "aladhan.com" + SL + "v1" + SL + "timings?latitude=30.1798&longitude=66.975&method=1&school=1";
         const pr = await fetch(pUrl);
         if (pr.ok) {
           const pj = await pr.json();
           if (pj.data && pj.data.timings) {
-            localStorage.setItem(pKey, JSON.stringify(pj.data.timings));
-            renderPrayers(pj.data.timings);
+            timings = pj.data.timings;
+            localStorage.setItem("stPray_30.1798_66.975", JSON.stringify(timings));
+            tick();
           }
         }
       } catch (_) {}
     }
-
-    const prevCity = localStorage.getItem("stSelectedCity");
-    if (prevCity && [...$("citySel").options].some((o) => o.value === prevCity)) {
-      $("citySel").value = prevCity;
-    }
-    $("citySel").onchange = loadCity;
-    $("refreshBtn").onclick = loadCity;
-    loadCity();
+    const cachedT = localStorage.getItem("stHomeTemp");
+    if (cachedT) $("topTemp").textContent = cachedT;
+    loadLive();
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
   </script>
 </body>
