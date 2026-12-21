@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د الله تعالی ۹۹ نومونه - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --in: rgba(28, 42, 68, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 44px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 19px; color: var(--gold); }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .search {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--gs);
+      background: var(--card);
+      color: var(--text);
+      font: 14px inherit;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .name-card {
+      background: var(--card);
+      border: 1.3px solid var(--gs);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .name-card:active { transform: scale(0.98); border-color: var(--gold); }
+    .num {
+      font-size: 11px;
+      color: var(--gold);
+      border: 1px solid var(--gs);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .ar {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.7;
+    }
+    .ps {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .muted { font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>أسماء الله الحسنى (۹۹)</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <input id="qBox" class="search" type="search" placeholder="نوم، شمېره یا پښتو معنا ولټوئ..." />
+    <div id="status" class="muted">د اورېدو لپاره پر هر نوم ټک وکړئ (که مبایل عربي غږ ولري).</div>
+    <section id="list" class="grid"></section>
+  </main>
+
+  <script>
+    const NAMES = [
+      ["الرَّحْمٰنُ","ډېر مهربان"],
+      ["الرَّحِيمُ","بې حده رحم کوونکی"],
+      ["الْمَلِكُ","ریښتینی واکمن"],
+      ["الْقُدُّوسُ","له هر عیبه پاک"],
+      ["السَّلَامُ","د سلامتیا سرچینه"],
+      ["الْمُؤْمِنُ","امان ورکوونکی"],
+      ["الْمُهَيْمِنُ","څارونکی او ساتونکی"],
+      ["الْعَزِيزُ","غالب او باعزته"],
+      ["الْجَبَّارُ","د لوړ واک او سمون خاوند"],
+      ["الْمُتَكَبِّرُ","د لویۍ او عظمت خاوند"],
+      ["الْخَالِقُ","پیدا کوونکی"],
+      ["الْبَارِئُ","بې بېلګې جوړوونکی"],
+      ["الْمُصَوِّرُ","بڼه ورکوونکی"],
+      ["الْغَفَّارُ","ډېر بښونکی"],
+      ["الْقَهَّارُ","پر هر څه غالب"],
+      ["الْوَهَّابُ","بې بدلې ورکوونکی"],
+      ["الرَّزَّاقُ","روزي ورکوونکی"],
+      ["الْفَتَّاحُ","د رحمت دروازې خلاصوونکی"],
+      ["الْعَلِيمُ","په هر څه پوه"],
+      ["الْقَابِضُ","تنګوونکی او قبض کوونکی"],
+      ["الْبَاسِطُ","پراخوونکی"],
+      ["الْخَافِضُ","ټیټوونکی"],
+      ["الرَّافِعُ","لوړوونکی"],
+      ["الْمُعِزُّ","عزت ورکوونکی"],
+      ["الْمُذِلُّ","ذلت ورکوونکی"],
+      ["السَّمِيعُ","هر څه اورېدونکی"],
+      ["الْبَصِيرُ","هر څه لیدونکی"],
+      ["الْحَكَمُ","ریښتینی پرېکړه کوونکی"],
+      ["الْعَدْلُ","بشپړ انصاف کوونکی"],
+      ["اللَّطِيفُ","نرم او په باریکیو پوه"],
+      ["الْخَبِيرُ","باخبره"],
+      ["الْحَلِيمُ","ډېر زغمناک"],
+      ["الْعَظِيمُ","ډېر لوی"],
+      ["الْغَفُورُ","بښنه کوونکی"],
+      ["الشَّكُورُ","د لږ عمل لوی قدر کوونکی"],
+      ["الْعَلِيُّ","ډېر لوړ"],
+      ["الْكَبِيرُ","ستر او لوی"],
+      ["الْحَفِيظُ","ساتونکی"],
+      ["الْمُقِيتُ","قوت او روزي برابرونکی"],
+      ["الْحَسِيبُ","کافي او حساب اخیستونکی"],
+      ["الْجَلِيلُ","د جلال او پرتم خاوند"],
+      ["الْكَرِيمُ","سخي او عزتمن"],
+      ["الرَّقِيبُ","تل څارونکی"],
+      ["الْمُجِيبُ","دعا قبلوونکی"],
+      ["الْوَاسِعُ","د پراخ رحمت خاوند"],
+      ["الْحَكِيمُ","د بشپړ حکمت خاوند"],
+      ["الْوَدُودُ","ډېر مهربان او مینه کوونکی"],
+      ["الْمَجِيدُ","د لوی شان او ستاینې خاوند"],
+      ["الْبَاعِثُ","مړي راپاڅوونکی"],
+      ["الشَّهِيدُ","پر هر څه حاضر او شاهد"],
+      ["الْحَقُّ","ریښتینی او ثابت"],
+      ["الْوَكِيلُ","کارساز او ساتونکی"],
+      ["الْقَوِيُّ","ډېر ځواکمن"],
+      ["الْمَتِينُ","کلک او مضبوط"],
+      ["الْوَلِيُّ","مرستندوی او دوست"],
+      ["الْحَمِيدُ","د ستاینې وړ"],
+      ["الْمُحْصِي","د هر څه شمېرونکی"],
+      ["الْمُبْدِئُ","له سره پیدا کوونکی"],
+      ["الْمُعِيدُ","بېرته ژوندی کوونکی"],
+      ["الْمُحْيِي","ژوند ورکوونکی"],
+      ["الْمُمِيتُ","مرګ ورکوونکی"],
+      ["الْحَيُّ","تل ژوندی"],
+      ["الْقَيُّومُ","په خپل ذات ولاړ او سمبالوونکی"],
+      ["الْوَاجِدُ","هر څه لرونکی"],
+      ["الْمَاجِدُ","د لوړ شان خاوند"],
+      ["الْوَاحِدُ","یوازې یو"],
+      ["الْأَحَدُ","بې شریکه یو"],
+      ["الصَّمَدُ","بې نیازه او د ټولو پناهځای"],
+      ["الْقَادِرُ","د بشپړ قدرت خاوند"],
+      ["الْمُقْتَدِرُ","پوره توانمند"],
+      ["الْمُقَدِّمُ","وړاندې کوونکی"],
+      ["الْمُؤَخِّرُ","وروسته کوونکی"],
+      ["الْأَوَّلُ","تر هر څه مخکې"],
+      ["الْآخِرُ","تر هر څه وروسته پاتې"],
+      ["الظَّاهِرُ","په نښو څرګند"],
+      ["الْبَاطِنُ","پټ او په باطن پوه"],
+      ["الْوَالِي","واکمن او سمبالوونکی"],
+      ["الْمُتَعَالِي","تر هر څه لوړ"],
+      ["الْبَرُّ","ډېر نېکي کوونکی"],
+      ["التَّوَّابُ","توبه قبلوونکی"],
+      ["الْمُنْتَقِمُ","له ظالمانو غچ اخیستونکی"],
+      ["الْعَفُوُّ","خطاګانې معاف کوونکی"],
+      ["الرَّؤُوفُ","ډېر خواخوږی"],
+      ["مَالِكُ الْمُلْكِ","د ټول ملک مالک"],
+      ["ذُو الْجَلَالِ وَالْإِكْرَامِ","د عظمت او عزت خاوند"],
+      ["الْمُقْسِطُ","عادل او انصاف کوونکی"],
+      ["الْجَامِعُ","راټولوونکی"],
+      ["الْغَنِيُّ","په بشپړ ډول بې نیازه"],
+      ["الْمُغْنِي","نور بې نیازه کوونکی"],
+      ["الْمَانِعُ","منع کوونکی او ژغورونکی"],
+      ["الضَّارُّ","په خپل حکمت زیان رسوونکی"],
+      ["النَّافِعُ","ګټه رسوونکی"],
+      ["النُّورُ","د اسمانونو او ځمکې رڼا"],
+      ["الْهَادِي","سمه لاره ښوونکی"],
+      ["الْبَدِيعُ","بې بېلګې نوښتګر"],
+      ["الْبَاقِي","تل پاتې"],
+      ["الْوَارِثُ","د هر څه ریښتینی وارث"],
+      ["الرَّشِيدُ","سمې لارې ته لارښود"],
+      ["الصَّبُورُ","ډېر صبر کوونکی"]
+    ];
+
+    const listEl = document.getElementById("list");
+    const qBox = document.getElementById("qBox");
+
+    function speakName(ar) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(ar);
+      u.lang = "ar-SA";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    function render(filter = "") {
+      const q = filter.trim();
+      const rows = NAMES
+        .map(([ar, ps], i) => ({ n: i + 1, ar, ps }))
+        .filter((x) => !q || String(x.n) === q || x.ar.includes(q) || x.ps.includes(q));
+      listEl.innerHTML = rows.map((x) => `
+        <button class="name-card" type="button" data-ar="${x.ar}">
+          <span class="num">${x.n}</span>
+          <span class="ar">${x.ar}</span>
+          <span class="ps">${x.ps}</span>
+        </button>
+      `).join("");
+      listEl.querySelectorAll(".name-card").forEach((b) => {
+        b.onclick = () => speakName(b.dataset.ar);
+      });
+    }
+
+    qBox.oninput = (e) => render(e.target.value);
+    render();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+  </script>
+</body>
+</html>
