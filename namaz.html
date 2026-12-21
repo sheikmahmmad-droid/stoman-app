@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د اودس، غسل، تیمم او لمانځه لارښود - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --inner: rgba(24, 39, 66, 0.85);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 44px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 17px; color: var(--gold); }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      text-decoration: none;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .tab {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 1.3px solid var(--gs);
+      background: var(--card);
+      color: var(--text);
+      font: 13px inherit;
+      cursor: pointer;
+    }
+    .tab.on {
+      background: var(--gold);
+      color: #07162e;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+    .panel { display: none; flex-direction: column; gap: 10px; }
+    .panel.on { display: flex; }
+    .card {
+      background: var(--card);
+      border: 1.4px solid var(--gs);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .card strong { color: var(--gold); font-size: 15px; }
+    .ar {
+      background: var(--inner);
+      border: 1px solid var(--gs);
+      border-radius: 12px;
+      padding: 9px 11px;
+      color: var(--gold);
+      font-size: 17px;
+      line-height: 2;
+    }
+    .muted { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>د طهارت او لمانځه لارښود</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="برخې">
+      <button class="tab on" data-t="pWudu" type="button">اودس</button>
+      <button class="tab" data-t="pGhusl" type="button">غسل</button>
+      <button class="tab" data-t="pTayammum" type="button">تیمم</button>
+      <button class="tab" data-t="pNamaz" type="button">لمونځ</button>
+    </nav>
+
+    <section id="pWudu" class="panel on">
+      <div class="card">
+        <strong>د اودس څلور فرضونه (حنفي مذهب)</strong>
+        <div>۱. ټول مخ یو ځل مینځل (د تندي له وېښتانو تر زنې لاندې او له یوې غوږ‌نرمۍ تر بلې پورې).</div>
+        <div>۲. دواړه لاسونه له څنګلو سره یو ځل مینځل.</div>
+        <div>۳. د سر د څلورمې برخې مسح کول.</div>
+        <div>۴. دواړه پښې له بېجلو سره یو ځل مینځل.</div>
+      </div>
+
+      <div class="card">
+        <strong>د اودس مهم سنتونه</strong>
+        <div>• نیت کول او بسم الله ویل.</div>
+        <div>• دواړه لاسونه تر مړوندونو پورې درې ځله مینځل او مسواک وهل.</div>
+        <div>• درې ځله خوله غرغړه کول او درې ځله په پزه کې اوبه تېرول.</div>
+        <div>• د ګوتو او ګڼې ږیرې خلال کول، د غړو درې درې ځله مینځل او د ټول سر او غوږونو مسح.</div>
+        <div>• په ترتیب سره او پرله‌پسې (بې له اوږده ځنډه) اودس کول.</div>
+      </div>
+
+      <div class="card">
+        <strong>له اودس وروسته مسنون دعا</strong>
+        <div class="ar">أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ</div>
+        <div class="muted">مأخذ: صحیح مسلم (۲۳۴) او جامع الترمذي (۵۵).</div>
+      </div>
+
+      <div class="card">
+        <strong>د اودس ماتوونکي شیان</strong>
+        <div>• له مخکینۍ یا شاتنۍ لارې هر څه وتل (لکه تشې او ډکې متیازې یا باد).</div>
+        <div>• له بدن څخه د وینې یا زوې وتل او بهېدل.</div>
+        <div>• خوله ډکه کانګې وهل.</div>
+        <div>• تکیه وهून یا پر ډډه او ستوني ستغ ویده کېدل، بې‌هوښي یا لیونتوب.</div>
+        <div>• په رکوع او سجدې لرونکي بالغ لمانځه کې په لوړ غږ (قهقهه) خندل.</div>
+      </div>
+    </section>
+
+    <section id="pGhusl" class="panel">
+      <div class="card">
+        <strong>د غسل درې فرضونه (حنفي مذهب)</strong>
+        <div>۱. خوله داسې غرغړه کول چې اوبه د ستوني تر پیله ورسېږي (په روژه کې له ډېرې مبالغې پرته).</div>
+        <div>۲. په پزه کې داسې اوبه تېرول چې تر نرم هډوکي پورې ورسېږي.</div>
+        <div>۳. پر ټول بدن داسې اوبه اچول چې د یوه وېښته برابر ځای هم وچ پاتې نه شي.</div>
+      </div>
+
+      <div class="card">
+        <strong>د مسنون غسل طریقه</strong>
+        <div>۱. نیت کول، بسم الله ویل او دواړه لاسونه تر مړوندونو مینځل.</div>
+        <div>۲. د استنجا ځای او پر بدن هره ناپاکي مینځل.</div>
+        <div>۳. د لمانځه په څېر بشپړ اودس کول (که اوبه تر پښو لاندې راټولېږي، د پښو مینځل پای ته پرېښودل).</div>
+        <div>۴. درې ځله پر سر، بیا درې ځله پر ښي اوږه او درې ځله پر کیڼه اوږه اوبه اچول او ټول بدن مښل.</div>
+      </div>
+    </section>
+
+    <section id="pTayammum" class="panel">
+      <div class="card">
+        <strong>تیمم کله روا کېږي؟</strong>
+        <div>• کله چې اوبه نه وي (شاوخوا یو شرعي میل پورې لټون وروسته) یا د اوبو کارولو له امله د ناروغۍ د زیاتېدو یا نه رغېدو کلک وېره وي.</div>
+      </div>
+
+      <div class="card">
+        <strong>د تیمم درې فرضونه او طریقه</strong>
+        <div>۱. د پاکوالي نیت کول (له بې‌اودسۍ یا جنابت څخه د پاکېدو نیت).</div>
+        <div>۲. دواړه لاسونه پر پاکه ځمکه (خاوره، شګه، تیږه یا د خاورې له جنس شي) وهل، لږ څنډل او پر ټول مخ راکش کول.</div>
+        <div>۳. بیا دواړه لاسونه پر پاکه ځمکه وهل، لږ څنډل او دواړه لاسونه له څنګلو سره مسح کول.</div>
+        <div class="muted">کله چې اوبه وموندل شي او د کارولو توان وي، تیمم ماتېږي.</div>
+      </div>
+    </section>
+
+    <section id="pNamaz" class="panel">
+      <div class="card">
+        <strong>د لمانځه شرطونه (له لمانځه مخکې)</strong>
+        <div>۱. د بدن پاکوالی. · ۲. د جامو پاکوالی. · ۳. د لمانځه د ځای پاکوالی.</div>
+        <div>۴. د عورت پټول. · ۵. د لمانځه وخت داخلېدل. · ۶. قبلې ته مخ کول. · ۷. نیت کول.</div>
+      </div>
+
+      <div class="card">
+        <strong>د لمانځه فرضونه / رکنونه (دننه په لمانځه کې)</strong>
+        <div>۱. تکبیر تحریمه (په لومړي ځل الله اکبر ویل). · ۲. قیام (ولاړه). · ۳. قرائت (د قرآن لوستل).</div>
+        <div>۴. رکوع. · ۵. دواړه سجدې. · ۶. قعده اخیره (په پای کې د تشهد په اندازه کېناستل).</div>
+      </div>
+
+      <div class="card">
+        <strong>مهم واجبات او د سهوې سجده</strong>
+        <div>• سورت الفاتحه لوستل او په لومړیو دوو رکعتونو کې ورسره بل سورت یا درې لنډ آیتونه یوځای کول.</div>
+        <div>• په رکوع او سجدو کې تعدیل ارکان (یو لحظه کرار کېدل)، لومړۍ ناسته (قعده اولیٰ)، تشهد لوستل او په سلام سره لمونځ پای ته رسول.</div>
+        <div>• که کوم واجب په هېره پاتې شي یا وروسته/مخکې شي، په وروستۍ قعده کې تر تشهد وروسته ښي خوا ته یو سلام وګرځوئ، دوه سجدې وکړئ، بیا تشهد، درود او دعا ولولئ او دواړو خواوو ته سلام وګرځوئ.</div>
+        <div class="muted">که فرض په هېره یا قصداً پاتې شي، یوازې د سهوې سجدې کفایت نه کوي او لمونځ باید له سره ادا شي.</div>
+      </div>
+
+      <div class="card">
+        <strong>د لمانځه ماتوونکي شیان</strong>
+        <div>• په لمانځه کې خبرې کول (که لږ هم وي)، له درده یا غمه اه او اوف کول.</div>
+        <div>• خوراک یا څښاک کول، له قبلې څخه د سینې اړول، بې له عذره ډېر پرله‌پسې عمل (عمل کثیر) او په لوړ غږ خندل.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("on"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("on"));
+        btn.classList.add("on");
+        document.getElementById(btn.dataset.t).classList.add("on");
+        window.scrollTo(0, 0);
+      };
+    });
+  </script>
+</body>
+</html>
