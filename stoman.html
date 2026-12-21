@@ -234,7 +234,34 @@ setInterval(()=>{const n=new Date();$("scH").style.transform=`rotate(${n.getSeco
 setInterval(loadAll,600000);
 applyLang();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
-</script>   <script>
+ </script>
+  <script>
+    (function () {
+      function updateSkyIcon() {
+        var h = new Date().getHours();
+        var night = h < 6 || h >= 18;
+        var icon = night ? "🌙" : "☀️";
+        document.querySelectorAll("span, div, p").forEach(function (el) {
+          if (el.children.length > 0) return;
+          var t = el.textContent;
+          if (t.indexOf("\u2600") !== -1 || t.indexOf("\uD83C\uDF19") !== -1) {
+            var fixed = t
+              .split("\u2600\uFE0F").join(icon)
+              .split("\u2600").join(icon)
+              .split("\uD83C\uDF19").join(icon)
+              .split(icon + icon).join(icon);
+            if (fixed !== t) el.textContent = fixed;
+          }
+          var s = el.textContent.trim();
+          if (night && s === "لمر") el.textContent = "شپه";
+          if (!night && s === "شپه") el.textContent = "لمر";
+        });
+      }
+      updateSkyIcon();
+      setInterval(updateSkyIcon, 500);
+    })();
+  </script>
+
       
     (function () {
       function updateSkyIcon() {
