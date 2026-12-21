@@ -261,51 +261,6 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
       updateSkyIcon();
       setInterval(updateSkyIcon, 500);
     })();
-  </script>
-
-      
-    (function () {
-      function updateSkyIcon() {
-        var h = new Date().getHours();
-        var night = h < 6 || h >= 18;
-        var icon = night ? "🌙" : "☀️";
-        document.querySelectorAll("span, div, p").forEach(function (el) {
-          if (el.children.length === 0) {
-            var t = el.textContent.trim();
-                        if (t === "☀" || t === "☀️" || t === "🌙" || t === "🌙🌙") {
-              el.textContent = icon;
-
-                 (function () {
-      function updateSkyIcon() {
-        var h = new Date().getHours();
-        var night = h < 6 || h >= 18;
-        var icon = night ? "🌙" : "☀️";
-        document.querySelectorAll("span, div, p").forEach(function (el) {
-          if (el.children.length === 0) {
-            var t = el.textContent.trim();
-            if (t === "☀" || t === "☀️" || t === "🌙" || t === "🌙🌙") {
-              if (el.textContent !== icon) el.textContent = icon;
-            }
-            if (night && t === "لمر") el.textContent = "شپه";
-            if (!night && t === "شپه") el.textContent = "لمر";
-          }
-        });
-      }
-      updateSkyIcon();
-      setInterval(updateSkyIcon, 500);
-    })();
- 
-              }
-            }
-            if (night && t === "لمر") el.textContent = "شپه";
-            if (!night && t === "شپه") el.textContent = "لمر";
-          }
-        });
-      }
-      updateSkyIcon();
-      setInterval(updateSkyIcon, 500);
-    })();
-  </script>
-
+  </script> 
 </body>
 </html>
