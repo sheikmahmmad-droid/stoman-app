@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-  <title>د الله تعالی ۹۹ نومونه - ستومان</title>
+  <title>ستومان - اسلامي پورټل</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg1: #0d254c;
       --bg2: #050f22;
       --card: rgba(15, 29, 53, 0.92);
-      --in: rgba(28, 42, 68, 0.85);
+      --inner: rgba(24, 39, 66, 0.85);
       --gold: #e4c163;
-      --gs: rgba(228, 193, 99, 0.35);
+      --gold-soft: rgba(228, 193, 99, 0.35);
       --text: #eef2f8;
       --muted: #b0bccf;
     }
@@ -22,16 +22,18 @@
       min-height: 100vh;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
       color: var(--text);
-      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 70%);
       display: flex;
       justify-content: center;
-      padding: 12px 12px 44px;
+      padding: 12px 12px 96px;
     }
     .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .view { display: none; flex-direction: column; gap: 12px; }
+    .view.active { display: flex; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    h1 { font-size: 19px; color: var(--gold); }
+    .brand { font-size: 24px; font-weight: 700; color: var(--gold); }
     .pill {
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1.5px solid var(--gold);
       background: var(--card);
@@ -40,203 +42,593 @@
       cursor: pointer;
       text-decoration: none;
     }
+    .pill.on { background: var(--gold); color: #07162e; font-weight: 700; }
     .search {
       width: 100%;
       padding: 10px 14px;
       border-radius: 14px;
-      border: 1px solid var(--gs);
+      border: 1px solid var(--gold-soft);
       background: var(--card);
       color: var(--text);
       font: 14px inherit;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-    .name-card {
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile {
       background: var(--card);
-      border: 1.3px solid var(--gs);
-      border-radius: 16px;
-      padding: 12px 10px;
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      gap: 5px;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font: 15px inherit;
+      cursor: pointer;
+      min-height: 112px;
+    }
+    .tile.wide { grid-column: span 2; min-height: 84px; }
+    .ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .muted { font-size: 12px; color: var(--muted); }
+    .ring-card {
+      background: var(--card);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .ring {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold) var(--pct, 65%), rgba(228, 193, 99, 0.16) 0);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-in {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #102a52, #07162e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      padding: 10px;
+    }
+    .prow {
+      background: var(--card);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .prow.now {
+      border-color: var(--gold);
+      background: linear-gradient(90deg, rgba(228, 193, 99, 0.2), var(--card));
+    }
+    .tag {
+      background: var(--gold);
+      color: #07162e;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tbox {
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: var(--gold);
+      font-size: 13px;
+      direction: ltr;
+    }
+    .guide-card {
+      background: var(--card);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .ar { color: var(--gold); font-size: 19px; line-height: 2.05; }
+    .tab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tasbih-tap {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: radial-gradient(circle, #163666, #07162e);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .tasbih-tap:active { transform: scale(0.96); }
+    .tasbih-num { font-size: 46px; font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .bnav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 430px;
+      background: rgba(9, 22, 44, 0.96);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .nbtn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-soft);
+      background: transparent;
+      color: var(--gold);
+      font-size: 18px;
       cursor: pointer;
     }
-    .name-card:active { transform: scale(0.98); border-color: var(--gold); }
-    .num {
-      font-size: 11px;
-      color: var(--gold);
-      border: 1px solid var(--gs);
-      border-radius: 999px;
-      padding: 1px 8px;
-    }
-    .ar {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.7;
-    }
-    .ps {
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.55;
-    }
-    .muted { font-size: 12px; color: var(--muted); text-align: center; }
+    .nbtn.on { border-color: var(--gold); background: rgba(228, 193, 99, 0.16); }
   </style>
 </head>
 <body>
   <main class="app">
-    <header class="topbar">
-      <h1>أسماء الله الحسنى (۹۹)</h1>
-      <div style="display:flex;gap:6px">
-        <a class="pill" href="./portal.html">پورټل</a>
-        <a class="pill" href="./stoman.html">ساعت</a>
+    <section id="vPortal" class="view active">
+      <div class="topbar">
+        <div class="brand">★ ستومان</div>
+        <a class="pill" href="./stoman.html">د ساعت پاڼه</a>
       </div>
-    </header>
+      <input id="qBox" class="search" type="search" placeholder="موضوع، کتاب یا وسیله ولټوئ..." />
+      <div class="grid2" id="tiles">
+        <a class="tile" data-k="قرآن تفسیر ترجمه پښتو" href="./quran.html">
+          <span class="ico">📖</span>
+          <span>قرآن کریم، تفسیر او ترجمه</span>
+        </a>
+        <a class="tile" data-k="میراث وېش حساب ترکه" href="./miras.html">
+          <span class="ico">⚖</span>
+          <span>د میراث اسانه وېش</span>
+        </a>
+        <a class="tile" data-k="زکات حساب نصاب سره زر سپین زر صدقه" href="./zakat.html">
+          <span class="ico">🪙</span>
+          <span>د زکات اسانه حسابګر</span>
+        </a>
+        <a class="tile" data-k="روژه پېشلمی روژه ماتی سحري افطار پیغام" href="./ramadan.html">
+          <span class="ico">✨</span>
+          <span>د ورځې پیغام او روژه</span>
+        </a>
+        <a class="tile" data-k="قضا قضايي لمونځ روژه وتر حساب" href="./qaza.html">
+          <span class="ico">✓</span>
+          <span>د قضايي لمونځونو او روژو شمېرګر</span>
+        </a>
+        <a class="tile" data-k="الله 99 ۹۹ نومونه اسماء الحسنى معنا" href="./asma.html">
+          <span class="ico">۞</span>
+          <span>د الله تعالی ۹۹ نومونه</span>
+        </a>
+        <button class="tile" data-k="اذکار سهار ماښام ذکر دعا آیت الکرسي" type="button" id="openAdhkar">
+          <span class="ico">🌙</span>
+          <span>د سهار او ماښام اذکار</span>
+        </button>
+        <button class="tile" data-k="تسبیح شمېرګر سبحان الله الحمد لله الله اکبر درود" type="button" id="openTasbih">
+          <span class="ico">📿</span>
+          <span>تسبیح شمېرګر</span>
+        </button>
+        <a class="tile" data-k="هوا باران تودوخه باد" href="./stoman.html">
+          <span class="ico">☁</span>
+          <span>د هوا حالات</span>
+        </a>
+        <button class="tile" data-k="لمونځ روژه پېشلمی روژه ماتی سهار ماښام" type="button" id="openPray">
+          <span class="ico">◷</span>
+          <span>د لمانځه او روژې وختونه</span>
+        </button>
+        <button class="tile" data-k="تفهم التفاسیر تفسیر اصول شان نزول ناسخ منسوخ" type="button" id="openTafsir">
+          <span class="ico">📜</span>
+          <span>تفهم التفاسیر</span>
+        </button>
+        <button class="tile" data-k="شرعي دمونه رقیه دعا شفا معوذات" type="button" id="openRuqyah">
+          <span class="ico">🤲</span>
+          <span>شرعي دمونه</span>
+        </button>
+        <button class="tile wide" data-k="حج عمره طواف سعی احرام" type="button" id="openHajj">
+          <span class="ico">🕋</span>
+          <span>د حج او عمرې لارښود</span>
+        </button>
+        <a class="tile wide" data-k="کتابتون دعاوې قبله جنتري" href="./stoman.html">
+          <span class="ico">📚</span>
+          <span>کتابتون، دعاوې، قبله او درې جنتریانې</span>
+        </a>
+      </div>
+    </section>
 
-    <input id="qBox" class="search" type="search" placeholder="نوم، شمېره یا پښتو معنا ولټوئ..." />
-    <div id="status" class="muted">د اورېدو لپاره پر هر نوم ټک وکړئ (که مبایل عربي غږ ولري).</div>
-    <section id="list" class="grid"></section>
+    <section id="vAdhkar" class="view">
+      <div class="topbar">
+        <strong style="color:var(--gold)">د سهار او ماښام اذکار</strong>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="tab-row">
+        <button class="pill on" id="tabMorning" type="button">د سهار اذکار</button>
+        <button class="pill" id="tabEvening" type="button">د ماښام اذکار</button>
+      </div>
+      <div id="adhkarList" style="display:flex;flex-direction:column;gap:10px"></div>
+      <button class="pill" id="resetAdhkar" type="button" style="align-self:center">شمېرې له سره پیل کړئ</button>
+    </section>
+
+    <section id="vTasbih" class="view">
+      <div class="topbar">
+        <strong style="color:var(--gold)">تسبیح شمېرګر</strong>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="guide-card">
+        <select id="dhikrSel" class="search">
+          <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ (الله پاک دی)</option>
+          <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ (ټولې ستاینې الله ته دي)</option>
+          <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ (الله تر ټولو لوی دی)</option>
+          <option value="لَا إِلٰهَ إِلَّا اللَّهُ">لَا إِلٰهَ إِلَّا اللَّهُ (له الله پرته بل معبود نشته)</option>
+          <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ (له لوی الله بښنه غواړم)</option>
+          <option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ (درود شریف)</option>
+        </select>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+          <button class="pill t-goal on" data-g="33" type="button">۳۳</button>
+          <button class="pill t-goal" data-g="99" type="button">۹۹</button>
+          <button class="pill t-goal" data-g="100" type="button">۱۰۰</button>
+          <button class="pill t-goal" data-g="0" type="button">بې حده</button>
+        </div>
+      </div>
+      <div class="ring-card">
+        <div id="dhikrPreview" class="ar" style="text-align:center">سُبْحَانَ اللَّهِ</div>
+        <button id="tasbihBtn" class="tasbih-tap" type="button">
+          <span id="tasbihCount" class="tasbih-num">0</span>
+          <span id="tasbihGoalTxt" class="muted">هدف: ۳۳</span>
+        </button>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span id="tasbihTotal" class="muted">ټول شمېر: 0</span>
+          <button id="tasbihReset" class="pill" type="button">صفر کول</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="vPray" class="view">
+      <div class="topbar">
+        <span class="muted">کوټه، پاکستان · حنفي</span>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="ring-card">
+        <div class="ring" id="pRing">
+          <div class="ring-in">
+            <div style="color:var(--gold);font-size:16px" id="nxName">د ماخستن وخت</div>
+            <div class="muted">پاته وخت</div>
+            <div style="font-size:21px;font-weight:700" id="nxLeft">--:--</div>
+          </div>
+        </div>
+      </div>
+      <div id="pRows" style="display:flex;flex-direction:column;gap:9px"></div>
+    </section>
+
+    <section id="vTafsir" class="view">
+      <div class="topbar">
+        <strong style="color:var(--gold)">تفهم التفاسیر</strong>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">د تفسیر اساسي مأخذونه</strong>
+        <div>۱. د قرآن تفسیر په قرآن سره (یو آیت بل آیت روښانه کوي).</div>
+        <div>۲. د قرآن تفسیر په نبوي سنتو او صحیحو احادیثو سره.</div>
+        <div>۳. د صحابه‌وو او تابعینو اقوال او د عربي ژبې کره قواعد.</div>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">د مطالعې مهم اصول</strong>
+        <div>• مکی او مدني سورتونه پېژندل او د آیت د نازلېدو شالید (شان نزول) کتل.</div>
+        <div>• د آیت مخکني او وروستني تړاو (سیاق او سباق) ته پام کول.</div>
+        <div class="muted">د بشپړ کتاب د لوستلو لپاره کولی شئ وروسته خپل تصحیح شوی PDF یا JSON فایل په همدې پروژه کې ونښلوئ.</div>
+      </div>
+    </section>
+
+    <section id="vRuqyah" class="view">
+      <div class="topbar">
+        <strong style="color:var(--gold)">مسنون شرعي دمونه</strong>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">۱. سورت الفاتحه او معوذات</strong>
+        <div>سورت الفاتحه، آیت الکرسي، او سورت الإخلاص، الفلق او الناس درې درې ځله لوستل او پر لاسونو چوف کول سنت دي.</div>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">۲. د ناروغ د شفا نبوي دعا</strong>
+        <div class="ar">اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا</div>
+        <div>ای الله! د انسانانو پالونکیه! تکلیف لرې کړه، شفا ورکړه، ته یوازې شفا ورکوونکی یې؛ داسې شفا چې هېڅ ناروغي پرې نه ږدي.</div>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">۳. د پناه غوښتلو دعا</strong>
+        <div class="ar">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div>
+        <div>د الله په بشپړو کلمو سره د هغه څه له شره پناه غواړم چې پیدا کړي یې دي.</div>
+      </div>
+    </section>
+
+    <section id="vHajj" class="view">
+      <div class="topbar">
+        <strong style="color:var(--gold)">د حج او عمرې لنډ لارښود</strong>
+        <button class="pill" type="button" data-go="vPortal">&gt; شاته</button>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">د عمرې اساسي ګامونه</strong>
+        <div>۱. له میقات څخه احرام تړل، نیت کول او تلبیه ویل.</div>
+        <div>۲. د بیت الله شاوخوا اووه چکرې طواف کول او دوه رکعته لمونځ ادا کول.</div>
+        <div>۳. د صفا او مروه تر منځ اووه ځله سعی کول.</div>
+        <div>۴. حلق (سر خریل) یا قصر (وېښتان لنډول) او له احرامه وتل.</div>
+      </div>
+      <div class="guide-card">
+        <strong style="color:var(--gold)">د حج مهمې ورځې</strong>
+        <div>۸ ذوالحجه: منى ته تلل. · ۹ ذوالحجه: په عرفات کې وقوف او شپه په مزدلفه کې. · ۱۰ تر ۱۲ ذوالحجه: رمی جمرات، قرباني، حلق او طواف زیارت.</div>
+      </div>
+    </section>
   </main>
 
+  <nav class="bnav">
+    <button class="nbtn on" id="navHome" type="button" title="کور">⌂</button>
+    <button class="nbtn" id="navTasbih" type="button" title="تسبیح">📿</button>
+    <button class="nbtn" id="navPray" type="button" title="لمونځونه">◷</button>
+    <button class="nbtn" id="navSearch" type="button" title="لټون">⌕</button>
+  </nav>
+
   <script>
-    const NAMES = [
-      ["الرَّحْمٰنُ","ډېر مهربان"],
-      ["الرَّحِيمُ","بې حده رحم کوونکی"],
-      ["الْمَلِكُ","ریښتینی واکمن"],
-      ["الْقُدُّوسُ","له هر عیبه پاک"],
-      ["السَّلَامُ","د سلامتیا سرچینه"],
-      ["الْمُؤْمِنُ","امان ورکوونکی"],
-      ["الْمُهَيْمِنُ","څارونکی او ساتونکی"],
-      ["الْعَزِيزُ","غالب او باعزته"],
-      ["الْجَبَّارُ","د لوړ واک او سمون خاوند"],
-      ["الْمُتَكَبِّرُ","د لویۍ او عظمت خاوند"],
-      ["الْخَالِقُ","پیدا کوونکی"],
-      ["الْبَارِئُ","بې بېلګې جوړوونکی"],
-      ["الْمُصَوِّرُ","بڼه ورکوونکی"],
-      ["الْغَفَّارُ","ډېر بښونکی"],
-      ["الْقَهَّارُ","پر هر څه غالب"],
-      ["الْوَهَّابُ","بې بدلې ورکوونکی"],
-      ["الرَّزَّاقُ","روزي ورکوونکی"],
-      ["الْفَتَّاحُ","د رحمت دروازې خلاصوونکی"],
-      ["الْعَلِيمُ","په هر څه پوه"],
-      ["الْقَابِضُ","تنګوونکی او قبض کوونکی"],
-      ["الْبَاسِطُ","پراخوونکی"],
-      ["الْخَافِضُ","ټیټوونکی"],
-      ["الرَّافِعُ","لوړوونکی"],
-      ["الْمُعِزُّ","عزت ورکوونکی"],
-      ["الْمُذِلُّ","ذلت ورکوونکی"],
-      ["السَّمِيعُ","هر څه اورېدونکی"],
-      ["الْبَصِيرُ","هر څه لیدونکی"],
-      ["الْحَكَمُ","ریښتینی پرېکړه کوونکی"],
-      ["الْعَدْلُ","بشپړ انصاف کوونکی"],
-      ["اللَّطِيفُ","نرم او په باریکیو پوه"],
-      ["الْخَبِيرُ","باخبره"],
-      ["الْحَلِيمُ","ډېر زغمناک"],
-      ["الْعَظِيمُ","ډېر لوی"],
-      ["الْغَفُورُ","بښنه کوونکی"],
-      ["الشَّكُورُ","د لږ عمل لوی قدر کوونکی"],
-      ["الْعَلِيُّ","ډېر لوړ"],
-      ["الْكَبِيرُ","ستر او لوی"],
-      ["الْحَفِيظُ","ساتونکی"],
-      ["الْمُقِيتُ","قوت او روزي برابرونکی"],
-      ["الْحَسِيبُ","کافي او حساب اخیستونکی"],
-      ["الْجَلِيلُ","د جلال او پرتم خاوند"],
-      ["الْكَرِيمُ","سخي او عزتمن"],
-      ["الرَّقِيبُ","تل څارونکی"],
-      ["الْمُجِيبُ","دعا قبلوونکی"],
-      ["الْوَاسِعُ","د پراخ رحمت خاوند"],
-      ["الْحَكِيمُ","د بشپړ حکمت خاوند"],
-      ["الْوَدُودُ","ډېر مهربان او مینه کوونکی"],
-      ["الْمَجِيدُ","د لوی شان او ستاینې خاوند"],
-      ["الْبَاعِثُ","مړي راپاڅوونکی"],
-      ["الشَّهِيدُ","پر هر څه حاضر او شاهد"],
-      ["الْحَقُّ","ریښتینی او ثابت"],
-      ["الْوَكِيلُ","کارساز او ساتونکی"],
-      ["الْقَوِيُّ","ډېر ځواکمن"],
-      ["الْمَتِينُ","کلک او مضبوط"],
-      ["الْوَلِيُّ","مرستندوی او دوست"],
-      ["الْحَمِيدُ","د ستاینې وړ"],
-      ["الْمُحْصِي","د هر څه شمېرونکی"],
-      ["الْمُبْدِئُ","له سره پیدا کوونکی"],
-      ["الْمُعِيدُ","بېرته ژوندی کوونکی"],
-      ["الْمُحْيِي","ژوند ورکوونکی"],
-      ["الْمُمِيتُ","مرګ ورکوونکی"],
-      ["الْحَيُّ","تل ژوندی"],
-      ["الْقَيُّومُ","په خپل ذات ولاړ او سمبالوونکی"],
-      ["الْوَاجِدُ","هر څه لرونکی"],
-      ["الْمَاجِدُ","د لوړ شان خاوند"],
-      ["الْوَاحِدُ","یوازې یو"],
-      ["الْأَحَدُ","بې شریکه یو"],
-      ["الصَّمَدُ","بې نیازه او د ټولو پناهځای"],
-      ["الْقَادِرُ","د بشپړ قدرت خاوند"],
-      ["الْمُقْتَدِرُ","پوره توانمند"],
-      ["الْمُقَدِّمُ","وړاندې کوونکی"],
-      ["الْمُؤَخِّرُ","وروسته کوونکی"],
-      ["الْأَوَّلُ","تر هر څه مخکې"],
-      ["الْآخِرُ","تر هر څه وروسته پاتې"],
-      ["الظَّاهِرُ","په نښو څرګند"],
-      ["الْبَاطِنُ","پټ او په باطن پوه"],
-      ["الْوَالِي","واکمن او سمبالوونکی"],
-      ["الْمُتَعَالِي","تر هر څه لوړ"],
-      ["الْبَرُّ","ډېر نېکي کوونکی"],
-      ["التَّوَّابُ","توبه قبلوونکی"],
-      ["الْمُنْتَقِمُ","له ظالمانو غچ اخیستونکی"],
-      ["الْعَفُوُّ","خطاګانې معاف کوونکی"],
-      ["الرَّؤُوفُ","ډېر خواخوږی"],
-      ["مَالِكُ الْمُلْكِ","د ټول ملک مالک"],
-      ["ذُو الْجَلَالِ وَالْإِكْرَامِ","د عظمت او عزت خاوند"],
-      ["الْمُقْسِطُ","عادل او انصاف کوونکی"],
-      ["الْجَامِعُ","راټولوونکی"],
-      ["الْغَنِيُّ","په بشپړ ډول بې نیازه"],
-      ["الْمُغْنِي","نور بې نیازه کوونکی"],
-      ["الْمَانِعُ","منع کوونکی او ژغورونکی"],
-      ["الضَّارُّ","په خپل حکمت زیان رسوونکی"],
-      ["النَّافِعُ","ګټه رسوونکی"],
-      ["النُّورُ","د اسمانونو او ځمکې رڼا"],
-      ["الْهَادِي","سمه لاره ښوونکی"],
-      ["الْبَدِيعُ","بې بېلګې نوښتګر"],
-      ["الْبَاقِي","تل پاتې"],
-      ["الْوَارِثُ","د هر څه ریښتینی وارث"],
-      ["الرَّشِيدُ","سمې لارې ته لارښود"],
-      ["الصَّبُورُ","ډېر صبر کوونکی"]
-    ];
+    const $ = (id) => document.getElementById(id);
+    const SL = String.fromCharCode(47);
+    const HTTPS = "https:" + SL + SL;
+    const API_SUB = "a" + "p" + "i" + ".";
 
-    const listEl = document.getElementById("list");
-    const qBox = document.getElementById("qBox");
-
-    function speakName(ar) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(ar);
-      u.lang = "ar-SA";
-      u.rate = 0.85;
-      window.speechSynthesis.speak(u);
+    function show(id) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      $(id).classList.add("active");
+      $("navHome").classList.toggle("on", id === "vPortal");
+      $("navTasbih").classList.toggle("on", id === "vTasbih");
+      $("navPray").classList.toggle("on", id === "vPray");
+      window.scrollTo(0, 0);
     }
 
-    function render(filter = "") {
-      const q = filter.trim();
-      const rows = NAMES
-        .map(([ar, ps], i) => ({ n: i + 1, ar, ps }))
-        .filter((x) => !q || String(x.n) === q || x.ar.includes(q) || x.ps.includes(q));
-      listEl.innerHTML = rows.map((x) => `
-        <button class="name-card" type="button" data-ar="${x.ar}">
-          <span class="num">${x.n}</span>
-          <span class="ar">${x.ar}</span>
-          <span class="ps">${x.ps}</span>
-        </button>
-      `).join("");
-      listEl.querySelectorAll(".name-card").forEach((b) => {
-        b.onclick = () => speakName(b.dataset.ar);
+    $("openAdhkar").onclick = () => show("vAdhkar");
+    $("openTasbih").onclick = () => show("vTasbih");
+    $("openPray").onclick = () => show("vPray");
+    $("openTafsir").onclick = () => show("vTafsir");
+    $("openRuqyah").onclick = () => show("vRuqyah");
+    $("openHajj").onclick = () => show("vHajj");
+    $("navHome").onclick = () => show("vPortal");
+    $("navTasbih").onclick = () => show("vTasbih");
+    $("navPray").onclick = () => show("vPray");
+    $("navSearch").onclick = () => { show("vPortal"); $("qBox").focus(); };
+    document.querySelectorAll("[data-go]").forEach((b) => { b.onclick = () => show(b.dataset.go); });
+
+    $("qBox").oninput = (e) => {
+      const q = e.target.value.trim();
+      document.querySelectorAll("#tiles .tile").forEach((el) => {
+        const hay = (el.textContent + " " + (el.dataset.k || ""));
+        el.style.display = !q || hay.includes(q) ? "flex" : "none";
+      });
+    };
+
+    const ADHKAR_DATA = {
+      m: [
+        { ar: "اللَّهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", ps: "آیت الکرسي (البقره: ۲۵۵) — یو ځل لوستل.", n: 1 },
+        { ar: "قُلْ هُوَ اللَّهُ أَحَدٌ · قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ · قُلْ أَعُوذُ بِرَبِّ النَّاسِ", ps: "معوذات (درې قل) — هر یو درې ځله لوستل.", n: 3 },
+        { ar: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", ps: "د هغه الله په نوم چې له نوم سره یې په ځمکه او اسمان کې هېڅ شی زیان نه شي رسولای.", n: 3 },
+        { ar: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا", ps: "زه په الله د پالونکي په توګه، په اسلام د دین په توګه او په محمد ﷺ د نبي په توګه راضي یم.", n: 3 },
+        { ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...", ps: "سید الاستغفار — په یقین سره سهار لوستل.", n: 1 },
+        { ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", ps: "الله پاک دی او ټولې ستاینې د هغه لپاره دي.", n: 100 }
+      ],
+      e: [
+        { ar: "اللَّهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", ps: "آیت الکرسي (البقره: ۲۵۵) — یو ځل لوستل.", n: 1 },
+        { ar: "قُلْ هُوَ اللَّهُ أَحَدٌ · قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ · قُلْ أَعُوذُ بِرَبِّ النَّاسِ", ps: "معوذات (درې قل) — هر یو درې ځله لوستل.", n: 3 },
+        { ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", ps: "د الله په بشپړو کلمو سره د هغه څه له شره پناه غواړم چې پیدا کړي یې دي.", n: 3 },
+        { ar: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", ps: "د هغه الله په نوم چې له نوم سره یې په ځمکه او اسمان کې هېڅ شی زیان نه شي رسولای.", n: 3 },
+        { ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", ps: "موږ ماښام کړ او ټول ملک د الله لپاره دی او ستاینه هم هغه ته ده.", n: 1 },
+        { ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", ps: "الله پاک دی او ټولې ستاینې د هغه لپاره دي.", n: 100 }
+      ]
+    };
+    let adMode = "m";
+    let adLeft = { m: ADHKAR_DATA.m.map((x) => x.n), e: ADHKAR_DATA.e.map((x) => x.n) };
+
+    function renderAdhkar() {
+      $("tabMorning").classList.toggle("on", adMode === "m");
+      $("tabEvening").classList.toggle("on", adMode === "e");
+      const items = ADHKAR_DATA[adMode];
+      $("adhkarList").innerHTML = items.map((item, i) => {
+        const left = adLeft[adMode][i];
+        return `
+          <div class="guide-card">
+            <div class="ar">${item.ar}</div>
+            <div class="muted">${item.ps}</div>
+            <button class="pill ${left === 0 ? "on" : ""}" type="button" data-ai="${i}" style="align-self:flex-start">
+              ${left === 0 ? "بشپړ شو ✓" : "پاتې شمېر: " + left + " (ټک وکړئ)"}
+            </button>
+          </div>
+        `;
+      }).join("");
+      $("adhkarList").querySelectorAll("[data-ai]").forEach((b) => {
+        b.onclick = () => {
+          const i = Number(b.dataset.ai);
+          if (adLeft[adMode][i] > 0) {
+            adLeft[adMode][i]--;
+            tasbihBeep(adLeft[adMode][i] === 0);
+            if (navigator.vibrate) navigator.vibrate(30);
+            renderAdhkar();
+          }
+        };
       });
     }
+    $("tabMorning").onclick = () => { adMode = "m"; renderAdhkar(); };
+    $("tabEvening").onclick = () => { adMode = "e"; renderAdhkar(); };
+    $("resetAdhkar").onclick = () => {
+      adLeft[adMode] = ADHKAR_DATA[adMode].map((x) => x.n);
+      renderAdhkar();
+    };
+    renderAdhkar();
 
-    qBox.oninput = (e) => render(e.target.value);
-    render();
+    let tCount = Number(localStorage.getItem("stTasbihCnt") || 0);
+    let tTotal = Number(localStorage.getItem("stTasbihTot") || 0);
+    let tGoal = Number(localStorage.getItem("stTasbihGoal") || 33);
+    let tAudioCtx = null;
+
+    function tasbihBeep(isDone) {
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        if (!tAudioCtx) tAudioCtx = new C();
+        if (tAudioCtx.state === "suspended") tAudioCtx.resume();
+        const o = tAudioCtx.createOscillator();
+        const g = tAudioCtx.createGain();
+        const now = tAudioCtx.currentTime;
+        o.type = "sine";
+        o.frequency.setValueAtTime(isDone ? 880 : 540, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(isDone ? 0.25 : 0.16, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, now + (isDone ? 0.24 : 0.065));
+        o.connect(g);
+        g.connect(tAudioCtx.destination);
+        o.start(now);
+        o.stop(now + (isDone ? 0.25 : 0.07));
+      } catch (_) {}
+    }
+
+    function renderTasbih() {
+      $("tasbihCount").textContent = tCount;
+      $("tasbihTotal").textContent = "ټول شمېر: " + tTotal;
+      $("tasbihGoalTxt").textContent = tGoal > 0 ? "هدف: " + tGoal : "بې حده";
+      document.querySelectorAll(".t-goal").forEach((b) => {
+        b.classList.toggle("on", Number(b.dataset.g) === tGoal);
+      });
+    }
+    $("dhikrSel").onchange = () => { $("dhikrPreview").textContent = $("dhikrSel").value; };
+    document.querySelectorAll(".t-goal").forEach((b) => {
+      b.onclick = () => {
+        tGoal = Number(b.dataset.g);
+        localStorage.setItem("stTasbihGoal", String(tGoal));
+        renderTasbih();
+      };
+    });
+    $("tasbihBtn").onclick = () => {
+      tCount++;
+      tTotal++;
+      const hitGoal = tGoal > 0 && tCount === tGoal;
+      tasbihBeep(hitGoal);
+      if (tGoal > 0 && tCount >= tGoal) {
+        if (navigator.vibrate) navigator.vibrate([60, 40, 90]);
+        if (tCount > tGoal) tCount = 1;
+      } else if (navigator.vibrate) {
+        navigator.vibrate(35);
+      }
+      localStorage.setItem("stTasbihCnt", String(tCount));
+      localStorage.setItem("stTasbihTot", String(tTotal));
+      renderTasbih();
+    };
+    $("tasbihReset").onclick = () => {
+      tCount = 0;
+      localStorage.setItem("stTasbihCnt", "0");
+      renderTasbih();
+    };
+    renderTasbih();
+
+    const toMin = (hhmm) => {
+      const [h, m] = hhmm.slice(0, 5).split(":").map(Number);
+      return h * 60 + m;
+    };
+    const fmt12 = (hhmm) => {
+      const [h, m] = hhmm.slice(0, 5).split(":").map(Number);
+      const p = h < 12 ? "سهار" : "ماښام";
+      return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${p}`;
+    };
+
+    let list = [
+      { label: "د پېشلمي / تهجد وخت", t: "01:50" },
+      { label: "د سپېدو / سهار وخت", t: "05:58" },
+      { label: "د لمر راختلو وخت", t: "07:23" },
+      { label: "د ماسپښین وخت", t: "12:30" },
+      { label: "د مازیګر وخت", t: "15:59" },
+      { label: "د ماښام / روژه ماتي وخت", t: "17:36" },
+      { label: "د ماخستن وخت", t: "19:01" }
+    ];
+
+    function renderPrayers() {
+      const now = new Date();
+      const nm = now.getHours() * 60 + now.getMinutes();
+      let nx = list.findIndex((x) => toMin(x.t) > nm);
+      if (nx < 0) nx = 0;
+      const cur = (nx - 1 + list.length) % list.length;
+      let diff = toMin(list[nx].t) - nm;
+      if (diff <= 0) diff += 1440;
+      const hh = Math.floor(diff / 60);
+      const mm = diff % 60;
+      $("nxName").textContent = list[nx].label;
+      $("nxLeft").textContent = `${hh} ساعت ${mm} دقیقې`;
+      const pct = Math.max(8, Math.min(96, Math.round(((180 - Math.min(diff, 180)) / 180) * 100)));
+      $("pRing").style.setProperty("--pct", pct + "%");
+
+      $("pRows").innerHTML = list.map((item, i) => {
+        const badge = i === cur ? `<span class="tag">اوسنی</span>` : (i === nx ? `<span class="tag">راتلونکی</span>` : "");
+        return `
+          <div class="prow ${i === cur ? "now" : ""}">
+            <span>◷ ${item.label} ${badge}</span>
+            <span class="tbox">${fmt12(item.t)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadLivePrayers() {
+      try {
+        const url = HTTPS + API_SUB + "aladhan.com" + SL + "v1" + SL + "timings?latitude=30.1798&longitude=66.975&method=1&school=1";
+        const res = await fetch(url);
+        const j = await res.json();
+        const t = j.data.timings;
+        list = [
+          { label: "د پېشلمي / تهجد وخت", t: t.Lastthird || "01:50" },
+          { label: "د سپېدو / سهار وخت", t: t.Fajr },
+          { label: "د لمر راختلو وخت", t: t.Sunrise },
+          { label: "د ماسپښین وخت", t: t.Dhuhr },
+          { label: "د مازیګر وخت", t: t.Asr },
+          { label: "د ماښام / روژه ماتي وخت", t: t.Maghrib },
+          { label: "د ماخستن وخت", t: t.Isha }
+        ];
+        renderPrayers();
+      } catch (_) {}
+    }
+
+    renderPrayers();
+    loadLivePrayers();
+    setInterval(renderPrayers, 30000);
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
   </script>
 </body>
