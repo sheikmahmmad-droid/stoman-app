@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د جوړوونکي په اړه - ستومان</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg1: #0d254c;
+      --bg2: #050f22;
+      --card: rgba(15, 29, 53, 0.92);
+      --gold: #e4c163;
+      --gs: rgba(228, 193, 99, 0.35);
+      --text: #eef2f8;
+      --muted: #b0bccf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 44px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 18px; color: var(--gold); }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--card);
+      color: var(--gold);
+      font: 13px inherit;
+      text-decoration: none;
+    }
+    .card {
+      background: var(--card);
+      border: 1.4px solid var(--gs);
+      border-radius: 18px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      line-height: 1.85;
+      font-size: 14px;
+    }
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .photos img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+    }
+    .contact-row {
+      direction: ltr;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(24, 39, 66, 0.85);
+      border: 1px solid var(--gs);
+    }
+    .contact-row a { color: var(--gold); text-decoration: none; font-weight: 700; }
+    .muted { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>د جوړوونکي په اړه</h1>
+      <div style="display:flex;gap:6px">
+        <a class="pill" href="./portal.html">پورټل</a>
+        <a class="pill" href="./stoman.html">ساعت</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <strong style="color:var(--gold);font-size:17px">شیخ محمد ستومان</strong>
+      <div class="photos">
+        <img src="./me1.jpg" alt="شیخ محمد ستومان ۱" loading="lazy" />
+        <img src="./me2.jpg" alt="شیخ محمد ستومان ۲" loading="lazy" />
+        <img src="./me3.jpg" alt="شیخ محمد ستومان ۳" loading="lazy" />
+        <img src="./me4.jpg" alt="شیخ محمد ستومان ۴" loading="lazy" />
+      </div>
+      <div>زه شیخ محمد ستومان د افغانستان د غزني ولایت د ګیرو ولسوالۍ د ښال کلي په غرنۍ سیمه کې زېږېدلی یم، او خپلو ګرانو هېوادوالو ته مې د یو کوچني دیني خدمت په توګه د «ستومان» اپلیکېشن چمتو کړی دی.</div>
+    </section>
+
+    <section class="card">
+      <strong style="color:var(--gold)">اړیکه او د تېروتنې خبرول</strong>
+      <div class="muted">که په اپلیکېشن کې مو کومه تېروتنه ولیده، مهرباني وکړئ موږ ته خبر راکړئ ترڅو سمدلاسه یې اصلاح کړو:</div>
+      <div class="contact-row">📞 <a href="tel:+923265879816">03265879816</a></div>
+      <div class="contact-row">💬 <a href="https://wa.me">03021958898</a></div>
+      <div class="contact-row">✉️ <a href="mailto:sheikmahmmad@gmail.com">sheikmahmmad@gmail.com</a></div>
+    </section>
+  </main>
+</body>
+</html>
