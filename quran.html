@@ -692,37 +692,5 @@
     }, true);
   })();
 </script>
-
-    var au = new Audio();
-    var activeBtn = null;
-
-    document.addEventListener("click", function (e) {
-      var row = e.target.closest(".srow");
-      if (row) {
-        var m = (row.textContent || "").match(/\d+/);
-        if (m) pickedSurah = parseInt(m[0], 10);
-      }
-      var btn = e.target.closest("button, a");
-      if (!btn || btn.textContent.indexOf("ترجمه واوره") === -1) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-
-      if (activeBtn === btn && !au.paused) {
-        au.pause();
-        return;
-      }
-      var prefix = names[pickedSurah];
-      if (!prefix) {
-        location.href = "./pushto-audio.html";
-        return;
-      }
-      au.src = base + encodeURIComponent(prefix + "-Ruku-01.mp3");
-      activeBtn = btn;
-      au.play().catch(function () {
-        location.href = "./pushto-audio.html";
-      });
-    }, true);
-  })();
-</script>
+</body>
 </html>
-
