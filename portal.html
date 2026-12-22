@@ -912,5 +912,15 @@
     setInterval(renderPrayers, 30000);
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
   </script>
+<script>
+  (function () {
+    var meBtn = document.querySelector('a[href*="about.html"]');
+    if (!meBtn) return;
+    var fBtn = meBtn.cloneNode(true);
+    fBtn.href = "./friend.html";
+    fBtn.textContent = "دیني جوړونکی";
+    meBtn.parentNode.insertBefore(fBtn, meBtn.nextSibling);
+  })();
+</script>
 </body>
 </html>
