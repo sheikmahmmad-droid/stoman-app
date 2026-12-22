@@ -623,34 +623,45 @@
 <script>
   (function () {
     var base = "https://archive.org" + "/download/quraninpushto/";
-    var surahFirstRuku = [
-      ["الفاتح", "001 Al Fatiha-Ruku-01.mp3"],
-      ["البقر", "002-Al Baqara-Ruku-01.mp3"],
-      ["عمران", "003-Ale Imran-Ruku-01.mp3"],
-      ["النساء", "004-Al Nisa-Ruku-01.mp3"],
-      ["المائد", "005-Al Maeda-Ruku-01.mp3"],
-      ["الأنعام", "006-Al Anaam-Ruku-01.mp3"],
-      ["الانعام", "006-Al Anaam-Ruku-01.mp3"],
-      ["الأعراف", "007-Al Araaf-Ruku-01.mp3"],
-      ["الاعراف", "007-Al Araaf-Ruku-01.mp3"],
-      ["الأنفال", "008-Al Anfaal-Ruku-01.mp3"],
-      ["التوب", "009-Al Tauba-Ruku-01.mp3"],
-      ["يونس", "010-Younus-Ruku-01.mp3"],
-      ["هود", "011-Hood-Ruku-01.mp3"],
-      ["يوسف", "012-Yousuf-Ruku-01.mp3"]
+    var names = [
+      "", "001 Al Fatiha", "002-Al Baqara", "003-Ale Imran", "004-Al Nisa",
+      "005-Al Maeda", "006-Al Anaam", "007-Al Araaf", "008-Al Anfaal",
+      "009-Al Tauba", "010-Younus", "011-Hood", "012-Yousuf", "013-Al Raad",
+      "014-Ibrahim", "015-Al Hijr", "016-Al Nahl", "017-Al Isra", "018-Al Kahf",
+      "019-Maryam", "020-Taha", "021-Al Anbiya", "022-Al Hajj", "023-Al Muminoon",
+      "024-Al Noor", "025-Al Furqan", "026-Al Shuara", "027-Al Naml",
+      "028-Al Qasas", "029-Al Ankaboot", "030-Al Room", "031-Luqman",
+      "032-Al Sajda", "033-Al Ahzab", "034-Saba", "035-Fatir", "036-Yaseen",
+      "037-Al Saaffat", "038-Sad", "039-Al Zumar", "040-Ghafir", "041-Fussilat",
+      "042-Al Shura", "043-Al Zukhruf", "044-Al Dukhan", "045-Al Jathiya",
+      "046-Al Ahqaf", "047-Muhammad", "048-Al Fath", "049-Al Hujurat",
+      "050-Qaf", "051-Al Zariyat", "052-Al Toor", "053-Al Najm", "054-Al Qamar",
+      "055-Al Rahman", "056-Al Waqia", "057-Al Hadeed", "058-Al Mujadila",
+      "059-Al Hashr", "060-Al Mumtahina", "061-Al Saff", "062-Al Jumua",
+      "063-Al Munafiqoon", "064-Al Taghabun", "065-Al Talaq", "066-Al Tahrim",
+      "067-Al Mulk", "068-Al Qalam", "069-Al Haqqa", "070-Al Maarij",
+      "071-Nooh", "072-Al Jinn", "073-Al Muzzammil", "074-Al Muddathir",
+      "075-Al Qiyama", "076-Al Insan", "077-Al Mursalat", "078-Al Naba",
+      "079-Al Naziat", "080-Abasa", "081-Al Takwir", "082-Al Infitar",
+      "083-Al Mutaffifin", "084-Al Inshiqaq", "085-Al Burooj", "086-Al Tariq",
+      "087-Al Ala", "088-Al Ghashiya", "089-Al Fajr", "090-Al Balad",
+      "091-Al Shams", "092-Al Lail", "093-Al Duha", "094-Al Sharh",
+      "095-Al Teen", "096-Al Alaq", "097-Al Qadr", "098-Al Bayyina",
+      "099-Al Zalzala", "100-Al Adiyat", "101-Al Qaria", "102-Al Takathur",
+      "103-Al Asr", "104-Al Humaza", "105-Al Feel", "106-Quraish",
+      "107-Al Maoon", "108-Al Kauthar", "109-Al Kafiroon", "110-Al Nasr",
+      "111-Al Masad", "112-Al Ikhlas", "113-Al Falaq", "114-Al Naas"
     ];
+    var pickedSurah = 1;
     var au = new Audio();
     var activeBtn = null;
 
-    function findFile() {
-      var h = (document.querySelector("header, h1, h2") || {}).textContent || "";
-      for (var i = 0; i < surahFirstRuku.length; i++) {
-        if (h.indexOf(surahFirstRuku[i][0]) !== -1) return surahFirstRuku[i][1];
-      }
-      return null;
-    }
-
     document.addEventListener("click", function (e) {
+      var row = e.target.closest(".srow");
+      if (row) {
+        var m = (row.textContent || "").match(/\d+/);
+        if (m) pickedSurah = parseInt(m[0], 10);
+      }
       var btn = e.target.closest("button, a");
       if (!btn || btn.textContent.indexOf("ترجمه واوره") === -1) return;
       e.preventDefault();
@@ -660,12 +671,12 @@
         au.pause();
         return;
       }
-      var f = findFile();
-      if (!f) {
+      var prefix = names[pickedSurah];
+      if (!prefix) {
         location.href = "./pushto-audio.html";
         return;
       }
-      au.src = base + encodeURIComponent(f);
+      au.src = base + encodeURIComponent(prefix + "-Ruku-01.mp3");
       activeBtn = btn;
       au.play().catch(function () {
         location.href = "./pushto-audio.html";
@@ -673,6 +684,5 @@
     }, true);
   })();
 </script>
-</body>
 </html>
 
