@@ -918,7 +918,15 @@
     if (!meBtn) return;
     var fBtn = meBtn.cloneNode(true);
     fBtn.href = "./friend.html";
-        fBtn.textContent = "دیني څېړونکی"; 
+    var w = document.createTreeWalker(fBtn, NodeFilter.SHOW_TEXT, null, false);
+    var first = true;
+    var node;
+    while ((node = w.nextNode())) {
+      if (node.nodeValue.trim()) {
+        node.nodeValue = first ? "دیني څېړونکی" : "";
+        first = false;
+      }
+    }
     meBtn.parentNode.insertBefore(fBtn, meBtn.nextSibling);
   })();
 </script>
