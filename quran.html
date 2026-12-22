@@ -620,25 +620,34 @@
     renderSurahs();
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
 </script>
-<script>  
-(function () {
-    var rukuMap = {
-      1: "001 Al Fatiha-Ruku-01.mp3",
-      2: "002-Al Baqara-Ruku-01.mp3",
-      3: "003-Ale Imran-Ruku-01.mp3",
-      4: "004-Al Nisa-Ruku-01.mp3"
-    };
-    var base = "https://quranurdu.com" + "/quran_pushto/";
+<script>
+  (function () {
+    var base = "https://archive.org" + "/download/quraninpushto/";
+    var surahFirstRuku = [
+      ["الفاتح", "001 Al Fatiha-Ruku-01.mp3"],
+      ["البقر", "002-Al Baqara-Ruku-01.mp3"],
+      ["عمران", "003-Ale Imran-Ruku-01.mp3"],
+      ["النساء", "004-Al Nisa-Ruku-01.mp3"],
+      ["المائد", "005-Al Maeda-Ruku-01.mp3"],
+      ["الأنعام", "006-Al Anaam-Ruku-01.mp3"],
+      ["الانعام", "006-Al Anaam-Ruku-01.mp3"],
+      ["الأعراف", "007-Al Araaf-Ruku-01.mp3"],
+      ["الاعراف", "007-Al Araaf-Ruku-01.mp3"],
+      ["الأنفال", "008-Al Anfaal-Ruku-01.mp3"],
+      ["التوب", "009-Al Tauba-Ruku-01.mp3"],
+      ["يونس", "010-Younus-Ruku-01.mp3"],
+      ["هود", "011-Hood-Ruku-01.mp3"],
+      ["يوسف", "012-Yousuf-Ruku-01.mp3"]
+    ];
     var au = new Audio();
     var activeBtn = null;
 
-    function detectSurah() {
+    function findFile() {
       var h = (document.querySelector("header, h1, h2") || {}).textContent || "";
-      if (h.indexOf("الفاتح") !== -1) return 1;
-      if (h.indexOf("البقر") !== -1) return 2;
-      if (h.indexOf("عمران") !== -1) return 3;
-      if (h.indexOf("النساء") !== -1) return 4;
-      return 1;
+      for (var i = 0; i < surahFirstRuku.length; i++) {
+        if (h.indexOf(surahFirstRuku[i][0]) !== -1) return surahFirstRuku[i][1];
+      }
+      return null;
     }
 
     document.addEventListener("click", function (e) {
@@ -651,12 +660,12 @@
         au.pause();
         return;
       }
-      var file = rukuMap[detectSurah()];
-      if (!file) {
+      var f = findFile();
+      if (!f) {
         location.href = "./pushto-audio.html";
         return;
       }
-      au.src = base + encodeURIComponent(file);
+      au.src = base + encodeURIComponent(f);
       activeBtn = btn;
       au.play().catch(function () {
         location.href = "./pushto-audio.html";
@@ -664,6 +673,6 @@
     }, true);
   })();
 </script>
-
-</html>
 </body>
+</html>
+
