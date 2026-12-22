@@ -619,6 +619,50 @@
 
     renderSurahs();
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
-  </script>
-</body>
+  <script>
+  (function () {
+    var rukuMap = {
+      1: "001 Al Fatiha-Ruku-01.mp3",
+      2: "002-Al Baqara-Ruku-01.mp3",
+      3: "003-Ale Imran-Ruku-01.mp3",
+      4: "004-Al Nisa-Ruku-01.mp3"
+    };
+    var base = "https://quranurdu.com" + "/quran_pushto/";
+    var au = new Audio();
+    var activeBtn = null;
+
+    function detectSurah() {
+      var h = (document.querySelector("header, h1, h2") || {}).textContent || "";
+      if (h.indexOf("الفاتح") !== -1) return 1;
+      if (h.indexOf("البقر") !== -1) return 2;
+      if (h.indexOf("عمران") !== -1) return 3;
+      if (h.indexOf("النساء") !== -1) return 4;
+      return 1;
+    }
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, a");
+      if (!btn || btn.textContent.indexOf("ترجمه واوره") === -1) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      if (activeBtn === btn && !au.paused) {
+        au.pause();
+        return;
+      }
+      var file = rukuMap[detectSurah()];
+      if (!file) {
+        location.href = "./pushto-audio.html";
+        return;
+      }
+      au.src = base + encodeURIComponent(file);
+      activeBtn = btn;
+      au.play().catch(function () {
+        location.href = "./pushto-audio.html";
+      });
+    }, true);
+  })();
+</script>
+
 </html>
+</body>
