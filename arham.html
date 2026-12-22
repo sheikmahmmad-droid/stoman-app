@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د ذوو الارحامو میراث</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #1c1917;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 28px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #07162e;
+      color: #f8f5e9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1.5px solid #d4a62a;
+    }
+    .back {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .topbar h1 { font-size: 18px; font-weight: 700; }
+    .card {
+      margin: 12px 12px 0;
+      padding: 16px 14px;
+      background: #fbf6e3;
+      border: 1.8px solid #d4a62a;
+      border-radius: 18px;
+      line-height: 1.9;
+    }
+    .lead { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+    .sub { font-size: 14.5px; color: #3a3328; }
+    label.lbl {
+      display: block;
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-bottom: 8px;
+    }
+    input[type="number"], input[type="search"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.4px solid #c9a23f;
+      background: #fffdf5;
+      color: #1c1917;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .seg {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .seg button {
+      flex: 1;
+      padding: 9px 6px;
+      border-radius: 14px;
+      border: 1.4px solid #c9a23f;
+      background: #fffdf5;
+      color: #1c1917;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: #d4a62a;
+      color: #07162e;
+      border-color: #b58918;
+    }
+    .sec-title {
+      margin: 12px 0 8px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: #f3e4b2;
+      border: 1.2px solid #d4a62a;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #2b2110;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 14px;
+      border: 1.2px solid #d4b154;
+      background: #fffdf5;
+      cursor: pointer;
+      font-size: 14.8px;
+    }
+    .item input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: #b58918;
+      flex-shrink: 0;
+    }
+    .res-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      margin-top: 7px;
+      border-radius: 12px;
+      background: #fffdf5;
+      border: 1.2px solid #d4b154;
+      font-size: 14.5px;
+    }
+    .amt { font-weight: 700; color: #0b4f6c; direction: ltr; }
+    .note {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: #4b3f29;
+      background: #f5ebd0;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .back-btn {
+      display: block;
+      margin: 14px 12px 0;
+      padding: 12px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="./miras.html">→</a>
+      <h1>د ذوو الارحامو میراث</h1>
+      <span style="width:38px"></span>
+    </header>
+
+    <section class="card">
+      <p class="lead">دلته د هغه مړي د ذوو الارحامو میراث وېشل کېږي چي تر دوی مخکي بل مستحق وارث نه لري.</p>
+      <p class="sub">که خاوند یا مېرمن/مېرمني پاته وي، لومړی د هغوی ټاکلی سهم ایستل کېږي او پاته ترکه ذوو الارحامو ته وېشل کېږي.</p>
+    </section>
+
+    <section class="card">
+      <label class="lbl" for="estate">د ترکې اندازه</label>
+      <input id="estate" type="number" min="0" step="any" value="10000" />
+      <label class="lbl" style="margin-top:12px;">له مړي څخه خاوند یا مېرمن/مېرمني پاته دي؟</label>
+      <div class="seg" id="spouseSeg">
+        <button type="button" data-spouse="none" class="active">نسته</button>
+        <button type="button" data-spouse="husband">خاوند</button>
+        <button type="button" data-spouse="wife">مېرمن/مېرمني</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="lbl" for="filterBox">خپلوان</label>
+      <p class="sub" style="margin-bottom:8px;">د مړي ټول موجود ذوو الارحام له لاندي لست څخه ټیک کړئ. کوم صنف مقدم دئ او چا ته سهم رسېږي، سیستم يې پخپله ټاکي.</p>
+      <input id="filterBox" type="search" placeholder="خپلوي ولټوئ" />
+      <div id="relList"></div>
+    </section>
+
+    <section class="card">
+      <label class="lbl">ټاکل سوي خپلوان او پایله</label>
+      <div id="resultBox"></div>
+    </section>
+
+    <a class="back-btn" href="./miras.html">د میراث مینو ته بېرته</a>
+  </main>
+
+  <script>
+    var RELATIVES = [
+      // لومړی صنف (اولاد) - deg: درجه، side: 1 نارینه اصل، 2 ښځینه اصل، w: للذکر مثل حظ الانثیین
+      { id: "c1_ds", cls: 1, deg: 2, w: 2, side: 2, name: "د لور زوی" },
+      { id: "c1_dd", cls: 1, deg: 2, w: 1, side: 2, name: "د لور لور" },
+      { id: "c1_sds", cls: 1, deg: 3, w: 2, side: 1, name: "د زوی د لور زوی" },
+      { id: "c1_sdd", cls: 1, deg: 3, w: 1, side: 1, name: "د زوی د لور لور" },
+      { id: "c1_dss", cls: 1, deg: 3, w: 2, side: 2, name: "د لور د زوی زوی" },
+      { id: "c1_dsd", cls: 1, deg: 3, w: 1, side: 2, name: "د لور د زوی لور" },
+      { id: "c1_dds", cls: 1, deg: 3, w: 2, side: 2, name: "د لور د لور زوی" },
+      { id: "c1_ddd", cls: 1, deg: 3, w: 1, side: 2, name: "د لور د لور لور" },
+
+      // دوهم صنف (اصول)
+      { id: "c2_mf", cls: 2, deg: 2, w: 2, side: 2, name: "فاسد نیکه (د مور پلار)" },
+      { id: "c2_mfm", cls: 2, deg: 3, w: 1, side: 2, name: "فاسده انا (د مور د پلار مور)" },
+      { id: "c2_mmf", cls: 2, deg: 3, w: 2, side: 2, name: "د مور د مور پلار (فاسد نیکه)" },
+      { id: "c2_mff", cls: 2, deg: 3, w: 2, side: 2, name: "د مور د پلار پلار (فاسد نیکه)" },
+      { id: "c2_mffm", cls: 2, deg: 4, w: 1, side: 2, name: "د مور د پلار د پلار مور (فاسده انا)" },
+
+      // درېیم صنف (د مور او پلار اولاد)
+      { id: "c3_fss", cls: 3, deg: 2, str: 3, w: 2, side: 1, name: "د سکه خور زوی" },
+      { id: "c3_fsd", cls: 3, deg: 2, str: 3, w: 1, side: 1, name: "د سکه خور لور" },
+      { id: "c3_fbd", cls: 3, deg: 2, str: 3, w: 1, side: 1, name: "د سکه ورور لور" },
+      { id: "c3_pss", cls: 3, deg: 2, str: 2, w: 2, side: 1, name: "د پلارني خور زوی" },
+      { id: "c3_psd", cls: 3, deg: 2, str: 2, w: 1, side: 1, name: "د پلارني خور لور" },
+      { id: "c3_pbd", cls: 3, deg: 2, str: 2, w: 1, side: 1, name: "د پلارني ورور لور" },
+      { id: "c3_mbs", cls: 3, deg: 2, str: 1, w: 2, side: 2, name: "د مورني ورور زوی" },
+      { id: "c3_mbd", cls: 3, deg: 2, str: 1, w: 1, side: 2, name: "د مورني ورور لور" },
+      { id: "c3_mss", cls: 3, deg: 2, str: 1, w: 2, side: 2, name: "د مورني خور زوی" },
+      { id: "c3_msd", cls: 3, deg: 2, str: 1, w: 1, side: 2, name: "د مورني خور لور" },
+      { id: "c3_fsss", cls: 3, deg: 3, str: 3, w: 2, side: 1, name: "د سکه خور د زوی زوی" },
+      { id: "c3_fssd", cls: 3, deg: 3, str: 3, w: 1, side: 1, name: "د سکه خور د زوی لور" },
+      { id: "c3_fbds", cls: 3, deg: 3, str: 3, w: 2, side: 1, name: "د سکه ورور د لور زوی" },
+      { id: "c3_mbss", cls: 3, deg: 3, str: 1, w: 2, side: 2, name: "د مورني ورور د زوی زوی" },
+
+      // څلورم صنف (د نیکه او نیا اولاد)
+      { id: "c4_fa_f", cls: 4, deg: 2, str: 3, w: 1, side: 1, name: "سکه عمه – د پلار سکه خور" },
+      { id: "c4_fa_p", cls: 4, deg: 2, str: 2, w: 1, side: 1, name: "پلارنۍ عمه – د پلار پلارنۍ خور" },
+      { id: "c4_fa_m", cls: 4, deg: 2, str: 1, w: 1, side: 1, name: "مورنۍ عمه – د پلار مورنۍ خور" },
+      { id: "c4_pu_m", cls: 4, deg: 2, str: 1, w: 2, side: 1, name: "مورنی اکا – د پلار مورنی ورور" },
+      { id: "c4_mu_f", cls: 4, deg: 2, str: 3, w: 2, side: 2, name: "سکه ماما – د مور سکه ورور" },
+      { id: "c4_mu_p", cls: 4, deg: 2, str: 2, w: 2, side: 2, name: "پلارنی ماما – د مور پلارنی ورور" },
+      { id: "c4_mu_m", cls: 4, deg: 2, str: 1, w: 2, side: 2, name: "مورنی ماما – د مور مورنی ورور" },
+      { id: "c4_ma_f", cls: 4, deg: 2, str: 3, w: 1, side: 2, name: "سکه خاله – د مور سکه خور" },
+      { id: "c4_ma_p", cls: 4, deg: 2, str: 2, w: 1, side: 2, name: "پلارنۍ خاله – د مور پلارنۍ خور" },
+      { id: "c4_ma_m", cls: 4, deg: 2, str: 1, w: 1, side: 2, name: "مورنۍ خاله – د مور مورنۍ خور" },
+      { id: "c4_pud", cls: 4, deg: 3, str: 3, w: 1, side: 1, name: "د سکه اکا لور" },
+      { id: "c4_fas", cls: 4, deg: 3, str: 3, w: 2, side: 1, name: "د عمه زوی (د پلار د سکه خور زوی)" },
+      { id: "c4_fad", cls: 4, deg: 3, str: 3, w: 1, side: 1, name: "د عمه لور (د پلار د سکه خور لور)" },
+      { id: "c4_pums", cls: 4, deg: 3, str: 1, w: 2, side: 1, name: "د مورني اکا زوی (د پلار د مورني ورور زوی)" },
+      { id: "c4_pumd", cls: 4, deg: 3, str: 1, w: 1, side: 1, name: "د مورني اکا لور (د پلار د مورني ورور لور)" },
+      { id: "c4_mus", cls: 4, deg: 3, str: 3, w: 2, side: 2, name: "د ماما زوی (د مور د سکه ورور زوی)" },
+      { id: "c4_mud", cls: 4, deg: 3, str: 3, w: 1, side: 2, name: "د ماما لور (د مور د سکه ورور لور)" },
+      { id: "c4_mas", cls: 4, deg: 3, str: 3, w: 2, side: 2, name: "د خاله زوی (د مور د سکه خور زوی)" },
+      { id: "c4_mad", cls: 4, deg: 3, str: 3, w: 1, side: 2, name: "د خاله لور (د مور د سکه خور لور)" },
+      { id: "c4_mums", cls: 4, deg: 3, str: 1, w: 2, side: 2, name: "د مورني ماما زوی" },
+      { id: "c4_mumd", cls: 4, deg: 3, str: 1, w: 1, side: 2, name: "د مورني ماما لور" }
+    ];
+
+    var CLASS_NAMES = {
+      1: "لومړی صنف",
+      2: "دوهم صنف",
+      3: "درېیم صنف",
+      4: "څلورم صنف"
+    };
+
+    var selected = {};
+    var spouse = "none";
+    var listEl = document.getElementById("relList");
+    var resEl = document.getElementById("resultBox");
+    var estateEl = document.getElementById("estate");
+    var filterEl = document.getElementById("filterBox");
+
+    function fmt(n) {
+      return Number(n.toFixed(2)).toLocaleString("en-US");
+    }
+
+    function renderList() {
+      var q = (filterEl.value || "").trim();
+      var html = "";
+      [1, 2, 3, 4].forEach(function (c) {
+        var group = RELATIVES.filter(function (r) {
+          return r.cls === c && (!q || r.name.indexOf(q) !== -1);
+        });
+        if (!group.length) return;
+        html += '<div class="sec-title">' + CLASS_NAMES[c] + "</div>";
+        group.forEach(function (r) {
+          var chk = selected[r.id] ? " checked" : "";
+          html +=
+            '<label class="item">' +
+            "<span>" + r.name + "</span>" +
+            '<input type="checkbox" data-id="' + r.id + '"' + chk + " />" +
+            "</label>";
+        });
+      });
+      listEl.innerHTML = html || '<p class="note">د دې لټون سره کوم خپلوان ونه موندل سول.</p>';
+    }
+
+    function distributePool(group, pool) {
+      if (!group.length) return [];
+      var minDeg = Math.min.apply(null, group.map(function (r) { return r.deg; }));
+      var cur = group.filter(function (r) { return r.deg === minDeg; });
+      if (cur[0].str !== undefined) {
+        var maxStr = Math.max.apply(null, cur.map(function (r) { return r.str; }));
+        cur = cur.filter(function (r) { return r.str === maxStr; });
+      }
+      var totalW = cur.reduce(function (s, r) { return s + r.w; }, 0);
+      return cur.map(function (r) {
+        return { name: r.name, share: (pool * r.w) / totalW };
+      });
+    }
+
+    function calc() {
+      var total = Math.max(0, parseFloat(estateEl.value) || 0);
+      var rows = [];
+      var spouseShare = 0;
+
+      if (spouse === "husband") {
+        spouseShare = total * 0.5;
+        rows.push({ name: "خاوند (نصف – ۱/۲، په ذوو الارحامو نه کمېږي)", share: spouseShare });
+      } else if (spouse === "wife") {
+        spouseShare = total * 0.25;
+        rows.push({ name: "مېرمن/مېرمني (ربع – ۱/۴، په ذوو الارحامو نه کمېږي)", share: spouseShare });
+      }
+
+      var rem = total - spouseShare;
+      var chosen = RELATIVES.filter(function (r) { return selected[r.id]; });
+
+      if (!chosen.length) {
+        resEl.innerHTML =
+          rows.map(function (x) {
+            return '<div class="res-row"><span>' + x.name + '</span><span class="amt">' + fmt(x.share) + "</span></div>";
+          }).join("") +
+          '<p class="note">له پورتني لست څخه لږ تر لږه یو خپلوان ټیک کړئ چي وېش وښودل سي.</p>';
+        return;
+      }
+
+      var minCls = Math.min.apply(null, chosen.map(function (r) { return r.cls; }));
+      var active = chosen.filter(function (r) { return r.cls === minCls; });
+      var out = [];
+
+      if (minCls === 4) {
+        var pat = active.filter(function (r) { return r.side === 1; });
+        var mat = active.filter(function (r) { return r.side === 2; });
+        if (pat.length && mat.length) {
+          out = distributePool(pat, (rem * 2) / 3).concat(distributePool(mat, rem / 3));
+        } else {
+          out = distributePool(active, rem);
+        }
+      } else {
+        out = distributePool(active, rem);
+      }
+
+      var all = rows.concat(out);
+      resEl.innerHTML =
+        '<p class="note">مقدم صنف: <strong>' + CLASS_NAMES[minCls] + "</strong></p>" +
+        all.map(function (x) {
+          return '<div class="res-row"><span>' + x.name + '</span><span class="amt">' + fmt(x.share) + "</span></div>";
+        }).join("");
+    }
+
+    listEl.addEventListener("change", function (e) {
+      var id = e.target.getAttribute("data-id");
+      if (!id) return;
+      if (e.target.checked) selected[id] = true;
+      else delete selected[id];
+      calc();
+    });
+
+    document.getElementById("spouseSeg").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-spouse]");
+      if (!btn) return;
+      spouse = btn.getAttribute("data-spouse");
+      document.querySelectorAll("#spouseSeg button").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      calc();
+    });
+
+    estateEl.addEventListener("input", calc);
+    filterEl.addEventListener("input", renderList);
+
+    renderList();
+    calc();
+  </script>
+</body>
+</html>
