@@ -388,7 +388,10 @@
           document.getElementById("mhTitle").textContent = title;
           var b = document.getElementById("mhBack");
           b.removeAttribute("href");
-          b.onclick = function (e) { e.preventDefault(); showMenu(); };
+          
+      b.onclick = function (e) { e.preventDefault(); showMenu(); };
+                if (key === "siraji") { window.location.assign("./siraji.html"); return; }
+          
           if (key === "easy") {
             document.getElementById("mhPanels").style.display = "none";
             origWrap.style.display = "block";
