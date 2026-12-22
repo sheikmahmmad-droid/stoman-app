@@ -84,13 +84,17 @@
       <span style="width:38px"></span>
     </header>
 
-    <section class="box">
+        <section class="box">
       <p class="note">تلاوت: مشاري بن راشد العفاسي · پښتو ژباړه: پروفیسور شفیق الرحمن</p>
-      <select id="rukuSel"></select>
-      <audio id="player" controls preload="none"></audio>
-      <a class="btn" id="dlBtn" target="_blank" rel="noopener">همدا رکوع ډاونلوډ / خلاصه کړئ</a>
-      <a class="btn alt" href="https://www.quranurdu.com/quran_pushto/" target="_blank" rel="noopener">د ټولو ۵۵۸ رکوعګانو بشپړ لېست</a>
+      <div id="archBox"></div>
+      <a class="btn" id="archLink" target="_blank" rel="noopener">په Internet Archive کې ټول ۵۵۸ فایلونه خلاص کړئ</a>
     </section>
+    <script>
+      var eUrl = "https://archive.org" + "/embed/quraninpushto";
+      document.getElementById("archBox").innerHTML =
+        '<iframe src="' + eUrl + '" width="100%" height="340" frameborder="0" allowfullscreen style="border-radius:12px;border:1px solid rgba(228,193,99,.45);background:#000;"></iframe>';
+      document.getElementById("archLink").href = "https://archive.org" + "/details/quraninpushto";
+    </script>
   </main>
 
   <script>
