@@ -428,4 +428,18 @@
         }
       };
     })();
-  </script>
+ </script>
+<script>
+    
+    
+document.addEventListener("click", function (e) {
+    var el = e.target.closest("button, a, div, li");
+    if (!el) return;
+    var t = (el.textContent || "").trim();
+    if (t.indexOf("ذوو الارحام") !== -1 && t.length < 40) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      location.href = "./arham.html?v=2";
+    }
+  }, true);
+</script>
