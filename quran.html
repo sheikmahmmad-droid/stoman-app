@@ -652,7 +652,47 @@
       "107-Al Maoon", "108-Al Kauthar", "109-Al Kafiroon", "110-Al Nasr",
       "111-Al Masad", "112-Al Ikhlas", "113-Al Falaq", "114-Al Naas"
     ];
-    var pickedSurah = 1;
+        var pickedSurah = 1;
+    var au = new Audio();
+    var activeBtn = null;
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("button, a");
+      if (!btn || btn.textContent.indexOf("ترجمه واوره") === -1) {
+        var el = e.target.closest("button, a, li, div");
+        while (el && el !== document.body) {
+          var t = (el.textContent || "").trim();
+          var m = t.match(/(?:^|\s)([1-9]|[1-9]\d|10\d|11[0-4])(?:\s|$)/);
+          if (m && t.indexOf("لوستل") !== -1 && t.length < 60) {
+            pickedSurah = parseInt(m[1], 10);
+            break;
+          }
+          el = el.parentElement;
+        }
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      if (activeBtn === btn && !au.paused) {
+        au.pause();
+        return;
+      }
+      var sNum = Number(window.currentSurah) || pickedSurah;
+      var prefix = names[sNum];
+      if (!prefix) {
+        location.href = "./pushto-audio.html";
+        return;
+      }
+      au.src = base + encodeURIComponent(prefix + "-Ruku-01.mp3");
+      activeBtn = btn;
+      au.play().catch(function () {
+        location.href = "./pushto-audio.html";
+      });
+    }, true);
+  })();
+</script>
+
     var au = new Audio();
     var activeBtn = null;
 
