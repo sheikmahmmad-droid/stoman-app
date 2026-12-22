@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>پښتو غږیزه ژباړه (رکوع په رکوع)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #f5f0dc;
+      display: flex;
+      justify-content: center;
+    }
+    .app { width: 100%; max-width: 430px; padding-bottom: 24px; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border-bottom: 1.5px solid rgba(228, 193, 99, 0.55);
+    }
+    .back {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    h1 { font-size: 17px; }
+    .box {
+      margin: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #0f1d35;
+      border: 1.2px solid rgba(228, 193, 99, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    select, .btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    select {
+      background: #07162e;
+      color: #f5f0dc;
+      border: 1px solid rgba(228, 193, 99, 0.5);
+    }
+    audio { width: 100%; margin-top: 4px; }
+    .btn {
+      background: #e4c163;
+      color: #07162e;
+      border: none;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.alt {
+      background: transparent;
+      color: #e4c163;
+      border: 1.3px solid #e4c163;
+    }
+    .note { font-size: 12.5px; color: #cbd5e1; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <a class="back" href="./portal.html">→</a>
+      <h1>پښتو غږیزه ژباړه</h1>
+      <span style="width:38px"></span>
+    </header>
+
+    <section class="box">
+      <p class="note">تلاوت: مشاري بن راشد العفاسي · پښتو ژباړه: پروفیسور شفیق الرحمن</p>
+      <select id="rukuSel"></select>
+      <audio id="player" controls preload="none"></audio>
+      <a class="btn" id="dlBtn" target="_blank" rel="noopener">همدا رکوع ډاونلوډ / خلاصه کړئ</a>
+      <a class="btn alt" href="https://www.quranurdu.com/quran_pushto/" target="_blank" rel="noopener">د ټولو ۵۵۸ رکوعګانو بشپړ لېست</a>
+    </section>
+  </main>
+
+  <script>
+    var base = "https://www.quranurdu.com/quran_pushto/";
+    var items = [
+      ["001 Al Fatiha-Ruku-01.mp3", "سورة الفاتحة - رکوع ۱"],
+      ["002-Al Baqara-Ruku-01.mp3", "سورة البقرة - رکوع ۱"],
+      ["002-Al Baqara-Ruku-02.mp3", "سورة البقرة - رکوع ۲"],
+      ["002-Al Baqara-Ruku-03.mp3", "سورة البقرة - رکوع ۳"],
+      ["002-Al Baqara-Ruku-04.mp3", "سورة البقرة - رکوع ۴"],
+      ["002-Al Baqara-Ruku-05.mp3", "سورة البقرة - رکوع ۵"],
+      ["002-Al Baqara-Ruku-06.mp3", "سورة البقرة - رکوع ۶"],
+      ["002-Al Baqara-Ruku-07.mp3", "سورة البقرة - رکوع ۷"],
+      ["002-Al Baqara-Ruku-08.mp3", "سورة البقرة - رکوع ۸"],
+      ["002-Al Baqara-Ruku-09.mp3", "سورة البقرة - رکوع ۹"],
+      ["002-Al Baqara-Ruku-10.mp3", "سورة البقرة - رکوع ۱۰"]
+    ];
+    for (var r = 11; r <= 40; r++) {
+      var n = (r < 10 ? "0" : "") + r;
+      items.push(["002-Al Baqara-Ruku-" + n + ".mp3", "سورة البقرة - رکوع " + r]);
+    }
+    for (var c = 1; c <= 20; c++) {
+      var cn = (c < 10 ? "0" : "") + c;
+      items.push(["003-Ale Imran-Ruku-" + cn + ".mp3", "سورة آل عمران - رکوع " + c]);
+    }
+    for (var s = 1; s <= 10; s++) {
+      var sn = (s < 10 ? "0" : "") + s;
+      items.push(["004-Al Nisa-Ruku-" + sn + ".mp3", "سورة النساء - رکوع " + s]);
+    }
+
+    var sel = document.getElementById("rukuSel");
+    var player = document.getElementById("player");
+    var dl = document.getElementById("dlBtn");
+
+    items.forEach(function (it) {
+      var o = document.createElement("option");
+      o.value = base + encodeURIComponent(it[0]);
+      o.textContent = it[1];
+      sel.appendChild(o);
+    });
+
+    function sync() {
+      player.src = sel.value;
+      dl.href = sel.value;
+    }
+    sel.onchange = function () {
+      sync();
+      player.play().catch(function () {});
+    };
+    sync();
+  </script>
+</body>
+</html>
