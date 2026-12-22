@@ -21,7 +21,7 @@
     body {
       min-height: 100vh;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
-      color: var(--text);
+      color: var(--text); 
       background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
       display: flex;
       justify-content: center;
@@ -157,8 +157,8 @@
       <div id="resList" style="display:flex;flex-direction:column;gap:8px"></div>
       <p class="muted">یادونه: دا محاسبه د حنفي فقهې د عامو اصولو (فروض، عول، رد او عصبه) پر بنسټ لومړنۍ اسانتیا ده؛ د پیچلو قضیو (لکه نیکه، انا، لمسیان او د اخیافي/علاتي وروڼو مسئلې) لپاره له باوري مفتي یا شرعي محکمې سره مشوره وکړئ.</p>
     </section>
+     <a class="calc-btn" href="./arham.html" style="display:block;text-align:center;text-decoration:none;">د ذوو الارحامو میراث</a>  
   </main>
-
   <script>
     const $ = (id) => document.getElementById(id);
     const num = (id) => Math.max(0, Number($(id).value) || 0);
