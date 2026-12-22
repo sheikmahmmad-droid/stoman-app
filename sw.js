@@ -1,4 +1,4 @@
-const CACHE_NAME = "stoman-offline-v8";
+const CACHE_NAME = "stoman-offline-v10";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE_FILES = [
   "./quran.html",
    "./siraji.html",
   "./live.html", 
+  "./pushto-audio.html",
   "./miras.html",
   "./zakat.html",
   "./ramadan.html",
