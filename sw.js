@@ -5,6 +5,8 @@ const CORE_FILES = [
   "./portal.html",
   "./stoman.html",
   "./quran.html",
+   "./siraji.html",
+  "./live.html", 
   "./miras.html",
   "./zakat.html",
   "./ramadan.html",
