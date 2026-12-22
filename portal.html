@@ -919,12 +919,10 @@
     var fBtn = meBtn.cloneNode(true);
     fBtn.href = "./friend.html";
     var w = document.createTreeWalker(fBtn, NodeFilter.SHOW_TEXT, null, false);
-    var first = true;
     var node;
     while ((node = w.nextNode())) {
-      if (node.nodeValue.trim()) {
-        node.nodeValue = first ? "دیني څېړونکی" : "";
-        first = false;
+      if (node.nodeValue.indexOf("جوړ") !== -1) {
+        node.nodeValue = "دیني څېړونکی";
       }
     }
     meBtn.parentNode.insertBefore(fBtn, meBtn.nextSibling);
