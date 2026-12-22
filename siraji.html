@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>الکافي شرح سراجي - ستومان</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #162238;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #07162e;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid rgba(228, 193, 99, 0.65);
+      background: #07162e;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.4px solid #e4c163;
+      background: rgba(15, 29, 53, 0.92);
+      color: #f5f0dc;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .title {
+      color: #e4c163;
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .paper {
+      margin: 12px;
+      padding: 20px 16px;
+      background: #fbfaf5;
+      border-radius: 16px;
+      border: 1.5px solid rgba(228, 193, 99, 0.65);
+      line-height: 2;
+      font-size: 16px;
+      flex: 1;
+    }
+    .paper h2 {
+      text-align: center;
+      color: #0b2347;
+      font-size: 18px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e4c163;
+    }
+    .paper h3 {
+      color: #0b2347;
+      font-size: 16px;
+      margin: 12px 0 6px;
+      padding-right: 8px;
+      border-right: 3px solid #e4c163;
+    }
+    .paper p { margin-bottom: 10px; }
+    .ar { color: #6e1414; font-size: 17px; text-align: center; }
+    .tr { color: #1d4e89; font-weight: 700; }
+    .ref { color: #2b6cb0; font-size: 14px; text-align: left; direction: ltr; }
+    .toc {
+      display: none;
+      margin: 0 12px 10px;
+      padding: 10px;
+      background: rgba(15, 29, 53, 0.96);
+      border: 1.3px solid #e4c163;
+      border-radius: 14px;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc.on { display: flex; }
+    .toc button {
+      text-align: right;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(228, 193, 99, 0.35);
+      background: #0b1c36;
+      color: #f5f0dc;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 16px;
+      border-top: 1px solid rgba(228, 193, 99, 0.35);
+      background: #07162e;
+    }
+    .counter {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1.3px solid #e4c163;
+      color: #f5f0dc;
+      font-size: 13.5px;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <a class="pill" href="./miras.html">→</a>
+      <span class="title">الکافي شرح سراجي</span>
+      <button class="pill" id="tocBtn">فهرست</button>
+    </header>
+
+    <nav class="toc" id="toc"></nav>
+    <article class="paper" id="paper"></article>
+
+    <footer class="bot">
+      <button class="pill" id="prevBtn">‹ مخکنی</button>
+      <span class="counter" id="counter">1 / 2</span>
+      <button class="pill" id="nextBtn">راتلونکی ›</button>
+    </footer>
+  </main>
+
+  <script>
+    var pages = [
+      {
+        title: "مقدمه",
+        html:
+          '<h2>❖ مقدمه ❖</h2>' +
+          '<p class="ar">الحمدُ للهِ الَّذِي فرضَ الفرائضَ، وقسَّمَ المواريثَ، وأعطى كلَّ ذي حقٍّ حقَّه، فلا مُعقِّبَ لحكمِه، ولا رادَّ لقضائِه، وهو العليمُ الخبير.</p>' +
+          '<p class="ar">وأشهدُ أن لا إله إلا الله وحده لا شريك له، وأشهدُ أنَّ سيدَنا محمداً عبدُه ورسولُه، الذي بيَّنَ أحكامَ الفرائضِ، وأرشدَ إلى العدلِ في الحقوق، صلَّى الله عليه وعلى آله وأصحابه أجمعين، وسلَّم تسليماً كثيراً.</p>' +
+          '<p><strong>أمَّا بعد:</strong></p>' +
+          '<p>درنو لوستونکو! مخکې تر دې، چې د سراجي په متن او شرحه باندې ځانونه پوه کړئ ځینې مهم شیان مخکې بیانول لازمي دي، چې د لاندې شیانو څخه عبارت دي:</p>'
+      },
+      {
+        title: "د علم میراث (علم الفرائض) تعریف",
+        html:
+          '<h3>❖ د علم میراث (علم الفرائض) تعریف:</h3>' +
+          '<p>د میراث د لغوي معنی په اړه علماء داسې فرمايي:</p>' +
+          '<p class="ar">الفرائض لغةً: جمع فريضة، وهي بمعنى مفروضة، من قولهم: فرضت الشيء أفرضه فرضاً، إذا قطعته أو أوجبته، وفرائض الله تعالى هي حدوده التي أمر بها ونهى عنها.</p>' +
+          '<p><span class="tr">ژباړه:</span> فرائض په لغت کې د فریضې جمع ده، چې د فرض شوي شي په معنی ده. ویل کېږي: فرضت الشيء یعنې شی مې لازم او ټاکلی کړ. او د الله جل جلاله فرائض د هغه حدود او احکام دي، چې امر او نهي یې په کړې ده.</p>' +
+          '<p>در مختار د علم میراث تعریف داسې کړی دی:</p>' +
+          '<p class="ar">عِلْمٌ بِأُصُولٍ مِنْ فِقْهٍ وَحِسَابٍ تُعْرَفُ حَقَّ كُلٍّ مِنَ التَّرِكَةِ...</p>' +
+          '<p class="ref">الدرالمختار وحاشية ابن عابدين: 6/757</p>' +
+          '<p><span class="tr">ژباړه:</span> علم میراث د فقه او حساب پر اصولو باندې علم دی، چې د متوفی د وارثانو د هر یوه حق د متوفی د پاتې شوي مال څخه پرې پېژندل کېږي.</p>'
+      }
+    ];
+
+    var idx = 0;
+    var paper = document.getElementById("paper");
+    var counter = document.getElementById("counter");
+    var toc = document.getElementById("toc");
+
+    pages.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.textContent = (i + 1) + ". " + p.title;
+      b.onclick = function () {
+        idx = i;
+        toc.classList.remove("on");
+        render();
+      };
+      toc.appendChild(b);
+    });
+
+    function render() {
+      paper.innerHTML = pages[idx].html;
+      counter.textContent = (idx + 1) + " / " + pages.length;
+    }
+
+    document.getElementById("tocBtn").onclick = function () { toc.classList.toggle("on"); };
+    document.getElementById("prevBtn").onclick = function () { if (idx > 0) { idx--; render(); } };
+    document.getElementById("nextBtn").onclick = function () { if (idx < pages.length - 1) { idx++; render(); } };
+    render();
+  </script>
+</body>
+</html>
