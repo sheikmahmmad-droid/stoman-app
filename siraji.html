@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-  <title>الکافي شرح سراجي - ستومان</title>
+  <title>الکافي شرح سراجي</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
       background: #07162e;
-      color: #162238;
+      color: #1f1b16;
       display: flex;
       justify-content: center;
     }
@@ -21,173 +21,183 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background: #07162e;
+      padding: 10px 12px 12px;
+      gap: 10px;
     }
-    .top {
+    .topbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 6px;
-      padding: 10px 12px;
-      border-bottom: 1.5px solid rgba(228, 193, 99, 0.65);
-      background: #07162e;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .pill {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1.4px solid #e4c163;
-      background: rgba(15, 29, 53, 0.92);
+      padding: 8px 10px;
+      border-radius: 26px;
+      border: 1.5px solid #e4c163;
+      background: #0b1b36;
       color: #f5f0dc;
-      font-size: 13px;
-      text-decoration: none;
+    }
+    .icon-btn {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.3px solid #e4c163;
+      background: transparent;
+      color: #f5f0dc;
+      font-size: 16px;
       cursor: pointer;
     }
+    .pill-btn {
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1.3px solid #e4c163;
+      background: transparent;
+      color: #f5f0dc;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .title {
-      color: #e4c163;
+      flex: 1;
+      text-align: center;
       font-size: 14.5px;
-      font-weight: 700;
+      color: #e4c163;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .paper {
-      margin: 12px;
-      padding: 20px 16px;
-      background: #fbfaf5;
-      border-radius: 16px;
-      border: 1.5px solid rgba(228, 193, 99, 0.65);
-      line-height: 2;
-      font-size: 16px;
       flex: 1;
+      background: #fbf8ef;
+      border-radius: 18px;
+      padding: 20px 18px 26px;
+      line-height: 2.05;
+      font-size: 17px;
+      overflow-y: auto;
     }
-    .paper h2 {
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px auto 16px;
+      padding: 6px 12px;
+      border-top: 3px solid #d4a62a;
+      border-bottom: 3px solid #d4a62a;
+      color: #0b2d5c;
+      font-weight: 700;
+      font-size: 19px;
+      max-width: 260px;
+    }
+    .ar {
       text-align: center;
-      color: #0b2347;
+      color: #5b1d0c;
       font-size: 18px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e4c163;
+      margin-bottom: 14px;
     }
-    .paper h3 {
-      color: #0b2347;
-      font-size: 16px;
-      margin: 12px 0 6px;
-      padding-right: 8px;
-      border-right: 3px solid #e4c163;
+    .subhead {
+      border-right: 4px solid #d4a62a;
+      padding-right: 10px;
+      margin: 14px 0 10px;
+      color: #0b2d5c;
+      font-weight: 700;
+      font-size: 17.5px;
     }
-    .paper p { margin-bottom: 10px; }
-    .ar { color: #6e1414; font-size: 17px; text-align: center; }
-    .tr { color: #1d4e89; font-weight: 700; }
-    .ref { color: #2b6cb0; font-size: 14px; text-align: left; direction: ltr; }
-    .toc {
-      display: none;
-      margin: 0 12px 10px;
-      padding: 10px;
-      background: rgba(15, 29, 53, 0.96);
-      border: 1.3px solid #e4c163;
-      border-radius: 14px;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .toc.on { display: flex; }
-    .toc button {
-      text-align: right;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(228, 193, 99, 0.35);
-      background: #0b1c36;
-      color: #f5f0dc;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .bot {
+    .tr-label { color: #0c7489; font-weight: 700; }
+    .ref { color: #0b4f6c; font-size: 15.5px; margin: 6px 0; }
+    .p { margin-bottom: 12px; }
+    .bottombar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px 16px;
-      border-top: 1px solid rgba(228, 193, 99, 0.35);
-      background: #07162e;
+      padding: 8px 10px;
+      border-radius: 26px;
+      border: 1.5px solid #e4c163;
+      background: #0b1b36;
+      color: #f5f0dc;
     }
     .counter {
-      padding: 5px 14px;
-      border-radius: 999px;
+      padding: 4px 16px;
+      border-radius: 20px;
       border: 1.3px solid #e4c163;
-      color: #f5f0dc;
-      font-size: 13.5px;
+      font-size: 14px;
       direction: ltr;
     }
   </style>
 </head>
 <body>
   <main class="app">
-    <header class="top">
-      <a class="pill" href="./miras.html">→</a>
-      <span class="title">الکافي شرح سراجي</span>
-      <button class="pill" id="tocBtn">فهرست</button>
+    <header class="topbar">
+      <button class="icon-btn" onclick="location.href='./portal.html'">→</button>
+      <div class="title">❖ الکافي شرح سراجي</div>
+      <button class="pill-btn" id="tocBtn">فهرست</button>
+      <button class="icon-btn" id="searchBtn">Q</button>
+      <button class="icon-btn" id="jumpBtn">⋮</button>
     </header>
 
-    <nav class="toc" id="toc"></nav>
-    <article class="paper" id="paper"></article>
+    <article class="paper" id="pageView"></article>
 
-    <footer class="bot">
-      <button class="pill" id="prevBtn">‹ مخکنی</button>
-      <span class="counter" id="counter">1 / 2</span>
-      <button class="pill" id="nextBtn">راتلونکی ›</button>
+    <footer class="bottombar">
+      <button class="pill-btn" id="nextBtn">راتلونکی ‹</button>
+      <div class="counter" id="counter">282 / 1</div>
+      <button class="pill-btn" id="prevBtn">› مخکنی</button>
     </footer>
   </main>
 
   <script>
-    var pages = [
-      {
-        title: "مقدمه",
-        html:
-          '<h2>❖ مقدمه ❖</h2>' +
-          '<p class="ar">الحمدُ للهِ الَّذِي فرضَ الفرائضَ، وقسَّمَ المواريثَ، وأعطى كلَّ ذي حقٍّ حقَّه، فلا مُعقِّبَ لحكمِه، ولا رادَّ لقضائِه، وهو العليمُ الخبير.</p>' +
-          '<p class="ar">وأشهدُ أن لا إله إلا الله وحده لا شريك له، وأشهدُ أنَّ سيدَنا محمداً عبدُه ورسولُه، الذي بيَّنَ أحكامَ الفرائضِ، وأرشدَ إلى العدلِ في الحقوق، صلَّى الله عليه وعلى آله وأصحابه أجمعين، وسلَّم تسليماً كثيراً.</p>' +
-          '<p><strong>أمَّا بعد:</strong></p>' +
-          '<p>درنو لوستونکو! مخکې تر دې، چې د سراجي په متن او شرحه باندې ځانونه پوه کړئ ځینې مهم شیان مخکې بیانول لازمي دي، چې د لاندې شیانو څخه عبارت دي:</p>'
-      },
-      {
-        title: "د علم میراث (علم الفرائض) تعریف",
-        html:
-          '<h3>❖ د علم میراث (علم الفرائض) تعریف:</h3>' +
-          '<p>د میراث د لغوي معنی په اړه علماء داسې فرمايي:</p>' +
-          '<p class="ar">الفرائض لغةً: جمع فريضة، وهي بمعنى مفروضة، من قولهم: فرضت الشيء أفرضه فرضاً، إذا قطعته أو أوجبته، وفرائض الله تعالى هي حدوده التي أمر بها ونهى عنها.</p>' +
-          '<p><span class="tr">ژباړه:</span> فرائض په لغت کې د فریضې جمع ده، چې د فرض شوي شي په معنی ده. ویل کېږي: فرضت الشيء یعنې شی مې لازم او ټاکلی کړ. او د الله جل جلاله فرائض د هغه حدود او احکام دي، چې امر او نهي یې په کړې ده.</p>' +
-          '<p>در مختار د علم میراث تعریف داسې کړی دی:</p>' +
-          '<p class="ar">عِلْمٌ بِأُصُولٍ مِنْ فِقْهٍ وَحِسَابٍ تُعْرَفُ حَقَّ كُلٍّ مِنَ التَّرِكَةِ...</p>' +
-          '<p class="ref">الدرالمختار وحاشية ابن عابدين: 6/757</p>' +
-          '<p><span class="tr">ژباړه:</span> علم میراث د فقه او حساب پر اصولو باندې علم دی، چې د متوفی د وارثانو د هر یوه حق د متوفی د پاتې شوي مال څخه پرې پېژندل کېږي.</p>'
-      }
-    ];
+    var TOTAL_PAGES = 282;
+    var pages = {
+      1:
+        '<div class="banner">❖ مقدمه ❖</div>' +
+        '<p class="ar">الحمدُ للهِ الَّذِي فرضَ الفرائضَ، وقسَّمَ المواريثَ، وأعطى كلَّ ذي حقٍّ حقَّه، فلا مُعقِّب لحكمِه، ولا رادَّ لقضائِه، وهو العليمُ الخبير.</p>' +
+        '<p class="ar">وأشهدُ أن لا إله إلا الله وحده لا شريك له، وأشهدُ أنَّ سيّدنا محمداً عبدُه ورسولُه، الذي بيَّنَ أحكامَ الفرائضِ، وأرشدَ إلى العدلِ في الحقوق، صلَّى الله عليه وعلى آله وأصحابه أجمعين، وسلَّم تسليماً كثيراً.</p>' +
+        '<p class="ar">أمَّا بعد:</p>' +
+        '<p class="p">درنو لوستونکو! مخکې تردې، چي د سراجي په متن او شرحه باندي ځانونه پوه کړئ ځيني مهم شيان مخکي بيانول لازمي دي، چي د لاندي شيانو څخه عبارت دي:</p>' +
+        '<div class="subhead">❖ د علم میراث (علم الفرائض) تعريف :</div>' +
+        '<p class="p">د میراث د لغوي معنى په اړه علماء داسي فرمايي:</p>' +
+        '<p class="ar">الفرائض لغة: جمع فريضة، وهي بمعنى مفروضة، من قولهم: فرضت الشيء أفرضه فرضاً، إذا قطعته أو أوجبته، وفرائض الله تعالى هي حدوده التي أمر بها ونهى عنها.</p>' +
+        '<p class="p"><span class="tr-label">ژباړه:</span> فرائض په لغت كي د فريضې جمع ده، چي د فرض سوي شي په معنى ده. ويل کيږي: فرضت الشيء يعني شي مي لازم او ټاکلی کړ. او د الله جل جلاله فرائض د هغه حدود او احکام دي، چي امر او نهي يې په کړې ده.</p>' +
+        '<p class="p">در مختار د علم ميراث تعريف داسي کړی دئ:</p>' +
+        '<p class="ar">عِلْمٌ بِأُصُولٍ مِنْ فِقْهٍ وَحِسَابٍ تُعَرَّفُ حَقَّ كُلٍّ مِنَ التَّرِكَةِ...</p>' +
+        '<p class="ref">الدرالمختار وحاشية ابن عابدين: ٦/٧٥٧</p>' +
+        '<p class="p"><span class="tr-label">ژباړه:</span> علم ميراث د فقه او حساب پر اصولو باندي علم دئ، چي د متوفى د وارثانو د هره يوه حق د متوفى د پاته سوي مال څخه په پېژندل کيږي.</p>'
+    };
 
-    var idx = 0;
-    var paper = document.getElementById("paper");
+    var cur = 1;
+    var view = document.getElementById("pageView");
     var counter = document.getElementById("counter");
-    var toc = document.getElementById("toc");
-
-    pages.forEach(function (p, i) {
-      var b = document.createElement("button");
-      b.textContent = (i + 1) + ". " + p.title;
-      b.onclick = function () {
-        idx = i;
-        toc.classList.remove("on");
-        render();
-      };
-      toc.appendChild(b);
-    });
 
     function render() {
-      paper.innerHTML = pages[idx].html;
-      counter.textContent = (idx + 1) + " / " + pages.length;
+      view.innerHTML = pages[cur] || ('<div class="banner">❖ مخ ' + cur + ' ❖</div><p class="p">د دې مخ متن لا نه دی اضافه شوی.</p>');
+      counter.textContent = TOTAL_PAGES + " / " + cur;
+      view.scrollTop = 0;
     }
 
-    document.getElementById("tocBtn").onclick = function () { toc.classList.toggle("on"); };
-    document.getElementById("prevBtn").onclick = function () { if (idx > 0) { idx--; render(); } };
-    document.getElementById("nextBtn").onclick = function () { if (idx < pages.length - 1) { idx++; render(); } };
+    document.getElementById("nextBtn").onclick = function () {
+      if (cur < TOTAL_PAGES) { cur++; render(); }
+    };
+    document.getElementById("prevBtn").onclick = function () {
+      if (cur > 1) { cur--; render(); }
+    };
+    document.getElementById("tocBtn").onclick = function () {
+      cur = 1;
+      render();
+    };
+    document.getElementById("jumpBtn").onclick = function () {
+      var n = parseInt(prompt("د مخ نمبر ولیکئ (1 تر " + TOTAL_PAGES + "):", cur), 10);
+      if (n >= 1 && n <= TOTAL_PAGES) { cur = n; render(); }
+    };
+    document.getElementById("searchBtn").onclick = function () {
+      var q = (prompt("د لټون کلمه ولیکئ:") || "").trim();
+      if (!q) return;
+      for (var i = 1; i <= TOTAL_PAGES; i++) {
+        if (pages[i] && pages[i].indexOf(q) !== -1) {
+          cur = i;
+          render();
+          return;
+        }
+      }
+      alert("دا کلمه په اضافه شویو مخونو کې ونه موندل شوه.");
+    };
+
     render();
   </script>
 </body>
