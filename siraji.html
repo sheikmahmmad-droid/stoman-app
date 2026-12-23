@@ -252,7 +252,7 @@
 
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cloudflare.com";
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       pdfjsLib.getDocument("./siraji.pdf").promise.then(function (doc) {
         pdfDoc = doc;
         inp.max = doc.numPages;
@@ -262,6 +262,9 @@
         statusEl.innerHTML =
           'د انټرنېټ تر نښلېدو وروسته دلته مخ په مخ ښکاري — <a href="./siraji.pdf" style="color:#0b1b36;font-weight:700;">مستقیم PDF خلاص کړئ</a>';
       });
+    } else {
+      statusEl.innerHTML =
+        'د کتاب د کتلو لپاره <a href="./siraji.pdf" style="color:#0b1b36;font-weight:700;">دلته ټک وکړئ</a>';
     }
 
     document.getElementById("pdfGo").onclick = function () {
@@ -276,5 +279,3 @@
   })();
 </script>
 
-</body>
-</html>
