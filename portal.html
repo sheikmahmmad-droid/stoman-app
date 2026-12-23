@@ -1032,7 +1032,7 @@
       };
 
       var url =
-        "https://open-meteo.com" +
+        ["https:", "", "open-meteo.com", "v1", "forecast"].join("/") +
         "?latitude=30.1798&longitude=66.9750" +
         "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
         "&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi";
@@ -1063,23 +1063,22 @@
     document.addEventListener(
       "click",
       function (e) {
-        var card = e.target.closest("a, button, div, section, article");
-        while (card && card !== document.body) {
-          var txt = (card.textContent || "").replace(/\s+/g, " ").trim();
-          if (txt === "د هوا حالات") {
+        var el = e.target;
+        while (el && el !== document.body) {
+          var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+          if (txt.indexOf("د هوا حالات") !== -1 && txt.length < 30) {
             e.preventDefault();
             e.stopPropagation();
             e.stopImmediatePropagation();
             openWeatherBox();
             return;
           }
-          card = card.parentElement;
+          el = el.parentElement;
         }
       },
       true
     );
   })();
-</script>
-
+</script>        
 </body>
 </html>
