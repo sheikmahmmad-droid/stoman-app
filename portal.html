@@ -1177,5 +1177,25 @@
     );
   })();
 </script>
-  "./share-card.html",
+<script>
+  (function () {
+    var baseBtn = document.querySelector('a[href*="quiz.html"]') || document.querySelector('a[href*="about.html"]');
+    if (!baseBtn || document.querySelector('a[href*="share-card.html"]')) return;
+    var cBtn = baseBtn.cloneNode(true);
+    cBtn.href = "./share-card.html";
+    var w = document.createTreeWalker(cBtn, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = w.nextNode())) {
+      var t = node.nodeValue.trim();
+      if (t && t.length > 4) {
+        node.nodeValue = "انځوریز کارت";
+      } else if (t && t.length <= 4) {
+        node.nodeValue = "🖼️";
+      }
+    }
+    baseBtn.parentNode.insertBefore(cBtn, baseBtn.nextSibling);
+  })();
+</script>
+</body>
+
 </html>
