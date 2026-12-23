@@ -206,27 +206,30 @@
     var pdfWorkerUrl = ["https:", "", "unpkg.com", "pdfjs-dist@3.11.174", "build", "pdf.worker.min.js"].join("/");
     var pdfDoc = null;
     var renderedPage = 0;
+    var zoomLevel = 1;
 
     function getCurrentPageNumber() {
       var m = document.body.innerText.match(/مخ\s+(\d+)/);
       return m ? parseInt(m[1], 10) : 1;
     }
 
-    function drawCurrentPage() {
+    function drawCurrentPage(force) {
       var canvas = document.getElementById("sirajiPdfCanvas");
       var status = document.getElementById("sirajiPdfStatus");
       if (!canvas || !pdfDoc) return;
       var num = Math.max(1, Math.min(pdfDoc.numPages, getCurrentPageNumber()));
-      if (num === renderedPage && canvas.style.display === "block") return;
+      if (!force && num === renderedPage && canvas.style.display === "block") return;
       renderedPage = num;
       if (status) {
         status.style.display = "block";
         status.textContent = "مخ " + num + " بارېږي...";
       }
       pdfDoc.getPage(num).then(function (page) {
-        var vp = page.getViewport({ scale: 1.6 });
+        var dpr = Math.min(window.devicePixelRatio || 2, 3);
+        var vp = page.getViewport({ scale: 1.5 * dpr });
         canvas.width = vp.width;
         canvas.height = vp.height;
+        canvas.style.width = Math.round(zoomLevel * 100) + "%";
         return page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
       }).then(function () {
         if (status) status.style.display = "none";
@@ -249,15 +252,33 @@
       if (!target) return;
 
       if (!document.getElementById("sirajiInsidePdf")) {
+        target.style.display = "none";
         var wrap = document.createElement("div");
         wrap.id = "sirajiInsidePdf";
-        wrap.style.cssText = "margin-top:10px;width:100%;text-align:center;";
+        wrap.style.cssText = "margin-top:6px;width:100%;text-align:center;";
         wrap.innerHTML =
+          '<div style="display:flex;gap:6px;justify-content:center;margin-bottom:6px;">' +
+            '<button type="button" id="sirajiZoomIn" style="padding:5px 12px;border-radius:10px;border:1.2px solid #c99a1e;background:#e4c163;color:#07162e;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;">غټول +</button>' +
+            '<button type="button" id="sirajiZoomOut" style="padding:5px 12px;border-radius:10px;border:1.2px solid #c99a1e;background:#0b1b36;color:#e4c163;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;">عادي −</button>' +
+          '</div>' +
           '<div id="sirajiPdfStatus" style="padding:10px;font-size:13.5px;color:#5c470b;">د PDF پاڼه بارېږي...</div>' +
-          '<canvas id="sirajiPdfCanvas" style="width:100%;height:auto;display:none;border-radius:10px;border:1px solid #e4c163;"></canvas>';
+          '<div style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;">' +
+            '<canvas id="sirajiPdfCanvas" style="width:100%;max-width:none;height:auto;display:none;"></canvas>' +
+          '</div>';
         target.parentNode.insertBefore(wrap, target.nextSibling);
+
+        document.getElementById("sirajiZoomIn").onclick = function () {
+          zoomLevel = Math.min(2.2, +(zoomLevel + 0.35).toFixed(2));
+          var c = document.getElementById("sirajiPdfCanvas");
+          if (c) c.style.width = Math.round(zoomLevel * 100) + "%";
+        };
+        document.getElementById("sirajiZoomOut").onclick = function () {
+          zoomLevel = 1;
+          var c = document.getElementById("sirajiPdfCanvas");
+          if (c) c.style.width = "100%";
+        };
       }
-      drawCurrentPage();
+      drawCurrentPage(false);
     }
 
     function startPdf() {
@@ -283,8 +304,4 @@
 </script>
 </body>
 </html>
-
-
-
-
 
