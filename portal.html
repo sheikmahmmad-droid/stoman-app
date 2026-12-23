@@ -1015,71 +1015,8 @@
 
       var codeNames = {
         0: "صاف اسمان",
-              var codeNames = {
-        0: "صاف اسمان",
-        1: "لږ ورېځ",
-        2: "نیمه ورېځ",
-        3: "ورېځ",
-        45: "لړه",
-        48: "سخته لړه",
-        51: "نری باران",
-        53: "منځنی نری باران",
-        55: "تېز نری باران",
-        56: "یخ وهونکی نری باران",
-        57: "سخت یخ نری باران",
-        61: "باران",
-        63: "منځنی باران",
-        65: "تېز باران",
-        66: "یخ باران",
-        67: "سخت یخ باران",
-        71: "واوره",
-        73: "منځنۍ واوره",
-        75: "تېزه واوره",
-        77: "د واورې دانې",
-        80: "شېبې باران",
-        81: "منځنۍ شېبې باران",
-        82: "تېزې شېبې باران",
-        85: "د واورې شېبې",
-        86: "تېزې د واورې شېبې",
-        95: "تندر او برېښنا",
-        96: "تندر او ږلۍ",
-        99: "سخت تندر او ږلۍ"
-      };
 
-
-      var url =
-        ["https:", "", "api." + "open-meteo.com", "v1", "forecast"].join("/") +
-        "?latitude=30.1798&longitude=66.9750" +
-        "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" + 
-        "&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Asia%2FKarachi";
-
-
-      fetch(url)
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var c = data.current;
-          var d = data.daily;
-          var desc = codeNames[c.weather_code] || "عادي هوا";
-          document.getElementById("weatherBody").innerHTML =
-            '<div style="font-size:34px;color:#e4c163;font-weight:700;direction:ltr;">' +
-              Math.round(c.temperature_2m) + '°C' +
-            '</div>' +
-            '<div style="margin-bottom:8px;font-size:16px;color:#f8f5e9;">' + desc + '</div>' +
-            '<div>رطوبت: <strong>' + c.relative_humidity_2m + '%</strong> | باد: <strong>' +
-              Math.round(c.wind_speed_10m) + ' km/h</strong></div>' +
-               '<div>د نن تر ټولو لوړه / ټیټه: <strong style="direction:ltr;display:inline-block;">' +
-                
-              Math.round(d.temperature_2m_max[0]) + '° / ' + Math.round(d.temperature_2m_min[0]) + '°' +
-                '</strong></div>' +
-                        '<div style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(228,193,99,0.35);' +
-              'display:flex;gap:8px;">' +
-              '<div style="flex:1;background:#07162e;border:1px solid rgba(228,193,99,0.4);border-radius:12px;padding:7px 6px;">' +
-                '<div style="color:#e4c163;font-weight:700;font-size:13.5px;">سبا</div>' +
-                '<div style="font-size:13px;color:#f8f5e9;">' + (codeNames[d.weather_code[1]] || "عادي هوا") + '</div>' +
-                '<div style="direction:ltr;font-weight:700;font-size:13.5px;color:#f3e4b2;">' +
-                  Math.round(d.temperature_2m_max[1]) + '° / ' + Math.round(d.temperature_2m_min[1]) + '°' +
-                '</div>' +
-              '</div>' +
+              
               '<div style="flex:1;background:#07162e;border:1px solid rgba(228,193,99,0.4);border-radius:12px;padding:7px 6px;">' +
                 '<div style="color:#e4c163;font-weight:700;font-size:13.5px;">بل سبا</div>' +
                 '<div style="font-size:13px;color:#f8f5e9;">' + (codeNames[d.weather_code[2]] || "عادي هوا") + '</div>' +
