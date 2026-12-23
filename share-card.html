@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>انځوریز کارت</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #f8f5e9;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      padding: 14px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #d4a62a;
+    }
+    .back {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    h1 { font-size: 18px; color: #e4c163; }
+    .cats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat {
+      padding: 6px 11px;
+      border-radius: 18px;
+      border: 1.2px solid rgba(228, 193, 99, 0.55);
+      background: #0b1b36;
+      color: #f5f0dc;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .cat.active {
+      background: #e4c163;
+      color: #07162e;
+      font-weight: 700;
+      border-color: #e4c163;
+    }
+    .preview-box {
+      background: #0b1b36;
+      border: 1.5px solid #e4c163;
+      border-radius: 16px;
+      padding: 8px;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .row { display: flex; gap: 8px; }
+    .btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.3px solid #e4c163;
+      background: #e4c163;
+      color: #07162e;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.ghost {
+      background: #0b1b36;
+      color: #e4c163;
+    }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      border-radius: 12px;
+      border: 1.2px solid rgba(228, 193, 99, 0.55);
+      background: #0b1b36;
+      color: #f8f5e9;
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 9px 11px;
+      line-height: 1.7;
+    }
+    .hint {
+      font-size: 13px;
+      color: #f3e4b2;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="./portal.html">→</a>
+      <h1>انځوریز کارت</h1>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="cats" id="catBar"></div>
+
+    <div class="preview-box">
+      <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+    </div>
+
+    <div class="row">
+      <button type="button" class="btn ghost" id="prevBtn">مخکنی</button>
+      <button type="button" class="btn ghost" id="nextBtn">بل پیغام</button>
+    </div>
+
+    <div class="row">
+      <button type="button" class="btn" id="shareBtn">واټساپ ته شریکول</button>
+      <button type="button" class="btn ghost" id="saveBtn">خوندي کول</button>
+    </div>
+
+    <textarea id="customText" placeholder="دلته خپل آیت، حدیث یا دعا هم لیکلی شئ..."></textarea>
+    <button type="button" class="btn ghost" id="applyCustom">خپل متن پر کارت ولیکئ</button>
+    <div class="hint" id="statusHint"></div>
+  </main>
+
+  <script>
+    (function () {
+      var ITEMS = [
+        {
+          cat: "آیت",
+          ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+          ps: "بېشکه له هرې سختۍ سره آساني شته.",
+          ref: "سورة الشرح: ۶"
+        },
+        {
+          cat: "آیت",
+          ar: "فَاذْكُرُونِي أَذْكُرْكُمْ",
+          ps: "نو تاسو ما یاد کړئ، زه به تاسو یاد کړم.",
+          ref: "سورة البقرة: ۱۵۲"
+        },
+        {
+          cat: "آیت",
+          ar: "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ",
+          ps: "او هر چیرې چې تاسو یاست، هغه له تاسو سره دی.",
+          ref: "سورة الحدید: ۴"
+        },
+        {
+          cat: "آیت",
+          ar: "وَتَوَكَّلْ عَلَى اللَّهِ وَكَفَىٰ بِاللَّهِ وَكِيلًا",
+          ps: "او پر الله توکل وکړه، او الله د کار سپارلو لپاره بس دی.",
+          ref: "سورة الأحزاب: ۳"
+        },
+        {
+          cat: "حدیث",
+          ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+          ps: "په تاسو کې تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې وښيي.",
+          ref: "صحیح البخاري"
+        },
+        {
+          cat: "حدیث",
+          ar: "الدَّالُّ عَلَى الْخَيْرِ كَفَاعِلِهِ",
+          ps: "د نېکۍ لار ښوونکی د هغې د کوونکي په څېر اجر لري.",
+          ref: "صحیح مسلم"
+        },
+        {
+          cat: "حدیث",
+          ar: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+          ps: "دوه کلمې پر ژبه سپکې خو په تله درنې دي: سبحان الله وبحمده، سبحان الله العظیم.",
+          ref: "صحیح البخاري"
+        },
+        {
+          cat: "حدیث",
+          ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+          ps: "بېشکه د عملونو دارومدار پر نیتونو دی.",
+          ref: "متفق علیه"
+        },
+        {
+          cat: "دعا",
+          ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          ps: "اې زموږ ربه! موږ ته په دنیا او آخرت کې نېکي راکړه او د اور له عذابه مو وساته.",
+          ref: "سورة البقرة: ۲۰۱"
+        },
+        {
+          cat: "دعا",
+          ar: "رَبِّ زِدْنِي عِلْمًا",
+          ps: "اې زما ربه! زما په علم کې زیاتوالی راوله.",
+          ref: "سورة طه: ۱۱۴"
+        },
+        {
+          cat: "دعا",
+          ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+          ps: "اې الله! له تا څخه ګټور علم، حلال رزق او قبول شوی عمل غواړم.",
+          ref: "سنن ابن ماجه"
+        },
+        {
+          cat: "دعا",
+          ar: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+          ps: "اې د زړونو اړوونکیه! زما زړه پر خپل دین ټینګ وساته.",
+          ref: "جامع الترمذي"
+        }
+      ];
+
+      var CATS = ["ټول", "آیت", "حدیث", "دعا"];
+      var activeCat = "ټول";
+      var pool = ITEMS.slice();
+      var idx = 0;
+      var currentItem = pool[0];
+
+      var canvas = document.getElementById("cardCanvas");
+      var ctx = canvas.getContext("2d");
+      var catBar = document.getElementById("catBar");
+      var statusHint = document.getElementById("statusHint");
+
+      function wrapLines(text, maxWidth) {
+        var words = (text || "").trim().split(/\s+/);
+        var lines = [];
+        var line = "";
+        for (var i = 0; i < words.length; i++) {
+          var test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawCard(item) {
+        currentItem = item;
+        var w = canvas.width, h = canvas.height;
+
+        var bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, "#0b1f40");
+        bg.addColorStop(0.5, "#07162e");
+        bg.addColorStop(1, "#040d1d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "#e4c163";
+        ctx.lineWidth = 8;
+        ctx.strokeRect(42, 42, w - 84, h - 84);
+
+        ctx.strokeStyle = "rgba(228,193,99,0.45)";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(62, 62, w - 124, h - 124);
+
+        ctx.direction = "rtl";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "#e4c163";
+        ctx.font = '700 40px "Noto Naskh Arabic", Tahoma, sans-serif';
+        ctx.fillText("✦ " + item.cat + " ✦", w / 2, 165);
+
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 180, 225);
+        ctx.lineTo(w / 2 + 180, 225);
+        ctx.strokeStyle = "rgba(228,193,99,0.55)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        var y = 390;
+        if (item.ar) {
+          ctx.fillStyle = "#f8e7b0";
+          ctx.font = '700 62px "Noto Naskh Arabic", Tahoma, sans-serif';
+          var arLines = wrapLines(item.ar, w - 210);
+          arLines.forEach(function (ln) {
+            ctx.fillText(ln, w / 2, y);
+            y += 102;
+          });
+          y += 38;
+        }
+
+        if (item.ps) {
+          ctx.fillStyle = "#f8f5e9";
+          ctx.font = '500 46px "Noto Naskh Arabic", Tahoma, sans-serif';
+          var psLines = wrapLines(item.ps, w - 220);
+          psLines.forEach(function (ln) {
+            ctx.fillText(ln, w / 2, y);
+            y += 82;
+          });
+          y += 28;
+        }
+
+        if (item.ref) {
+          ctx.fillStyle = "#e4c163";
+          ctx.font = '600 36px "Noto Naskh Arabic", Tahoma, sans-serif';
+          ctx.fillText("(" + item.ref + ")", w / 2, Math.min(y + 10, 1080));
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(150, 1145);
+        ctx.lineTo(w - 150, 1145);
+        ctx.strokeStyle = "rgba(228,193,99,0.45)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#e4c163";
+        ctx.font = '700 36px "Noto Naskh Arabic", Tahoma, sans-serif';
+        ctx.fillText("د شیخ محمد ستومان اسلامي اپلیکېشن", w / 2, 1215);
+      }
+
+      function renderCats() {
+        catBar.innerHTML = "";
+        CATS.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "cat" + (c === activeCat ? " active" : "");
+          b.textContent = c;
+          b.onclick = function () {
+            activeCat = c;
+            pool = c === "ټول"
+              ? ITEMS.slice()
+              : ITEMS.filter(function (x) { return x.cat === c; });
+            idx = 0;
+            renderCats();
+            drawCard(pool[idx]);
+          };
+          catBar.appendChild(b);
+        });
+      }
+
+      document.getElementById("prevBtn").onclick = function () {
+        idx = (idx - 1 + pool.length) % pool.length;
+        drawCard(pool[idx]);
+      };
+      document.getElementById("nextBtn").onclick = function () {
+        idx = (idx + 1) % pool.length;
+        drawCard(pool[idx]);
+      };
+
+      document.getElementById("applyCustom").onclick = function () {
+        var txt = document.getElementById("customText").value.trim();
+        if (!txt) return;
+        drawCard({ cat: "ورځنی پیغام", ar: "", ps: txt, ref: "صدقه جاریه" });
+        statusHint.textContent = "ستاسو متن پر کارت رسم شو.";
+      };
+
+      document.getElementById("saveBtn").onclick = function () {
+        var a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "stoman-card.png";
+        a.click();
+        statusHint.textContent = "انځور په مبایل کې خوندي شو.";
+      };
+
+      document.getElementById("shareBtn").onclick = function () {
+        var caption = (currentItem.ar ? currentItem.ar + "\n" : "") +
+          (currentItem.ps || "") + "\n— د شیخ محمد ستومان اسلامي اپلیکېشن";
+        canvas.toBlob(function (blob) {
+          if (blob && navigator.canShare) {
+            var file = new File([blob], "stoman-card.png", { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], text: caption }).catch(function () {});
+              return;
+            }
+          }
+          var a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "stoman-card.png";
+          a.click();
+          statusHint.textContent = "انځور خوندي شو — اوس یې له ګالري څخه واټساپ سټېټس ته واچوئ.";
+        }, "image/png");
+      };
+
+      renderCats();
+      drawCard(pool[idx]);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { drawCard(currentItem); });
+      }
+    })();
+  </script>
+</body>
+</html>
