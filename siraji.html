@@ -202,20 +202,41 @@
   </script>
 <script>
   (function () {
-    var box = document.createElement("div");
-    box.setAttribute("dir", "rtl");
-    box.style.cssText =
-      "display:flex;gap:8px;margin:10px auto 12px;max-width:410px;padding:0 10px;";
-    box.innerHTML =
-      '<a href="./siraji.pdf" style="flex:1;text-align:center;padding:10px 12px;border-radius:12px;border:1.4px solid #e4c163;background:#e4c163;color:#07162e;text-decoration:none;font-weight:700;font-size:14.5px;">د PDF کتاب خلاصول</a>' +
-      '<a href="./siraji.pdf" download="siraji.pdf" style="padding:10px 14px;border-radius:12px;border:1.4px solid #e4c163;background:#0b1b36;color:#e4c163;text-decoration:none;font-weight:700;font-size:14.5px;">ښکته کول</a>';
-    var host = document.querySelector("main") || document.body;
-    var anchor = host.children.length > 1 ? host.children[1] : host.firstChild;
-    host.insertBefore(box, anchor);
+    function putInGreenCircle() {
+      if (document.getElementById("sirajiInsidePdf")) return;
+      var target = null;
+      var nodes = document.querySelectorAll("p, div");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.children.length === 0 && el.textContent.indexOf("اضافه شوی") !== -1) {
+          target = el;
+          break;
+        }
+      }
+      if (!target) return;
+
+      var wrap = document.createElement("div");
+      wrap.id = "sirajiInsidePdf";
+      wrap.style.cssText = "margin-top:14px;width:100%;";
+      wrap.innerHTML =
+        '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
+          '<a href="./siraji.pdf" style="flex:1;text-align:center;padding:9px 10px;border-radius:12px;border:1.3px solid #c99a1e;background:#e4c163;color:#07162e;text-decoration:none;font-weight:700;font-size:14px;">د PDF کتاب خلاصول</a>' +
+          '<a href="./siraji.pdf" download="siraji.pdf" style="padding:9px 12px;border-radius:12px;border:1.3px solid #c99a1e;background:#0b1b36;color:#e4c163;text-decoration:none;font-weight:700;font-size:14px;">ښکته کول</a>' +
+        '</div>' +
+        '<object data="./siraji.pdf" type="application/pdf" style="width:100%;height:54vh;border:1.2px solid #e4c163;border-radius:10px;background:#fff;">' +
+          '<p style="padding:10px;font-size:13.5px;color:#5c470b;">د کتاب د کتلو لپاره پورته پر <strong>د PDF کتاب خلاصول</strong> ټک وکړئ.</p>' +
+        '</object>';
+
+      target.parentNode.insertBefore(wrap, target.nextSibling);
+    }
+
+    putInGreenCircle();
+    setInterval(putInGreenCircle, 400);
   })();
 </script>
 </body>
 </html>
+
 
 
 
