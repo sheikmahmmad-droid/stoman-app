@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د ماشومانو زده‌کړه</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #f8f5e9;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      padding: 14px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #d4a62a;
+    }
+    .back {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    h1 { font-size: 18px; color: #e4c163; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .tab {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: 1.2px solid rgba(228, 193, 99, 0.55);
+      background: #0b1b36;
+      color: #f5f0dc;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #e4c163;
+      color: #07162e;
+      font-weight: 700;
+      border-color: #e4c163;
+    }
+    .card {
+      background: #0b1b36;
+      border: 1.5px solid #e4c163;
+      border-radius: 18px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(228, 193, 99, 0.3);
+      padding-bottom: 8px;
+    }
+    .item-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e4c163;
+    }
+    .play-btn {
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1.2px solid #e4c163;
+      background: #e4c163;
+      color: #07162e;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .play-btn.playing {
+      background: #144d32;
+      border-color: #4ade80;
+      color: #ecfdf5;
+    }
+    .ar-text {
+      font-size: 24px;
+      line-height: 2.15;
+      color: #f8e7b0;
+      text-align: center;
+      padding: 6px 2px;
+    }
+    .ps-text {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #f8f5e9;
+      background: rgba(228, 193, 99, 0.09);
+      border-right: 3px solid #e4c163;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .hint {
+      font-size: 12.5px;
+      color: #f3e4b2;
+      text-align: center;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="./portal.html">→</a>
+      <h1>د ماشومانو زده‌کړه</h1>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="tabs" id="tabBar"></div>
+    <div id="listBox" style="display:flex;flex-direction:column;gap:12px;"></div>
+    <div class="hint" id="audioHint">
+      د «اورېدل» تڼۍ وهئ؛ که په <code>audio/</code> فولډر کې MP3 فایل وي هماغه غږېږي، که نه د مبایل عربي غږ کارول کېږي.
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var DATA = {
+        "پنځه کلمې": [
+          {
+            id: "kalima-1",
+            title: "لومړۍ کلمه (طیبه)",
+            ar: "لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَّسُولُ اللَّهِ",
+            ps: "له الله پرته بل د عبادت وړ معبود نشته، محمد ﷺ د الله استازی دی."
+          },
+          {
+            id: "kalima-2",
+            title: "دویمه کلمه (شهادت)",
+            ar: "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+            ps: "زه شاهدي ورکوم چې له الله پرته بل معبود نشته، دی یوازې دی او شریک نه لري، او شاهدي ورکوم چې محمد ﷺ د هغه بنده او استازی دی."
+          },
+          {
+            id: "kalima-3",
+            title: "درېیمه کلمه (تمجید)",
+            ar: "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+            ps: "الله پاک دی، ټولې ستاینې الله لره دي، له الله پرته بل معبود نشته، الله تر ټولو لوی دی، او له ګناه څخه د ژغورل کېدو و د نېکۍ وس یوازې د لوړ او ستر الله په مرسته دی."
+          },
+          {
+            id: "kalima-4",
+            title: "څلورمه کلمه (توحید)",
+            ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+            ps: "له الله پرته بل معبود نشته، یوازې دی او شریک نه لري؛ پاچاهي او ستاینه همغه لره ده، ژوندي کوي او مړه کوي، هغه تل ژوندی دی او هېڅکله نه مري؛ د جلال او عزت څښتن دی، خیر د هغه په لاس کې دی او پر هر څه قادر دی."
+          },
+          {
+            id: "kalima-5",
+            title: "پنځمه کلمه (استغفار)",
+            ar: "أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ",
+            ps: "له خپل رب الله څخه د هرې هغې ګناه بښنه غواړم چې په قصد یا تېروتنه، پټه یا ښکاره مې کړې ده، او له پېژندل شوې و ناپېژندل شوې ګناه څخه همغه ته توبه باسم؛ بېشکه ته پر ټولو پټو چارو ښه پوه یې."
+          }
+        ],
+        "دعاګانې": [
+          {
+            id: "dua-eat-before",
+            title: "تر خوراک او څښاک مخکې دعا",
+            ar: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",
+            ps: "د الله په نوم او د الله په برکت سره پیل کوم. (که په پیل کې هېره شي: بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ)"
+          },
+          {
+            id: "dua-eat-after",
+            title: "تر خوراک او څښاک وروسته دعا",
+            ar: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+            ps: "ټولې ستاینې هغه الله لره دي چې موږ ته یې خواړه او اوبه راکړې او مسلمانان یې وګرځولو."
+          },
+          {
+            id: "dua-sleep",
+            title: "د خوب (ویده کېدو) دعا",
+            ar: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+            ps: "اې الله! ستا په نوم مرم (ویده کېږم) او ستا په نوم ژوندی کېږم."
+          },
+          {
+            id: "dua-wake",
+            title: "له خوبه د ویښېدو دعا",
+            ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+            ps: "ټولې ستاینې هغه الله لره دي چې تر خوب وروسته یې موږ بېرته راویښ کړو او همغه ته ورګرځېدل دي."
+          },
+          {
+            id: "dua-milk",
+            title: "د شیدو څښلو دعا",
+            ar: "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
+            ps: "اې الله! په دې کې موږ ته برکت واچوه او له دې څخه موږ ته زیاتوالی راکړه."
+          },
+          {
+            id: "dua-knowledge",
+            title: "د علم د زیاتوالي دعا",
+            ar: "رَبِّ زِدْنِي عِلْمًا",
+            ps: "اې زما ربه! زما په علم کې زیاتوالی راوله."
+          }
+        ],
+        "لنډ سورتونه": [
+          {
+            id: "surah-1",
+            title: "سورة الفاتحة",
+            ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+            ps: "د لمانځه بنسټیز سورت (ام القرآن) — په هر رکعت کې لوستل کېږي."
+          },
+          {
+            id: "surah-108",
+            title: "سورة الکوثر",
+            ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+            ps: "بېشکه موږ تا ته کوثر (ډېر خیر) درکړ؛ نو د خپل رب لپاره لمونځ وکړه او قرباني وکړه؛ بېشکه ستا دښمن بې‌نومه دی."
+          },
+          {
+            id: "surah-109",
+            title: "سورة الکافرون",
+            ar: "قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+            ps: "له شرک څخه د برائت او پر توحید د ټینګښت سورت."
+          },
+          {
+            id: "surah-110",
+            title: "سورة النصر",
+            ar: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ۝ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ۝ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا",
+            ps: "د الله د نصرت او فتحې پر مهال د تسبیح، ستاینې او استغفار درس."
+          },
+          {
+            id: "surah-112",
+            title: "سورة الإخلاص",
+            ar: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+            ps: "ووایه: هغه الله یو دی، الله بې‌نیازه دی، نه یې څوک زېږولي او نه له چا زېږېدلی، او هېڅوک د هغه سیال نشته."
+          },
+          {
+            id: "surah-113",
+            title: "سورة الفلق",
+            ar: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+            ps: "د سهار د څښتن الله په پناه کې له هر ډول شر او حسد څخه د ساتنې دعا."
+          },
+          {
+            id: "surah-114",
+            title: "سورة الناس",
+            ar: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+            ps: "د انسانانو د رب، پاچا او معبود په پناه کې له وسوسو څخه د ژغورنې دعا."
+          }
+        ]
+      };
+
+      var TABS = Object.keys(DATA);
+      var activeTab = TABS[0];
+      var currentAudio = null;
+      var activeBtn = null;
+
+      var tabBar = document.getElementById("tabBar");
+      var listBox = document.getElementById("listBox");
+      var audioHint = document.getElementById("audioHint");
+
+      function stopAll() {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio = null;
+        }
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        if (activeBtn) {
+          activeBtn.classList.remove("playing");
+          activeBtn.textContent = "🔊 اورېدل";
+          activeBtn = null;
+        }
+      }
+
+      function speakFallback(text, btn) {
+        if (!window.speechSynthesis) {
+          audioHint.textContent = "ستاسو براوزر غږیز لوستل نه لري؛ د لوړ کیفیت لپاره MP3 فایل په audio/ کې واچوئ.";
+          stopAll();
+          return;
+        }
+        var clean = text.replace(/۝/g, " ");
+        var u = new SpeechSynthesisUtterance(clean);
+        u.lang = "ar-SA";
+        u.rate = 0.82;
+        u.onend = stopAll;
+        u.onerror = stopAll;
+        window.speechSynthesis.speak(u);
+        audioHint.textContent = "د مبایل عربي غږ غږېږي (د قاري تلاوت لپاره ./audio/ فایل هم اضافه کولی شئ).";
+      }
+
+      function playItem(item, btn) {
+        var same = activeBtn === btn;
+        stopAll();
+        if (same) return;
+
+        activeBtn = btn;
+        btn.classList.add("playing");
+        btn.textContent = "⏹ ودرول";
+
+        var mp3 = new Audio("./audio/" + item.id + ".mp3");
+        currentAudio = mp3;
+        mp3.onended = stopAll;
+        mp3.onerror = function () {
+          currentAudio = null;
+          speakFallback(item.ar, btn);
+        };
+        mp3.play().then(function () {
+          audioHint.textContent = "آفلاین MP3 تلاوت غږېږي.";
+        }).catch(function () {
+          currentAudio = null;
+          speakFallback(item.ar, btn);
+        });
+      }
+
+      function renderTabs() {
+        tabBar.innerHTML = "";
+        TABS.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "tab" + (t === activeTab ? " active" : "");
+          b.textContent = t;
+          b.onclick = function () {
+            stopAll();
+            activeTab = t;
+            renderTabs();
+            renderList();
+          };
+          tabBar.appendChild(b);
+        });
+      }
+
+      function renderList() {
+        listBox.innerHTML = "";
+        DATA[activeTab].forEach(function (item) {
+          var card = document.createElement("section");
+          card.className = "card";
+          card.innerHTML =
+            '<div class="item-head">' +
+              '<span class="item-title">' + item.title + '</span>' +
+              '<button type="button" class="play-btn">🔊 اورېدل</button>' +
+            '</div>' +
+            '<div class="ar-text">' + item.ar + '</div>' +
+            '<div class="ps-text">' + item.ps + '</div>';
+          var btn = card.querySelector(".play-btn");
+          btn.onclick = function () { playItem(item, btn); };
+          listBox.appendChild(card);
+        });
+      }
+
+      renderTabs();
+      renderList();
+    })();
+  </script>
+</body>
+</html>
