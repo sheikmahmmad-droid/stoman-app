@@ -1216,5 +1216,24 @@
     baseBtn.parentNode.insertBefore(tBtn, baseBtn.nextSibling);
   })();
 </script>
+<script>
+  (function () {
+    var baseBtn = document.querySelector('a[href*="tracker.html"]') || document.querySelector('a[href*="share-card.html"]');
+    if (!baseBtn || document.querySelector('a[href*="kids.html"]')) return;
+    var kBtn = baseBtn.cloneNode(true);
+    kBtn.href = "./kids.html";
+    var w = document.createTreeWalker(kBtn, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = w.nextNode())) {
+      var t = node.nodeValue.trim();
+      if (t && t.length > 4) {
+        node.nodeValue = "د ماشومانو زده‌کړه";
+      } else if (t && t.length <= 4) {
+        node.nodeValue = "🌟";
+      }
+    }
+    baseBtn.parentNode.insertBefore(kBtn, baseBtn.nextSibling);
+  })();
+</script>
 
 </html>
