@@ -201,29 +201,80 @@
     render();
   </script>
 <script>
+  <script src="https://cloudflare.com"></script>
+<script>
   (function () {
     var box = document.createElement("section");
     box.setAttribute("dir", "rtl");
     box.style.cssText =
-      "margin:10px auto 14px;max-width:410px;padding:0 10px;";
+      "margin:10px auto 12px;max-width:410px;padding:0 10px;";
     box.innerHTML =
-      '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">' +
-        '<input id="pdfPageInput" type="number" min="1" max="282" value="2" style="width:74px;padding:8px;border-radius:12px;border:1.4px solid #e4c163;background:#0b1b36;color:#e4c163;text-align:center;font-weight:700;" />' +
-        '<button type="button" id="openPdfPageBtn" style="flex:1;padding:9px 10px;border-radius:14px;border:1.4px solid #e4c163;background:#e4c163;color:#07162e;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">د PDF دا مخ خلاص کړئ</button>' +
+      '<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">' +
+        '<button type="button" id="pdfPrev" style="padding:8px 10px;border-radius:12px;border:1.3px solid #e4c163;background:#0b1b36;color:#e4c163;font-family:inherit;font-size:13.5px;cursor:pointer;">مخکنی</button>' +
+        '<input id="pdfPageInput" type="number" min="1" value="1" style="width:62px;padding:7px;border-radius:12px;border:1.3px solid #e4c163;background:#0b1b36;color:#e4c163;text-align:center;font-weight:700;" />' +
+        '<span id="pdfTotal" style="font-size:13px;color:#f3e4b2;direction:ltr;">/ --</span>' +
+        '<button type="button" id="pdfGo" style="flex:1;padding:8px 8px;border-radius:12px;border:1.3px solid #e4c163;background:#e4c163;color:#07162e;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;">مخ خلاص کړئ</button>' +
+        '<button type="button" id="pdfNext" style="padding:8px 10px;border-radius:12px;border:1.3px solid #e4c163;background:#0b1b36;color:#e4c163;font-family:inherit;font-size:13.5px;cursor:pointer;">راتلونکی</button>' +
       '</div>' +
-      '<iframe id="sirajiPdfView" src="./siraji.pdf#page=2" title="الکافي شرح سراجي PDF" style="width:100%;height:70vh;border:1.5px solid #e4c163;border-radius:14px;background:#fbf8ef;"></iframe>';
+      '<div style="border:1.5px solid #e4c163;border-radius:14px;background:#fbf8ef;padding:6px;text-align:center;overflow:hidden;">' +
+        '<div id="pdfStatus" style="color:#5c470b;font-size:13.5px;padding:12px;">کتاب بارېږي...</div>' +
+        '<canvas id="pdfCanvas" style="width:100%;height:auto;display:none;border-radius:10px;"></canvas>' +
+      '</div>';
 
     var host = document.querySelector("main") || document.body;
-    host.appendChild(box);
+    var anchor = host.children.length > 1 ? host.children[1] : host.firstChild;
+    host.insertBefore(box, anchor);
 
+    var pdfDoc = null;
+    var pageNum = 1;
+    var canvas = document.getElementById("pdfCanvas");
+    var ctx = canvas.getContext("2d");
     var inp = document.getElementById("pdfPageInput");
-    var frame = document.getElementById("sirajiPdfView");
-    document.getElementById("openPdfPageBtn").onclick = function () {
-      var p = Math.max(1, Math.min(282, parseInt(inp.value, 10) || 1));
-      inp.value = p;
-      frame.src = "./siraji.pdf#page=" + p;
+    var totalEl = document.getElementById("pdfTotal");
+    var statusEl = document.getElementById("pdfStatus");
+
+    function renderPage(num) {
+      if (!pdfDoc) return;
+      pageNum = Math.max(1, Math.min(pdfDoc.numPages, num));
+      inp.value = pageNum;
+      statusEl.style.display = "block";
+      statusEl.textContent = "مخ " + pageNum + " بارېږي...";
+      pdfDoc.getPage(pageNum).then(function (page) {
+        var viewport = page.getViewport({ scale: 1.6 });
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        return page.render({ canvasContext: ctx, viewport: viewport }).promise;
+      }).then(function () {
+        statusEl.style.display = "none";
+        canvas.style.display = "block";
+      });
+    }
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cloudflare.com";
+      pdfjsLib.getDocument("./siraji.pdf").promise.then(function (doc) {
+        pdfDoc = doc;
+        inp.max = doc.numPages;
+        totalEl.textContent = "/ " + doc.numPages;
+        renderPage(1);
+      }).catch(function () {
+        statusEl.innerHTML =
+          'د انټرنېټ تر نښلېدو وروسته دلته مخ په مخ ښکاري — <a href="./siraji.pdf" style="color:#0b1b36;font-weight:700;">مستقیم PDF خلاص کړئ</a>';
+      });
+    }
+
+    document.getElementById("pdfGo").onclick = function () {
+      renderPage(parseInt(inp.value, 10) || 1);
+    };
+    document.getElementById("pdfPrev").onclick = function () {
+      renderPage(pageNum - 1);
+    };
+    document.getElementById("pdfNext").onclick = function () {
+      renderPage(pageNum + 1);
     };
   })();
 </script>
+
 </body>
 </html>
