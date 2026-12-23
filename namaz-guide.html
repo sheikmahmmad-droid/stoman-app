@@ -373,8 +373,8 @@
 <script>
   document.querySelectorAll(".ar").forEach(function (el) {
     el.innerHTML = el.innerHTML.replace(
-      /بِّ/g,
-      '<span style="position:relative;display:inline-block;">بّ<span style="position:absolute;left:25%;bottom:-0.38em;font-size:0.85em;line-height:1;">ِ</span></span>'
+      /ب(?:\u0651\u0650|\u0650\u0651)/g,
+      '<span style="position:relative;display:inline-block;">ب\u0651<span style="position:absolute;left:22%;bottom:-0.42em;font-size:0.9em;line-height:1;">\u0650</span></span>'
     );
   });
 </script>
