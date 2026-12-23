@@ -370,5 +370,13 @@
       };
     })();
   </script>
+<script>
+  document.querySelectorAll(".ar").forEach(function (el) {
+    el.innerHTML = el.innerHTML.replace(
+      /بِّ/g,
+      '<span style="position:relative;display:inline-block;">بّ<span style="position:absolute;left:25%;bottom:-0.38em;font-size:0.85em;line-height:1;">ِ</span></span>'
+    );
+  });
+</script>
 </body>
 </html>
