@@ -979,6 +979,107 @@
     setIcon("namaz-guide.html", "🕌");
   })();
 </script>
+<script>
+  (function () {
+    function openWeatherBox() {
+      var old = document.getElementById("stomanWeatherModal");
+      if (old) old.remove();
+
+      var modal = document.createElement("div");
+      modal.id = "stomanWeatherModal";
+      modal.setAttribute("dir", "rtl");
+      modal.style.cssText =
+        "position:fixed;inset:0;z-index:99999;background:rgba(4,12,26,0.86);" +
+        "display:flex;align-items:center;justify-content:center;padding:16px;";
+      modal.innerHTML =
+        '<div style="width:100%;max-width:390px;background:#0b1b36;border:1.6px solid #e4c163;' +
+          'border-radius:18px;padding:16px;color:#f8f5e9;line-height:1.9;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;' +
+            'border-bottom:1px solid rgba(228,193,99,0.45);padding-bottom:8px;margin-bottom:12px;">' +
+            '<strong style="color:#e4c163;font-size:17px;">د هوا حالات — کوټه</strong>' +
+            '<button type="button" id="closeWeatherBtn" style="width:32px;height:32px;border-radius:50%;' +
+              'border:1.2px solid #e4c163;background:transparent;color:#e4c163;font-size:16px;cursor:pointer;">✕</button>' +
+          '</div>' +
+          '<div id="weatherBody" style="font-size:15px;color:#f3e4b2;text-align:center;padding:8px 0;">' +
+            'د هوا تازه معلومات راوړل کېږي...' +
+          '</div>' +
+        '</div>';
+
+      document.body.appendChild(modal);
+      document.getElementById("closeWeatherBtn").onclick = function () {
+        modal.remove();
+      };
+      modal.onclick = function (ev) {
+        if (ev.target === modal) modal.remove();
+      };
+
+      var codeNames = {
+        0: "صاف اسمان",
+        1: "لږ ورېځ",
+        2: "نیمه ورېځ",
+        3: "ورېځ",
+        45: "لړه",
+        48: "سخته لړه",
+        51: "نری باران",
+        61: "باران",
+        63: "منځنی باران",
+        65: "تېز باران",
+        71: "واوره",
+        73: "منځنۍ واوره",
+        75: "تېزه واوره",
+        80: "شېبې باران",
+        95: "تندر او برېښنا"
+      };
+
+      var url =
+        "https://open-meteo.com" +
+        "?latitude=30.1798&longitude=66.9750" +
+        "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
+        "&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi";
+
+      fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var c = data.current;
+          var d = data.daily;
+          var desc = codeNames[c.weather_code] || "عادي هوا";
+          document.getElementById("weatherBody").innerHTML =
+            '<div style="font-size:34px;color:#e4c163;font-weight:700;direction:ltr;">' +
+              Math.round(c.temperature_2m) + '°C' +
+            '</div>' +
+            '<div style="margin-bottom:8px;font-size:16px;color:#f8f5e9;">' + desc + '</div>' +
+            '<div>رطوبت: <strong>' + c.relative_humidity_2m + '%</strong> | باد: <strong>' +
+              Math.round(c.wind_speed_10m) + ' km/h</strong></div>' +
+            '<div>د نن تر ټولو لوړه / ټیټه: <strong style="direction:ltr;display:inline-block;">' +
+              Math.round(d.temperature_2m_max[0]) + '° / ' + Math.round(d.temperature_2m_min[0]) + '°' +
+            '</strong></div>';
+        })
+        .catch(function () {
+          document.getElementById("weatherBody").textContent =
+            "د انټرنېټ له نښلېدو وروسته د هوا تازه معلومات دلته ښکاري.";
+        });
+    }
+
+    document.addEventListener(
+      "click",
+      function (e) {
+        var card = e.target.closest("a, button, div, section, article");
+        while (card && card !== document.body) {
+          var txt = (card.textContent || "").replace(/\s+/g, " ").trim();
+          if (txt === "د هوا حالات") {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            openWeatherBox();
+            return;
+          }
+          card = card.parentElement;
+        }
+      },
+      true
+    );
+  })();
+</script>
 
 </body>
 </html>
