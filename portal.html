@@ -960,6 +960,25 @@
     baseBtn.parentNode.insertBefore(qBtn, baseBtn.nextSibling);
   })();
 </script>
+<script>
+  (function () {
+    function setIcon(hrefPart, icon) {
+      var btn = document.querySelector('a[href*="' + hrefPart + '"]');
+      if (!btn) return;
+      var w = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT, null, false);
+      var node;
+      while ((node = w.nextNode())) {
+        var t = node.nodeValue.trim();
+        if (t && t.length <= 4) {
+          node.nodeValue = icon;
+          break;
+        }
+      }
+    }
+    setIcon("quiz.html", "❓");
+    setIcon("namaz-guide.html", "🕌");
+  })();
+</script>
 
 </body>
 </html>
