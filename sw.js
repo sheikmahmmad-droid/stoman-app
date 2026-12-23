@@ -13,6 +13,7 @@ const ASSETS = [
   "./miras.html",
   "./arham.html",
   "./namaz.html",
+  "./namaz-guide.html",
   "./qaza.html",
   "./ramadan.html",
   "./zakat.html",
