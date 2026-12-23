@@ -1,254 +1,160 @@
-<!DOCTYPE html>
-<html lang="ps" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07162e" />
-  <title>د قضايي لمونځونو او روژو شمېرګر - ستومان</title>
-  <link rel="manifest" href="./manifest.json" />
-  <style>
-    :root {
-      --bg1: #0d254c;
-      --bg2: #050f22;
-      --card: rgba(15, 29, 53, 0.92);
-      --in: rgba(28, 42, 68, 0.85);
-      --gold: #e4c163;
-      --gs: rgba(228, 193, 99, 0.35);
-      --text: #eef2f8;
-      --muted: #b0bccf;
-      --ok: #6ee7b7;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
-      color: var(--text);
-      background: radial-gradient(circle at 50% 10%, var(--bg1), var(--bg2) 72%);
-      display: flex;
-      justify-content: center;
-      padding: 12px 12px 44px;
-    }
-    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    h1 { font-size: 19px; color: var(--gold); }
-    .pill {
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: var(--card);
-      color: var(--gold);
-      font: 13px inherit;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--gs);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card-title { font-size: 16px; font-weight: 700; color: var(--gold); }
-    .summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      text-align: center;
-    }
-    .sum-box {
-      background: var(--in);
-      border: 1px solid var(--gs);
-      border-radius: 13px;
-      padding: 10px 8px;
-    }
-    .sum-num { font-size: 24px; font-weight: 700; color: var(--gold); direction: ltr; }
-    .q-row {
-      background: var(--in);
-      border: 1px solid rgba(228, 193, 99, 0.25);
-      border-radius: 13px;
-      padding: 9px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ctrl { display: flex; align-items: center; gap: 7px; direction: ltr; }
-    .cbtn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.4px solid var(--gold);
-      background: #07162e;
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .cbtn.done { background: var(--gold); color: #07162e; }
-    .val {
-      min-width: 44px;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .quick-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .inp {
-      width: 82px;
-      padding: 6px 8px;
-      border-radius: 9px;
-      border: 1px solid var(--gs);
-      background: #07162e;
-      color: var(--text);
-      font: 14px inherit;
-      text-align: center;
-      direction: ltr;
-    }
-    .muted { font-size: 12px; color: var(--muted); line-height: 1.75; }
-    .ok { color: var(--ok); font-size: 13px; }
-  </style>
-</head>
-<body>
-  <main class="app">
-    <header class="topbar">
-      <h1>قضايي لمونځونه او روژې</h1>
-      <div style="display:flex;gap:6px">
-        <a class="pill" href="./portal.html">پورټل</a>
-        <a class="pill" href="./stoman.html">ساعت</a>
-      </div>
-    </header>
-
-    <section class="card">
-      <div class="summary">
-        <div class="sum-box">
-          <div class="muted">ټول پاتې لمونځونه</div>
-          <div id="totPray" class="sum-num">0</div>
-        </div>
-        <div class="sum-box">
-          <div class="muted">پاتې قضايي روژې</div>
-          <div id="totFast" class="sum-num">0</div>
-        </div>
-      </div>
-      <div id="lastMsg" class="ok"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-title">۱. د قضايي لمونځونو حساب (حنفي)</div>
-      <div id="prayList" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div class="quick-row">
-        <span class="muted">د ورځو چټک زیاتول:</span>
-        <input id="daysInp" class="inp" type="number" min="1" max="3650" value="30" />
-        <button id="addDaysBtn" class="pill" type="button">+ پر ټولو زیات کړئ</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-title">۲. د قضايي روژو حساب</div>
-      <div class="q-row">
-        <div>
-          <strong>قضايي روژې</strong>
-          <div class="muted">د ادا کولو پر مهال (−) کېکاږئ</div>
-        </div>
-        <div class="ctrl">
-          <button id="fastMinus" class="cbtn done" type="button" title="یوه ادا شوه">−</button>
-          <span id="fastVal" class="val">0</span>
-          <button id="fastPlus" class="cbtn" type="button" title="یوه زیاته کړئ">+</button>
-        </div>
-      </div>
-      <div class="quick-row" style="justify-content:space-between">
-        <span class="muted">ټول شمېر په همدې مبایل کې خوندي پاتې کېږي.</span>
-        <button id="resetAll" class="pill" type="button">ټول صفر کول</button>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const ITEMS = [
-      { k: "fajr", label: "د سهار لمونځ (فجر)", sub: "۲ فرض" },
-      { k: "dhuhr", label: "د ماسپښین لمونځ (ظهر)", sub: "۴ فرض" },
-      { k: "asr", label: "د مازیګر لمونځ (عصر)", sub: "۴ فرض" },
-      { k: "maghrib", label: "د ماښام لمونځ (مغرب)", sub: "۳ فرض" },
-      { k: "isha", label: "د ماخستن لمونځ (عشاء)", sub: "۴ فرض" },
-      { k: "witr", label: "د وتر لمونځ (واجب)", sub: "۳ واجب" }
+<script>
+  (function () {
+    var surahs = [
+      ["الفاتحة", 7, "مکي"], ["البقرة", 286, "مدني"], ["آل عمران", 200, "مدني"],
+      ["النساء", 176, "مدني"], ["المائدة", 120, "مدني"], ["الأنعام", 165, "مکي"],
+      ["الأعراف", 206, "مکي"], ["الأنفال", 75, "مدني"], ["التوبة", 129, "مدني"],
+      ["یونس", 109, "مکي"], ["هود", 123, "مکي"], ["یوسف", 111, "مکي"],
+      ["الرعد", 43, "مدني"], ["إبراهیم", 52, "مکي"], ["الحجر", 99, "مکي"],
+      ["النحل", 128, "مکي"], ["الإسراء", 111, "مکي"], ["الکهف", 110, "مکي"],
+      ["مریم", 98, "مکي"], ["طه", 135, "مکي"], ["الأنبیاء", 112, "مکي"],
+      ["الحج", 78, "مدني"], ["المؤمنون", 118, "مکي"], ["النور", 64, "مدني"],
+      ["الفرقان", 77, "مکي"], ["الشعراء", 227, "مکي"], ["النمل", 93, "مکي"],
+      ["القصص", 88, "مکي"], ["العنکبوت", 69, "مکي"], ["الروم", 60, "مکي"],
+      ["لقمان", 34, "مکي"], ["السجدة", 30, "مکي"], ["الأحزاب", 73, "مدني"],
+      ["سبأ", 54, "مکي"], ["فاطر", 45, "مکي"], ["یس", 83, "مکي"],
+      ["الصافات", 182, "مکي"], ["ص", 88, "مکي"], ["الزمر", 75, "مکي"],
+      ["غافر", 85, "مکي"], ["فصلت", 54, "مکي"], ["الشورى", 53, "مکي"],
+      ["الزخرف", 89, "مکي"], ["الدخان", 59, "مکي"], ["الجاثیة", 37, "مکي"],
+      ["الأحقاف", 35, "مکي"], ["محمد", 38, "مدني"], ["الفتح", 29, "مدني"],
+      ["الحجرات", 18, "مدني"], ["ق", 45, "مکي"], ["الذاریات", 60, "مکي"],
+      ["الطور", 49, "مکي"], ["النجم", 62, "مکي"], ["القمر", 55, "مکي"],
+      ["الرحمن", 78, "مدني"], ["الواقعة", 96, "مکي"], ["الحدید", 29, "مدني"],
+      ["المجادلة", 22, "مدني"], ["الحشر", 24, "مدني"], ["الممتحنة", 13, "مدني"],
+      ["الصف", 14, "مدني"], ["الجمعة", 11, "مدني"], ["المنافقون", 11, "مدني"],
+      ["التغابن", 18, "مدني"], ["الطلاق", 12, "مدني"], ["التحریم", 12, "مدني"],
+      ["الملک", 30, "مکي"], ["القلم", 52, "مکي"], ["الحاقة", 52, "مکي"],
+      ["المعارج", 44, "مکي"], ["نوح", 28, "مکي"], ["الجن", 28, "مکي"],
+      ["المزمل", 20, "مکي"], ["المدثر", 56, "مکي"], ["القیامة", 40, "مکي"],
+      ["الإنسان", 31, "مدني"], ["المرسلات", 50, "مکي"], ["النبأ", 40, "مکي"],
+      ["النازعات", 46, "مکي"], ["عبس", 42, "مکي"], ["التکویر", 29, "مکي"],
+      ["الإنفطار", 19, "مکي"], ["المطففین", 36, "مکي"], ["الإنشقاق", 25, "مکي"],
+      ["البروج", 22, "مکي"], ["الطارق", 17, "مکي"], ["الأعلى", 19, "مکي"],
+      ["الغاشیة", 26, "مکي"], ["الفجر", 30, "مکي"], ["البلد", 20, "مکي"],
+      ["الشمس", 15, "مکي"], ["اللیل", 21, "مکي"], ["الضحى", 11, "مکي"],
+      ["الشرح", 8, "مکي"], ["التین", 8, "مکي"], ["العلق", 19, "مکي"],
+      ["القدر", 5, "مکي"], ["البینة", 8, "مدني"], ["الزلزلة", 8, "مدني"],
+      ["العادیات", 11, "مکي"], ["القارعة", 11, "مکي"], ["التکاثر", 8, "مکي"],
+      ["العصر", 3, "مکي"], ["الهمزة", 9, "مکي"], ["الفیل", 5, "مکي"],
+      ["قریش", 4, "مکي"], ["الماعون", 7, "مکي"], ["الکوثر", 3, "مکي"],
+      ["الکافرون", 6, "مکي"], ["النصر", 3, "مدني"], ["المسد", 5, "مکي"],
+      ["الإخلاص", 4, "مکي"], ["الفلق", 5, "مکي"], ["الناس", 6, "مکي"]
     ];
-    const KEY = "stQazaDataV1";
-    const defData = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0, fast: 0 };
-    let data = { ...defData };
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-      Object.keys(defData).forEach((k) => {
-        data[k] = Math.max(0, Math.floor(Number(saved[k]) || 0));
+
+    var bank = [
+      { cat: "سیرت", q: "د نبي کریم ﷺ د پلار نوم څه و؟", opts: ["عبدالله", "ابوطالب", "عباس", "حمزه"], ans: 0, note: "د رسول الله ﷺ د پلار نوم عبدالله بن عبدالمطلب و." },
+      { cat: "سیرت", q: "د نبي کریم ﷺ د مور نوم څه و؟", opts: ["حضرت آمنه", "حضرت حلیمه", "حضرت فاطمه بنت اسد", "حضرت صفیه"], ans: 0, note: "د رسول الله ﷺ مور بي بي آمنه بنت وهب وه." },
+      { cat: "سیرت", q: "د نبي کریم ﷺ د رضاعي مور نوم څه و؟", opts: ["حضرت حلیمه سعدیه", "حضرت خدیجه", "حضرت سوده", "حضرت ام سلمه"], ans: 0, note: "حضرت حلیمه سعدیه رضی الله عنها نبي کریم ﷺ ته شیدې ورکړې." },
+      { cat: "سیرت", q: "په اسلام کې لومړی خلیفه څوک و؟", opts: ["حضرت ابوبکر صدیق رضی الله عنه", "حضرت عمر رضی الله عنه", "حضرت عثمان رضی الله عنه", "حضرت علي رضی الله عنه"], ans: 0, note: "حضرت ابوبکر صدیق رضی الله عنه د رسول الله ﷺ لومړی خلیفه و." },
+      { cat: "سیرت", q: "د ذوالنورین لقب کوم صحابي ته ورکړل شوی و؟", opts: ["حضرت عثمان رضی الله عنه", "حضرت عمر رضی الله عنه", "حضرت علي رضی الله عنه", "حضرت طلحه رضی الله عنه"], ans: 0, note: "د نبي کریم ﷺ د دوو لوڼو د نکاح له امله حضرت عثمان رضی الله عنه ته ذوالنورین ویل کېدل." },
+      { cat: "سیرت", q: "د فاروق لقب کوم صحابي ته ورکړل شوی و؟", opts: ["حضرت عمر بن الخطاب رضی الله عنه", "حضرت ابوبکر رضی الله عنه", "حضرت زبیر رضی الله عنه", "حضرت سعد رضی الله عنه"], ans: 0, note: "د حق او باطل تر منځ د جلاوالي له امله حضرت عمر رضی الله عنه ته فاروق ویل کېدل." },
+      { cat: "سیرت", q: "د حدیبیې سوله د هجرت په کوم کال وشوه؟", opts: ["شپږم هجري کال", "دویم هجري کال", "اتم هجري کال", "لسم هجري کال"], ans: 0, note: "د حدیبیې سوله په شپږم هجري کال کې لاسلیک شوه." },
+      { cat: "سیرت", q: "د خندق (احزاب) غزا د هجرت په کوم کال وشوه؟", opts: ["پنځم هجري کال", "لومړی هجري کال", "دویم هجري کال", "نهم هجري کال"], ans: 0, note: "د خندق غزا په پنځم هجري کال کې د حضرت سلمان فارسي رضی الله عنه په مشوره وشوه." },
+      { cat: "فقه", q: "د اسلام بنسټونه (ارکان) څو دي؟", opts: ["۵ بنسټونه", "۳ بنسټونه", "۴ بنسټونه", "۷ بنسټونه"], ans: 0, note: "کلمه، لمونځ، زکات، روژه او حج د اسلام پنځه بنسټونه دي." },
+      { cat: "فقه", q: "په ورځ او شپه کې څو وخته فرض لمونځونه دي؟", opts: ["۵ وخته", "۳ وخته", "۴ وخته", "۶ وخته"], ans: 0, note: "سهار، ماسپښین، مازدیګر، ماښام او ماخوستن پنځه فرض لمونځونه دي." },
+      { cat: "فقه", q: "د ماښام په لمانځه کې څو فرض رکعتونه دي؟", opts: ["۳ رکعته", "۲ رکعته", "۴ رکعته", "۵ رکعته"], ans: 0, note: "د ماښام لمونځ ۳ فرض او ۲ مؤکد سنت لري." },
+      { cat: "فقه", q: "د ماسپښین په لمانځه کې څو فرض رکعتونه دي؟", opts: ["۴ رکعته", "۲ رکعته", "۳ رکعته", "۶ رکعته"], ans: 0, note: "د ماسپښین لمونځ ۴ مؤکد سنت، ۴ فرض او ۲ مؤکد سنت لري." },
+      { cat: "فقه", q: "د سرو زرو د زکات نصاب په حنفي مذهب کې څومره دی؟", opts: ["۷.۵ تولې (۲۰ مثقاله)", "۳ تولې", "۵ تولې", "۱۵ تولې"], ans: 0, note: "د سرو زرو نصاب ۲۰ شرعي مثقاله دی چې شاوخوا ۷.۵ تولې کېږي." },
+      { cat: "فقه", q: "د رمضان روژه په کوم هجري کال فرض شوه؟", opts: ["دویم هجري کال", "لومړی هجري کال", "پنځم هجري کال", "اتم هجري کال"], ans: 0, note: "د رمضان مبارکه روژه د دویم هجري کال د شعبان په میاشت کې فرض شوه." },
+      { cat: "میراث", q: "که میت مور ولري او هېڅ اولاد ونه لري (او دوه یا ډېر وروڼه/خویندې هم نه وي)، مور ته څومره برخه رسېږي؟", opts: ["درېیمه برخه (۱/۳)", "اتمه برخه (۱/۸)", "نیمايي (۱/۲)", "څلورمه برخه (۱/۴)"], ans: 0, note: "د اولاد او جمعِ اخوه په نشتوالي کې مور ته ۱/۳ برخه رسېږي (سورة النساء: ۱۱)." },
+      { cat: "میراث", q: "که دوه یا ډېرې لوڼې وي او زوی نه وي، د دوی ګډه برخه څومره ده؟", opts: ["دوه درېیمې (۲/۳)", "نیمايي (۱/۲)", "څلورمه برخه (۱/۴)", "شپږمه برخه (۱/۶)"], ans: 0, note: "دوو یا ډېرو لوڼو ته په ګډه دوه درېیمې (۲/۳) برخه رسېږي (سورة النساء: ۱۱)." }
+    ];
+
+    surahs.forEach(function (s, idx) {
+      var name = s[0], ayahs = s[1], type = s[2];
+      var wrong1 = ayahs + 5, wrong2 = Math.max(2, ayahs - 2), wrong3 = ayahs + 11;
+      bank.push({
+        cat: "قرآن",
+        q: "سورة " + name + " (د قرآن " + (idx + 1) + "م سورت) څو آیتونه لري؟",
+        opts: [ayahs + " آیتونه", wrong1 + " آیتونه", wrong2 + " آیتونه", wrong3 + " آیتونه"],
+        ans: 0,
+        note: "سورة " + name + " د قرآن " + (idx + 1) + "م سورت دی، " + ayahs + " آیتونه لري او " + type + " سورت دی."
       });
-    } catch (_) {}
-
-    function save(msg) {
-      localStorage.setItem(KEY, JSON.stringify(data));
-      if (navigator.vibrate) navigator.vibrate(25);
-      if (msg) $("lastMsg").textContent = msg;
-      render();
-    }
-
-    function render() {
-      const praySum = ITEMS.reduce((s, it) => s + data[it.k], 0);
-      $("totPray").textContent = praySum;
-      $("totFast").textContent = data.fast;
-      $("fastVal").textContent = data.fast;
-
-      $("prayList").innerHTML = ITEMS.map((it) => `
-        <div class="q-row">
-          <div>
-            <strong>${it.label}</strong>
-            <div class="muted">${it.sub}</div>
-          </div>
-          <div class="ctrl">
-            <button class="cbtn done" type="button" data-act="m" data-k="${it.k}" title="یو ادا شو">−</button>
-            <span class="val">${data[it.k]}</span>
-            <button class="cbtn" type="button" data-act="p" data-k="${it.k}" title="یو زیات کړئ">+</button>
-          </div>
-        </div>
-      `).join("");
-
-      $("prayList").querySelectorAll(".cbtn").forEach((b) => {
-        b.onclick = () => {
-          const k = b.dataset.k;
-          if (b.dataset.act === "m") {
-            if (data[k] > 0) {
-              data[k]--;
-              save("تقبل الله — یو قضايي لمونځ کم شو.");
-            }
-          } else {
-            data[k]++;
-            save("شمېر تازه او خوندي شو.");
-          }
-        };
-      });
-    }
-
-    $("addDaysBtn").onclick = () => {
-      const d = Math.max(1, Math.min(3650, Math.floor(Number($("daysInp").value) || 0)));
-      ITEMS.forEach((it) => { data[it.k] += d; });
-      save(`د ${d} ورځو لمونځونه پر ټولو وختونو زیات شول.`);
-    };
-    $("fastMinus").onclick = () => {
-      if (data.fast > 0) {
-        data.fast--;
-        save("تقبل الله — یوه قضايي روژه کمه شوه.");
+      if (bank.length < 184) {
+        bank.push({
+          cat: "قرآن",
+          q: "سورة " + name + " د نزول له مخې مکي دی که مدني؟",
+          opts: [type + " سورت دی", (type === "مکي" ? "مدني" : "مکي") + " سورت دی", "نصف مکي نصف مدني", "د قرآن بهر برخه"],
+          ans: 0,
+          note: "سورة " + name + " د مشهور ترتیب له مخې " + type + " سورت دی."
+        });
       }
-    };
-    $("fastPlus").onclick = () => {
-      data.fast++;
-      save("د قضايي روژو شمېر تازه شو.");
-    };
-    $("resetAll").onclick = () => {
-      data = { ...defData };
-      save("ټولې شمېرې صفر شوې.");
-    };
+    });
 
-    render();
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
-  </script>
-</body>
-</html>
+    var CATS = ["ټولې", "قرآن", "سیرت", "فقه", "میراث"];
+    var activeCat = "ټولې";
+    var all = bank.slice(0, 200);
+    var pool = all.slice();
+    var idx = 0, score = 0, answered = false;
+
+    var catBar = document.getElementById("catBar");
+    var quizCard = document.getElementById("quizCard");
+    var progressText = document.getElementById("progressText");
+    var scoreText = document.getElementById("scoreText");
+    if (!catBar || !quizCard) return;
+
+    function renderCats() {
+      catBar.innerHTML = "";
+      CATS.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cat" + (c === activeCat ? " active" : "");
+        b.textContent = c;
+        b.onclick = function () {
+          activeCat = c;
+          pool = c === "ټولې" ? all.slice() : all.filter(function (x) { return x.cat === c; });
+          idx = 0; score = 0; answered = false;
+          renderCats(); renderQ();
+        };
+        catBar.appendChild(b);
+      });
+    }
+
+    function renderQ() {
+      scoreText.textContent = "سم ځوابونه: " + score;
+      if (idx >= pool.length) {
+        progressText.textContent = "پای ته ورسېده";
+        quizCard.className = "card center";
+        quizCard.innerHTML =
+          '<div class="q-tag">د ازموینې پایله (' + activeCat + ")</div>" +
+          '<div class="score-big">' + score + " / " + pool.length + "</div>" +
+          '<button type="button" class="btn" id="re200">بیا پیل</button>';
+        document.getElementById("re200").onclick = function () { idx = 0; score = 0; renderQ(); };
+        return;
+      }
+      var item = pool[idx];
+      answered = false;
+      progressText.textContent = "پوښتنه " + (idx + 1) + " / " + pool.length;
+      quizCard.className = "card";
+      quizCard.innerHTML =
+        '<div class="q-tag">برخه: ' + item.cat + "</div>" +
+        '<div class="q-text">' + item.q + "</div>" +
+        '<div class="opts" id="opts200"></div><div id="after200"></div>';
+      var box = document.getElementById("opts200");
+      var after = document.getElementById("after200");
+      var order = [0, 1, 2, 3].map(function (v) { return (v + idx) % 4; });
+      order.forEach(function (origIdx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.textContent = item.opts[origIdx];
+        btn.onclick = function () {
+          if (answered) return;
+          answered = true;
+          var btns = box.querySelectorAll(".opt");
+          order.forEach(function (o, k) { if (o === item.ans) btns[k].classList.add("correct"); });
+          if (origIdx === item.ans) { score += 1; scoreText.textContent = "سم ځوابونه: " + score; }
+          else { btn.classList.add("wrong"); }
+          after.innerHTML =
+            '<p class="note" style="margin-bottom:10px">' + item.note + "</p>" +
+            '<button type="button" class="btn" id="nx200">' + (idx + 1 < pool.length ? "بله پوښتنه ←" : "پایله وګورئ") + "</button>";
+          document.getElementById("nx200").onclick = function () { idx += 1; renderQ(); };
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    renderCats();
+    renderQ();
+  })();
+</script>
