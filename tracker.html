@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د عبادت تعقیب</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #f8f5e9;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      padding: 14px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #d4a62a;
+    }
+    .back {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    h1 { font-size: 18px; color: #e4c163; }
+    .stats {
+      display: flex;
+      gap: 8px;
+    }
+    .stat-box {
+      flex: 1;
+      background: #0b1b36;
+      border: 1.4px solid #e4c163;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e4c163;
+      direction: ltr;
+    }
+    .stat-lbl {
+      font-size: 13px;
+      color: #f3e4b2;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #0b1b36;
+      border-radius: 99px;
+      border: 1px solid rgba(228, 193, 99, 0.5);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #e4c163;
+      transition: width 0.25s ease;
+    }
+    .card {
+      background: #0b1b36;
+      border: 1.4px solid rgba(228, 193, 99, 0.65);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e4c163;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(228, 193, 99, 0.3);
+    }
+    .item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.2px solid rgba(228, 193, 99, 0.45);
+      background: #07162e;
+      color: #f8f5e9;
+      font-family: inherit;
+      font-size: 15.5px;
+      cursor: pointer;
+    }
+    .item.done {
+      background: #144d32;
+      border-color: #4ade80;
+      color: #ecfdf5;
+      font-weight: 700;
+    }
+    .check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.4px solid #e4c163;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #e4c163;
+    }
+    .item.done .check {
+      background: #4ade80;
+      border-color: #4ade80;
+      color: #052e16;
+      font-weight: 700;
+    }
+    .week {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .day-dot {
+      flex: 1;
+      background: #07162e;
+      border: 1px solid rgba(228, 193, 99, 0.4);
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: 12px;
+      color: #f3e4b2;
+    }
+    .day-dot.full {
+      background: #e4c163;
+      color: #07162e;
+      font-weight: 700;
+      border-color: #e4c163;
+    }
+    .hint {
+      font-size: 13px;
+      color: #f3e4b2;
+      text-align: center;
+    }
+    .btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.2px solid rgba(228, 193, 99, 0.55);
+      background: #0b1b36;
+      color: #e4c163;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="./portal.html">→</a>
+      <h1>د عبادت تعقیب</h1>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="hint" id="todayLabel"></div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-val" id="streakVal">0</div>
+        <div class="stat-lbl">پرله‌پسې ورځې</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="todayPct">0%</div>
+        <div class="stat-lbl">د نن بشپړتیا</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="bestVal">0</div>
+        <div class="stat-lbl">تر ټولو اوږده لړۍ</div>
+      </div>
+    </div>
+
+    <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
+
+    <section class="card" id="prayersCard">
+      <div class="sec-title">پنځه فرض لمونځونه</div>
+    </section>
+
+    <section class="card" id="azkarCard">
+      <div class="sec-title">اذکار او تلاوت</div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">وروستۍ ۷ ورځې</div>
+      <div class="week" id="weekRow"></div>
+    </section>
+
+    <button type="button" class="btn" id="resetTodayBtn">د نن نښې پاکول</button>
+    <div class="hint" id="statusMsg">ټول معلومات ستاسو په مبایل کې بې انټرنېټه خوندي کېږي.</div>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "stoman_ibadah_tracker_v1";
+      var PRAYERS = [
+        { id: "fajr", label: "د سهار (فجر) لمونځ" },
+        { id: "dhuhr", label: "د ماسپښین (ظهر) لمونځ" },
+        { id: "asr", label: "د مازدیګر (عصر) لمونځ" },
+        { id: "maghrib", label: "د ماښام (مغرب) لمونځ" },
+        { id: "isha", label: "د ماخوستن (عشاء) لمونځ" }
+      ];
+      var AZKAR = [
+        { id: "morning_azkar", label: "د سهار اذکار" },
+        { id: "evening_azkar", label: "د ماښام اذکار" },
+        { id: "quran", label: "د قرآن کریم تلاوت" }
+      ];
+      var ALL_IDS = PRAYERS.concat(AZKAR).map(function (x) { return x.id; });
+      var WEEK_DAYS = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
+
+      function dateKey(offsetDays) {
+        var d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() + (offsetDays || 0));
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function loadStore() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var parsed = raw ? JSON.parse(raw) : null;
+          if (parsed && typeof parsed === "object") {
+            return { days: parsed.days || {}, best: parsed.best || 0 };
+          }
+        } catch (e) {}
+        return { days: {}, best: 0 };
+      }
+
+      function saveStore(store) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      function isDayComplete(dayObj) {
+        if (!dayObj) return false;
+        for (var i = 0; i < PRAYERS.length; i++) {
+          if (!dayObj[PRAYERS[i].id]) return false;
+        }
+        return true;
+      }
+
+      function calcStreak(store) {
+        var streak = 0;
+        var startOffset = isDayComplete(store.days[dateKey(0)]) ? 0 : -1;
+        for (var off = startOffset; off >= -365; off--) {
+          if (isDayComplete(store.days[dateKey(off)])) {
+            streak += 1;
+          } else {
+            break;
+          }
+        }
+        if (streak > store.best) {
+          store.best = streak;
+          saveStore(store);
+        }
+        return streak;
+      }
+
+      var store = loadStore();
+      var today = dateKey(0);
+      var now = new Date();
+      document.getElementById("todayLabel").textContent =
+        "نن: " + WEEK_DAYS[now.getDay()] + " — " + today;
+
+      function renderSection(containerId, list) {
+        var box = document.getElementById(containerId);
+        var title = box.querySelector(".sec-title");
+        box.innerHTML = "";
+        box.appendChild(title);
+        var dayObj = store.days[today] || {};
+        list.forEach(function (item) {
+          var checked = !!dayObj[item.id];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "item" + (checked ? " done" : "");
+          btn.innerHTML =
+            "<span>" + item.label + "</span>" +
+            '<span class="check">' + (checked ? "✓" : "") + "</span>";
+          btn.onclick = function () {
+            if (!store.days[today]) store.days[today] = {};
+            store.days[today][item.id] = !store.days[today][item.id];
+            saveStore(store);
+            renderAll();
+          };
+          box.appendChild(btn);
+        });
+      }
+
+      function renderAll() {
+        renderSection("prayersCard", PRAYERS);
+        renderSection("azkarCard", AZKAR);
+
+        var dayObj = store.days[today] || {};
+        var doneCount = 0;
+        ALL_IDS.forEach(function (id) {
+          if (dayObj[id]) doneCount += 1;
+        });
+        var pct = Math.round((doneCount / ALL_IDS.length) * 100);
+        var streak = calcStreak(store);
+
+        document.getElementById("streakVal").textContent = streak;
+        document.getElementById("todayPct").textContent = pct + "%";
+        document.getElementById("bestVal").textContent = store.best;
+        document.getElementById("barFill").style.width = pct + "%";
+
+        var weekRow = document.getElementById("weekRow");
+        weekRow.innerHTML = "";
+        for (var off = -6; off <= 0; off++) {
+          var k = dateKey(off);
+          var d = new Date();
+          d.setHours(12, 0, 0, 0);
+          d.setDate(d.getDate() + off);
+          var full = isDayComplete(store.days[k]);
+          var cell = document.createElement("div");
+          cell.className = "day-dot" + (full ? " full" : "");
+          cell.textContent = WEEK_DAYS[d.getDay()].slice(0, 2) + (full ? " ✓" : "");
+          weekRow.appendChild(cell);
+        }
+      }
+
+      document.getElementById("resetTodayBtn").onclick = function () {
+        delete store.days[today];
+        saveStore(store);
+        renderAll();
+        document.getElementById("statusMsg").textContent = "د نن نښې پاکې شوې.";
+      };
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
