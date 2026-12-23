@@ -928,5 +928,22 @@
     meBtn.parentNode.insertBefore(fBtn, meBtn.nextSibling);
   })();
 </script>
+<script>
+  (function () {
+    var baseBtn = document.querySelector('a[href*="about.html"]');
+    if (!baseBtn) return;
+    var nBtn = baseBtn.cloneNode(true);
+    nBtn.href = "./namaz-guide.html";
+    var w = document.createTreeWalker(nBtn, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = w.nextNode())) {
+      if (node.nodeValue.indexOf("جوړ") !== -1) {
+        node.nodeValue = "د لمانځه زده‌کړه";
+      }
+    }
+    baseBtn.parentNode.insertBefore(nBtn, baseBtn.nextSibling);
+  })();
+</script>
+
 </body>
 </html>
