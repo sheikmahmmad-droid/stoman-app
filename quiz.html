@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>دیني پوښتنې</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #f8f5e9;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      padding: 14px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #d4a62a;
+    }
+    .back {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    h1 { font-size: 18px; color: #e4c163; }
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat {
+      padding: 6px 11px;
+      border-radius: 18px;
+      border: 1.2px solid rgba(228, 193, 99, 0.55);
+      background: #0b1b36;
+      color: #f5f0dc;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .cat.active {
+      background: #e4c163;
+      color: #07162e;
+      font-weight: 700;
+      border-color: #e4c163;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #f3e4b2;
+      padding: 2px 4px;
+    }
+    .card {
+      background: #0b1b36;
+      border: 1.5px solid #e4c163;
+      border-radius: 16px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      line-height: 1.9;
+    }
+    .q-tag {
+      font-size: 13px;
+      color: #e4c163;
+    }
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8f5e9;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt {
+      width: 100%;
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.2px solid rgba(228, 193, 99, 0.5);
+      background: #07162e;
+      color: #f8f5e9;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .opt.correct {
+      background: #144d32;
+      border-color: #4ade80;
+      color: #ecfdf5;
+      font-weight: 700;
+    }
+    .opt.wrong {
+      background: #5a1c22;
+      border-color: #f87171;
+      color: #fef2f2;
+    }
+    .note {
+      background: rgba(228, 193, 99, 0.1);
+      border-right: 3px solid #e4c163;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      color: #f3e4b2;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.3px solid #e4c163;
+      background: #e4c163;
+      color: #07162e;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.ghost {
+      background: transparent;
+      color: #e4c163;
+    }
+    .center {
+      text-align: center;
+      align-items: center;
+    }
+    .score-big {
+      font-size: 32px;
+      color: #e4c163;
+      font-weight: 700;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="./portal.html">→</a>
+      <h1>دیني پوښتنې</h1>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="cats" id="catBar"></div>
+
+    <div class="stats">
+      <span id="progressText">پوښتنه 1 / 15</span>
+      <span id="scoreText">سم ځوابونه: 0</span>
+    </div>
+
+    <section class="card" id="quizCard"></section>
+  </main>
+
+  <script>
+    (function () {
+      var QUESTIONS = [
+        {
+          cat: "قرآن",
+          q: "په قرآن کریم کې څو سورتونه دي؟",
+          opts: ["۱۱۰ سورتونه", "۱۱۴ سورتونه", "۱۲۰ سورتونه", "۱۰۴ سورتونه"],
+          ans: 1,
+          note: "قرآن کریم له ۱۱۴ سورتونو او ۳۰ سپارو څخه جوړ دی."
+        },
+        {
+          cat: "قرآن",
+          q: "د قرآن کریم تر ټولو اوږد سورت کوم دی؟",
+          opts: ["سورة آل عمران", "سورة النساء", "سورة البقرة", "سورة المائدة"],
+          ans: 2,
+          note: "سورة البقرة ۲۸۶ آیتونه لري او د قرآن تر ټولو اوږد سورت دی."
+        },
+        {
+          cat: "قرآن",
+          q: "په کوم سورت کې په پیل کې بسم الله نه راځي؟",
+          opts: ["سورة التوبة", "سورة النمل", "سورة یس", "سورة الکهف"],
+          ans: 0,
+          note: "سورة التوبة (براءة) بې له بسم الله پیلېږي، او په سورة النمل کې دوه ځله بسم الله راغلې ده."
+        },
+        {
+          cat: "سیرت",
+          q: "رسول الله ﷺ په کوم ښار کې زېږېدلی دی؟",
+          opts: ["مدینه منوره", "طائف", "مکه مکرمه", "بیت المقدس"],
+          ans: 2,
+          note: "نبي کریم ﷺ د عام الفیل په کال په مکه مکرمه کې دې نړۍ ته سترګې پرانیستې."
+        },
+        {
+          cat: "سیرت",
+          q: "په اسلام کې تر ټولو لومړی چا ایمان راوړ؟",
+          opts: ["حضرت خدیجة الکبری رضی الله عنها", "حضرت عمر رضی الله عنه", "حضرت عثمان رضی الله عنه", "حضرت خالد بن ولید رضی الله عنه"],
+          ans: 0,
+          note: "د لومړۍ وحې له نازلېدو سره سم حضرت خدیجه رضی الله عنها لومړۍ مؤمنه شوه."
+        },
+        {
+          cat: "سیرت",
+          q: "د بدر غزا د هجرت په کوم کال پېښه شوه؟",
+          opts: ["لومړی هجري کال", "دویم هجري کال", "درېیم هجري کال", "پنځم هجري کال"],
+          ans: 1,
+          note: "د بدر ستره غزا د دویم هجري کال د رمضان په ۱۷مه نېټه وشوه."
+        },
+        {
+          cat: "فقه",
+          q: "د حنفي مذهب له مخې په اودس کې څو فرضونه دي؟",
+          opts: ["۳ فرضونه", "۴ فرضونه", "۶ فرضونه", "۷ فرضونه"],
+          ans: 1,
+          note: "ټول مخ مینځل، دواړه لاسونه تر څنګلو مینځل، د سر د څلورمې برخې مسح او دواړه پښې تر بېجلو مینځل."
+        },
+        {
+          cat: "فقه",
+          q: "د عشاء د وتر د لمانځه شرعي حکم په حنفي مذهب کې څه دی؟",
+          opts: ["فرض عین", "واجب", "مستحب", "مباح"],
+          ans: 1,
+          note: "په حنفي مذهب کې درې رکعته وتر واجب دي او په درېیم رکعت کې یې دعاء قنوت لوستل کېږي."
+        },
+        {
+          cat: "فقه",
+          q: "د سهار (فجر) په لمانځه کې څو رکعته فرض دي؟",
+          opts: ["۲ رکعته", "۳ رکعته", "۴ رکعته", "۱ رکعت"],
+          ans: 0,
+          note: "د سهار لمونځ ۲ مؤکد سنت او ۲ فرض رکعتونه لري."
+        },
+        {
+          cat: "فقه",
+          q: "په نغدو پیسو او سوداګریز مال کې د زکات کچه څومره ده؟",
+          opts: ["لسمه برخه (۱۰٪)", "څلوېښتمه برخه (۲.۵٪)", "پنځمه برخه (۲۰٪)", "دوه لسمه برخه (۵٪)"],
+          ans: 1,
+          note: "کله چې مال نصاب ته ورسېږي او یو قمري کال پرې تېر شي، څلوېښتمه برخه (۲.۵٪) یې زکات دی."
+        },
+        {
+          cat: "فقه",
+          q: "که څوک په روژه کې په هېره سره خوراک یا څښاک وکړي، روژه یې څنګه کېږي؟",
+          opts: ["فاسدېږي او قضا و کفاره لري", "یوازې قضا لري", "روغه ده او پوره دې یې کړي", "مکروه تحریمي ده"],
+          ans: 2,
+          note: "په صحیح حدیث کې راځي چې الله هغه ته خوراک او څښاک ورکړی؛ روژه یې سمه ده."
+        },
+        {
+          cat: "فقه",
+          q: "د تیمم فرضونه په حنفي مذهب کې څو دي؟",
+          opts: ["۲ فرضونه", "۳ فرضونه", "۴ فرضونه", "۵ فرضونه"],
+          ans: 1,
+          note: "نیت کول، د ټول مخ مسح کول او د دواړو لاسونو تر څنګلو پورې مسح کول."
+        },
+        {
+          cat: "میراث",
+          q: "که مېرمن مړه شي او اولاد ولري، د خاوند شرعي برخه څومره ده؟",
+          opts: ["نیمايي (۱/۲)", "څلورمه برخه (۱/۴)", "اتمه برخه (۱/۸)", "درېیمه برخه (۱/۳)"],
+          ans: 1,
+          note: "د اولاد په شتون کې خاوند ته ۱/۴ او بې له اولاده ۱/۲ برخه رسېږي (سورة النساء: ۱۲)."
+        },
+        {
+          cat: "میراث",
+          q: "که خاوند مړ شي او اولاد ولري، د مېرمنې (یا مېرمنو) شرعي برخه څومره ده؟",
+          opts: ["څلورمه برخه (۱/۴)", "اتمه برخه (۱/۸)", "شپږمه برخه (۱/۶)", "نیمايي (۱/۲)"],
+          ans: 1,
+          note: "د اولاد په شتون کې مېرمنې ته ۱/۸ او بې له اولاده ۱/۴ برخه رسېږي."
+        },
+        {
+          cat: "میراث",
+          q: "که میت اولاد ولري، پلار او مور هر یوه ته څومره ټاکل شوې برخه رسېږي؟",
+          opts: ["شپږمه برخه (۱/۶)", "درېیمه برخه (۱/۳)", "څلورمه برخه (۱/۴)", "اتمه برخه (۱/۸)"],
+          ans: 0,
+          note: "د اولاد په شتون کې پلار او مور هر یوه ته ۱/۶ برخه رسېږي (سورة النساء: ۱۱)."
+        }
+      ];
+
+      var CATS = ["ټولې", "قرآن", "سیرت", "فقه", "میراث"];
+      var activeCat = "ټولې";
+      var pool = QUESTIONS.slice();
+      var idx = 0;
+      var score = 0;
+      var answered = false;
+
+      var catBar = document.getElementById("catBar");
+      var quizCard = document.getElementById("quizCard");
+      var progressText = document.getElementById("progressText");
+      var scoreText = document.getElementById("scoreText");
+
+      function renderCats() {
+        catBar.innerHTML = "";
+        CATS.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "cat" + (c === activeCat ? " active" : "");
+          b.textContent = c;
+          b.onclick = function () {
+            activeCat = c;
+            pool = c === "ټولې"
+              ? QUESTIONS.slice()
+              : QUESTIONS.filter(function (item) { return item.cat === c; });
+            idx = 0;
+            score = 0;
+            answered = false;
+            renderCats();
+            renderQuestion();
+          };
+          catBar.appendChild(b);
+        });
+      }
+
+      function renderQuestion() {
+        scoreText.textContent = "سم ځوابونه: " + score;
+        if (idx >= pool.length) {
+          progressText.textContent = "پای ته ورسېده";
+          quizCard.className = "card center";
+          quizCard.innerHTML =
+            '<div class="q-tag">د ازموینې پایله (' + activeCat + ")</div>" +
+            '<div class="score-big">' + score + " / " + pool.length + "</div>" +
+            '<p class="note">الله تعالی دې ستاسو په دیني علم او عمل کې برکت واچوي.</p>' +
+            '<div class="row" style="width:100%">' +
+              '<button type="button" class="btn" id="restartBtn">بیا پیل</button>' +
+              '<button type="button" class="btn ghost" id="shareBtn">شریکول</button>' +
+            "</div>";
+          document.getElementById("restartBtn").onclick = function () {
+            idx = 0;
+            score = 0;
+            answered = false;
+            renderQuestion();
+          };
+          document.getElementById("shareBtn").onclick = function () {
+            var msg = "ما د شیخ محمد ستومان اپلیکېشن په دیني پوښتنو (" + activeCat + ") کې له " + pool.length + " څخه " + score + " سم ځوابونه ورکړل.";
+            if (navigator.share) {
+              navigator.share({ title: "دیني پوښتنې", text: msg }).catch(function () {});
+            } else if (navigator.clipboard) {
+              navigator.clipboard.writeText(msg).then(function () {
+                alert("پایله کاپي شوه.");
+              });
+            }
+          };
+          return;
+        }
+
+        var item = pool[idx];
+        answered = false;
+        progressText.textContent = "پوښتنه " + (idx + 1) + " / " + pool.length;
+        quizCard.className = "card";
+        quizCard.innerHTML =
+          '<div class="q-tag">برخه: ' + item.cat + "</div>" +
+          '<div class="q-text">' + item.q + "</div>" +
+          '<div class="opts" id="optsBox"></div>' +
+          '<div id="afterBox"></div>';
+
+        var optsBox = document.getElementById("optsBox");
+        var afterBox = document.getElementById("afterBox");
+
+        item.opts.forEach(function (label, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          btn.textContent = label;
+          btn.onclick = function () {
+            if (answered) return;
+            answered = true;
+            var all = optsBox.querySelectorAll(".opt");
+            all[item.ans].classList.add("correct");
+            if (i === item.ans) {
+              score += 1;
+              scoreText.textContent = "سم ځوابونه: " + score;
+            } else {
+              btn.classList.add("wrong");
+            }
+            afterBox.innerHTML =
+              '<p class="note" style="margin-bottom:10px">' + item.note + "</p>" +
+              '<button type="button" class="btn" id="nextBtn">' +
+                (idx + 1 < pool.length ? "بله پوښتنه ←" : "پایله وګورئ") +
+              "</button>";
+            document.getElementById("nextBtn").onclick = function () {
+              idx += 1;
+              renderQuestion();
+            };
+          };
+          optsBox.appendChild(btn);
+        });
+      }
+
+      renderCats();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
