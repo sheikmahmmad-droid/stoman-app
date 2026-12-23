@@ -443,28 +443,4 @@ document.addEventListener("click", function (e) {
     }
   }, true);
 </script>
-<script>
-  (function () {
-    var wrap = document.createElement("section");
-    wrap.setAttribute("dir", "rtl");
-    wrap.style.cssText =
-      "margin:10px auto 14px;max-width:410px;padding:0 10px;";
-    wrap.innerHTML =
-      '<div style="display:flex;gap:8px;margin-bottom:8px;">' +
-        '<button type="button" id="toggleInlinePdf" style="flex:1;padding:9px 10px;border-radius:14px;border:1.4px solid #e4c163;background:#e4c163;color:#07162e;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">د PDF پټول</button>' +
-        '<a href="./siraji.pdf" download style="padding:9px 12px;border-radius:14px;border:1.4px solid #e4c163;background:#0b1b36;color:#e4c163;text-decoration:none;font-weight:700;font-size:14px;">ښکته کول</a>' +
-      '</div>' +
-      '<iframe id="inlinePdfFrame" src="./siraji.pdf" title="الکافي شرح سراجي PDF" style="width:100%;height:72vh;border:1.5px solid #e4c163;border-radius:14px;background:#fbf8ef;"></iframe>';
-
-    var host = document.querySelector("main") || document.body;
-    host.insertBefore(wrap, host.firstChild);
-
-    var frame = document.getElementById("inlinePdfFrame");
-    var btn = document.getElementById("toggleInlinePdf");
-    btn.onclick = function () {
-      var hidden = frame.style.display === "none";
-      frame.style.display = hidden ? "block" : "none";
-      btn.textContent = hidden ? "د PDF پټول" : "د PDF ښکاره کول";
-    };
-  })();
 </script>
