@@ -284,7 +284,16 @@
     function startPdf() {
       if (!window.pdfjsLib) return;
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
-      window.pdfjsLib.getDocument("./siraji.pdf").promise.then(function (doc) {
+            var pdfCmapUrl = ["https:", "", "unpkg.com", "pdfjs-dist@3.11.174", "cmaps", ""].join("/");
+      var pdfFontUrl = ["https:", "", "unpkg.com", "pdfjs-dist@3.11.174", "standard_fonts", ""].join("/");
+      window.pdfjsLib.getDocument({
+        url: "./siraji.pdf",
+        cMapUrl: pdfCmapUrl,
+        cMapPacked: true,
+        standardFontDataUrl: pdfFontUrl,
+        useSystemFonts: true
+      }).promise.then(function (doc) {
+        
         pdfDoc = doc;
         mountInsideCard();
       }).catch(function () {
