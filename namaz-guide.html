@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>د لمانځه بشپړه زده‌کړه</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: #07162e;
+      color: #f8f5e9;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 430px;
+      padding: 14px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #d4a62a;
+    }
+    .back {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      color: #e4c163;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    h1 { font-size: 18px; color: #e4c163; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab {
+      flex: 1;
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1.3px solid rgba(228, 193, 99, 0.55);
+      background: #0b1b36;
+      color: #f5f0dc;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #e4c163;
+      color: #07162e;
+      font-weight: 700;
+      border-color: #e4c163;
+    }
+    .card {
+      background: #0b1b36;
+      border: 1.5px solid #e4c163;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      line-height: 1.95;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-title {
+      color: #e4c163;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .play-btn {
+      padding: 5px 12px;
+      border-radius: 18px;
+      border: 1.2px solid #e4c163;
+      background: transparent;
+      color: #e4c163;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .play-btn.playing {
+      background: #e4c163;
+      color: #07162e;
+      font-weight: 700;
+    }
+    .how {
+      font-size: 14px;
+      color: #d8d2be;
+    }
+    .ar {
+      background: #07162e;
+      border: 1px solid rgba(228, 193, 99, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 19px;
+      color: #f8f5e9;
+      text-align: center;
+      line-height: 2.1;
+    }
+    .tr {
+      font-size: 14.5px;
+      color: #f3e4b2;
+    }
+    .tr strong { color: #e4c163; }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    th, td {
+      border: 1px solid rgba(228, 193, 99, 0.4);
+      padding: 7px 4px;
+    }
+    th {
+      color: #e4c163;
+      background: #07162e;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="./portal.html">→</a>
+      <h1>د لمانځه بشپړه زده‌کړه</h1>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabSteps">ګام په ګام لمونځ</button>
+      <button type="button" class="tab" id="tabRakats">د رکعتونو جدول</button>
+    </div>
+
+    <div id="stepsBox"></div>
+
+    <section class="card" id="rakatsBox" style="display:none;">
+      <div class="step-title">د پنځو وختونو د لمانځه رکعتونه (حنفي مذهب)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>لمونځ</th>
+              <th>مخکې سنت</th>
+              <th>فرض</th>
+              <th>وروسته سنت</th>
+              <th>وتر</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>سهار (فجر)</td><td>۲ مؤکد</td><td>۲</td><td>—</td><td>—</td></tr>
+            <tr><td>ماسپښین (ظهر)</td><td>۴ مؤکد</td><td>۴</td><td>۲ مؤکد</td><td>—</td></tr>
+            <tr><td>مازیګر (عصر)</td><td>۴ غیر مؤکد</td><td>۴</td><td>—</td><td>—</td></tr>
+            <tr><td>ماښام (مغرب)</td><td>—</td><td>۳</td><td>۲ مؤکد</td><td>—</td></tr>
+            <tr><td>ماسخوتن (عشاء)</td><td>۴ غیر مؤکد</td><td>۴</td><td>۲ مؤکد</td><td>۳ واجب</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="how">په درې او څلور رکعتي فرض لمونځونو کې په درېیم او څلورم رکعت کې یوازې سورة الفاتحه لوستل کېږي؛ خو په سنتو، نفلونو او وتر کې له الفاتحې سره سورت هم یو ځای کېږي.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STEPS = [
+        {
+          n: 1,
+          title: "۱. نیت او تکبیر تحریمه",
+          how: "قبلې ته مخامخ ودرېږئ، په زړه کې د اړوند لمانځه نیت وکړئ، لاسونه تر غوږونو پورته کړئ او تکبیر ووایئ.",
+          ar: "اللَّهُ أَكْبَرُ",
+          tr: "الله تر ټولو لوی دی."
+        },
+        {
+          n: 2,
+          title: "۲. ثناء (د قیام په پیل کې)",
+          how: "ښی لاس پر کیڼ لاس تر نامه لاندې کېږدئ او په کراره ثناء ووایئ.",
+          ar: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ",
+          tr: "ای الله! ته پاک یې او ستا ستاینه ده، ستا نوم برکت‌لرونکی دی، ستا عظمت ډېر لوړ دی او له تا پرته بل معبود نشته."
+        },
+        {
+          n: 3,
+          title: "۳. تعوذ، تسمیه او سورة الفاتحه",
+          how: "په لومړي رکعت کې اعوذ بالله او بسم الله ووایئ، بیا سورة الفاتحه ولولئ او په پای کې په کراره آمین ووایئ.",
+          ar: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۝ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+          tr: "له رټل شوي شیطان څخه په الله پناه غواړم. د ډېر مهربان او رحم‌کوونکي الله په نوم. ټولې ستاینې هغه الله لره دي چې د ټولو عالمونو پالونکی دی؛ ډېر مهربان، بې‌حده رحم‌کوونکی؛ د جزا د ورځې څښتن. یوازې ستا عبادت کوو او یوازې له تا مرسته غواړو. موږ ته سمه لار وښیه؛ د هغو کسانو لار چې تا پرې انعام کړی دی، نه د هغو چې غضب پرې شوی او نه د بې‌لارې شویو."
+        },
+        {
+          n: 4,
+          title: "۴. د سورت یو ځای کول (لکه سورة الإخلاص)",
+          how: "تر الفاتحې وروسته یو لنډ سورت یا لږ تر لږه درې لنډ آیتونه ولولئ.",
+          ar: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+          tr: "ووایه: هغه الله یو دی. الله بې‌نیازه دی (ټول هغه ته اړ دي). نه یې څوک زېږولی او نه له چا زېږېدلی دی. او هېڅوک د هغه سیال نه دی."
+        },
+        {
+          n: 5,
+          title: "۵. رکوع",
+          how: "اللَّهُ أَكْبَرُ ووایئ، رکوع ته ولاړ شئ، دواړه لاسونه پر زنګنونو کېږدئ، شا سمه برابره وساتئ او لږ تر لږه درې ځله تسبیح ووایئ.",
+          ar: "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+          tr: "زما لوی پالونکی پاک دی (له هر عیب څخه)."
+        },
+        {
+          n: 6,
+          title: "۶. قومه (له رکوع څخه راپورته کېدل)",
+          how: "له رکوع څخه سم نېغ ودرېږئ؛ امام تسمیع وايي، مقتدي تحمید وايي او یوازې لمونځ‌کوونکی دواړه وايي.",
+          ar: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا وَلَكَ الْحَمْدُ",
+          tr: "الله د هغه چا خبره واورېده چې ستاینه یې وکړه. ای زموږ پالونکیه! ټولې ستاینې تا لره دي."
+        },
+        {
+          n: 7,
+          title: "۷. سجده او جلسه (د دوو سجدو تر منځ کښېناستل)",
+          how: "اللَّهُ أَكْبَرُ ووایئ، سجدې ته لاړ شئ (تندی، پزه، دواړه لاسونه، زنګنونه او د پښو ګوتې پر ځمکه کېږدئ) او درې ځله تسبیح ووایئ؛ بیا لږ آرام کښېنئ او دویمه سجده هم همداسې وکړئ.",
+          ar: "سُبْحَانَ رَبِّيَ الْأَعْلَى ۝ رَبِّ اغْفِرْ لِي",
+          tr: "زما تر ټولو لوړ پالونکی پاک دی. ای زما پالونکیه! ما ته بښنه وکړه."
+        },
+        {
+          n: 8,
+          title: "۸. تشهد (التحیات)",
+          how: "په دویمه او وروستۍ قعده کې کښېنئ او التحیات ولولئ؛ د لَا إِلَهَ پر مهال د ښي لاس د شهادت ګوته پورته کړئ او پر إِلَّا اللَّهُ یې بېرته ښکته کړئ.",
+          ar: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+          tr: "ټول قولي، بدني او مالي عبادتونه الله لره دي. ای نبي! پر تا دې سلام، د الله رحمت او برکتونه وي. پر موږ او د الله پر نېکو بنده‌ګانو دې سلام وي. زه شاهدي ورکوم چې له الله پرته بل معبود نشته او شاهدي ورکوم چې محمد ﷺ د هغه بنده او استازی دی."
+        },
+        {
+          n: 9,
+          title: "۹. درود ابراهیمي او دعا (په وروستۍ قعده کې)",
+          how: "په وروستۍ ناسته کې تر التحیات وروسته درود شریف او قرآني دعا ولولئ.",
+          ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ ۝ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          tr: "ای الله! پر محمد ﷺ او د هغه پر آل رحمت ولېږه، لکه څنګه چې دې پر ابراهیم علیه السلام او د هغه پر آل لېږلی؛ بې‌شکه ته د ستاینې وړ او لوی یې. ای الله! پر محمد ﷺ او د هغه پر آل برکت نازل کړه، لکه څنګه چې دې پر ابراهیم علیه السلام او د هغه پر آل نازل کړی؛ بې‌شکه ته د ستاینې وړ او لوی یې. ای زموږ پالونکیه! موږ ته په دنیا او آخرت کې نېکي راکړه او د اور له عذابه مو وساته."
+        },
+        {
+          n: 10,
+          title: "۱۰. سلام ګرځول (د لمانځه پای)",
+          how: "لومړی ښي اړخ ته مخ واړوئ او سلام ووایئ، بیا کیڼ اړخ ته مخ واړوئ او سلام ووایئ.",
+          ar: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+          tr: "پر تاسو دې سلام او د الله رحمت وي."
+        }
+      ];
+
+      var box = document.getElementById("stepsBox");
+      var curAudio = null;
+      var curBtn = null;
+
+      function stopAll() {
+        if (curAudio) {
+          curAudio.pause();
+          curAudio = null;
+        }
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (curBtn) {
+          curBtn.classList.remove("playing");
+          curBtn.textContent = "غږ واورئ";
+          curBtn = null;
+        }
+      }
+
+      function speakFallback(text, btn) {
+        if (!("speechSynthesis" in window)) {
+          stopAll();
+          alert("ستاسو مبایل دا غږ نه ملاتړ کوي؛ مهرباني وکړئ د audio/namaz/ غږیز فایلونه اپلوډ کړئ.");
+          return;
+        }
+        var u = new SpeechSynthesisUtterance(text.replace(/۝/g, " "));
+        u.lang = "ar-SA";
+        u.rate = 0.85;
+        u.onend = stopAll;
+        u.onerror = stopAll;
+        btn.classList.add("playing");
+        btn.textContent = "بندول";
+        curBtn = btn;
+        window.speechSynthesis.speak(u);
+      }
+
+      STEPS.forEach(function (s) {
+        var card = document.createElement("section");
+        card.className = "card";
+        card.style.marginBottom = "12px";
+        card.innerHTML =
+          '<div class="step-head">' +
+            '<div class="step-title">' + s.title + "</div>" +
+            '<button type="button" class="play-btn">غږ واورئ</button>' +
+          "</div>" +
+          '<p class="how">' + s.how + "</p>" +
+          '<div class="ar">' + s.ar + "</div>" +
+          '<p class="tr"><strong>پښتو ژباړه:</strong> ' + s.tr + "</p>";
+
+        var btn = card.querySelector(".play-btn");
+        btn.onclick = function () {
+          if (curBtn === btn) {
+            stopAll();
+            return;
+          }
+          stopAll();
+          var audio = new Audio("./audio/namaz/" + s.n + ".mp3");
+          curAudio = audio;
+          curBtn = btn;
+          btn.classList.add("playing");
+          btn.textContent = "بندول";
+          audio.onended = stopAll;
+          audio.onerror = function () {
+            curAudio = null;
+            speakFallback(s.ar, btn);
+          };
+          audio.play().catch(function () {
+            curAudio = null;
+            speakFallback(s.ar, btn);
+          });
+        };
+        box.appendChild(card);
+      });
+
+      var tabSteps = document.getElementById("tabSteps");
+      var tabRakats = document.getElementById("tabRakats");
+      var rakatsBox = document.getElementById("rakatsBox");
+
+      tabSteps.onclick = function () {
+        tabSteps.classList.add("active");
+        tabRakats.classList.remove("active");
+        box.style.display = "block";
+        rakatsBox.style.display = "none";
+      };
+      tabRakats.onclick = function () {
+        tabRakats.classList.add("active");
+        tabSteps.classList.remove("active");
+        box.style.display = "none";
+        rakatsBox.style.display = "flex";
+      };
+    })();
+  </script>
+</body>
+</html>
