@@ -443,3 +443,16 @@ document.addEventListener("click", function (e) {
     }
   }, true);
 </script>
+<script>
+  (function () {
+    var box = document.createElement("div");
+    box.setAttribute("dir", "rtl");
+    box.style.cssText =
+      "display:flex;gap:8px;flex-wrap:wrap;margin:12px auto;max-width:410px;padding:0 10px;";
+    box.innerHTML =
+      '<a href="./siraji.html" style="flex:1;min-width:160px;text-align:center;padding:11px 12px;border-radius:14px;border:1.5px solid #e4c163;background:#0b1b36;color:#e4c163;text-decoration:none;font-weight:700;font-size:14.5px;">الکافي شرح سراجي (متن)</a>' +
+      '<a href="./siraji.pdf" target="_blank" rel="noopener" style="flex:1;min-width:160px;text-align:center;padding:11px 12px;border-radius:14px;border:1.5px solid #e4c163;background:#e4c163;color:#07162e;text-decoration:none;font-weight:700;font-size:14.5px;">د PDF کتاب خلاصول</a>';
+    var host = document.querySelector("main") || document.body;
+    host.insertBefore(box, host.firstChild);
+  })();
+</script>
