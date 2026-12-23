@@ -944,6 +944,22 @@
     baseBtn.parentNode.insertBefore(nBtn, baseBtn.nextSibling);
   })();
 </script>
+<script>
+  (function () {
+    var baseBtn = document.querySelector('a[href*="about.html"]');
+    if (!baseBtn) return;
+    var qBtn = baseBtn.cloneNode(true);
+    qBtn.href = "./quiz.html";
+    var w = document.createTreeWalker(qBtn, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = w.nextNode())) {
+      if (node.nodeValue.indexOf("جوړ") !== -1) {
+        node.nodeValue = "دیني پوښتنې";
+      }
+    }
+    baseBtn.parentNode.insertBefore(qBtn, baseBtn.nextSibling);
+  })();
+</script>
 
 </body>
 </html>
