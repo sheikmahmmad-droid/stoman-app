@@ -200,5 +200,30 @@
 
     render();
   </script>
+<script>
+  (function () {
+    var box = document.createElement("section");
+    box.setAttribute("dir", "rtl");
+    box.style.cssText =
+      "margin:10px auto 14px;max-width:410px;padding:0 10px;";
+    box.innerHTML =
+      '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">' +
+        '<input id="pdfPageInput" type="number" min="1" max="282" value="2" style="width:74px;padding:8px;border-radius:12px;border:1.4px solid #e4c163;background:#0b1b36;color:#e4c163;text-align:center;font-weight:700;" />' +
+        '<button type="button" id="openPdfPageBtn" style="flex:1;padding:9px 10px;border-radius:14px;border:1.4px solid #e4c163;background:#e4c163;color:#07162e;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">د PDF دا مخ خلاص کړئ</button>' +
+      '</div>' +
+      '<iframe id="sirajiPdfView" src="./siraji.pdf#page=2" title="الکافي شرح سراجي PDF" style="width:100%;height:70vh;border:1.5px solid #e4c163;border-radius:14px;background:#fbf8ef;"></iframe>';
+
+    var host = document.querySelector("main") || document.body;
+    host.appendChild(box);
+
+    var inp = document.getElementById("pdfPageInput");
+    var frame = document.getElementById("sirajiPdfView");
+    document.getElementById("openPdfPageBtn").onclick = function () {
+      var p = Math.max(1, Math.min(282, parseInt(inp.value, 10) || 1));
+      inp.value = p;
+      frame.src = "./siraji.pdf#page=" + p;
+    };
+  })();
+</script>
 </body>
 </html>
