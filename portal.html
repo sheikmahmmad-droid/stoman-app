@@ -1197,5 +1197,24 @@
   })();
 </script>
 </body>
+<script>
+  (function () {
+    var baseBtn = document.querySelector('a[href*="share-card.html"]') || document.querySelector('a[href*="quiz.html"]');
+    if (!baseBtn || document.querySelector('a[href*="tracker.html"]')) return;
+    var tBtn = baseBtn.cloneNode(true);
+    tBtn.href = "./tracker.html";
+    var w = document.createTreeWalker(tBtn, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = w.nextNode())) {
+      var t = node.nodeValue.trim();
+      if (t && t.length > 4) {
+        node.nodeValue = "د عبادت تعقیب";
+      } else if (t && t.length <= 4) {
+        node.nodeValue = "📿";
+      }
+    }
+    baseBtn.parentNode.insertBefore(tBtn, baseBtn.nextSibling);
+  })();
+</script>
 
 </html>
