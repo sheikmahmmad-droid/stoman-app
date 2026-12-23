@@ -1034,8 +1034,9 @@
       var url =
         ["https:", "", "api." + "open-meteo.com", "v1", "forecast"].join("/") +
         "?latitude=30.1798&longitude=66.9750" +
-        "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
-        "&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi";
+        "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" + 
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Asia%2FKarachi";
+
 
       fetch(url)
         .then(function (r) { return r.json(); })
@@ -1052,7 +1053,25 @@
               Math.round(c.wind_speed_10m) + ' km/h</strong></div>' +
             '<div>د نن تر ټولو لوړه / ټیټه: <strong style="direction:ltr;display:inline-block;">' +
               Math.round(d.temperature_2m_max[0]) + '° / ' + Math.round(d.temperature_2m_min[0]) + '°' +
-            '</strong></div>';
+    
+                        '<div style="margin-top:10px;padding-top:9px;border-top:1px solid rgba(228,193,99,0.35);' +
+              'display:flex;gap:8px;">' +
+              '<div style="flex:1;background:#07162e;border:1px solid rgba(228,193,99,0.4);border-radius:12px;padding:7px 6px;">' +
+                '<div style="color:#e4c163;font-weight:700;font-size:13.5px;">سبا</div>' +
+                '<div style="font-size:13px;color:#f8f5e9;">' + (codeNames[d.weather_code[1]] || "عادي هوا") + '</div>' +
+                '<div style="direction:ltr;font-weight:700;font-size:13.5px;color:#f3e4b2;">' +
+                  Math.round(d.temperature_2m_max[1]) + '° / ' + Math.round(d.temperature_2m_min[1]) + '°' +
+                '</div>' +
+              '</div>' +
+              '<div style="flex:1;background:#07162e;border:1px solid rgba(228,193,99,0.4);border-radius:12px;padding:7px 6px;">' +
+                '<div style="color:#e4c163;font-weight:700;font-size:13.5px;">بل سبا</div>' +
+                '<div style="font-size:13px;color:#f8f5e9;">' + (codeNames[d.weather_code[2]] || "عادي هوا") + '</div>' +
+                '<div style="direction:ltr;font-weight:700;font-size:13.5px;color:#f3e4b2;">' +
+                  Math.round(d.temperature_2m_max[2]) + '° / ' + Math.round(d.temperature_2m_min[2]) + '°' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
         })
         .catch(function () {
           document.getElementById("weatherBody").textContent =
