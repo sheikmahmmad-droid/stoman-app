@@ -3,6 +3,7 @@
   var VALID = ["ps", "ur", "ar", "en"];
 
   var DICT = {
+    // پورټل او عمومي نیویګېشن
     "ستومان": { ur: "ستومان", ar: "ستومان", en: "Stoman" },
     "د ساعت پاڼه": { ur: "گھڑی کا صفحہ", ar: "صفحة الساعة", en: "Clock Page" },
     "موضوع، کتاب یا وسیله ولټوئ...": {
@@ -99,23 +100,58 @@
     "د عبادت تعقیب": { ur: "عبادت ٹریکر", ar: "متابعة العبادات", en: "Worship Tracker" },
     "د ماشومانو زده‌کړه": { ur: "بچوں کی تعلیم", ar: "تعليم الأطفال", en: "Kids Learning" },
     "اپلیکېشن شریکول": { ur: "ایپ شیئر کریں", ar: "مشاركة التطبيق", en: "Share App" },
+
+    // عمومي تڼۍ (حسابګر، پوښتنې، لارښود)
+    "حسابول": { ur: "حساب کریں", ar: "احسب", en: "Calculate" },
+    "بیا پیلول": { ur: "دوبارہ شروع کریں", ar: "إعادة الضبط", en: "Reset" },
+    "پاکول": { ur: "صاف کریں", ar: "مسح", en: "Clear" },
+    "بندول": { ur: "بند کریں", ar: "إغلاق", en: "Close" },
+    "شاته": { ur: "واپس", ar: "رجوع", en: "Back" },
+    "مخکنی": { ur: "پچھلا", ar: "السابق", en: "Previous" },
+    "بل": { ur: "اگلا", ar: "التالي", en: "Next" },
+    "بل پیغام": { ur: "اگلا پیغام", ar: "الرسالة التالية", en: "Next Message" },
+    "بله پوښتنه": { ur: "اگلا سوال", ar: "السؤال التالي", en: "Next Question" },
+    "پایله": { ur: "نتیجہ", ar: "النتيجة", en: "Result" },
     "ټول": { ur: "سب", ar: "الكل", en: "All" },
+    "لټون": { ur: "تلاش", ar: "بحث", en: "Search" },
+    "کاپي کول": { ur: "کاپی کریں", ar: "نسخ", en: "Copy" },
+    "شریکول": { ur: "شیئر کریں", ar: "مشاركة", en: "Share" },
+    "خوندي کول": { ur: "محفوظ کریں", ar: "حفظ", en: "Save" },
+    "هو": { ur: "ہاں", ar: "نعم", en: "Yes" },
+    "نه": { ur: "نہیں", ar: "لا", en: "No" },
+
+    // زکات او میراث
+    "نصاب": { ur: "نصاب", ar: "النصاب", en: "Nisab" },
+    "سره زر": { ur: "سونا", ar: "الذهب", en: "Gold" },
+    "سپین زر": { ur: "چاندی", ar: "الفضة", en: "Silver" },
+    "نغدې پیسې": { ur: "نقد رقم", ar: "النقد", en: "Cash" },
+    "پورونه": { ur: "قرضے", ar: "الديون", en: "Debts" },
+    "د زکات اندازه": { ur: "زکوٰۃ کی مقدار", ar: "مقدار الزكاة", en: "Zakat Due" },
+    "ټوله شتمني": { ur: "کل مالیت", ar: "إجمالي التركة", en: "Total Estate" },
+    "وارثان": { ur: "ورثاء", ar: "الورثة", en: "Heirs" },
+    "مېړه": { ur: "شوہر", ar: "الزوج", en: "Husband" },
+    "مېرمن": { ur: "بیوی", ar: "الزوجة", en: "Wife" },
+    "پلار": { ur: "والد", ar: "الأب", en: "Father" },
+    "مور": { ur: "والدہ", ar: "الأم", en: "Mother" },
+    "زوی": { ur: "بیٹا", ar: "الابن", en: "Son" },
+    "لور": { ur: "بیٹی", ar: "البنت", en: "Daughter" },
+
+    // انځوریز کارت
     "آیت": { ur: "آیت", ar: "آية", en: "Verse" },
     "حدیث": { ur: "حدیث", ar: "حديث", en: "Hadith" },
     "دعا": { ur: "دعا", ar: "دعاء", en: "Dua" },
     "تیاره نیلي": { ur: "گہرا نیلا", ar: "أزرق داكن", en: "Dark Navy" },
     "شین زمردي": { ur: "زمردی سبز", ar: "أخضر زمردي", en: "Emerald Green" },
     "تور طلايي": { ur: "سیاہ سنہری", ar: "أسود ذهبي", en: "Black Gold" },
-    "مخکنی": { ur: "پچھلا", ar: "السابق", en: "Previous" },
-    "بل پیغام": { ur: "اگلا پیغام", ar: "الرسالة التالية", en: "Next Message" },
     "واټساپ ته شریکول": { ur: "واٹس ایپ پر شیئر کریں", ar: "مشاركة عبر واتساب", en: "Share to WhatsApp" },
-    "خوندي کول": { ur: "محفوظ کریں", ar: "حفظ الصورة", en: "Save Image" },
     "خپل متن پر کارت ولیکئ": { ur: "اپنا متن کارڈ پر لکھیں", ar: "اكتب نصك على البطاقة", en: "Write Custom Text" },
     "دلته خپل آیت، حدیث یا دعا هم لیکلی شئ...": {
       ur: "یہاں اپنی آیت، حدیث یا دعا بھی لکھ سکتے ہیں...",
       ar: "يمكنك كتابة آية أو حديث أو دعاء هنا...",
       en: "Write your own verse, hadith, or dua here..."
     },
+
+    // د عبادت تعقیب او قضا
     "پرله‌پسې ورځې": { ur: "مسلسل دن", ar: "أيام متتالية", en: "Day Streak" },
     "د نن بشپړتیا": { ur: "آج کی تکمیل", ar: "إنجاز اليوم", en: "Today Done" },
     "تر ټولو اوږده لړۍ": { ur: "سب سے طویل سلسلہ", ar: "أطول سلسلة", en: "Best Streak" },
@@ -131,6 +167,8 @@
     "د سهار اذکار": { ur: "صبح کے اذکار", ar: "أذكار الصباح", en: "Morning Adhkar" },
     "د ماښام اذکار": { ur: "شام کے اذکار", ar: "أذكار المساء", en: "Evening Adhkar" },
     "د قرآن کریم تلاوت": { ur: "قرآن کریم کی تلاوت", ar: "تلاوة القرآن الكريم", en: "Quran Recitation" },
+
+    // د ماشومانو زده‌کړه
     "لنډ سورتونه": { ur: "چھوٹی سورتیں", ar: "قصار السور", en: "Short Surahs" },
     "پنځه کلمې": { ur: "پانچ کلمے", ar: "الكلمات الخمس", en: "Five Kalimas" },
     "دعاګانې": { ur: "دعائیں", ar: "الأدعية", en: "Duas" },
@@ -172,12 +210,46 @@
   }
 
   var busy = false;
+  var currentLang = "ps";
+
+  function translateDom(lang) {
+    if (!document.body) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var p = node.parentNode;
+      if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || (p.closest && p.closest("#stomanLangBar"))) continue;
+      if (!node._stomanOrig) {
+        var raw = norm(node.nodeValue);
+        if (raw && DICT[raw]) node._stomanOrig = raw;
+      }
+      if (node._stomanOrig) {
+        var key = node._stomanOrig;
+        var target = lang === "ps" ? key : (DICT[key][lang] || key);
+        if (node.nodeValue !== target) node.nodeValue = target;
+      }
+    }
+
+    var fields = document.querySelectorAll("textarea[placeholder], input[placeholder]");
+    for (var i = 0; i < fields.length; i++) {
+      var el = fields[i];
+      if (!el._stomanPh) {
+        var ph = norm(el.getAttribute("placeholder"));
+        if (DICT[ph]) el._stomanPh = ph;
+      }
+      if (el._stomanPh) {
+        var nextPh = lang === "ps" ? el._stomanPh : (DICT[el._stomanPh][lang] || el._stomanPh);
+        if (el.getAttribute("placeholder") !== nextPh) el.setAttribute("placeholder", nextPh);
+      }
+    }
+  }
 
   function applyLang(lang) {
     if (busy) return;
     busy = true;
     try {
       if (VALID.indexOf(lang) === -1) lang = "ps";
+      currentLang = lang;
       saveLang(lang);
 
       document.documentElement.lang = lang;
@@ -186,34 +258,7 @@
       var back = document.querySelector(".back");
       if (back) back.textContent = lang === "en" ? "←" : "→";
 
-      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-      var node;
-      while ((node = walker.nextNode())) {
-        var p = node.parentNode;
-        if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || p.closest("#stomanLangBar")) continue;
-        if (!node._stomanOrig) {
-          var raw = norm(node.nodeValue);
-          if (raw && DICT[raw]) node._stomanOrig = raw;
-        }
-        if (node._stomanOrig) {
-          var key = node._stomanOrig;
-          var target = lang === "ps" ? key : (DICT[key][lang] || key);
-          if (node.nodeValue !== target) node.nodeValue = target;
-        }
-      }
-
-      var fields = document.querySelectorAll("textarea[placeholder], input[placeholder]");
-      for (var i = 0; i < fields.length; i++) {
-        var el = fields[i];
-        if (!el._stomanPh) {
-          var ph = norm(el.getAttribute("placeholder"));
-          if (DICT[ph]) el._stomanPh = ph;
-        }
-        if (el._stomanPh) {
-          var nextPh = lang === "ps" ? el._stomanPh : (DICT[el._stomanPh][lang] || el._stomanPh);
-          if (el.getAttribute("placeholder") !== nextPh) el.setAttribute("placeholder", nextPh);
-        }
-      }
+      translateDom(lang);
 
       var btns = document.querySelectorAll("#stomanLangBar button");
       for (var j = 0; j < btns.length; j++) {
@@ -263,9 +308,13 @@
     addLangBar();
     applyLang(detectLang());
     setTimeout(function () { applyLang(detectLang()); }, 200);
-    document.addEventListener("click", function () {
-      setTimeout(function () { applyLang(detectLang()); }, 150);
-    });
+
+    if (window.MutationObserver && document.body) {
+      var obs = new MutationObserver(function () {
+        if (!busy) translateDom(currentLang);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   if (document.readyState === "loading") {
