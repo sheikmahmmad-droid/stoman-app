@@ -3,12 +3,69 @@
   var VALID = ["ps", "ur", "ar", "en"];
 
   var DICT = {
-    // عمومي تڼۍ او سرلیکونه
+    // د اصلي ساعت پاڼې او پورټل کارتونه (له دواړو سکرین‌شاټونو څخه)
     "د شیخ محمد ستومان اسلامي اپلیکېشن": {
       ur: "شیخ محمد ستومان اسلامی ایپلیکیشن",
       ar: "تطبيق الشيخ محمد ستومان الإسلامي",
       en: "Sheikh Mohammad Stoman Islamic App"
     },
+    "قرآن کریم · پښتو ژباړه": {
+      ur: "قرآن کریم · اردو ترجمہ",
+      ar: "القرآن الكريم · التفسير والترجمة",
+      en: "Holy Quran · Translation"
+    },
+    "قرآن کریم، تفسیر او ترجمه": {
+      ur: "قرآن کریم، تفسیر اور ترجمہ",
+      ar: "القرآن الكريم والتفسير والترجمة",
+      en: "Holy Quran, Tafsir & Translation"
+    },
+    "د میراث اسانه وېش": {
+      ur: "وراثت کی آسان تقسیم",
+      ar: "القسمة الميسرة للميراث",
+      en: "Easy Inheritance Calculator"
+    },
+    "د زکات اسانه حسابګر": {
+      ur: "زکوٰۃ کا آسان حساب",
+      ar: "حاسبة الزكاة الميسرة",
+      en: "Easy Zakat Calculator"
+    },
+    "د ورځې پیغام او روژه": {
+      ur: "آج کا پیغام اور روزہ",
+      ar: "رسالة اليوم والصيام",
+      en: "Daily Message & Fasting"
+    },
+    "د قضایي لمونځونو او روژو شمېرګر": {
+      ur: "قضا نمازوں اور روزوں کا شمار",
+      ar: "عداد الصلوات والصيام الفائتة",
+      en: "Missed Prayers & Fasts Tracker"
+    },
+    "د الله تعالی ۹۹ نومونه": {
+      ur: "اللہ تعالیٰ کے 99 نام",
+      ar: "أسماء الله الحسنى",
+      en: "99 Names of Allah"
+    },
+    "د سهار او ماښام اذکار": {
+      ur: "صبح و شام کے اذکار",
+      ar: "أذكار الصباح والمساء",
+      en: "Morning & Evening Adhkar"
+    },
+    "تسبیح شمېرګر": {
+      ur: "تسبیح کاؤنٹر",
+      ar: "عداد التسبيح",
+      en: "Tasbih Counter"
+    },
+    "مکه او مدینه په ژوندۍ بڼه": {
+      ur: "مکہ اور مدینہ براہِ راست",
+      ar: "بث مباشر لمكة والمدينة",
+      en: "Makkah & Madinah Live"
+    },
+    "د هوا حالات": {
+      ur: "موسم کا حال",
+      ar: "حالة الطقس",
+      en: "Weather Forecast"
+    },
+
+    // عمومي تڼۍ
     "انځوریز کارت": {
       ur: "تصویری کارڈ",
       ar: "بطاقة دعوية",
@@ -80,22 +137,40 @@
     "⏹ ودرول": { ur: "⏹ روکیں", ar: "⏹ إيقاف", en: "⏹ Stop" }
   };
 
+  function norm(s) {
+    return (s || "").replace(/\s+/g, " ").trim();
+  }
+
   function detectLang() {
-    var saved = "";
     try {
-      saved = (localStorage.getItem(KEY) || localStorage.getItem("lang") || localStorage.getItem("appLang") || "").toLowerCase();
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || "";
+        if (/lang/i.test(k)) {
+          var v = (localStorage.getItem(k) || "").toLowerCase().slice(0, 2);
+          if (VALID.indexOf(v) !== -1) return v;
+        }
+      }
     } catch (e) {}
-    if (VALID.indexOf(saved) !== -1) return saved;
     var docLang = (document.documentElement.lang || "ps").toLowerCase().slice(0, 2);
     return VALID.indexOf(docLang) !== -1 ? docLang : "ps";
   }
 
-  function applyLang(lang) {
-    if (VALID.indexOf(lang) === -1) lang = "ps";
+  function syncAllStorageKeys(lang) {
     try {
       localStorage.setItem(KEY, lang);
       localStorage.setItem("lang", lang);
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || "";
+        if (/lang/i.test(k)) {
+          localStorage.setItem(k, lang);
+        }
+      }
     } catch (e) {}
+  }
+
+  function applyLang(lang) {
+    if (VALID.indexOf(lang) === -1) lang = "ps";
+    syncAllStorageKeys(lang);
 
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
@@ -109,7 +184,7 @@
       var parent = node.parentNode;
       if (!parent || parent.tagName === "SCRIPT" || parent.tagName === "STYLE") continue;
       if (!node._stomanOrig) {
-        var raw = node.nodeValue.trim();
+        var raw = norm(node.nodeValue);
         if (raw && DICT[raw]) node._stomanOrig = raw;
       }
       if (node._stomanOrig) {
@@ -122,7 +197,7 @@
     for (var i = 0; i < fields.length; i++) {
       var el = fields[i];
       if (!el._stomanPh) {
-        var ph = el.getAttribute("placeholder").trim();
+        var ph = norm(el.getAttribute("placeholder"));
         if (DICT[ph]) el._stomanPh = ph;
       }
       if (el._stomanPh) {
@@ -130,8 +205,9 @@
       }
     }
 
-    if (DICT[document.title]) {
-      document.title = lang === "ps" ? document.title : DICT[document.title][lang];
+    var titleKey = norm(document.title);
+    if (DICT[titleKey]) {
+      document.title = lang === "ps" ? titleKey : DICT[titleKey][lang];
     }
 
     var btns = document.querySelectorAll("#stomanLangBar button");
@@ -174,9 +250,16 @@
 
   function init() {
     addLangBar();
-    var current = detectLang();
-    applyLang(current);
-    setTimeout(function () { applyLang(detectLang()); }, 180);
+    applyLang(detectLang());
+    setTimeout(function () { applyLang(detectLang()); }, 200);
+    document.addEventListener("click", function () {
+      setTimeout(function () {
+        var latest = detectLang();
+        if (document.documentElement.lang !== latest) {
+          applyLang(latest);
+        }
+      }, 120);
+    });
   }
 
   if (document.readyState === "loading") {
