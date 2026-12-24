@@ -226,33 +226,41 @@
         ctx.textBaseline = "middle";
 
         ctx.fillStyle = th.gold;
-        ctx.font = '700 40px "Noto Naskh Arabic", Tahoma, sans-serif';
-        ctx.fillText("✦ " + (item.cat || "پیغام") + " ✦", w / 2, 160);
+        ctx.font = "700 40px \"Noto Naskh Arabic\", Tahoma, sans-serif";
+        ctx.fillText("✦ " + (item.cat || "پیغام") + " ✦", w / 2, 155);
 
         ctx.beginPath();
-        ctx.moveTo(w / 2 - 180, 220);
-        ctx.lineTo(w / 2 + 180, 220);
+        ctx.moveTo(w / 2 - 180, 212);
+        ctx.lineTo(w / 2 + 180, 212);
         ctx.strokeStyle = "rgba(228,193,99,0.55)";
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
         var arText = fixShaddaKasra(item.ar);
-        ctx.font = '700 60px "Noto Naskh Arabic", Tahoma, sans-serif';
-        var arLines = arText ? wrapLines(arText, w - 200) : [];
+        var arSize = 58, psSize = 44, arLines = [], psLines = [];
+        var arStep = 96, psStep = 76, gap = 38, refGap = 62, totalH = 0;
+        var maxBoxH = 760;
 
-        ctx.font = '500 45px "Noto Naskh Arabic", Tahoma, sans-serif';
-        var psLines = item.ps ? wrapLines(item.ps, w - 210) : [];
+        while (arSize >= 34) {
+          arStep = Math.round(arSize * 1.65);
+          psStep = Math.round(psSize * 1.72);
+          ctx.font = "700 " + arSize + "px \"Noto Naskh Arabic\", Tahoma, sans-serif";
+          arLines = arText ? wrapLines(arText, w - 210) : [];
+          ctx.font = "500 " + psSize + "px \"Noto Naskh Arabic\", Tahoma, sans-serif";
+          psLines = item.ps ? wrapLines(item.ps, w - 220) : [];
+          gap = (arLines.length && psLines.length) ? 38 : 0;
+          refGap = item.ref ? 62 : 0;
+          totalH = arLines.length * arStep + gap + psLines.length * psStep + refGap;
+          if (totalH <= maxBoxH) break;
+          arSize -= 4;
+          psSize = Math.max(30, psSize - 3);
+        }
 
-        var arStep = 104;
-        var psStep = 82;
-        var gap = (arLines.length && psLines.length) ? 46 : 0;
-        var refGap = item.ref ? 68 : 0;
-        var totalH = arLines.length * arStep + gap + psLines.length * psStep + refGap;
-        var y = Math.max(330, 680 - totalH / 2);
+        var y = 675 - totalH / 2 + arStep / 2;
 
         if (arLines.length) {
           ctx.fillStyle = th.ar;
-          ctx.font = '700 60px "Noto Naskh Arabic", Tahoma, sans-serif';
+          ctx.font = "700 " + arSize + "px \"Noto Naskh Arabic\", Tahoma, sans-serif";
           arLines.forEach(function (ln) {
             ctx.fillText(ln, w / 2, y);
             y += arStep;
@@ -262,7 +270,7 @@
 
         if (psLines.length) {
           ctx.fillStyle = th.ps;
-          ctx.font = '500 45px "Noto Naskh Arabic", Tahoma, sans-serif';
+          ctx.font = "500 " + psSize + "px \"Noto Naskh Arabic\", Tahoma, sans-serif";
           psLines.forEach(function (ln) {
             ctx.fillText(ln, w / 2, y);
             y += psStep;
@@ -271,8 +279,8 @@
 
         if (item.ref) {
           ctx.fillStyle = th.gold;
-          ctx.font = '600 36px "Noto Naskh Arabic", Tahoma, sans-serif';
-          ctx.fillText("(" + item.ref + ")", w / 2, Math.min(y + 42, 1085));
+          ctx.font = "600 35px \"Noto Naskh Arabic\", Tahoma, sans-serif";
+          ctx.fillText("(" + item.ref + ")", w / 2, Math.min(y + 24, 1085));
         }
 
         ctx.beginPath();
@@ -283,7 +291,7 @@
         ctx.stroke();
 
         ctx.fillStyle = th.gold;
-        ctx.font = '700 36px "Noto Naskh Arabic", Tahoma, sans-serif';
+        ctx.font = "700 36px \"Noto Naskh Arabic\", Tahoma, sans-serif";
         ctx.fillText("د شیخ محمد ستومان اسلامي اپلیکېشن", w / 2, 1215);
 
         statusHint.textContent = customLabel || ("کارت " + (idx + 1) + " / " + pool.length);
@@ -377,7 +385,7 @@
       renderThemes();
       rebuildPool(false);
 
-      fetch("./cards-data.js?v=63", { cache: "no-store" })
+      fetch("./cards-data.js?v=64", { cache: "no-store" })
         .then(function (r) { return r.ok ? r.text() : ""; })
         .then(function (code) {
           if (!code) return;
