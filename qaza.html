@@ -17,11 +17,11 @@
     }
     .app {
       width: 100%;
-      max-width: 430px; 
-      padding: 62px 12px 32px;
+      max-width: 430px;
+      padding: 60px 12px 34px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .topbar {
       display: flex;
@@ -45,71 +45,120 @@
     h1 { font-size: 16.5px; color: #e4c163; text-align: center; }
     .card {
       background: #0b1b36;
-      border: 1.4px solid rgba(228, 193, 99, 0.7);
-      border-radius: 16px;
-      padding: 13px 12px;
+      border: 1.3px solid rgba(228, 193, 99, 0.55);
+      border-radius: 20px;
+      padding: 14px 13px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
+    }
+    .sec-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #e4c163;
+      padding: 2px 4px;
     }
     .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(228, 193, 99, 0.25);
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(228, 193, 99, 0.35);
     }
-    .name { font-size: 15px; font-weight: 600; color: #f8f5e9; }
-    .controls { display: flex; align-items: center; gap: 6px; }
-    .btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1.2px solid #e4c163;
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #f8f5e9;
+    }
+    .sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .circle-btn.plus {
+      background: transparent;
+      border: 1.6px solid #e4c163;
+      color: #e4c163;
+    }
+    .circle-btn.minus {
       background: #e4c163;
+      border: 1.6px solid #e4c163;
       color: #07162e;
+    }
+    .count {
+      min-width: 28px;
+      text-align: center;
       font-size: 18px;
       font-weight: 700;
-      cursor: pointer;
+      color: #ffffff;
     }
-    .btn.minus { background: #07162e; color: #e4c163; }
-    .count {
-      min-width: 44px;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 700;
-      color: #f8e7b0;
+    .bulk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
     }
-    .bulk { display: flex; gap: 8px; align-items: center; }
-    input[type="number"] {
-      flex: 1;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1.2px solid rgba(228, 193, 99, 0.6);
+    .bulk-label {
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .bulk-input {
+      width: 96px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      border: 1.2px solid rgba(228, 193, 99, 0.55);
       background: #07162e;
-      color: #f8f5e9;
+      color: #ffffff;
+      text-align: center;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 15.5px;
+      font-weight: 600;
     }
-    .wide-btn {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1.2px solid #e4c163;
-      background: #e4c163;
-      color: #07162e;
+    .pill-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .pill-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.3px solid rgba(228, 193, 99, 0.75);
+      background: #07162e;
+      color: #f8e7b0;
       font-family: inherit;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
-    .wide-btn.ghost { background: #07162e; color: #e4c163; }
-    .summary {
-      text-align: center;
-      font-size: 14.5px;
-      color: #f3e4b2;
+    .note {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.7;
+      padding: 0 4px;
     }
   </style>
 </head>
@@ -122,30 +171,44 @@
     </header>
 
     <section class="card">
-      <div class="bulk">
-        <input type="number" id="daysInput" min="1" placeholder="30" />
-        <button type="button" class="wide-btn" id="addDaysBtn">+ ورځې</button>
+      <div class="sec-title">۱. د قضایي لمونځونو حساب</div>
+      <div id="prayerList" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+      <div class="bulk-row">
+        <span class="bulk-label">د ورځو چټک زیاتول:</span>
+        <input type="number" id="daysInput" class="bulk-input" min="1" value="30" />
       </div>
-      <div class="summary" id="totalBox">0</div>
+      <div class="pill-wrap">
+        <button type="button" class="pill-btn" id="addAllBtn">+ پر ټولو زیات کړئ</button>
+      </div>
     </section>
 
-    <section class="card" id="listBox"></section>
-
-    <button type="button" class="wide-btn ghost" id="resetBtn">بیا پیلول</button>
+    <section class="card">
+      <div class="sec-title">۲. د قضایي روژو حساب</div>
+      <div id="fastBox"></div>
+      <p class="note">ټول شمېر په همدې مبایل کې خوندي پاتې کېږي.</p>
+      <div class="pill-wrap">
+        <button type="button" class="pill-btn" id="resetBtn">ټول صفر کول</button>
+      </div>
+    </section>
   </main>
 
   <script>
     (function () {
       var STORE = "stoman_qaza_v1";
-      var ITEMS = [
-        { key: "fajr", label: "د سهار (فجر) لمونځ" },
-        { key: "dhuhr", label: "د ماسپښین (ظهر) لمونځ" },
-        { key: "asr", label: "د مازدیګر (عصر) لمونځ" },
-        { key: "maghrib", label: "د ماښام (مغرب) لمونځ" },
-        { key: "isha", label: "د ماخوستن (عشاء) لمونځ" },
-        { key: "witr", label: "وتر" },
-        { key: "fast", label: "روژه" }
+      var PRAYERS = [
+        { key: "fajr", label: "د سهار لمونځ (فجر)", sub: "۲ فرض" },
+        { key: "dhuhr", label: "د ماسپښین لمونځ (ظهر)", sub: "۴ فرض" },
+        { key: "asr", label: "د مازدیګر لمونځ (عصر)", sub: "۴ فرض" },
+        { key: "maghrib", label: "د ماښام لمونځ (مغرب)", sub: "۳ فرض" },
+        { key: "isha", label: "د ماخوستن لمونځ (عشاء)", sub: "۴ فرض" },
+        { key: "witr", label: "د وتر لمونځ (واجب)", sub: "۳ واجب" }
       ];
+      var FAST = {
+        key: "fast",
+        label: "قضایي روژې",
+        sub: "د ادا کولو پر مهال (-) کېکاږئ"
+      };
 
       function load() {
         try {
@@ -155,53 +218,57 @@
         }
       }
 
-      function save(data) {
+      function save(d) {
         try {
-          localStorage.setItem(STORE, JSON.stringify(data));
+          localStorage.setItem(STORE, JSON.stringify(d));
         } catch (e) {}
       }
 
       var data = load();
-      var listBox = document.getElementById("listBox");
-      var totalBox = document.getElementById("totalBox");
+      var prayerList = document.getElementById("prayerList");
+      var fastBox = document.getElementById("fastBox");
 
-      function render() {
-        listBox.innerHTML = "";
-        var total = 0;
-        ITEMS.forEach(function (it) {
-          var val = Math.max(0, parseInt(data[it.key] || 0, 10) || 0);
-          total += val;
-          var row = document.createElement("div");
-          row.className = "row";
-          row.innerHTML =
-            '<span class="name">' + it.label + "</span>" +
-            '<div class="controls">' +
-              '<button type="button" class="btn minus">−</button>' +
-              '<span class="count">' + val + "</span>" +
-              '<button type="button" class="btn">+</button>' +
-            "</div>";
-          var btns = row.querySelectorAll("button");
-          btns[0].onclick = function () {
-            data[it.key] = Math.max(0, val - 1);
-            save(data);
-            render();
-          };
-          btns[1].onclick = function () {
-            data[it.key] = val + 1;
-            save(data);
-            render();
-          };
-          listBox.appendChild(row);
-        });
-        totalBox.textContent = String(total);
+      function makeRow(item) {
+        var val = Math.max(0, parseInt(data[item.key] || 0, 10) || 0);
+        var row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML =
+          '<div class="info">' +
+            '<span class="name">' + item.label + "</span>" +
+            '<span class="sub">' + item.sub + "</span>" +
+          "</div>" +
+          '<div class="controls">' +
+            '<button type="button" class="circle-btn plus">+</button>' +
+            '<span class="count">' + val + "</span>" +
+            '<button type="button" class="circle-btn minus">−</button>' +
+          "</div>";
+        row.querySelector(".plus").onclick = function () {
+          data[item.key] = val + 1;
+          save(data);
+          render();
+        };
+        row.querySelector(".minus").onclick = function () {
+          data[item.key] = Math.max(0, val - 1);
+          save(data);
+          render();
+        };
+        return row;
       }
 
-      document.getElementById("addDaysBtn").onclick = function () {
+      function render() {
+        prayerList.innerHTML = "";
+        PRAYERS.forEach(function (p) {
+          prayerList.appendChild(makeRow(p));
+        });
+        fastBox.innerHTML = "";
+        fastBox.appendChild(makeRow(FAST));
+      }
+
+      document.getElementById("addAllBtn").onclick = function () {
         var n = Math.max(1, parseInt(document.getElementById("daysInput").value || "0", 10) || 0);
         if (!n) return;
-                ["fajr", "dhuhr", "asr", "maghrib", "isha", "witr", "fast"].forEach(function (k) {
-                  
-          data[k] = (parseInt(data[k] || 0, 10) || 0) + n;
+        PRAYERS.forEach(function (p) {
+          data[p.key] = (parseInt(data[p.key] || 0, 10) || 0) + n;
         });
         save(data);
         render();
