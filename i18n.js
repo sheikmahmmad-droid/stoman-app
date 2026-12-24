@@ -234,13 +234,15 @@
     }
   }
 
-  function addLangBar() {
+    function addLangBar() {
     if (document.getElementById("stomanLangBar") || !document.body) return;
+    document.body.style.paddingTop = "52px";
     var bar = document.createElement("div");
     bar.id = "stomanLangBar";
     bar.style.cssText =
-      "position:relative;z-index:9999;display:flex;justify-content:center;gap:6px;" +
-      "width:100%;max-width:430px;padding:8px 10px 4px;margin:0 auto;direction:ltr;";
+      "position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;" +
+      "display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;" +
+      "width:calc(100% - 24px);max-width:406px;height:36px;direction:ltr;";
     [
       { code: "ps", label: "پښتو" },
       { code: "ur", label: "اردو" },
@@ -252,13 +254,14 @@
       b.setAttribute("data-lang", it.code);
       b.textContent = it.label;
       b.style.cssText =
-        "flex:1;padding:6px 4px;border-radius:10px;border:1px solid rgba(228,193,99,0.65);" +
-        "font-family:inherit;font-size:12.5px;cursor:pointer;";
+        "flex:1;height:34px;padding:0 4px;border-radius:10px;" +
+        "border:1px solid rgba(228,193,99,0.7);font-family:inherit;font-size:12.5px;cursor:pointer;";
       b.onclick = function () { applyLang(it.code); };
       bar.appendChild(b);
     });
-    document.body.insertBefore(bar, document.body.firstChild);
+    document.body.appendChild(bar);
   }
+
 
   window.STOMAN_SET_LANG = applyLang;
 
