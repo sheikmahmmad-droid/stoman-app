@@ -21,7 +21,7 @@
       padding: 14px 12px 32px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .topbar {
       display: flex;
@@ -43,10 +43,15 @@
       font-size: 20px;
     }
     h1 { font-size: 18px; color: #e4c163; }
-    .cats { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat {
-      padding: 6px 11px;
-      border-radius: 18px;
+    .cats, .themes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat, .theme-btn {
+      flex: 1 1 auto;
+      padding: 6px 10px;
+      border-radius: 16px;
       border: 1.2px solid rgba(228, 193, 99, 0.55);
       background: #0b1b36;
       color: #f5f0dc;
@@ -54,7 +59,7 @@
       font-size: 13.5px;
       cursor: pointer;
     }
-    .cat.active {
+    .cat.active, .theme-btn.active {
       background: #e4c163;
       color: #07162e;
       font-weight: 700;
@@ -117,6 +122,7 @@
     </header>
 
     <div class="cats" id="catBar"></div>
+    <div class="themes" id="themeBar"></div>
 
     <div class="preview-box">
       <canvas id="cardCanvas" width="1080" height="1350"></canvas>
@@ -139,91 +145,44 @@
 
   <script>
     (function () {
-      var ITEMS = [
-        {
-          cat: "آیت",
-          ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
-          ps: "بېشکه له هرې سختۍ سره آساني شته.",
-          ref: "سورة الشرح: ۶"
-        },
-        {
-          cat: "آیت",
-          ar: "فَاذْكُرُونِي أَذْكُرْكُمْ",
-          ps: "نو تاسو ما یاد کړئ، زه به تاسو یاد کړم.",
-          ref: "سورة البقرة: ۱۵۲"
-        },
-        {
-          cat: "آیت",
-          ar: "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ",
-          ps: "او هر چیرې چې تاسو یاست، هغه له تاسو سره دی.",
-          ref: "سورة الحدید: ۴"
-        },
-        {
-          cat: "آیت",
-          ar: "وَتَوَكَّلْ عَلَى اللَّهِ وَكَفَىٰ بِاللَّهِ وَكِيلًا",
-          ps: "او پر الله توکل وکړه، او الله د کار سپارلو لپاره بس دی.",
-          ref: "سورة الأحزاب: ۳"
-        },
-        {
-          cat: "حدیث",
-          ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
-          ps: "په تاسو کې تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې وښيي.",
-          ref: "صحیح البخاري"
-        },
-        {
-          cat: "حدیث",
-          ar: "الدَّالُّ عَلَى الْخَيْرِ كَفَاعِلِهِ",
-          ps: "د نېکۍ لار ښوونکی د هغې د کوونکي په څېر اجر لري.",
-          ref: "صحیح مسلم"
-        },
-        {
-          cat: "حدیث",
-          ar: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
-          ps: "دوه کلمې پر ژبه سپکې خو په تله درنې دي: سبحان الله وبحمده، سبحان الله العظیم.",
-          ref: "صحیح البخاري"
-        },
-        {
-          cat: "حدیث",
-          ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
-          ps: "بېشکه د عملونو دارومدار پر نیتونو دی.",
-          ref: "متفق علیه"
-        },
-        {
-          cat: "دعا",
-          ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-          ps: "اې زموږ ربه! موږ ته په دنیا او آخرت کې نېکي راکړه او د اور له عذابه مو وساته.",
-          ref: "سورة البقرة: ۲۰۱"
-        },
-        {
-          cat: "دعا",
-          ar: "رَبِّ زِدْنِي عِلْمًا",
-          ps: "اې زما ربه! زما په علم کې زیاتوالی راوله.",
-          ref: "سورة طه: ۱۱۴"
-        },
-        {
-          cat: "دعا",
-          ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
-          ps: "اې الله! له تا څخه ګټور علم، حلال رزق او قبول شوی عمل غواړم.",
-          ref: "سنن ابن ماجه"
-        },
-        {
-          cat: "دعا",
-          ar: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
-          ps: "اې د زړونو اړوونکیه! زما زړه پر خپل دین ټینګ وساته.",
-          ref: "جامع الترمذي"
-        }
+      var BASE_ITEMS = [
+        { cat: "آیت", ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", ps: "بېشکه له هرې سختۍ سره آساني شته.", ref: "سورة الشرح: ۶" },
+        { cat: "آیت", ar: "فَاذْكُرُونِي أَذْكُرْكُمْ", ps: "نو تاسو ما یاد کړئ، زه به تاسو یاد کړم.", ref: "سورة البقرة: ۱۵۲" },
+        { cat: "آیت", ar: "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ", ps: "او هر چیرې چې تاسو یاست، هغه له تاسو سره دی.", ref: "سورة الحدید: ۴" },
+        { cat: "آیت", ar: "وَتَوَكَّلْ عَلَى اللّٰهِ وَكَفَىٰ بِاللّٰهِ وَكِيلًا", ps: "او پر الله توکل وکړه، او الله د کار سپارلو لپاره بس دی.", ref: "سورة الأحزاب: ۳" },
+        { cat: "حدیث", ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", ps: "په تاسو کې تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې وښيي.", ref: "صحیح البخاري" },
+        { cat: "حدیث", ar: "الدَّالُّ عَلَى الْخَيْرِ كَفَاعِلِهِ", ps: "د نېکۍ لار ښوونکی د هغې د کوونکي په څېر اجر لري.", ref: "صحیح مسلم" },
+        { cat: "حدیث", ar: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِِّسَانِ: سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ، سُبْحَانَ اللّٰهِ الْعَظِيمِ", ps: "دوه کلمې پر ژبه سپکې خو په تله درنې دي: سبحان الله وبحمده، سبحان الله العظیم.", ref: "صحیح البخاري" },
+        { cat: "حدیث", ar: "إِنَّمَا الأَعْمَالُ بِالنِِّيَّاتِ", ps: "بېشکه د عملونو دارومدار پر نیتونو دی.", ref: "متفق علیه" },
+        { cat: "دعا", ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", ps: "اې زموږ ربه! موږ ته په دنیا او آخرت کې نېکي راکړه او د اور له عذابه مو وساته.", ref: "سورة البقرة: ۲۰۱" },
+        { cat: "دعا", ar: "رَبِِّ زِدْنِي عِلْمًا", ps: "اې زما ربه! زما په علم کې زیاتوالی راوله.", ref: "سورة طه: ۱۱۴" },
+        { cat: "دعا", ar: "اللّٰهُمَّ إِنِِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِِّبًا وَعَمَلًا مُتَقَبَّلًا", ps: "اې الله! له تا څخه ګټور علم، حلال رزق او قبول شوی عمل غواړم.", ref: "سنن ابن ماجه" },
+        { cat: "دعا", ar: "يَا مُقَلِِّبَ الْقُلُوبِ ثَبِِّتْ قَلْبِي عَلَى دِينِكَ", ps: "اې د زړونو اړوونکیه! زما زړه پر خپل دین ټینګ وساته.", ref: "جامع الترمذي" }
+      ];
+
+      var THEMES = [
+        { id: "navy", name: "تیاره نیلي", c1: "#0b1f40", c2: "#07162e", c3: "#040d1d", gold: "#e4c163", ar: "#f8e7b0", ps: "#f8f5e9" },
+        { id: "emerald", name: "شین زمردي", c1: "#0d3b2e", c2: "#07261e", c3: "#041611", gold: "#e6c66a", ar: "#f9ebb8", ps: "#f4fbf7" },
+        { id: "black", name: "تور طلايي", c1: "#221e17", c2: "#12100c", c3: "#070605", gold: "#e8c55c", ar: "#fae8b4", ps: "#f8f5e9" }
       ];
 
       var CATS = ["ټول", "آیت", "حدیث", "دعا"];
+      var allItems = BASE_ITEMS.slice();
       var activeCat = "ټول";
-      var pool = ITEMS.slice();
+      var activeTheme = THEMES[0];
+      var pool = allItems.slice();
       var idx = 0;
       var currentItem = pool[0];
 
       var canvas = document.getElementById("cardCanvas");
       var ctx = canvas.getContext("2d");
       var catBar = document.getElementById("catBar");
+      var themeBar = document.getElementById("themeBar");
       var statusHint = document.getElementById("statusHint");
+
+      function fixShaddaKasra(txt) {
+        return (txt || "").replace(/\u0651\u0650/g, "\u0650\u0651");
+      }
 
       function wrapLines(text, maxWidth) {
         var words = (text || "").trim().split(/\s+/);
@@ -242,18 +201,19 @@
         return lines;
       }
 
-      function drawCard(item) {
+      function drawCard(item, customLabel) {
         currentItem = item;
         var w = canvas.width, h = canvas.height;
+        var th = activeTheme;
 
         var bg = ctx.createLinearGradient(0, 0, 0, h);
-        bg.addColorStop(0, "#0b1f40");
-        bg.addColorStop(0.5, "#07162e");
-        bg.addColorStop(1, "#040d1d");
+        bg.addColorStop(0, th.c1);
+        bg.addColorStop(0.5, th.c2);
+        bg.addColorStop(1, th.c3);
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
 
-        ctx.strokeStyle = "#e4c163";
+        ctx.strokeStyle = th.gold;
         ctx.lineWidth = 8;
         ctx.strokeRect(42, 42, w - 84, h - 84);
 
@@ -265,44 +225,54 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        ctx.fillStyle = "#e4c163";
+        ctx.fillStyle = th.gold;
         ctx.font = '700 40px "Noto Naskh Arabic", Tahoma, sans-serif';
-        ctx.fillText("✦ " + item.cat + " ✦", w / 2, 165);
+        ctx.fillText("✦ " + (item.cat || "پیغام") + " ✦", w / 2, 160);
 
         ctx.beginPath();
-        ctx.moveTo(w / 2 - 180, 225);
-        ctx.lineTo(w / 2 + 180, 225);
+        ctx.moveTo(w / 2 - 180, 220);
+        ctx.lineTo(w / 2 + 180, 220);
         ctx.strokeStyle = "rgba(228,193,99,0.55)";
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
-        var y = 390;
-        if (item.ar) {
-          ctx.fillStyle = "#f8e7b0";
-          ctx.font = '700 62px "Noto Naskh Arabic", Tahoma, sans-serif';
-          var arLines = wrapLines(item.ar, w - 210);
+        var arText = fixShaddaKasra(item.ar);
+        ctx.font = '700 60px "Noto Naskh Arabic", Tahoma, sans-serif';
+        var arLines = arText ? wrapLines(arText, w - 200) : [];
+
+        ctx.font = '500 45px "Noto Naskh Arabic", Tahoma, sans-serif';
+        var psLines = item.ps ? wrapLines(item.ps, w - 210) : [];
+
+        var arStep = 104;
+        var psStep = 82;
+        var gap = (arLines.length && psLines.length) ? 46 : 0;
+        var refGap = item.ref ? 68 : 0;
+        var totalH = arLines.length * arStep + gap + psLines.length * psStep + refGap;
+        var y = Math.max(330, 680 - totalH / 2);
+
+        if (arLines.length) {
+          ctx.fillStyle = th.ar;
+          ctx.font = '700 60px "Noto Naskh Arabic", Tahoma, sans-serif';
           arLines.forEach(function (ln) {
             ctx.fillText(ln, w / 2, y);
-            y += 102;
+            y += arStep;
           });
-          y += 38;
+          y += gap;
         }
 
-        if (item.ps) {
-          ctx.fillStyle = "#f8f5e9";
-          ctx.font = '500 46px "Noto Naskh Arabic", Tahoma, sans-serif';
-          var psLines = wrapLines(item.ps, w - 220);
+        if (psLines.length) {
+          ctx.fillStyle = th.ps;
+          ctx.font = '500 45px "Noto Naskh Arabic", Tahoma, sans-serif';
           psLines.forEach(function (ln) {
             ctx.fillText(ln, w / 2, y);
-            y += 82;
+            y += psStep;
           });
-          y += 28;
         }
 
         if (item.ref) {
-          ctx.fillStyle = "#e4c163";
+          ctx.fillStyle = th.gold;
           ctx.font = '600 36px "Noto Naskh Arabic", Tahoma, sans-serif';
-          ctx.fillText("(" + item.ref + ")", w / 2, Math.min(y + 10, 1080));
+          ctx.fillText("(" + item.ref + ")", w / 2, Math.min(y + 42, 1085));
         }
 
         ctx.beginPath();
@@ -312,9 +282,20 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        ctx.fillStyle = "#e4c163";
+        ctx.fillStyle = th.gold;
         ctx.font = '700 36px "Noto Naskh Arabic", Tahoma, sans-serif';
         ctx.fillText("د شیخ محمد ستومان اسلامي اپلیکېشن", w / 2, 1215);
+
+        statusHint.textContent = customLabel || ("کارت " + (idx + 1) + " / " + pool.length);
+      }
+
+      function rebuildPool(keepIndex) {
+        pool = activeCat === "ټول"
+          ? allItems.slice()
+          : allItems.filter(function (x) { return x.cat === activeCat; });
+        if (!pool.length) pool = allItems.slice();
+        idx = keepIndex ? (idx % pool.length) : 0;
+        drawCard(pool[idx]);
       }
 
       function renderCats() {
@@ -326,14 +307,26 @@
           b.textContent = c;
           b.onclick = function () {
             activeCat = c;
-            pool = c === "ټول"
-              ? ITEMS.slice()
-              : ITEMS.filter(function (x) { return x.cat === c; });
-            idx = 0;
             renderCats();
-            drawCard(pool[idx]);
+            rebuildPool(false);
           };
           catBar.appendChild(b);
+        });
+      }
+
+      function renderThemes() {
+        themeBar.innerHTML = "";
+        THEMES.forEach(function (th) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "theme-btn" + (th.id === activeTheme.id ? " active" : "");
+          b.textContent = th.name;
+          b.onclick = function () {
+            activeTheme = th;
+            renderThemes();
+            drawCard(currentItem);
+          };
+          themeBar.appendChild(b);
         });
       }
 
@@ -341,6 +334,7 @@
         idx = (idx - 1 + pool.length) % pool.length;
         drawCard(pool[idx]);
       };
+
       document.getElementById("nextBtn").onclick = function () {
         idx = (idx + 1) % pool.length;
         drawCard(pool[idx]);
@@ -349,8 +343,7 @@
       document.getElementById("applyCustom").onclick = function () {
         var txt = document.getElementById("customText").value.trim();
         if (!txt) return;
-        drawCard({ cat: "ورځنی پیغام", ar: "", ps: txt, ref: "صدقه جاریه" });
-        statusHint.textContent = "ستاسو متن پر کارت رسم شو.";
+        drawCard({ cat: "ورځنی پیغام", ar: "", ps: txt, ref: "صدقه جاریه" }, "ستاسو خپل پیغام پر کارت رسم شو.");
       };
 
       document.getElementById("saveBtn").onclick = function () {
@@ -362,7 +355,7 @@
       };
 
       document.getElementById("shareBtn").onclick = function () {
-        var caption = (currentItem.ar ? currentItem.ar + "\n" : "") +
+        var caption = (currentItem.ar ? fixShaddaKasra(currentItem.ar) + "\n" : "") +
           (currentItem.ps || "") + "\n— د شیخ محمد ستومان اسلامي اپلیکېشن";
         canvas.toBlob(function (blob) {
           if (blob && navigator.canShare) {
@@ -381,159 +374,26 @@
       };
 
       renderCats();
-      drawCard(pool[idx]);
+      renderThemes();
+      rebuildPool(false);
+
+      fetch("./cards-data.js?v=63", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (code) {
+          if (!code) return;
+          (new Function(code))();
+          var extra = window.STOMAN_EXTRA_CARDS || [];
+          if (extra.length) {
+            allItems = BASE_ITEMS.concat(extra);
+            rebuildPool(true);
+          }
+        })
+        .catch(function () {});
+
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(function () { drawCard(currentItem); });
       }
     })();
   </script>
-<script src="./cards-data.js"></script>
-<script>
-  (function () {
-    var extra = window.STOMAN_EXTRA_CARDS || [];
-    if (!extra.length) return;
-    var hint = document.getElementById("statusHint");
-    var idx = 0;
-    function showExtra(i) {
-      idx = (i + extra.length) % extra.length;
-      var item = extra[idx];
-      var canvas = document.getElementById("cardCanvas");
-      if (!canvas) return;
-      var ctx = canvas.getContext("2d");
-      var w = canvas.width, h = canvas.height;
-      var bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, "#0b1f40");
-      bg.addColorStop(0.5, "#07162e");
-      bg.addColorStop(1, "#040d1d");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = "#e4c163";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(42, 42, w - 84, h - 84);
-      ctx.strokeStyle = "rgba(228,193,99,0.45)";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(62, 62, w - 124, h - 124);
-      ctx.direction = "rtl";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "#e4c163";
-      ctx.font = '700 40px "Noto Naskh Arabic", Tahoma, sans-serif';
-      ctx.fillText("✦ " + item.cat + " ✦", w / 2, 165);
-      function lines(t, maxW) {
-        var ws = (t || "").split(/\s+/), out = [], ln = "";
-        for (var k = 0; k < ws.length; k++) {
-          var test = ln ? ln + " " + ws[k] : ws[k];
-          if (ctx.measureText(test).width > maxW && ln) { out.push(ln); ln = ws[k]; }
-          else { ln = test; }
-        }
-        if (ln) out.push(ln);
-        return out;
-      }
-      var y = 390;
-      ctx.fillStyle = "#f8e7b0";
-      ctx.font = '700 60px "Noto Naskh Arabic", Tahoma, sans-serif';
-      lines(item.ar, w - 210).forEach(function (l) { ctx.fillText(l, w / 2, y); y += 98; });
-      y += 34;
-      ctx.fillStyle = "#f8f5e9";
-      ctx.font = '500 45px "Noto Naskh Arabic", Tahoma, sans-serif';
-      lines(item.ps, w - 220).forEach(function (l) { ctx.fillText(l, w / 2, y); y += 80; });
-      ctx.fillStyle = "#e4c163";
-      ctx.font = '600 36px "Noto Naskh Arabic", Tahoma, sans-serif';
-      ctx.fillText("(" + item.ref + ")", w / 2, Math.min(y + 28, 1080));
-      ctx.fillStyle = "#e4c163";
-      ctx.font = '700 36px "Noto Naskh Arabic", Tahoma, sans-serif';
-      ctx.fillText("د شیخ محمد ستومان اسلامي اپلیکېشن", w / 2, 1215);
-      if (hint) hint.textContent = "اضافي مستند کارت: " + (idx + 1) + " / " + extra.length;
-    }
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn ghost";
-    btn.textContent = "بله مستنده ټولګه (" + extra.length + ") ←";
-    btn.onclick = function () { showExtra(idx + 1); };
-    if (hint && hint.parentNode) hint.parentNode.insertBefore(btn, hint);
-  })();
-</script>
-<script>
-  (function () {
-    var hint = document.getElementById("statusHint");
-    var url = "./cards-data.js?t=" + Date.now();
-    fetch(url, { cache: "no-store" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("فایل پیدا نه شو: HTTP " + r.status);
-        return r.text();
-      })
-      .then(function (code) {
-        try {
-          (new Function(code))();
-        } catch (err) {
-          throw new Error("په cards-data.js کې تېروتنه: " + err.message);
-        }
-        var extra = window.STOMAN_EXTRA_CARDS || [];
-        if (!extra.length) throw new Error("لېست تش دی (0 کارتونه)");
-        var idx = 0;
-        function showExtra(i) {
-          idx = (i + extra.length) % extra.length;
-          var item = extra[idx];
-          var canvas = document.getElementById("cardCanvas");
-          if (!canvas) return;
-          var ctx = canvas.getContext("2d");
-          var w = canvas.width, h = canvas.height;
-          var bg = ctx.createLinearGradient(0, 0, 0, h);
-          bg.addColorStop(0, "#0b1f40");
-          bg.addColorStop(0.5, "#07162e");
-          bg.addColorStop(1, "#040d1d");
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "#e4c163";
-          ctx.lineWidth = 8;
-          ctx.strokeRect(42, 42, w - 84, h - 84);
-          ctx.strokeStyle = "rgba(228,193,99,0.45)";
-          ctx.lineWidth = 2.5;
-          ctx.strokeRect(62, 62, w - 124, h - 124);
-          ctx.direction = "rtl";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillStyle = "#e4c163";
-          ctx.font = '700 40px "Noto Naskh Arabic", Tahoma, sans-serif';
-          ctx.fillText("✦ " + item.cat + " ✦", w / 2, 165);
-          function lines(t, maxW) {
-            var ws = (t || "").split(/\s+/), out = [], ln = "";
-            for (var k = 0; k < ws.length; k++) {
-              var test = ln ? ln + " " + ws[k] : ws[k];
-              if (ctx.measureText(test).width > maxW && ln) { out.push(ln); ln = ws[k]; }
-              else { ln = test; }
-            }
-            if (ln) out.push(ln);
-            return out;
-          }
-          var y = 390;
-          ctx.fillStyle = "#f8e7b0";
-          ctx.font = '700 60px "Noto Naskh Arabic", Tahoma, sans-serif';
-          lines(item.ar, w - 210).forEach(function (l) { ctx.fillText(l, w / 2, y); y += 98; });
-          y += 34;
-          ctx.fillStyle = "#f8f5e9";
-          ctx.font = '500 45px "Noto Naskh Arabic", Tahoma, sans-serif';
-          lines(item.ps, w - 220).forEach(function (l) { ctx.fillText(l, w / 2, y); y += 80; });
-          ctx.fillStyle = "#e4c163";
-          ctx.font = '600 36px "Noto Naskh Arabic", Tahoma, sans-serif';
-          ctx.fillText("(" + item.ref + ")", w / 2, Math.min(y + 28, 1080));
-          ctx.fillStyle = "#e4c163";
-          ctx.font = '700 36px "Noto Naskh Arabic", Tahoma, sans-serif';
-          ctx.fillText("د شیخ محمد ستومان اسلامي اپلیکېشن", w / 2, 1215);
-          if (hint) hint.textContent = "اضافي مستند کارت: " + (idx + 1) + " / " + extra.length;
-        }
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn ghost";
-        btn.textContent = "بله مستنده ټولګه (" + extra.length + ") ←";
-        btn.onclick = function () { showExtra(idx + 1); };
-        if (hint && hint.parentNode) hint.parentNode.insertBefore(btn, hint);
-      })
-      .catch(function (e) {
-        if (hint) hint.textContent = e.message;
-      });
-  })();
-</script>
-
 </body>
 </html>
