@@ -3,6 +3,7 @@
   var VALID = ["ps", "ur", "ar", "en"];
 
   var DICT = {
+    // اصلي پاڼه او پورټل
     "ستومان": { ur: "ستومان", ar: "ستومان", en: "Stoman" },
     "د ساعت پاڼه": { ur: "گھڑی کا صفحہ", ar: "صفحة الساعة", en: "Clock Page" },
     "موضوع، کتاب یا وسیله ولټوئ...": {
@@ -14,6 +15,11 @@
       ur: "شیخ محمد ستومان اسلامی ایپلیکیشن",
       ar: "تطبيق الشيخ محمد ستومان الإسلامي",
       en: "Sheikh Mohammad Stoman Islamic App"
+    },
+    "ستومان اسلامي اپلیکېشن": {
+      ur: "ستومان اسلامی ایپلیکیشن",
+      ar: "تطبيق ستومان الإسلامي",
+      en: "Stoman Islamic App"
     },
     "قرآن کریم · پښتو ژباړه": {
       ur: "قرآن کریم · اردو ترجمہ",
@@ -55,10 +61,20 @@
       ar: "أذكار الصباح والمساء",
       en: "Morning & Evening Adhkar"
     },
+    "د سهار او ماښام اذکار او لمونځ": {
+      ur: "صبح و شام کے اذکار اور نماز",
+      ar: "أذكار الصباح والمساء والصلاة",
+      en: "Adhkar & Prayer Guide"
+    },
     "تسبیح شمېرګر": {
       ur: "تسبیح کاؤنٹر",
       ar: "عداد التسبيح",
       en: "Tasbih Counter"
+    },
+    "د عبادت تعقیب او تسبیح": {
+      ur: "عبادت ٹریکر اور تسبیح",
+      ar: "متابعة العبادات والتسبيح",
+      en: "Worship Tracker & Tasbih"
     },
     "مکه او مدینه په ژوندۍ بڼه": {
       ur: "مکہ اور مدینہ براہِ راست",
@@ -70,10 +86,22 @@
       ar: "حالة الطقس",
       en: "Weather Forecast"
     },
+    "د هوا حالات او د لمانځه وختونه": {
+      ur: "موسم اور نماز کے اوقات",
+      ar: "الطقس ومواقيت الصلاة",
+      en: "Weather & Prayer Times"
+    },
+    "دیني پوښتنې او ځوابونه": {
+      ur: "دینی سوالات اور جوابات",
+      ar: "أسئلة وأجوبة دينية",
+      en: "Islamic Quiz"
+    },
     "انځوریز کارت": { ur: "تصویری کارڈ", ar: "بطاقة دعوية", en: "Image Card" },
     "د عبادت تعقیب": { ur: "عبادت ٹریکر", ar: "متابعة العبادات", en: "Worship Tracker" },
     "د ماشومانو زده‌کړه": { ur: "بچوں کی تعلیم", ar: "تعليم الأطفال", en: "Kids Learning" },
     "اپلیکېشن شریکول": { ur: "ایپ شیئر کریں", ar: "مشاركة التطبيق", en: "Share App" },
+
+    // انځوریز کارت
     "ټول": { ur: "سب", ar: "الكل", en: "All" },
     "آیت": { ur: "آیت", ar: "آية", en: "Verse" },
     "حدیث": { ur: "حدیث", ar: "حديث", en: "Hadith" },
@@ -86,10 +114,36 @@
     "واټساپ ته شریکول": { ur: "واٹس ایپ پر شیئر کریں", ar: "مشاركة عبر واتساب", en: "Share to WhatsApp" },
     "خوندي کول": { ur: "محفوظ کریں", ar: "حفظ الصورة", en: "Save Image" },
     "خپل متن پر کارت ولیکئ": { ur: "اپنا متن کارڈ پر لکھیں", ar: "اكتب نصك على البطاقة", en: "Write Custom Text" },
+    "دلته خپل آیت، حدیث یا دعا هم لیکلی شئ...": {
+      ur: "یہاں اپنی آیت، حدیث یا دعا بھی لکھ سکتے ہیں...",
+      ar: "يمكنك كتابة آية أو حديث أو دعاء هنا...",
+      en: "Write your own verse, hadith, or dua here..."
+    },
+
+    // د عبادت تعقیب
+    "پرله‌پسې ورځې": { ur: "مسلسل دن", ar: "أيام متتالية", en: "Day Streak" },
+    "د نن بشپړتیا": { ur: "آج کی تکمیل", ar: "إنجاز اليوم", en: "Today Done" },
+    "تر ټولو اوږده لړۍ": { ur: "سب سے طویل سلسلہ", ar: "أطول سلسلة", en: "Best Streak" },
+    "پنځه فرض لمونځونه": { ur: "پانچ فرض نمازیں", ar: "الصلوات الخمس المفروضة", en: "Five Daily Prayers" },
+    "اذکار او تلاوت": { ur: "اذکار اور تلاوت", ar: "الأذكار والتلاوة", en: "Adhkar & Recitation" },
+    "وروستۍ ۷ ورځې": { ur: "گزشتہ 7 دن", ar: "آخر 7 أيام", en: "Last 7 Days" },
+    "د نن نښې پاکول": { ur: "آج کے نشانات صاف کریں", ar: "مسح علامات اليوم", en: "Reset Today" },
+    "د سهار (فجر) لمونځ": { ur: "فجر کی نماز", ar: "صلاة الفجر", en: "Fajr Prayer" },
+    "د ماسپښین (ظهر) لمونځ": { ur: "ظہر کی نماز", ar: "صلاة الظهر", en: "Dhuhr Prayer" },
+    "د مازدیګر (عصر) لمونځ": { ur: "عصر کی نماز", ar: "صلاة العصر", en: "Asr Prayer" },
+    "د ماښام (مغرب) لمونځ": { ur: "مغرب کی نماز", ar: "صلاة المغرب", en: "Maghrib Prayer" },
+    "د ماخوستن (عشاء) لمونځ": { ur: "عشاء کی نماز", ar: "صلاة العشاء", en: "Isha Prayer" },
+    "د سهار اذکار": { ur: "صبح کے اذکار", ar: "أذكار الصباح", en: "Morning Adhkar" },
+    "د ماښام اذکار": { ur: "شام کے اذکار", ar: "أذكار المساء", en: "Evening Adhkar" },
+    "د قرآن کریم تلاوت": { ur: "قرآن کریم کی تلاوت", ar: "تلاوة القرآن الكريم", en: "Quran Recitation" },
+
+    // د ماشومانو زده‌کړه
     "لنډ سورتونه": { ur: "چھوٹی سورتیں", ar: "قصار السور", en: "Short Surahs" },
     "پنځه کلمې": { ur: "پانچ کلمے", ar: "الكلمات الخمس", en: "Five Kalimas" },
     "دعاګانې": { ur: "دعائیں", ar: "الأدعية", en: "Duas" },
-    "اداب": { ur: "آداب", ar: "الآداب", en: "Manners" }
+    "اداب": { ur: "آداب", ar: "الآداب", en: "Manners" },
+    "🔊 اورېدل": { ur: "🔊 سنیں", ar: "🔊 استماع", en: "🔊 Listen" },
+    "⏹ ودرول": { ur: "⏹ روکیں", ar: "⏹ إيقاف", en: "⏹ Stop" }
   };
 
   function norm(s) {
@@ -98,6 +152,8 @@
 
   function detectLang() {
     try {
+      var direct = (localStorage.getItem(KEY) || localStorage.getItem("lang") || localStorage.getItem("appLang") || "").toLowerCase().slice(0, 2);
+      if (VALID.indexOf(direct) !== -1) return direct;
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i) || "";
         if (/lang/i.test(k)) {
@@ -106,14 +162,15 @@
         }
       }
     } catch (e) {}
-    var docLang = (document.documentElement.lang || "ps").toLowerCase().slice(0, 2);
-    return VALID.indexOf(docLang) !== -1 ? docLang : "ps";
+    var d = (document.documentElement.lang || "ps").toLowerCase().slice(0, 2);
+    return VALID.indexOf(d) !== -1 ? d : "ps";
   }
 
-  function syncKeys(lang) {
+  function saveLang(lang) {
     try {
       localStorage.setItem(KEY, lang);
       localStorage.setItem("lang", lang);
+      localStorage.setItem("appLang", lang);
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i) || "";
         if (/lang/i.test(k)) localStorage.setItem(k, lang);
@@ -121,58 +178,69 @@
     } catch (e) {}
   }
 
+  var busy = false;
+
   function applyLang(lang) {
-    if (VALID.indexOf(lang) === -1) lang = "ps";
-    syncKeys(lang);
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    if (busy) return;
+    busy = true;
+    try {
+      if (VALID.indexOf(lang) === -1) lang = "ps";
+      saveLang(lang);
 
-    var back = document.querySelector(".back");
-    if (back) back.textContent = lang === "en" ? "←" : "→";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
 
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())) {
-      var p = node.parentNode;
-      if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE") continue;
-      if (!node._stomanOrig) {
-        var raw = norm(node.nodeValue);
-        if (raw && DICT[raw]) node._stomanOrig = raw;
-      }
-      if (node._stomanOrig) {
-        var key = node._stomanOrig;
-        node.nodeValue = lang === "ps" ? key : (DICT[key][lang] || key);
-      }
-    }
+      var back = document.querySelector(".back");
+      if (back) back.textContent = lang === "en" ? "←" : "→";
 
-    var fields = document.querySelectorAll("textarea[placeholder], input[placeholder]");
-    for (var i = 0; i < fields.length; i++) {
-      var el = fields[i];
-      if (!el._stomanPh) {
-        var ph = norm(el.getAttribute("placeholder"));
-        if (DICT[ph]) el._stomanPh = ph;
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var node;
+      while ((node = walker.nextNode())) {
+        var p = node.parentNode;
+        if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || p.closest("#stomanLangBar")) continue;
+        if (!node._stomanOrig) {
+          var raw = norm(node.nodeValue);
+          if (raw && DICT[raw]) node._stomanOrig = raw;
+        }
+        if (node._stomanOrig) {
+          var key = node._stomanOrig;
+          var target = lang === "ps" ? key : (DICT[key][lang] || key);
+          if (node.nodeValue !== target) node.nodeValue = target;
+        }
       }
-      if (el._stomanPh) {
-        el.setAttribute("placeholder", lang === "ps" ? el._stomanPh : (DICT[el._stomanPh][lang] || el._stomanPh));
-      }
-    }
 
-    var btns = document.querySelectorAll("#stomanLangBar button");
-    for (var j = 0; j < btns.length; j++) {
-      var active = btns[j].getAttribute("data-lang") === lang;
-      btns[j].style.background = active ? "#e4c163" : "#0b1b36";
-      btns[j].style.color = active ? "#07162e" : "#f5f0dc";
-      btns[j].style.fontWeight = active ? "700" : "500";
+      var fields = document.querySelectorAll("textarea[placeholder], input[placeholder]");
+      for (var i = 0; i < fields.length; i++) {
+        var el = fields[i];
+        if (!el._stomanPh) {
+          var ph = norm(el.getAttribute("placeholder"));
+          if (DICT[ph]) el._stomanPh = ph;
+        }
+        if (el._stomanPh) {
+          var nextPh = lang === "ps" ? el._stomanPh : (DICT[el._stomanPh][lang] || el._stomanPh);
+          if (el.getAttribute("placeholder") !== nextPh) el.setAttribute("placeholder", nextPh);
+        }
+      }
+
+      var btns = document.querySelectorAll("#stomanLangBar button");
+      for (var j = 0; j < btns.length; j++) {
+        var active = btns[j].getAttribute("data-lang") === lang;
+        btns[j].style.background = active ? "#e4c163" : "#0b1b36";
+        btns[j].style.color = active ? "#07162e" : "#f5f0dc";
+        btns[j].style.fontWeight = active ? "700" : "500";
+      }
+    } finally {
+      busy = false;
     }
   }
 
   function addLangBar() {
-    if (document.getElementById("stomanLangBar")) return;
+    if (document.getElementById("stomanLangBar") || !document.body) return;
     var bar = document.createElement("div");
     bar.id = "stomanLangBar";
     bar.style.cssText =
-      "display:flex;justify-content:center;gap:6px;padding:8px 10px;" +
-      "max-width:430px;margin:0 auto;direction:ltr;";
+      "position:relative;z-index:9999;display:flex;justify-content:center;gap:6px;" +
+      "width:100%;max-width:430px;padding:8px 10px 4px;margin:0 auto;direction:ltr;";
     [
       { code: "ps", label: "پښتو" },
       { code: "ur", label: "اردو" },
@@ -184,7 +252,7 @@
       b.setAttribute("data-lang", it.code);
       b.textContent = it.label;
       b.style.cssText =
-        "flex:1;padding:5px 6px;border-radius:10px;border:1px solid rgba(228,193,99,0.6);" +
+        "flex:1;padding:6px 4px;border-radius:10px;border:1px solid rgba(228,193,99,0.65);" +
         "font-family:inherit;font-size:12.5px;cursor:pointer;";
       b.onclick = function () { applyLang(it.code); };
       bar.appendChild(b);
@@ -197,7 +265,10 @@
   function init() {
     addLangBar();
     applyLang(detectLang());
-    setTimeout(function () { applyLang(detectLang()); }, 180);
+    setTimeout(function () { applyLang(detectLang()); }, 200);
+    document.addEventListener("click", function () {
+      setTimeout(function () { applyLang(detectLang()); }, 150);
+    });
   }
 
   if (document.readyState === "loading") {
