@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-    <link rel="stylesheet" href="https://googleapis.com" />  
+  <title>د ماشومانو زده‌کړه</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -45,17 +45,18 @@
     h1 { font-size: 18px; color: #e4c163; }
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
     }
     .tab {
-      flex: 1;
-      padding: 8px 6px;
+      flex: 1 1 auto;
+      padding: 8px 8px;
       border-radius: 14px;
       border: 1.2px solid rgba(228, 193, 99, 0.55);
       background: #0b1b36;
       color: #f5f0dc;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -111,6 +112,30 @@
       text-align: center;
       padding: 6px 2px;
     }
+    .mushaf-box {
+      background: #f5efe0;
+      color: #111827;
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 24px;
+      line-height: 2.45;
+      text-align: center;
+      direction: rtl;
+    }
+    .ayah-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #d4a62a;
+      background: #fbf3d5;
+      color: #926c0c;
+      font-size: 14px;
+      margin: 0 2px;
+    }
     .ps-text {
       font-size: 15.5px;
       line-height: 1.85;
@@ -145,7 +170,62 @@
 
   <script>
     (function () {
+      function num(n) {
+        return " <span class=\"ayah-num\">" + n + "</span> ";
+      }
+
       var DATA = {
+        "لنډ سورتونه": [
+          {
+            id: "surah-1",
+            title: "سورة الفاتحة",
+            mushaf: true,
+            ar: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ" + num(1) + "اَلْحَمْدُ لِلّٰهِ رَبِِّ الْعٰلَمِيْنَ" + num(2) + "الرَّحْمٰنِ الرَّحِيْمِ" + num(3) + "مٰلِكِ يَوْمِ الدِِّيْنِ" + num(4) + "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ" + num(5) + "اِهْدِنَا الصِِّرَاطَ الْمُسْتَقِيْمَ" + num(6) + "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِِّيْنَ" + num(7),
+            ps: "د لمانځه بنسټیز سورت (ام القرآن) — په هر رکعت کې لوستل کېږي."
+          },
+          {
+            id: "surah-108",
+            title: "سورة الکوثر",
+            mushaf: true,
+            ar: "اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ" + num(1) + "فَصَلِِّ لِرَبِِّكَ وَانْحَرْ" + num(2) + "اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ" + num(3),
+            ps: "بېشکه موږ تا ته کوثر (ډېر خیر) درکړ؛ نو د خپل رب لپاره لمونځ وکړه او قرباني وکړه؛ بېشکه ستا دښمن بې‌نومه دی."
+          },
+          {
+            id: "surah-109",
+            title: "سورة الکافرون",
+            mushaf: true,
+            ar: "قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ" + num(1) + "لَآ اَعْبُدُ مَا تَعْبُدُوْنَ" + num(2) + "وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ" + num(3) + "وَلَآ اَنَا عَابِدٌ مَّا عَبَدْتُّمْ" + num(4) + "وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ" + num(5) + "لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ" + num(6),
+            ps: "له شرک څخه د برائت او پر توحید د ټینګښت سورت."
+          },
+          {
+            id: "surah-110",
+            title: "سورة النصر",
+            mushaf: true,
+            ar: "اِذَا جَآءَ نَصْرُ اللّٰهِ وَالْفَتْحُ" + num(1) + "وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا" + num(2) + "فَسَبِِّحْ بِحَمْدِ رَبِِّكَ وَاسْتَغْفِرْهُ اِنَّهُ كَانَ تَوَّابًا" + num(3),
+            ps: "د الله د نصرت او فتحې پر مهال د تسبیح، ستاینې او استغفار درس."
+          },
+          {
+            id: "surah-112",
+            title: "سورة الإخلاص",
+            mushaf: true,
+            ar: "قُلْ هُوَ اللّٰهُ اَحَدٌ" + num(1) + "اَللّٰهُ الصَّمَدُ" + num(2) + "لَمْ يَلِدْ وَلَمْ يُوْلَدْ" + num(3) + "وَلَمْ يَكُنْ لَّهُ كُفُوًا اَحَدٌ" + num(4),
+            ps: "ووایه: هغه الله یو دی، الله بې‌نیازه دی، نه یې څوک زېږولي او نه له چا زېږېدلی، او هېڅوک د هغه سیال نشته."
+          },
+          {
+            id: "surah-113",
+            title: "سورة الفلق",
+            mushaf: true,
+            ar: "قُلْ اَعُوْذُ بِرَبِِّ الْفَلَقِ" + num(1) + "مِنْ شَرِِّ مَا خَلَقَ" + num(2) + "وَمِنْ شَرِِّ غَاسِقٍ اِذَا وَقَبَ" + num(3) + "وَمِنْ شَرِِّ النَّفّٰثٰتِ فِي الْعُقَدِ" + num(4) + "وَمِنْ شَرِِّ حَاسِدٍ اِذَا حَسَدَ" + num(5),
+            ps: "د سهار د څښتن الله په پناه کې له هر ډول شر او حسد څخه د ساتنې دعا."
+          },
+          {
+            id: "surah-114",
+            title: "سورة الناس",
+            mushaf: true,
+            ar: "قُلْ اَعُوْذُ بِرَبِِّ النَّاسِ" + num(1) + "مَلِكِ النَّاسِ" + num(2) + "اِلٰهِ النَّاسِ" + num(3) + "مِنْ شَرِِّ الْوَسْوَاسِ الْخَنَّاسِ" + num(4) + "الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ" + num(5) + "مِنَ الْجِنَّةِ وَالنَّاسِ" + num(6),
+            ps: "د انسانانو د رب، پاچا او معبود په پناه کې له وسوسو څخه د ژغورنې دعا."
+          }
+        ],
         "پنځه کلمې": [
           {
             id: "kalima-1",
@@ -216,59 +296,42 @@
             ps: "اې زما ربه! زما په علم کې زیاتوالی راوله."
           }
         ],
-        "لنډ سورتونه": [
+        "اداب": [
           {
-            id: "surah-1",
-            title: "سورة الفاتحة",
-                        ar: '<div style="background:#f5efe0;color:#111827;border-radius:14px;padding:14px 12px;font-family:\'Noto Naskh Arabic\',serif;font-size:24px;line-height:2.45;text-align:center;direction:rtl;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">1</span> اَلْحَمْدُ لِلّٰهِ رَبِِّ الْعٰلَمِيْنَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">2</span> الرَّحْمٰنِ الرَّحِيْمِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">3</span> مٰلِكِ يَوْمِ الدِِّيْنِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">4</span> اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">5</span> اِهْدِنَا الصِِّرَاطَ الْمُسْتَقِيْمَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">6</span> صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِِّيْنَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">7</span></div>',
-            ps: "د لمانځه بنسټیز سورت (ام القرآن) — په هر رکعت کې لوستل کېږي."
-          },
-          
-            
-            
-            
-                      {
-            id: "surah-108",
-            title: "سورة الکوثر",
-            ar: '<div style="background:#f5efe0;color:#111827;border-radius:14px;padding:14px 12px;font-family:\'Noto Naskh Arabic\',serif;font-size:24px;line-height:2.45;text-align:center;direction:rtl;">اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">1</span> فَصَلِِّ لِرَبِِّكَ وَانْحَرْ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">2</span> اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">3</span></div>',
-            ps: "بېشکه موږ تا ته کوثر (ډېر خیر) درکړ؛ نو د خپل رب لپاره لمونځ وکړه او قرباني وکړه؛ بېشکه ستا دښمن بې‌نومه دی."
+            id: "adab-salam",
+            title: "د سلام اچولو اداب",
+            ar: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+            ps: "کله چې چا ته ورځئ یا کور ته ننوځئ، لومړی سلام واچوئ؛ د سلام ځواب: وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ."
           },
           {
-            id: "surah-109",
-            title: "سورة الکافرون",
-            ar: '<div style="background:#f5efe0;color:#111827;border-radius:14px;padding:14px 12px;font-family:\'Noto Naskh Arabic\',serif;font-size:24px;line-height:2.45;text-align:center;direction:rtl;">قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">1</span> لَآ اَعْبُدُ مَا تَعْبُدُوْنَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">2</span> وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">3</span> وَلَآ اَنَا عَابِدٌ مَّا عَبَدْتُّمْ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">4</span> وَلَآ اَنْتُمْ عٰبِدُوْنَ مَآ اَعْبُدُ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">5</span> لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">6</span></div>',
-            ps: "له شرک څخه د برائت او پر توحید د ټینګښت سورت."
+            id: "adab-sneeze",
+            title: "د پرنجېدلو اداب",
+            ar: "الْحَمْدُ لِلَّهِ — يَرْحَمُكَ اللَّهُ",
+            ps: "پرنجېدونکی دې الْحَمْدُ لِلَّهِ ووايي، اورېدونکی دې يَرْحَمُكَ اللَّهُ ووايي، او بېرته دې يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ وویل شي."
           },
           {
-            id: "surah-110",
-            title: "سورة النصر",
-            ar: '<div style="background:#f5efe0;color:#111827;border-radius:14px;padding:14px 12px;font-family:\'Noto Naskh Arabic\',serif;font-size:24px;line-height:2.45;text-align:center;direction:rtl;">اِذَا جَآءَ نَصْرُ اللّٰهِ وَالْفَتْحُ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">1</span> وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">2</span> فَسَبِِّحْ بِحَمْدِ رَبِِّكَ وَاسْتَغْفِرْهُ اِنَّهُ كَانَ تَوَّابًا <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">3</span></div>',
-            ps: "د الله د نصرت او فتحې پر مهال د تسبیح، ستاینې او استغفار درس."
+            id: "adab-masjid",
+            title: "د جومات اداب",
+            ar: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+            ps: "جومات ته په ښي پښه ننوځئ، غږ مه لوړوئ، منډې مه وهئ او په چپه پښه بهر ووځئ."
           },
           {
-            id: "surah-112",
-            title: "سورة الإخلاص",
-            ar: '<div style="background:#f5efe0;color:#111827;border-radius:14px;padding:14px 12px;font-family:\'Noto Naskh Arabic\',serif;font-size:24px;line-height:2.45;text-align:center;direction:rtl;">قُلْ هُوَ اللّٰهُ اَحَدٌ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">1</span> اَللّٰهُ الصَّمَدُ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">2</span> لَمْ يَلِدْ وَلَمْ يُوْلَدْ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">3</span> وَلَمْ يَكُنْ لَّهُ كُفُوًا اَحَدٌ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">4</span></div>',
-            ps: "ووایه: هغه الله یو دی، الله بې‌نیازه دی، نه یې څوک زېږولي او نه له چا زېږېدلی، او هېڅوک د هغه سیال نشته."
+            id: "adab-parents",
+            title: "د مور او پلار درناوی",
+            ar: "وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+            ps: "له مور او پلار سره په نرمه لهجه خبرې کوئ، خبره یې مه پرې کوئ او تل ورته دعا کوئ."
           },
           {
-            id: "surah-113",
-            title: "سورة الفلق",
-            ar: '<div style="background:#f5efe0;color:#111827;border-radius:14px;padding:14px 12px;font-family:\'Noto Naskh Arabic\',serif;font-size:24px;line-height:2.45;text-align:center;direction:rtl;">قُلْ اَعُوْذُ بِرَبِِّ الْفَلَقِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">1</span> مِنْ شَرِِّ مَا خَلَقَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">2</span> وَمِنْ شَرِِّ غَاسِقٍ اِذَا وَقَبَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">3</span> وَمِنْ شَرِِّ النَّفّٰثٰتِ فِي الْعُقَدِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">4</span> وَمِنْ شَرِِّ حَاسِدٍ اِذَا حَسَدَ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">5</span></div>',
-            ps: "د سهار د څښتن الله په پناه کې له هر ډول شر او حسد څخه د ساتنې دعا."
-          },
-          {
-            id: "surah-114",
-            title: "سورة الناس",
-            ar: '<div style="background:#f5efe0;color:#111827;border-radius:14px;padding:14px 12px;font-family:\'Noto Naskh Arabic\',serif;font-size:24px;line-height:2.45;text-align:center;direction:rtl;">قُلْ اَعُوْذُ بِرَبِِّ النَّاسِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">1</span> مَلِكِ النَّاسِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">2</span> اِلٰهِ النَّاسِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">3</span> مِنْ شَرِِّ الْوَسْوَاسِ الْخَنَّاسِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">4</span> الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">5</span> مِنَ الْجِنَّةِ وَالنَّاسِ <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4a62a;background:#fbf3d5;color:#926c0c;font-size:14px;">6</span></div>',
-            ps: "د انسانانو د رب، پاچا او معبود په پناه کې له وسوسو څخه د ژغورنې دعا."
+            id: "adab-food",
+            title: "د خوړلو اداب",
+            ar: "سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ، وَكُلْ مِمَّا يَلِيكَ",
+            ps: "تر خوراک مخکې او وروسته لاسونه ومینځئ، بسم الله ووایاست، په ښي لاس او له خپلې مخې خوراک وکړئ."
           }
-        
-        
+        ]
       };
 
       var TABS = Object.keys(DATA);
-      var activeTab = TABS[0];
+      var activeTab = "لنډ سورتونه";
       var currentAudio = null;
       var activeBtn = null;
 
@@ -291,14 +354,19 @@
         }
       }
 
-      function speakFallback(text, btn) {
+      function stripHtml(html) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = html;
+        return (tmp.textContent || "").replace(/[0-9]+/g, " ");
+      }
+
+      function speakFallback(rawHtml) {
         if (!window.speechSynthesis) {
           audioHint.textContent = "ستاسو براوزر غږیز لوستل نه لري؛ د لوړ کیفیت لپاره MP3 فایل په audio/ کې واچوئ.";
           stopAll();
           return;
         }
-        var clean = text.replace(/۝/g, " ");
-        var u = new SpeechSynthesisUtterance(clean);
+        var u = new SpeechSynthesisUtterance(stripHtml(rawHtml));
         u.lang = "ar-SA";
         u.rate = 0.82;
         u.onend = stopAll;
@@ -321,13 +389,13 @@
         mp3.onended = stopAll;
         mp3.onerror = function () {
           currentAudio = null;
-          speakFallback(item.ar, btn);
+          speakFallback(item.ar);
         };
         mp3.play().then(function () {
           audioHint.textContent = "آفلاین MP3 تلاوت غږېږي.";
         }).catch(function () {
           currentAudio = null;
-          speakFallback(item.ar, btn);
+          speakFallback(item.ar);
         });
       }
 
@@ -353,13 +421,14 @@
         DATA[activeTab].forEach(function (item) {
           var card = document.createElement("section");
           card.className = "card";
+          var arClass = item.mushaf ? "mushaf-box" : "ar-text";
           card.innerHTML =
-            '<div class="item-head">' +
-              '<span class="item-title">' + item.title + '</span>' +
-              '<button type="button" class="play-btn">🔊 اورېدل</button>' +
-            '</div>' +
-            '<div class="ar-text">' + item.ar + '</div>' +
-            '<div class="ps-text">' + item.ps + '</div>';
+            "<div class=\"item-head\">" +
+              "<span class=\"item-title\">" + item.title + "</span>" +
+              "<button type=\"button\" class=\"play-btn\">🔊 اورېدل</button>" +
+            "</div>" +
+            "<div class=\"" + arClass + "\">" + item.ar + "</div>" +
+            "<div class=\"ps-text\">" + item.ps + "</div>";
           var btn = card.querySelector(".play-btn");
           btn.onclick = function () { playItem(item, btn); };
           listBox.appendChild(card);
