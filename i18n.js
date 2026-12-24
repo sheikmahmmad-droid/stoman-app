@@ -271,6 +271,30 @@
       busy = false;
     }
   }
+  DICT["د قضايي لمونځونو او روژو شمېرګر"] = DICT["د قضایي لمونځونو او روژو شمېرګر"];
+  DICT["د قضایي لمونځونو او روژو شميرګر"] = DICT["د قضایي لمونځونو او روژو شمېرګر"];
+
+  document.addEventListener("click", function (e) {
+    var box = e.target && e.target.closest ? e.target.closest("a, button, div") : null;
+    if (!box) return;
+    var txt = norm(box.textContent);
+    if (
+      txt.indexOf("قضایي") !== -1 ||
+      txt.indexOf("قضايي") !== -1 ||
+      txt.indexOf("الصلوات والصيام الفائتة") !== -1 ||
+      txt.indexOf("قضا نمازوں") !== -1 ||
+      txt.indexOf("Missed Prayers") !== -1
+    ) {
+      window.location.href = "./qaza.html";
+    } else if (
+      txt === "د هوا حالات" ||
+      txt === "حالة الطقس" ||
+      txt === "موسم کا حال" ||
+      txt === "Weather Forecast"
+    ) {
+      window.location.href = "./stoman.html";
+    }
+  }, true);
 
   function addLangBar() {
     var old = document.getElementById("stomanLangBar");
