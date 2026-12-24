@@ -1,79 +1,91 @@
-const CACHE_NAME = "stoman-offline-v42";
+const CACHE_NAME = "stoman-offline-v55";
+
 const ASSETS = [
   "./",
   "./index.html",
   "./portal.html",
-  "./stoman.html",
   "./manifest.json",
   "./icon.png",
-  "./quran.html",
-  "./pushto-audio.html",
-  "./tafsir-ps.json",
-  "./siraji.html",
-  "./miras.html",
+  "./about.html",
   "./arham.html",
-  "./namaz.html",
-  "./namaz-guide.html",
-  "./qaza.html",
-  "./quiz.html",
-  "./ramadan.html",
-  "./zakat.html",
+  "./asma.html",
+  "./cards-data.js",
+  "./friend.html",
   "./hajj.html",
   "./janaza.html",
-  "./asma.html",
+  "./kids.html",
   "./live.html",
-  "./about.html",
-  "./friend.html",
-  "./me1.jpg",
-  "./me2.jpg",
-  "./me3.jpg",
-  "./me4.jpg",
-  "./me5.jpg",
-  "./me6.jpg",
-  "./me7.jpg"
+  "./miras.html",
+  "./namaz-guide.html",
+  "./namaz.html",
+  "./pushto-audio.html",
+  "./qaza.html",
+  "./quiz.html",
+  "./quran.html",
+  "./ramadan.html",
+  "./share-card.html",
+  "./siraji.html",
+  "./stoman.html",
+  "./tafsir-ps.json",
+  "./tracker.html",
+  "./zakat.html"
 ];
 
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(ASSETS.map((url) => cache.add(url)))
+      Promise.allSettled(
+        ASSETS.map((url) =>
+          cache.add(new Request(url, { cache: "reload" })).catch(() => {})
+        )
+      )
     )
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.map((key) => {
+          if (key !== CACHE_NAME) {
+            return caches.delete(key);
+          }
+          return null;
+        })
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  if (!event.request.url.startsWith(self.location.origin)) return;
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith("/cards-data.js") && url.search) {
+    event.respondWith(
+      fetch(req).catch(() => caches.match("./cards-data.js"))
+    );
+    return;
+  }
 
   event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-          if (cached) return cached;
-          if (event.request.mode === "navigate") {
-            return caches.match("./portal.html");
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
-          return Response.error();
+          return res;
         })
-      )
+        .catch(() => cached);
+
+      return cached || networkFetch;
+    })
   );
 });
