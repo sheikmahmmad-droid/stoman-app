@@ -3,7 +3,6 @@
   var VALID = ["ps", "ur", "ar", "en"];
 
   var DICT = {
-    // اصلي پاڼه او پورټل
     "ستومان": { ur: "ستومان", ar: "ستومان", en: "Stoman" },
     "د ساعت پاڼه": { ur: "گھڑی کا صفحہ", ar: "صفحة الساعة", en: "Clock Page" },
     "موضوع، کتاب یا وسیله ولټوئ...": {
@@ -100,8 +99,6 @@
     "د عبادت تعقیب": { ur: "عبادت ٹریکر", ar: "متابعة العبادات", en: "Worship Tracker" },
     "د ماشومانو زده‌کړه": { ur: "بچوں کی تعلیم", ar: "تعليم الأطفال", en: "Kids Learning" },
     "اپلیکېشن شریکول": { ur: "ایپ شیئر کریں", ar: "مشاركة التطبيق", en: "Share App" },
-
-    // انځوریز کارت
     "ټول": { ur: "سب", ar: "الكل", en: "All" },
     "آیت": { ur: "آیت", ar: "آية", en: "Verse" },
     "حدیث": { ur: "حدیث", ar: "حديث", en: "Hadith" },
@@ -119,8 +116,6 @@
       ar: "يمكنك كتابة آية أو حديث أو دعاء هنا...",
       en: "Write your own verse, hadith, or dua here..."
     },
-
-    // د عبادت تعقیب
     "پرله‌پسې ورځې": { ur: "مسلسل دن", ar: "أيام متتالية", en: "Day Streak" },
     "د نن بشپړتیا": { ur: "آج کی تکمیل", ar: "إنجاز اليوم", en: "Today Done" },
     "تر ټولو اوږده لړۍ": { ur: "سب سے طویل سلسلہ", ar: "أطول سلسلة", en: "Best Streak" },
@@ -136,8 +131,6 @@
     "د سهار اذکار": { ur: "صبح کے اذکار", ar: "أذكار الصباح", en: "Morning Adhkar" },
     "د ماښام اذکار": { ur: "شام کے اذکار", ar: "أذكار المساء", en: "Evening Adhkar" },
     "د قرآن کریم تلاوت": { ur: "قرآن کریم کی تلاوت", ar: "تلاوة القرآن الكريم", en: "Quran Recitation" },
-
-    // د ماشومانو زده‌کړه
     "لنډ سورتونه": { ur: "چھوٹی سورتیں", ar: "قصار السور", en: "Short Surahs" },
     "پنځه کلمې": { ur: "پانچ کلمے", ar: "الكلمات الخمس", en: "Five Kalimas" },
     "دعاګانې": { ur: "دعائیں", ar: "الأدعية", en: "Duas" },
@@ -234,8 +227,10 @@
     }
   }
 
-    function addLangBar() {
-    if (document.getElementById("stomanLangBar") || !document.body) return;
+  function addLangBar() {
+    var old = document.getElementById("stomanLangBar");
+    if (old) old.remove();
+    if (!document.body) return;
     document.body.style.paddingTop = "52px";
     var bar = document.createElement("div");
     bar.id = "stomanLangBar";
@@ -261,7 +256,6 @@
     });
     document.body.appendChild(bar);
   }
-
 
   window.STOMAN_SET_LANG = applyLang;
 
