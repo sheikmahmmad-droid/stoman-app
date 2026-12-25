@@ -232,18 +232,17 @@
     var fromClock = detectClockLang();
     if (fromClock && document.body && /Language|ژبه|زبان|اللغة/i.test(document.body.textContent || "")) {
       saveLang(fromClock);
-      return fromClock;
-    }
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i) || "";
-        if (/lang/i.test(k)) {
-          var v = mapCode((localStorage.getItem(k) || "").slice(0, 8));
-          if (VALID.indexOf(v) !== -1) return v;
-        }
-      }
-    } catch (e) {}
-    return fromClock || "ps";
+        function norm(s) {
+    return (s || "").replace(/\s+/g, " ").trim();
+  }
+
+  function mapCode(raw) {
+    var s = (raw || "").toLowerCase().trim();
+    if (s === "ps" || s === "pashto" || s.indexOf("پښتو") !== -1) return "ps";
+    if (s === "ur" || s === "urdu" || s.indexOf("اردو") !== -1) return "ur";
+    if (s === "ar" || s === "arabic" || s.indexOf("عرب") !== -1) return "ar";
+    if (s === "en" || s === "english" || s.indexOf("english") !== -1) return "en";
+    return "";
   }
 
   function saveLang(lang) {
@@ -252,6 +251,40 @@
       localStorage.setItem("lang", lang);
       localStorage.setItem("appLang", lang);
     } catch (e) {}
+  }
+
+  function detectLang() {
+    try {
+      var saved = mapCode(
+        localStorage.getItem(KEY) ||
+        localStorage.getItem("lang") ||
+        localStorage.getItem("appLang") ||
+        ""
+      );
+      if (VALID.indexOf(saved) !== -1) return saved;
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || "";
+        if (/lang/i.test(k)) {
+          var v = mapCode(localStorage.getItem(k) || "");
+          if (VALID.indexOf(v) !== -1) return v;
+        }
+      }
+    } catch (e) {}
+    return mapCode(document.documentElement.lang) || "ps";
+  }
+
+  function cleanKey(s) {
+    return norm(s).replace(/^[•\-–—\s]+/, "").trim();
+  }
+
+  function lookupText(raw, lang) {
+    if (lang === "ps") return raw;
+    var hit = DICT[raw];
+    if (!hit) {
+      var ck = cleanKey(raw);
+      hit = DICT[ck] || DICT["• " + ck];
+    }
+    return (hit && hit[lang]) ? hit[lang] : raw;
   }
 
   var busy = false;
@@ -266,11 +299,13 @@
       if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE") continue;
       if (!node._stomanOrig) {
         var raw = norm(node.nodeValue);
-        if (raw && DICT[raw]) node._stomanOrig = raw;
+        var ck = cleanKey(raw);
+        if (raw && (DICT[raw] || DICT[ck] || DICT["• " + ck])) {
+          node._stomanOrig = raw;
+        }
       }
       if (node._stomanOrig) {
-        var key = node._stomanOrig;
-        var target = lang === "ps" ? key : (DICT[key][lang] || key);
+        var target = lookupText(node._stomanOrig, lang);
         if (node.nodeValue !== target) node.nodeValue = target;
       }
     }
@@ -283,7 +318,7 @@
         if (DICT[ph]) el._stomanPh = ph;
       }
       if (el._stomanPh) {
-        var nextPh = lang === "ps" ? el._stomanPh : (DICT[el._stomanPh][lang] || el._stomanPh);
+        var nextPh = lookupText(el._stomanPh, lang);
         if (el.getAttribute("placeholder") !== nextPh) el.setAttribute("placeholder", nextPh);
       }
     }
@@ -306,61 +341,28 @@
     }
   }
 
-  function syncFromClockClick(e) {
-    var el = e.target;
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("a, button, div, section") : null;
     if (!el) return;
-    var picked = mapCode(el.value || el.textContent || "");
-    if (picked) {
-      applyLang(picked);
-      return;
+    var txt = norm(el.textContent);
+    if (txt.indexOf("د هوا حالات") !== -1 && txt.length < 80) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      window.location.href = "./stoman.html";
     }
-    setTimeout(function () {
-      var next = detectClockLang();
-      if (next && next !== currentLang) applyLang(next);
-    }, 120);
-  }
+  }, true);
 
   window.STOMAN_SET_LANG = applyLang;
 
   function init() {
-    var old = document.getElementById("stomanLangBar");
-    if (old) old.remove();
     applyLang(detectLang());
-    document.addEventListener("click", syncFromClockClick, true);
-    document.addEventListener("change", syncFromClockClick, true);
     if (window.MutationObserver && document.body) {
       var obs = new MutationObserver(function () {
         if (!busy) translateDom(currentLang);
       });
       obs.observe(document.body, { childList: true, subtree: true });
     }
-  document.addEventListener("click", function (e) {
-    var box = e.target && e.target.closest ? e.target.closest("a, button, div") : null;
-    if (!box) return;
-    var txt = norm(box.textContent);
-    if (txt.length > 60) return;
-    if (
-      txt.indexOf("قضایي") !== -1 ||
-      txt.indexOf("قضايي") !== -1 ||
-      txt.indexOf("الصلوات والصيام الفائتة") !== -1 ||
-      txt.indexOf("قضا نمازوں") !== -1 ||
-      txt.indexOf("Missed Prayers") !== -1
-    ) {
-      e.preventDefault();
-      e.stopPropagation();
-      window.location.href = "./qaza.html";
-    } else if (
-      txt.indexOf("د هوا حالات") !== -1 ||
-      txt.indexOf("حالة الطقس") !== -1 ||
-      txt.indexOf("موسم کا حال") !== -1 ||
-      txt.indexOf("Weather Forecast") !== -1
-    ) {
-      e.preventDefault();
-      e.stopPropagation();
-      window.location.href = "./stoman.html";
-    }
-  }, true);
-  
   }
 
   if (document.readyState === "loading") {
