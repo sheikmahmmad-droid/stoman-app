@@ -453,6 +453,80 @@
         })
         .catch(function () {});
     })();
+        function weatherText(code, lang) {
+        var map = {
+          clear: { ps: "روښانه آسمان ☀️", ur: "صاف آسمان ☀️", ar: "سماء صافية ☀️", en: "Clear Sky ☀️" },
+          cloud: { ps: "نیمه وریځ ⛅", ur: "جزوی ابر آلود ⛅", ar: "غائم جزئياً ⛅", en: "Partly Cloudy ⛅" },
+          fog: { ps: "غبار / لړه 🌫️", ur: "دھند 🌫️", ar: "ضباب 🌫️", en: "Fog 🌫️" },
+          rain: { ps: "باران 🌧️", ur: "بارش 🌧️", ar: "مطر 🌧️", en: "Rain 🌧️" },
+          snow: { ps: "واوره ❄️", ur: "برف باری ❄️", ar: "ثلوج ❄️", en: "Snow ❄️" }
+        };
+        var k = code === 0 ? "clear" : code <= 3 ? "cloud" : (code === 45 || code === 48) ? "fog" : (code >= 71 && code <= 77) ? "snow" : "rain";
+        return (map[k][lang] || map[k].ps);
+      }
+
+      var activeWCode = 0;
+      var customCity = "";
+
+      function syncGeoPill() {
+        var pack = UI[curLang] || UI.ps;
+        var cityLabel = customCity || (isAf ? pack.cityKabul : pack.cityQuetta);
+        var pill = document.getElementById("statusPill");
+        if (pill) {
+          pill.textContent = cityLabel + " · " + Math.round(activeTemp) + "°C · " + weatherText(activeWCode, curLang);
+        }
+      }
+
+      function fetchByCoords(lat, lon) {
+        var wUrl = ["https:", "", "open-meteo.com", "v1", "forecast"].join("/") +
+          "?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&timezone=auto";
+        fetch(wUrl)
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.current) {
+              if (typeof d.current.temperature_2m === "number") activeTemp = d.current.temperature_2m;
+              if (typeof d.current.weather_code === "number") activeWCode = d.current.weather_code;
+              syncGeoPill();
+            }
+          })
+          .catch(function () {});
+
+        var nowG = new Date();
+        var ds = String(nowG.getDate()).padStart(2, "0") + "-" + String(nowG.getMonth() + 1).padStart(2, "0") + "-" + nowG.getFullYear();
+        var pUrl = ["https:", "", "aladhan.com", "v1", "timings", ds].join("/") +
+          "?latitude=" + lat + "&longitude=" + lon + "&method=1&school=1";
+        fetch(pUrl)
+          .then(function (r) { return r.json(); })
+          .then(function (p) {
+            if (p && p.data && p.data.timings) {
+              activeTimings = p.data.timings;
+              renderAll(curLang);
+              syncGeoPill();
+            }
+          })
+          .catch(function () {});
+      }
+
+      try {
+        var savedGeo = JSON.parse(localStorage.getItem("stoman_live_geo") || "null");
+        if (savedGeo && savedGeo.lat && savedGeo.lon) {
+          customCity = savedGeo.city || "";
+          fetchByCoords(savedGeo.lat, savedGeo.lon);
+        }
+      } catch (e) {}
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var la = Number(pos.coords.latitude.toFixed(4));
+          var lo = Number(pos.coords.longitude.toFixed(4));
+          customCity = (tz === "Asia/Kabul") ? "افغانستان" : "";
+          try {
+            localStorage.setItem("stoman_live_geo", JSON.stringify({ lat: la, lon: lo, city: customCity }));
+          } catch (e) {}
+          fetchByCoords(la, lo);
+        }, function () {}, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });     
+      }
+      })();
   </script>
   <script src="./i18n.js"></script>
 </body>
