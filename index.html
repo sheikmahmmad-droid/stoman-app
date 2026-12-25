@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07162e" />
+  <meta name="theme-color" content="#061e1b" />
   <title>د هوا حالات، لمونځونه، قبله، ۳ جنتریانې او دعاوې</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
@@ -11,11 +11,12 @@
     body {
       min-height: 100vh;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
-      color: #f8f5e9;
+      color: #f7f4eb;
       background:
-        radial-gradient(circle at 50% 0%, rgba(228, 193, 99, 0.14), transparent 52%),
-        linear-gradient(180deg, #07162e 0%, #040d1d 100%);
-      padding: 12px 12px 32px;
+        radial-gradient(circle at 80% 0%, rgba(21, 128, 102, 0.34), transparent 46%),
+        radial-gradient(circle at 15% 18%, rgba(230, 192, 98, 0.16), transparent 44%),
+        linear-gradient(180deg, #061f1b 0%, #041311 56%, #030b0a 100%);
+      padding: 14px 12px 36px;
       display: flex;
       justify-content: center;
     }
@@ -24,47 +25,61 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
     }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 6px 8px;
+      border-radius: 18px;
+      background: rgba(9, 41, 36, 0.72);
+      border: 1px solid rgba(230, 192, 98, 0.32);
+      backdrop-filter: blur(8px);
     }
     .back-btn, .pill-btn {
       padding: 7px 14px;
       border-radius: 999px;
-      border: 1.2px solid rgba(228, 193, 99, 0.65);
-      background: rgba(13, 31, 60, 0.92);
-      color: #f8e7b0;
+      border: 1.2px solid rgba(230, 192, 98, 0.58);
+      background: linear-gradient(180deg, rgba(16, 66, 57, 0.92), rgba(9, 41, 36, 0.96));
+      color: #fae9b8;
       text-decoration: none;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .back-btn:active, .pill-btn:active {
+      transform: scale(0.97);
     }
     .page-title {
       font-size: 17px;
       font-weight: 800;
-      color: #e4c163;
+      color: #ebd082;
       text-align: center;
+      letter-spacing: 0.2px;
     }
     .card {
-      border-radius: 18px;
-      padding: 13px 12px;
-      background: linear-gradient(180deg, rgba(14, 34, 66, 0.94), rgba(8, 22, 45, 0.98));
-      border: 1.2px solid rgba(228, 193, 99, 0.45);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 14px 13px;
+      background: linear-gradient(165deg, rgba(11, 48, 42, 0.88) 0%, rgba(5, 25, 22, 0.95) 100%);
+      border: 1px solid rgba(230, 192, 98, 0.38);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 244, 206, 0.12);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
     .sec-title {
       font-size: 15.5px;
       font-weight: 800;
-      color: #e4c163;
+      color: #edd285;
       text-align: center;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(230, 192, 98, 0.2);
     }
     .city-bar {
       display: flex;
@@ -73,42 +88,46 @@
     }
     select, input[type="date"] {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(228, 193, 99, 0.5);
-      background: #081832;
-      color: #f8f5e9;
+      padding: 9px 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(230, 192, 98, 0.48);
+      background: rgba(4, 22, 19, 0.92);
+      color: #f7f4eb;
       font-family: inherit;
       font-size: 13px;
     }
     .hero-weather {
       text-align: center;
-      padding: 6px 0;
+      padding: 8px 6px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 25%, rgba(28, 138, 110, 0.28), rgba(4, 22, 19, 0.45));
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
     }
     .hero-temp {
-      font-size: 46px;
+      font-size: 48px;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.1;
+      line-height: 1.08;
       direction: ltr;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
     .muted {
       font-size: 12px;
-      color: #c9d4e4;
+      color: #bfd7d1;
       text-align: center;
     }
     .advice-box {
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: rgba(7, 20, 42, 0.8);
-      border: 1px solid rgba(228, 193, 99, 0.35);
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(230, 192, 98, 0.1);
+      border: 1px solid rgba(230, 192, 98, 0.34);
       font-size: 12.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       text-align: center;
+      color: #f9efd2;
     }
     .metrics {
       display: grid;
@@ -116,10 +135,10 @@
       gap: 8px;
     }
     .metric {
-      padding: 9px 10px;
-      border-radius: 13px;
-      background: rgba(7, 20, 42, 0.72);
-      border: 1px solid rgba(228, 193, 99, 0.25);
+      padding: 10px 10px;
+      border-radius: 14px;
+      background: rgba(4, 22, 19, 0.65);
+      border: 1px solid rgba(230, 192, 98, 0.24);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -128,7 +147,7 @@
     }
     .metric strong {
       font-size: 14px;
-      color: #f8e7b0;
+      color: #fae6ad;
       direction: ltr;
     }
     .hourly {
@@ -138,11 +157,11 @@
       padding-bottom: 4px;
     }
     .h-item {
-      min-width: 72px;
-      padding: 8px 6px;
-      border-radius: 12px;
-      background: rgba(7, 20, 42, 0.78);
-      border: 1px solid rgba(228, 193, 99, 0.24);
+      min-width: 74px;
+      padding: 9px 6px;
+      border-radius: 14px;
+      background: rgba(4, 22, 19, 0.72);
+      border: 1px solid rgba(230, 192, 98, 0.24);
       text-align: center;
       font-size: 11.5px;
       display: flex;
@@ -151,17 +170,17 @@
       flex-shrink: 0;
     }
     .row {
-      padding: 8px 10px;
-      border-radius: 11px;
-      background: rgba(7, 20, 42, 0.7);
-      border: 1px solid rgba(228, 193, 99, 0.18);
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(4, 22, 19, 0.64);
+      border: 1px solid rgba(230, 192, 98, 0.18);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: 13px;
     }
-    .ltr { direction: ltr; font-weight: 700; color: #f6e7bd; }
+    .ltr { direction: ltr; font-weight: 700; color: #fae7b2; }
     .btn-row {
       display: flex;
       align-items: center;
@@ -170,56 +189,91 @@
       flex-wrap: wrap;
     }
     .pill-btn.active {
-      background: rgba(228, 193, 99, 0.25);
-      border-color: #e4c163;
-      color: #fff6dc;
+      background: linear-gradient(180deg, #e7c56b 0%, #c69a38 100%);
+      border-color: #fff0be;
+      color: #051c18;
     }
     .compass {
-      width: 170px;
-      height: 170px;
+      width: 192px;
+      height: 192px;
       margin: 4px auto;
       border-radius: 50%;
-      border: 3px solid #e4c163;
-      background: radial-gradient(circle, #102a52 0%, #061429 80%);
+      border: 4px solid #e6c062;
+      background:
+        radial-gradient(circle at center, rgba(24, 118, 95, 0.42) 0%, rgba(5, 25, 22, 0.96) 72%);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.52),
+        inset 0 0 22px rgba(230, 192, 98, 0.18);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .compass-n {
+    .compass-ring {
       position: absolute;
-      top: 7px;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1px dashed rgba(230, 192, 98, 0.45);
+      pointer-events: none;
+    }
+    .compass-dir {
+      position: absolute;
       font-size: 12px;
       font-weight: 800;
-      color: #e4c163;
+      color: #f3d684;
     }
-    .needle {
+    .dir-n { top: 8px; }
+    .dir-s { bottom: 8px; color: #9dbab3; }
+    .dir-e { right: 10px; color: #9dbab3; }
+    .dir-w { left: 10px; color: #9dbab3; }
+    .needle-wrap {
+      width: 16px;
+      height: 146px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: transform 0.2s ease-out;
+    }
+    .needle-kaaba {
+      font-size: 15px;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .needle-bar {
       width: 4px;
-      height: 128px;
-      background: linear-gradient(180deg, #e4c163 0%, #e4c163 50%, #5c6e86 50%, #5c6e86 100%);
+      flex: 1;
+      background: linear-gradient(180deg, #f3d27a 0%, #e6c062 48%, #597972 48%, #597972 100%);
       border-radius: 99px;
-      transition: transform 0.2s ease;
+    }
+    .compass-center {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f5d887;
+      border: 2px solid #051c18;
     }
     details.dua {
-      border-radius: 11px;
-      background: rgba(7, 20, 42, 0.72);
-      border: 1px solid rgba(228, 193, 99, 0.22);
-      padding: 8px 10px;
+      border-radius: 13px;
+      background: rgba(4, 22, 19, 0.66);
+      border: 1px solid rgba(230, 192, 98, 0.22);
+      padding: 9px 11px;
     }
     details.dua summary {
       cursor: pointer;
       font-size: 13px;
       font-weight: 700;
-      color: #f8f5e9;
+      color: #f7f4eb;
       list-style: none;
     }
     details.dua .dua-body {
       margin-top: 7px;
       padding-top: 7px;
-      border-top: 1px solid rgba(228, 193, 99, 0.2);
+      border-top: 1px solid rgba(230, 192, 98, 0.2);
       font-size: 13px;
       line-height: 1.85;
-      color: #f3ead0;
+      color: #f2ead1;
     }
   </style>
 </head>
@@ -238,7 +292,7 @@
       </div>
       <div class="muted" id="tzLine">Asia/Karachi</div>
       <div class="hero-weather">
-        <div id="heroIcon" style="font-size:30px;">🌙</div>
+        <div id="heroIcon" style="font-size:32px;">🌙</div>
         <div class="hero-temp" id="heroTemp">--°</div>
         <div id="heroDesc" style="font-size:14.5px;font-weight:700;">د هوا تازه کول...</div>
         <div class="muted" id="feelsLine">محسوسېدونکې تودوخه: --°</div>
@@ -304,8 +358,16 @@
     <section class="card">
       <div class="sec-title">🧭 قبله نما</div>
       <div class="compass">
-        <div class="compass-n">N</div>
-        <div class="needle" id="qiblaNeedle"></div>
+        <div class="compass-ring"></div>
+        <div class="compass-dir dir-n">N</div>
+        <div class="compass-dir dir-e">E</div>
+        <div class="compass-dir dir-s">S</div>
+        <div class="compass-dir dir-w">W</div>
+        <div class="needle-wrap" id="qiblaNeedle">
+          <span class="needle-kaaba">🕋</span>
+          <span class="needle-bar"></span>
+        </div>
+        <div class="compass-center"></div>
       </div>
       <div class="muted" id="qiblaText">کوټه، پاکستان: 257°</div>
       <div class="btn-row">
@@ -315,8 +377,8 @@
 
     <section class="card">
       <div class="sec-title">د لمر معلومات</div>
-      <div class="row"><span>🌅 د لمر ختل</span><span class="ltr" id="sunRise">07:24 AM</span></div>
-      <div class="row"><span>🌇 د لمر لوېدل</span><span class="ltr" id="sunSet">05:36 PM</span></div>
+      <div class="row"><span>🌅 د لمر ختل</span><span class="ltr" id="sunRise">07:26 AM</span></div>
+      <div class="row"><span>🌇 د لمر لوېدل</span><span class="ltr" id="sunSet">05:38 PM</span></div>
       <div class="row"><span>⏳ د ورځې اوږدوالی</span><span class="ltr" id="dayLen">10h 12m</span></div>
     </section>
 
@@ -816,14 +878,48 @@
       }
       setInterval(checkAutoFivePrayers, 15000);
 
+      var compassStarted = false;
+      function handleHeading(ev) {
+        var heading = null;
+        if (typeof ev.webkitCompassHeading === "number") {
+          heading = ev.webkitCompassHeading;
+        } else if (typeof ev.alpha === "number") {
+          heading = (360 - ev.alpha) % 360;
+        }
+        if (heading === null || isNaN(heading)) return;
+        var turn = Math.round((qDeg - heading + 360) % 360);
+        document.getElementById("qiblaNeedle").style.transform = "rotate(" + turn + "deg)";
+        document.getElementById("qiblaText").textContent =
+          activeCity.name + ": " + qDeg + "° · شمال: " + Math.round(heading) + "°";
+      }
+
       document.getElementById("compassBtn").onclick = function () {
-        if (window.DeviceOrientationEvent) {
-          window.addEventListener("deviceorientation", function (ev) {
-            if (typeof ev.alpha === "number") {
-              document.getElementById("qiblaNeedle").style.transform =
-                "rotate(" + Math.round(qDeg - ev.alpha) + "deg)";
+        var btn = this;
+        var txt = document.getElementById("qiblaText");
+        if (!window.DeviceOrientationEvent) {
+          txt.textContent = "دا مبایل د قطب نما سنسر نه لري (" + activeCity.name + ": " + qDeg + "°)";
+          return;
+        }
+        function startListen() {
+          if (!compassStarted) {
+            compassStarted = true;
+            if ("ondeviceorientationabsolute" in window) {
+              window.addEventListener("deviceorientationabsolute", handleHeading, true);
             }
-          });
+            window.addEventListener("deviceorientation", handleHeading, true);
+          }
+          btn.classList.add("active");
+          btn.textContent = "قطب نما فعاله ده ✓";
+        }
+        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission()
+            .then(function (state) {
+              if (state === "granted") startListen();
+              else txt.textContent = "د قطب نما اجازه رد شوه.";
+            })
+            .catch(function () { txt.textContent = "د قطب نما په فعالولو کې ستونزه راغله."; });
+        } else {
+          startListen();
         }
       };
 
