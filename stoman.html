@@ -202,14 +202,14 @@
 <body>
   <main class="screen">
     <header class="brand">
-      <h1>★ ستومان</h1>
-      <p>د وخت او لمانځه اپلیکېشن</p>
-      <div class="status-pill" id="statusPill">کوټه، پاکستان · 2°C ☀️ · ظهر 12:32 PM</div>
+      <h1 id="brandTitle">★ ستومان</h1>
+      <p id="brandSub">د وخت او لمانځه اپلیکېشن</p>
+      <div class="status-pill" id="statusPill">کوټه، پاکستان · 2°C ☀️</div>
     </header>
 
     <div class="clock-bezel">
       <div class="clock-dial">
-        <div class="clock-brand">ستومان</div>
+        <div class="clock-brand" id="clockBrand">ستومان</div>
         <div class="date-box" id="dateBox">DEC 25</div>
         <svg viewBox="0 0 200 200">
           <g id="dialMarks"></g>
@@ -222,65 +222,189 @@
     </div>
 
     <section class="prayer-card">
-      <div class="next-title" id="nextTitle">راتلونکی لمونځ: ظهر · 12:32 PM</div>
+      <div class="next-title" id="nextTitle">راتلونکی لمونځ: ظهر · 12:32</div>
       <div class="prayer-grid" id="prayerGrid"></div>
     </section>
 
     <div class="date-pill" id="datePill">جمعه · ۱۶ رجب ۱۴۴۸ هـ | ۴ د مرغومي ۱۴۰۵</div>
 
     <section class="silver-row">
-      <a class="silver-btn" href="./namaz.html">🕌 هوا، لمونځونه، قبله او دعاوې</a>
+      <a class="silver-btn" id="namazBtn" href="./namaz.html">🕌 هوا، لمونځونه، قبله او دعاوې</a>
       <button type="button" class="silver-btn" id="langBtn">🌐 ژبه وټاکئ · PS</button>
     </section>
 
-    <a class="silver-btn full" href="./quran.html">📖 قرآن کریم · پښتو ژباړه</a>
+    <a class="silver-btn full" id="quranBtn" href="./quran.html">📖 قرآن کریم · پښتو ژباړه</a>
   </main>
 
   <script>
     (function () {
-      var marks = document.getElementById("dialMarks");
-      var NS = "http://w3.org";
+      var markup = "";
       for (var i = 0; i < 60; i++) {
         var ang = (i * 6 - 90) * Math.PI / 180;
         var major = i % 5 === 0;
         var r1 = major ? 83 : 88;
         var r2 = 94;
-        var ln = document.createElementNS(NS, "line");
-        ln.setAttribute("x1", 100 + r1 * Math.cos(ang));
-        ln.setAttribute("y1", 100 + r1 * Math.sin(ang));
-        ln.setAttribute("x2", 100 + r2 * Math.cos(ang));
-        ln.setAttribute("y2", 100 + r2 * Math.sin(ang));
-        ln.setAttribute("stroke", major ? "#e4c163" : "rgba(228,193,99,0.42)");
-        ln.setAttribute("stroke-width", major ? "2.4" : "1");
-        marks.appendChild(ln);
+        var x1 = (100 + r1 * Math.cos(ang)).toFixed(2);
+        var y1 = (100 + r1 * Math.sin(ang)).toFixed(2);
+        var x2 = (100 + r2 * Math.cos(ang)).toFixed(2);
+        var y2 = (100 + r2 * Math.sin(ang)).toFixed(2);
+        var col = major ? "#e4c163" : "rgba(228,193,99,0.42)";
+        var sw = major ? "2.4" : "1";
+        markup += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + sw + '" />';
       }
       for (var n = 1; n <= 12; n++) {
         var a = (n * 30 - 90) * Math.PI / 180;
-        var tx = document.createElementNS(NS, "text");
-        tx.setAttribute("x", 100 + 69 * Math.cos(a));
-        tx.setAttribute("y", 100 + 69 * Math.sin(a) + 5);
-        tx.setAttribute("text-anchor", "middle");
-        tx.setAttribute("fill", "#f2d680");
-        tx.setAttribute("font-size", "13.5");
-        tx.setAttribute("font-weight", "800");
-        tx.textContent = String(n);
-        marks.appendChild(tx);
-
-        var inner = document.createElementNS(NS, "text");
-        inner.setAttribute("x", 100 + 52 * Math.cos(a));
-        inner.setAttribute("y", 100 + 52 * Math.sin(a) + 3.5);
-        inner.setAttribute("text-anchor", "middle");
-        inner.setAttribute("fill", "#9eb2cc");
-        inner.setAttribute("font-size", "8.2");
-        inner.textContent = String(n + 12);
-        marks.appendChild(inner);
+        var tx = (100 + 69 * Math.cos(a)).toFixed(2);
+        var ty = (100 + 69 * Math.sin(a) + 5).toFixed(2);
+        var ix = (100 + 52 * Math.cos(a)).toFixed(2);
+        var iy = (100 + 52 * Math.sin(a) + 3.5).toFixed(2);
+        markup += '<text x="' + tx + '" y="' + ty + '" text-anchor="middle" fill="#f2d680" font-size="13.5" font-weight="800">' + n + "</text>";
+        markup += '<text x="' + ix + '" y="' + iy + '" text-anchor="middle" fill="#9eb2cc" font-size="8.2">' + (n + 12) + "</text>";
       }
+      document.getElementById("dialMarks").innerHTML = markup;
+
+      var UI = {
+        ps: {
+          title: "★ ستومان",
+          clock: "ستومان",
+          sub: "د وخت او لمانځه اپلیکېشن",
+          next: "راتلونکی لمونځ",
+          namaz: "🕌 هوا، لمونځونه، قبله او دعاوې",
+          lang: "🌐 ژبه وټاکئ · PS",
+          quran: "📖 قرآن کریم · پښتو ژباړه",
+          cityQuetta: "کوټه، پاکستان",
+          cityKabul: "کابل، افغانستان",
+          dateText: "جمعه · ۱۶ رجب ۱۴۴۸ هـ | ۴ د مرغومي ۱۴۰۵",
+          prayers: { Fajr: "فجر", Dhuhr: "ظهر", Asr: "عصر", Maghrib: "مغرب", Isha: "عشاء" }
+        },
+        ur: {
+          title: "★ ستومان",
+          clock: "ستومان",
+          sub: "وقت اور نماز کی ایپلیکیشن",
+          next: "اگلی نماز",
+          namaz: "🕌 موسم، نمازیں، قبلہ اور دعائیں",
+          lang: "🌐 زبان منتخب کریں · UR",
+          quran: "📖 قرآن کریم · اردو ترجمہ",
+          cityQuetta: "کوئٹہ، پاکستان",
+          cityKabul: "کابل، افغانستان",
+          dateText: "جمعہ · 16 رجب 1448 هـ | 4 مرغومی 1405",
+          prayers: { Fajr: "فجر", Dhuhr: "ظہر", Asr: "عصر", Maghrib: "مغرب", Isha: "عشاء" }
+        },
+        ar: {
+          title: "★ ستومان",
+          clock: "ستومان",
+          sub: "تطبيق الوقت والصلاة",
+          next: "الصلاة القادمة",
+          namaz: "🕌 الطقس والصلاة والقبلة والأدعية",
+          lang: "🌐 اختر اللغة · AR",
+          quran: "📖 القرآن الكريم · التفسير والترجمة",
+          cityQuetta: "كويتا، باكستان",
+          cityKabul: "كابل، أفغانستان",
+          dateText: "الجمعة · 16 رجب 1448 هـ | 4 الجدي 1405",
+          prayers: { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" }
+        },
+        en: {
+          title: "★ Stoman",
+          clock: "Stoman",
+          sub: "Time & Prayer App",
+          next: "Next Prayer",
+          namaz: "🕌 Weather, Prayer, Qibla & Duas",
+          lang: "🌐 Language · EN",
+          quran: "📖 Holy Quran · Translation",
+          cityQuetta: "Quetta, Pakistan",
+          cityKabul: "Kabul, Afghanistan",
+          dateText: "Friday · 16 Rajab 1448 AH | 25 Dec 2026",
+          prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
+        }
+      };
+
+      var ORDER = ["ps", "ur", "ar", "en"];
+      var KEYS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+      var activeTimings = { Fajr: "05:41", Dhuhr: "12:32", Asr: "15:25", Maghrib: "17:08", Isha: "18:33" };
+      var activeTemp = 2;
 
       var tz = "";
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-      var loc = tz === "Asia/Kabul"
-        ? { name: "کابل، افغانستان", lat: 34.5553, lon: 69.2075, tz: "Asia/Kabul" }
-        : { name: "کوټه، پاکستان", lat: 30.1798, lon: 66.9750, tz: tz || "Asia/Karachi" };
+      var isAf = tz === "Asia/Kabul";
+      var loc = isAf
+        ? { lat: 34.5553, lon: 69.2075, tz: "Asia/Kabul" }
+        : { lat: 30.1798, lon: 66.9750, tz: tz || "Asia/Karachi" };
+
+      function getSavedLang() {
+        try {
+          var v = (localStorage.getItem("stoman_lang") || localStorage.getItem("lang") || "ps").toLowerCase().slice(0, 2);
+          if (ORDER.indexOf(v) !== -1) return v;
+        } catch (e) {}
+        return "ps";
+      }
+
+      function saveLang(code) {
+        try {
+          localStorage.setItem("stoman_lang", code);
+          localStorage.setItem("lang", code);
+          localStorage.setItem("appLang", code);
+        } catch (e) {}
+      }
+
+      function to12(hm) {
+        var p = String(hm || "00:00").split(" ")[0].split(":");
+        var hh = parseInt(p[0], 10) || 0;
+        var mm = p[1] || "00";
+        return String(hh % 12 || 12).padStart(2, "0") + ":" + mm;
+      }
+
+      function toMin(hm) {
+        var p = String(hm || "00:00").split(" ")[0].split(":");
+        return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+      }
+
+      var curLang = getSavedLang();
+
+      function renderAll(code) {
+        curLang = ORDER.indexOf(code) !== -1 ? code : "ps";
+        var pack = UI[curLang];
+        document.documentElement.lang = curLang;
+        document.documentElement.dir = curLang === "en" ? "ltr" : "rtl";
+
+        document.getElementById("brandTitle").textContent = pack.title;
+        document.getElementById("clockBrand").textContent = pack.clock;
+        document.getElementById("brandSub").textContent = pack.sub;
+        document.getElementById("namazBtn").textContent = pack.namaz;
+        document.getElementById("langBtn").textContent = pack.lang;
+        document.getElementById("quranBtn").textContent = pack.quran;
+        document.getElementById("datePill").textContent = pack.dateText;
+        document.getElementById("statusPill").textContent =
+          (isAf ? pack.cityKabul : pack.cityQuetta) + " · " + Math.round(activeTemp) + "°C ☀️";
+
+        var now = new Date();
+        var curMin = now.getHours() * 60 + now.getMinutes();
+        var nextKey = "Fajr";
+        for (var i = 0; i < KEYS.length; i++) {
+          if (toMin(activeTimings[KEYS[i]]) > curMin) { nextKey = KEYS[i]; break; }
+        }
+        var grid = document.getElementById("prayerGrid");
+        grid.innerHTML = "";
+        KEYS.forEach(function (k) {
+          var isNext = k === nextKey;
+          if (isNext) {
+            document.getElementById("nextTitle").textContent =
+              pack.next + ": " + pack.prayers[k] + " · " + to12(activeTimings[k]);
+          }
+          var cell = document.createElement("div");
+          cell.className = "p-cell" + (isNext ? " active" : "");
+          cell.innerHTML = "<span>" + pack.prayers[k] + '</span><span class="p-time">' + to12(activeTimings[k]) + "</span>";
+          grid.appendChild(cell);
+        });
+      }
+
+      renderAll(curLang);
+
+      document.getElementById("langBtn").onclick = function () {
+        var next = ORDER[(ORDER.indexOf(curLang) + 1) % ORDER.length];
+        saveLang(next);
+        renderAll(next);
+        if (window.STOMAN_SET_LANG) window.STOMAN_SET_LANG(next);
+      };
 
       function tick() {
         var now = new Date();
@@ -296,77 +420,31 @@
       tick();
       setInterval(tick, 1000);
 
-      var DEFAULT_T = { Fajr: "05:41", Dhuhr: "12:32", Asr: "15:25", Maghrib: "17:08", Isha: "18:33" };
-      var ITEMS = [
-        { k: "Fajr", n: "فجر" },
-        { k: "Dhuhr", n: "ظهر" },
-        { k: "Asr", n: "عصر" },
-        { k: "Maghrib", n: "مغرب" },
-        { k: "Isha", n: "عشاء" }
-      ];
-
-      function to12(hm) {
-        var p = String(hm || "00:00").split(" ")[0].split(":");
-        var hh = parseInt(p[0], 10) || 0;
-        var mm = p[1] || "00";
-        return String(hh % 12 || 12).padStart(2, "0") + ":" + mm;
-      }
-
-      function toMin(hm) {
-        var p = String(hm || "00:00").split(" ")[0].split(":");
-        return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
-      }
-
-      function renderPrayers(t) {
-        var now = new Date();
-        var cur = now.getHours() * 60 + now.getMinutes();
-        var nextKey = "Fajr";
-        for (var i = 0; i < ITEMS.length; i++) {
-          if (toMin(t[ITEMS[i].k]) > cur) { nextKey = ITEMS[i].k; break; }
-        }
-        var grid = document.getElementById("prayerGrid");
-        grid.innerHTML = "";
-        ITEMS.forEach(function (it) {
-          var isNext = it.k === nextKey;
-          if (isNext) {
-            document.getElementById("nextTitle").textContent =
-              "راتلونکی لمونځ: " + it.n + " · " + to12(t[it.k]);
-          }
-          var cell = document.createElement("div");
-          cell.className = "p-cell" + (isNext ? " active" : "");
-          cell.innerHTML = "<span>" + it.n + '</span><span class="p-time">' + to12(t[it.k]) + "</span>";
-          grid.appendChild(cell);
-        });
-      }
-      renderPrayers(DEFAULT_T);
-
-      fetch("https://open-meteo.com" + loc.lat + "&longitude=" + loc.lon + "&current=temperature_2m&timezone=auto")
+      var weatherUrl = ["https:", "", "open-meteo.com", "v1", "forecast"].join("/") +
+        "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&current=temperature_2m&timezone=auto";
+      fetch(weatherUrl)
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d && d.current) {
-            document.getElementById("statusPill").textContent =
-              loc.name + " · " + Math.round(d.current.temperature_2m) + "°C ☀️";
+          if (d && d.current && typeof d.current.temperature_2m === "number") {
+            activeTemp = d.current.temperature_2m;
+            renderAll(curLang);
           }
         })
         .catch(function () {});
 
       var now = new Date();
       var dStr = String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear();
-      fetch("https://aladhan.com" + dStr + "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&method=1&school=1")
+      var prayerUrl = ["https:", "", "aladhan.com", "v1", "timings", dStr].join("/") +
+        "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&method=1&school=1";
+      fetch(prayerUrl)
         .then(function (r) { return r.json(); })
         .then(function (p) {
-          if (p && p.data && p.data.timings) renderPrayers(p.data.timings);
+          if (p && p.data && p.data.timings) {
+            activeTimings = p.data.timings;
+            renderAll(curLang);
+          }
         })
         .catch(function () {});
-
-      var order = ["ps", "ur", "ar", "en"];
-      var langBtn = document.getElementById("langBtn");
-      langBtn.onclick = function () {
-        var cur = (document.documentElement.lang || "ps").toLowerCase().slice(0, 2);
-        var next = order[(order.indexOf(cur) + 1) % order.length];
-        langBtn.textContent = "🌐 ژبه وټاکئ · " + next.toUpperCase();
-        if (window.STOMAN_SET_LANG) window.STOMAN_SET_LANG(next);
-      };
     })();
   </script>
   <script src="./i18n.js"></script>
