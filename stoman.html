@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -276,6 +276,7 @@
           portal: "🕌 اسلامي پورټل (ټولې برخې)",
           cityQuetta: "کوټه، پاکستان",
           cityKabul: "کابل، افغانستان",
+          sideTitle: "اوسنی<br>موقعیت",
           dateText: "جمعه · ۱۶ رجب ۱۴۴۸ هـ | ۴ د مرغومي ۱۴۰۵",
           prayers: { Fajr: "سهار", Dhuhr: "ماسپښين", Asr: "مازديګر", Maghrib: "ماښام", Isha: "ماخستن" }
         },
@@ -290,6 +291,7 @@
           portal: "🕌 اسلامی پورٹل (تمام حصے)",
           cityQuetta: "کوئٹہ، پاکستان",
           cityKabul: "کابل، افغانستان",
+          sideTitle: "موجودہ<br>مقام",
           dateText: "جمعہ · 16 رجب 1448 هـ | 4 مرغومی 1405",
           prayers: { Fajr: "فجر", Dhuhr: "ظہر", Asr: "عصر", Maghrib: "مغرب", Isha: "عشاء" }
         },
@@ -304,6 +306,7 @@
           portal: "🕌 البوابة الإسلامية (جميع الأقسام)",
           cityQuetta: "كويتا، باكستان",
           cityKabul: "كابل، أفغانستان",
+          sideTitle: "الموقع<br>الحالي",
           dateText: "الجمعة · 16 رجب 1448 هـ | 4 الجدي 1405",
           prayers: { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" }
         },
@@ -318,17 +321,31 @@
           portal: "🕌 Islamic Portal (All Sections)",
           cityQuetta: "Quetta, Pakistan",
           cityKabul: "Kabul, Afghanistan",
+          sideTitle: "Current<br>Location",
           dateText: "Friday · 16 Rajab 1448 AH | 25 Dec 2026",
           prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
         }
       };
+
+      var AF_PROVINCES = [
+        { lat: 34.5553, lon: 69.2075, ps: "کابل، افغانستان", ur: "کابل، افغانستان", ar: "كابل، أفغانستان", en: "Kabul, Afghanistan" },
+        { lat: 31.6289, lon: 65.7372, ps: "کندهار، افغانستان", ur: "قندہار، افغانستان", ar: "قندهار، أفغانستان", en: "Kandahar, Afghanistan" },
+        { lat: 34.3529, lon: 62.2040, ps: "هرات، افغانستان", ur: "ہرات، افغانستان", ar: "هرات، أفغانستان", en: "Herat, Afghanistan" },
+        { lat: 36.7090, lon: 67.1109, ps: "مزار شریف، افغانستان", ur: "مزار شریف، افغانستان", ar: "مزار شريف، أفغانستان", en: "Mazar-i-Sharif, Afghanistan" },
+        { lat: 34.4265, lon: 70.4515, ps: "جلال‌آباد، افغانستان", ur: "جلال آباد، افغانستان", ar: "جلال آباد، أفغانستان", en: "Jalalabad, Afghanistan" },
+        { lat: 33.3338, lon: 69.9372, ps: "خوست، افغانستان", ur: "خوست، افغانستان", ar: "خوست، أفغانستان", en: "Khost, Afghanistan" },
+        { lat: 33.5451, lon: 68.4174, ps: "غزني، افغانستان", ur: "غزنی، افغانستان", ar: "غزني، أفغانستان", en: "Ghazni, Afghanistan" },
+        { lat: 36.7289, lon: 68.8570, ps: "کندز، افغانستان", ur: "قندوز، افغانستان", ar: "قندوز، أفغانستان", en: "Kunduz, Afghanistan" },
+        { lat: 31.5830, lon: 64.3690, ps: "لښکرګاه، افغانستان", ur: "لشکرگاہ، افغانستان", ar: "لشكرغاه، أفغانستان", en: "Lashkargah, Afghanistan" },
+        { lat: 33.6000, lon: 69.2167, ps: "ګردېز، افغانستان", ur: "گردیز، افغانستان", ar: "غرديز، أفغانستان", en: "Gardez, Afghanistan" }
+      ];
 
       var ORDER = ["ps", "ur", "ar", "en"];
       var KEYS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
       var activeTimings = { Fajr: "05:41", Dhuhr: "12:32", Asr: "15:25", Maghrib: "17:08", Isha: "18:33" };
       var activeTemp = 2;
       var activeWCode = 0;
-      var customCity = "";
+      var matchedProvince = null;
 
       var tz = "";
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
@@ -336,6 +353,20 @@
       var loc = isAf
         ? { lat: 34.5553, lon: 69.2075, tz: "Asia/Kabul" }
         : { lat: 30.1798, lon: 66.9750, tz: tz || "Asia/Karachi" };
+
+      function findNearestAfProvince(lat, lon) {
+        var best = null;
+        var bestDist = 999;
+        for (var j = 0; j < AF_PROVINCES.length; j++) {
+          var pr = AF_PROVINCES[j];
+          var d = Math.hypot(lat - pr.lat, lon - pr.lon);
+          if (d < bestDist) {
+            bestDist = d;
+            best = pr;
+          }
+        }
+        return (best && bestDist < 1.8) ? best : null;
+      }
 
       function weatherText(code, lang) {
         var map = {
@@ -394,7 +425,10 @@
         document.getElementById("portalBtn").textContent = pack.portal;
         document.getElementById("datePill").textContent = pack.dateText;
 
-        var cityLabel = customCity || (isAf ? pack.cityKabul : pack.cityQuetta);
+        var cityLabel = matchedProvince
+          ? (matchedProvince[curLang] || matchedProvince.ps)
+          : (isAf ? pack.cityKabul : pack.cityQuetta);
+
         document.getElementById("statusPill").textContent =
           cityLabel + " · " + Math.round(activeTemp) + "°C · " + weatherText(activeWCode, curLang);
 
@@ -402,7 +436,10 @@
         var curMin = now.getHours() * 60 + now.getMinutes();
         var nextKey = "Fajr";
         for (var i = 0; i < KEYS.length; i++) {
-          if (toMin(activeTimings[KEYS[i]]) > curMin) { nextKey = KEYS[i]; break; }
+          if (toMin(activeTimings[KEYS[i]]) > curMin) {
+            nextKey = KEYS[i];
+            break;
+          }
         }
         var grid = document.getElementById("prayerGrid");
         grid.innerHTML = "";
@@ -476,7 +513,7 @@
       try {
         var savedGeo = JSON.parse(localStorage.getItem("stoman_live_geo") || "null");
         if (savedGeo && savedGeo.lat && savedGeo.lon) {
-          customCity = savedGeo.city || "";
+          matchedProvince = findNearestAfProvince(savedGeo.lat, savedGeo.lon);
           fetchByCoords(savedGeo.lat, savedGeo.lon);
         }
       } catch (e) {}
@@ -485,60 +522,58 @@
         navigator.geolocation.getCurrentPosition(function (pos) {
           var la = Number(pos.coords.latitude.toFixed(4));
           var lo = Number(pos.coords.longitude.toFixed(4));
-          customCity = (tz === "Asia/Kabul") ? "افغانستان" : "";
+          matchedProvince = findNearestAfProvince(la, lo);
           try {
-            localStorage.setItem("stoman_live_geo", JSON.stringify({ lat: la, lon: lo, city: customCity }));
+            localStorage.setItem("stoman_live_geo", JSON.stringify({ lat: la, lon: lo }));
           } catch (e) {}
+          renderAll(curLang);
           fetchByCoords(la, lo);
         }, function () {}, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
       }
-          (function addSideGeoButton() {
-        var old = document.getElementById("sideGeoBtn");
-        if (old) old.remove();
-        var btn = document.createElement("a");
-        btn.id = "sideGeoBtn";
-        btn.href = "./namaz.html";
-        btn.style.cssText =
-          "position:fixed;top:6px;left:4px;z-index:999;width:62px;" +
-          "padding:7px 4px;border-radius:10px;text-decoration:none;" +
-          "background:rgba(7,22,46,0.95);border:1.2px solid #e4c163;" +
-          "color:#f8f5e9;font-size:9.8px;line-height:1.45;text-align:center;" +
-          "display:flex;flex-direction:column;align-items:center;gap:2px;" +
-          "box-shadow:0 6px 14px rgba(0,0,0,0.5);direction:ltr;";
-        document.body.appendChild(btn);
 
-        function paintSide() {
-          var now = new Date();
-          var tm = new Intl.DateTimeFormat("en-US", {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: true,
-            timeZone: loc.tz || undefined
-          }).format(now);
-          var wk = new Intl.DateTimeFormat("en-GB", {
-            weekday: "long",
-            timeZone: loc.tz || undefined
-          }).format(now);
-          var dy = new Intl.DateTimeFormat("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: loc.tz || undefined
-          }).format(now);
+      var sideBtn = document.createElement("a");
+      sideBtn.id = "sideGeoBtn";
+      sideBtn.href = "./namaz.html";
+      sideBtn.style.cssText =
+        "position:fixed;top:6px;left:4px;z-index:999;width:62px;" +
+        "padding:7px 4px;border-radius:10px;text-decoration:none;" +
+        "background:rgba(7,22,46,0.95);border:1.2px solid #e4c163;" +
+        "color:#f8f5e9;font-size:9.8px;line-height:1.45;text-align:center;" +
+        "display:flex;flex-direction:column;align-items:center;gap:2px;" +
+        "box-shadow:0 6px 14px rgba(0,0,0,0.5);direction:ltr;";
+      document.body.appendChild(sideBtn);
 
-          btn.innerHTML =
-            '<span style="color:#e4c163;font-weight:700;direction:rtl;">اوسنی<br>موقعیت</span>' +
-            "<span>" + tm + "</span>" +
-            "<span>" + wk + ",</span>" +
-            "<span>" + dy + "</span>" +
-            "<span>· " + Math.round(activeTemp) + "°C</span>" +
-            '<span style="color:#f4dca0;direction:rtl;">' + weatherText(activeWCode, curLang) + "</span>";
-        }
-        paintSide();
-        setInterval(paintSide, 1000);
-      })();
+      function paintSide() {
+        var pack = UI[curLang] || UI.ps;
+        var now = new Date();
+        var tm = new Intl.DateTimeFormat("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+          timeZone: loc.tz || undefined
+        }).format(now);
+        var wk = new Intl.DateTimeFormat("en-GB", {
+          weekday: "long",
+          timeZone: loc.tz || undefined
+        }).format(now);
+        var dy = new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: loc.tz || undefined
+        }).format(now);
 
+        sideBtn.innerHTML =
+          '<span style="color:#e4c163;font-weight:700;direction:rtl;">' + pack.sideTitle + "</span>" +
+          "<span>" + tm + "</span>" +
+          "<span>" + wk + ",</span>" +
+          "<span>" + dy + "</span>" +
+          "<span>· " + Math.round(activeTemp) + "°C</span>" +
+          '<span style="color:#f4dca0;direction:rtl;">' + weatherText(activeWCode, curLang) + "</span>";
+      }
+      paintSide();
+      setInterval(paintSide, 1000);
     })();
   </script>
   <script src="./i18n.js"></script>
