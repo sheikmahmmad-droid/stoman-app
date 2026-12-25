@@ -21,43 +21,45 @@
       width: 100%;
       max-width: 430px;
       min-height: 100vh;
-      padding: 6px 14px 24px;
+      padding: 10px 14px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
     .brand {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
+      padding: 0 56px;
     }
     .brand h1 {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       color: #e4c163;
+      line-height: 1.25;
       text-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 240, 190, 0.4);
     }
     .brand p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #dce4f0;
     }
     .status-pill {
       margin-top: 2px;
-      padding: 5px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(16, 37, 70, 0.92), rgba(8, 22, 46, 0.96));
       border: 1px solid rgba(228, 193, 99, 0.55);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      font-size: 12.5px;
+      font-size: 12px;
       color: #f3ead0;
       text-align: center;
     }
     .clock-bezel {
-      width: 214px;
-      height: 214px;
+      width: 206px;
+      height: 206px;
       padding: 9px;
       border-radius: 50%;
       background: linear-gradient(145deg, #f3d785 0%, #c89a38 48%, #8f671e 100%);
@@ -81,10 +83,10 @@
     .clock-dial svg { width: 100%; height: 100%; display: block; }
     .clock-brand {
       position: absolute;
-      bottom: 46px;
+      bottom: 44px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #e4c163;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
@@ -92,7 +94,7 @@
     }
     .date-box {
       position: absolute;
-      right: 24px;
+      right: 22px;
       top: 50%;
       transform: translateY(-50%);
       padding: 2px 6px;
@@ -116,7 +118,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       text-align: center;
     }
     .next-title {
@@ -139,7 +141,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #dce4f0;
     }
     .p-cell.active {
@@ -149,10 +151,10 @@
       color: #fff6dc;
       font-weight: 700;
     }
-    .p-time { direction: ltr; font-size: 11.5px; }
+    .p-time { direction: ltr; font-size: 11px; }
     .date-pill {
       width: 100%;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(16, 37, 70, 0.9), rgba(8, 22, 46, 0.96));
       border: 1.2px solid rgba(228, 193, 99, 0.58);
@@ -165,11 +167,11 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 8px;
     }
     .silver-btn {
-      min-height: 44px;
-      padding: 7px 12px;
+      min-height: 42px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1.4px solid #f4f7fa;
       background: linear-gradient(180deg, #f4f7fa 0%, #d4dce4 52%, #aeb9c4 100%);
@@ -222,18 +224,19 @@
     </div>
 
     <section class="prayer-card">
-      <div class="next-title" id="nextTitle">راتلونکی لمونځ: مازديګر · 03:25</div>
+      <div class="next-title" id="nextTitle">راتلونکی لمونځ: ماښام · 05:08</div>
       <div class="prayer-grid" id="prayerGrid"></div>
     </section>
 
     <div class="date-pill" id="datePill">جمعه · ۱۶ رجب ۱۴۴۸ هـ | ۴ د مرغومي ۱۴۰۵</div>
 
     <section class="silver-row">
-      <a class="silver-btn" id="namazBtn" href="./namaz.html">🕌 هوا، لمونځونه، قبله او دعاوې</a>
+      <a class="silver-btn" id="namazBtn" href="./index.html">🕌 هوا، لمونځونه، قبله او دعاوې</a>
       <button type="button" class="silver-btn" id="langBtn">🌐 ژبه وټاکئ · PS</button>
     </section>
 
     <a class="silver-btn full" id="quranBtn" href="./quran.html">📖 قرآن کریم · پښتو ژباړه</a>
+    <a class="silver-btn full" id="mirasBtn" href="./miras.html">⚖️ د میراث اسانه وېش</a>
     <a class="silver-btn full" id="portalBtn" href="./portal.html">🕌 اسلامي پورټل (ټولې برخې)</a>
   </main>
 
@@ -273,6 +276,7 @@
           namaz: "🕌 هوا، لمونځونه، قبله او دعاوې",
           lang: "🌐 ژبه وټاکئ · PS",
           quran: "📖 قرآن کریم · پښتو ژباړه",
+          miras: "⚖️ د میراث اسانه وېش",
           portal: "🕌 اسلامي پورټل (ټولې برخې)",
           cityQuetta: "کوټه، پاکستان",
           cityKabul: "کابل، افغانستان",
@@ -288,6 +292,7 @@
           namaz: "🕌 موسم، نمازیں، قبلہ اور دعائیں",
           lang: "🌐 زبان منتخب کریں · UR",
           quran: "📖 قرآن کریم · اردو ترجمہ",
+          miras: "⚖️ وراثت کی آسان تقسیم",
           portal: "🕌 اسلامی پورٹل (تمام حصے)",
           cityQuetta: "کوئٹہ، پاکستان",
           cityKabul: "کابل، افغانستان",
@@ -303,6 +308,7 @@
           namaz: "🕌 الطقس والصلاة والقبلة والأدعية",
           lang: "🌐 اختر اللغة · AR",
           quran: "📖 القرآن الكريم · التفسير والترجمة",
+          miras: "⚖️ القسمة الميسرة للميراث",
           portal: "🕌 البوابة الإسلامية (جميع الأقسام)",
           cityQuetta: "كويتا، باكستان",
           cityKabul: "كابل، أفغانستان",
@@ -318,6 +324,7 @@
           namaz: "🕌 Weather, Prayer, Qibla & Duas",
           lang: "🌐 Language · EN",
           quran: "📖 Holy Quran · Translation",
+          miras: "⚖️ Easy Inheritance Calculator",
           portal: "🕌 Islamic Portal (All Sections)",
           cityQuetta: "Quetta, Pakistan",
           cityKabul: "Kabul, Afghanistan",
@@ -422,6 +429,7 @@
         document.getElementById("namazBtn").textContent = pack.namaz;
         document.getElementById("langBtn").textContent = pack.lang;
         document.getElementById("quranBtn").textContent = pack.quran;
+        document.getElementById("mirasBtn").textContent = pack.miras;
         document.getElementById("portalBtn").textContent = pack.portal;
         document.getElementById("datePill").textContent = pack.dateText;
 
@@ -535,7 +543,7 @@
 
       var sideBtn = document.createElement("a");
       sideBtn.id = "sideGeoBtn";
-      sideBtn.href = "./namaz.html";
+      sideBtn.href = "./index.html";
       sideBtn.style.cssText =
         "position:fixed;top:6px;left:4px;z-index:999;width:62px;" +
         "padding:7px 4px;border-radius:10px;text-decoration:none;" +
