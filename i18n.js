@@ -320,6 +320,33 @@
       });
       obs.observe(document.body, { childList: true, subtree: true });
     }
+  document.addEventListener("click", function (e) {
+    var box = e.target && e.target.closest ? e.target.closest("a, button, div") : null;
+    if (!box) return;
+    var txt = norm(box.textContent);
+    if (txt.length > 60) return;
+    if (
+      txt.indexOf("قضایي") !== -1 ||
+      txt.indexOf("قضايي") !== -1 ||
+      txt.indexOf("الصلوات والصيام الفائتة") !== -1 ||
+      txt.indexOf("قضا نمازوں") !== -1 ||
+      txt.indexOf("Missed Prayers") !== -1
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = "./qaza.html";
+    } else if (
+      txt.indexOf("د هوا حالات") !== -1 ||
+      txt.indexOf("حالة الطقس") !== -1 ||
+      txt.indexOf("موسم کا حال") !== -1 ||
+      txt.indexOf("Weather Forecast") !== -1
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = "./stoman.html";
+    }
+  }, true);
+  
   }
 
   if (document.readyState === "loading") {
