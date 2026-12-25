@@ -272,17 +272,19 @@
     </section>
 
     <section class="card">
-      <div class="sec-title">🔔 د اذان غږ او خبرتیا</div>
+      <div class="sec-title">🔔 د اذان غږ او پنځه وخته اتومات خبرتیا</div>
       <div class="row">
-        <span>د لمانځه خبرتیاوې</span>
+        <span>پنځه وخته اتومات اذان</span>
         <button type="button" class="pill-btn active" id="alertToggle">فعال دی ✓</button>
       </div>
       <div class="row">
         <span>د اذان غږ:</span>
-        <select id="adhanSelect" style="max-width:210px;">
-          <option value="makkah">د مکې مکرمې اذان</option>
-          <option value="madinah">د مدینې منورې اذان</option>
-          <option value="beep">نرم زنګ (آفلاین)</option>
+        <select id="adhanSelect" style="max-width:225px;">
+          <option value="makkah">۱. د مکې مکرمې اذان</option>
+          <option value="madinah">۲. د مدینې منورې اذان</option>
+          <option value="aqsa">۳. د مسجد اقصیٰ اذان</option>
+          <option value="fajr">۴. د سهار (فجر) اذان</option>
+          <option value="stoman">۵. د شیخ محمد ستومان ځانګړی غږ</option>
         </select>
       </div>
       <div class="row">
@@ -293,6 +295,7 @@
         <button type="button" class="pill-btn" id="testSoundBtn">د غږ ازموینه</button>
         <button type="button" class="pill-btn" id="stopSoundBtn">درول</button>
       </div>
+      <div class="muted" id="adhanStatus">پنځه وخته اتومات اذان فعال دی (سهار، ماسپښين، مازديګر، ماښام، ماخستن).</div>
     </section>
 
     <section class="card">
@@ -391,6 +394,9 @@
       var activeCity = deviceTz === "Asia/Kabul" ? CITIES[1] : CITIES[0];
       sel.value = activeCity.id;
 
+      var todayPrayerMap = { Fajr: "05:58", Dhuhr: "12:30", Asr: "15:59", Maghrib: "17:38", Isha: "19:02" };
+      var playedStamp = "";
+
       function wInfo(code) {
         if (code === 0) return { icon: "☀️", text: "لمر" };
         if (code <= 3) return { icon: "⛅", text: "ورېځې" };
@@ -455,6 +461,26 @@
         var setMins = riseMins + 735;
         document.getElementById("moonRise").textContent = formatMinutesClock(riseMins);
         document.getElementById("moonSet").textContent = formatMinutesClock(setMins);
+      }
+
+      function renderPrayerTable(t) {
+        var rows = [
+          ["سهار (فجر)", t.Fajr],
+          ["لمر ختل", t.Sunrise],
+          ["ماسپښين (ظهر)", t.Dhuhr],
+          ["مازديګر (عصر)", t.Asr],
+          ["ماښام (مغرب)", t.Maghrib],
+          ["ماخستن (عشاء)", t.Isha]
+        ];
+        var pBox = document.getElementById("prayerRows");
+        pBox.innerHTML = "";
+        rows.forEach(function (it) {
+          if (!it[1]) return;
+          var div = document.createElement("div");
+          div.className = "row";
+          div.innerHTML = "<span>" + it[0] + '</span><span class="ltr">' + to12(it[1]) + "</span>";
+          pBox.appendChild(div);
+        });
       }
 
       function loadAll(city) {
@@ -554,23 +580,11 @@
           .then(function (r) { return r.json(); })
           .then(function (p) {
             if (p && p.data && p.data.timings) {
-              var t = p.data.timings;
-              var rows = [
-                ["سهار (فجر)", t.Fajr],
-                ["لمر ختل", t.Sunrise],
-                ["ماسپښين (ظهر)", t.Dhuhr],
-                ["مازديګر (عصر)", t.Asr],
-                ["ماښام (مغرب)", t.Maghrib],
-                ["ماخستن (عشاء)", t.Isha]
-              ];
-              var pBox = document.getElementById("prayerRows");
-              pBox.innerHTML = "";
-              rows.forEach(function (it) {
-                var div = document.createElement("div");
-                div.className = "row";
-                div.innerHTML = "<span>" + it[0] + '</span><span class="ltr">' + to12(it[1]) + "</span>";
-                pBox.appendChild(div);
-              });
+              todayPrayerMap = p.data.timings;
+              try {
+                localStorage.setItem("stoman_prayer_timings", JSON.stringify(todayPrayerMap));
+              } catch (e) {}
+              renderPrayerTable(todayPrayerMap);
             }
           })
           .catch(function () {});
@@ -595,33 +609,160 @@
       };
 
       var audioEl = new Audio();
-      document.getElementById("mp3Input").onchange = function (e) {
-        var f = e.target.files && e.target.files[0];
-        if (f) audioEl.src = URL.createObjectURL(f);
-      };
-      document.getElementById("alertToggle").onclick = function () {
-        var on = this.classList.toggle("active");
-        this.textContent = on ? "فعال دی ✓" : "بند دی";
-      };
-      document.getElementById("testSoundBtn").onclick = function () {
-        if (audioEl.src) {
-          audioEl.play().catch(function () {});
-          return;
+      var customMp3Url = "";
+      var synthCtx = null;
+      var adhanSel = document.getElementById("adhanSelect");
+      var alertBtn = document.getElementById("alertToggle");
+      var adhanStatus = document.getElementById("adhanStatus");
+      var alertsEnabled = true;
+
+      try {
+        var savedAdhan = localStorage.getItem("stoman_adhan_choice");
+        if (savedAdhan && ["makkah", "madinah", "aqsa", "fajr", "stoman"].indexOf(savedAdhan) !== -1) {
+          adhanSel.value = savedAdhan;
         }
+        var savedAlert = localStorage.getItem("stoman_adhan_enabled");
+        if (savedAlert === "0") {
+          alertsEnabled = false;
+          alertBtn.classList.remove("active");
+          alertBtn.textContent = "بند دی";
+          adhanStatus.textContent = "پنځه وخته اتومات اذان اوس بند دی.";
+        }
+        var savedTimings = JSON.parse(localStorage.getItem("stoman_prayer_timings") || "null");
+        if (savedTimings && savedTimings.Fajr) todayPrayerMap = savedTimings;
+      } catch (e) {}
+
+      renderPrayerTable(todayPrayerMap);
+
+      adhanSel.onchange = function () {
+        customMp3Url = "";
         try {
-          var ctx = new (window.AudioContext || window.webkitAudioContext)();
-          var osc = ctx.createOscillator();
-          osc.type = "sine";
-          osc.frequency.value = 528;
-          osc.connect(ctx.destination);
-          osc.start();
-          setTimeout(function () { osc.stop(); ctx.close(); }, 700);
+          localStorage.setItem("stoman_adhan_choice", adhanSel.value);
         } catch (e) {}
       };
-      document.getElementById("stopSoundBtn").onclick = function () {
+
+      document.getElementById("mp3Input").onchange = function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (f) {
+          customMp3Url = URL.createObjectURL(f);
+          audioEl.src = customMp3Url;
+          adhanStatus.textContent = "خپل MP3 فایل وټاکل شو: " + f.name;
+        }
+      };
+
+      alertBtn.onclick = function () {
+        alertsEnabled = this.classList.toggle("active");
+        this.textContent = alertsEnabled ? "فعال دی ✓" : "بند دی";
+        adhanStatus.textContent = alertsEnabled
+          ? "پنځه وخته اتومات اذان فعال دی (سهار، ماسپښين، مازديګر، ماښام، ماخستن)."
+          : "پنځه وخته اتومات اذان اوس بند دی.";
+        try {
+          localStorage.setItem("stoman_adhan_enabled", alertsEnabled ? "1" : "0");
+        } catch (e) {}
+      };
+
+      function stopAllSound() {
         audioEl.pause();
         audioEl.currentTime = 0;
+        if (synthCtx) {
+          try { synthCtx.close(); } catch (e) {}
+          synthCtx = null;
+        }
+      }
+
+      var ADHAN_MODES = {
+        makkah: [
+          [293.66, 0.7], [329.63, 0.6], [349.23, 1.1], [329.63, 0.7],
+          [293.66, 0.9], [392.00, 1.2], [349.23, 0.8], [329.63, 1.3]
+        ],
+        madinah: [
+          [261.63, 0.8], [293.66, 0.7], [329.63, 1.2], [293.66, 0.8],
+          [349.23, 1.1], [329.63, 0.9], [293.66, 0.7], [261.63, 1.4]
+        ],
+        aqsa: [
+          [246.94, 0.8], [277.18, 0.7], [329.63, 1.1], [311.13, 0.8],
+          [277.18, 0.9], [329.63, 1.2], [277.18, 0.8], [246.94, 1.4]
+        ],
+        fajr: [
+          [220.00, 0.9], [261.63, 0.9], [293.66, 1.3], [261.63, 0.9],
+          [246.94, 1.0], [293.66, 1.3], [246.94, 0.9], [220.00, 1.5]
+        ],
+        stoman: [
+          [261.63, 0.75], [311.13, 0.75], [349.23, 1.15], [392.00, 1.0],
+          [349.23, 0.85], [311.13, 0.95], [293.66, 0.85], [261.63, 1.45]
+        ]
       };
+
+      function playBuiltInAdhan(key) {
+        stopAllSound();
+        var seq = ADHAN_MODES[key] || ADHAN_MODES.makkah;
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        synthCtx = new Ctx();
+        var t = synthCtx.currentTime + 0.05;
+        seq.forEach(function (step) {
+          var osc = synthCtx.createOscillator();
+          var gain = synthCtx.createGain();
+          osc.type = key === "stoman" ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(step[0], t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.2, t + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + step[1]);
+          osc.connect(gain);
+          gain.connect(synthCtx.destination);
+          osc.start(t);
+          osc.stop(t + step[1] + 0.02);
+          t += step[1] + 0.08;
+        });
+      }
+
+      function triggerAdhan(forceKey) {
+        stopAllSound();
+        var chosen = forceKey || adhanSel.value;
+        if (customMp3Url) {
+          audioEl.src = customMp3Url;
+          audioEl.play().catch(function () { playBuiltInAdhan(chosen); });
+          return;
+        }
+        playBuiltInAdhan(chosen);
+      }
+
+      document.getElementById("testSoundBtn").onclick = function () {
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(function () {});
+        }
+        triggerAdhan(adhanSel.value);
+      };
+      document.getElementById("stopSoundBtn").onclick = stopAllSound;
+
+      var FIVE_PRAYERS = [
+        { k: "Fajr", label: "د سهار (فجر) لمونځ" },
+        { k: "Dhuhr", label: "د ماسپښين (ظهر) لمونځ" },
+        { k: "Asr", label: "د مازديګر (عصر) لمونځ" },
+        { k: "Maghrib", label: "د ماښام (مغرب) لمونځ" },
+        { k: "Isha", label: "د ماخستن (عشاء) لمونځ" }
+      ];
+
+      function checkAutoFivePrayers() {
+        if (!alertsEnabled) return;
+        var now = new Date();
+        var hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        var dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+        FIVE_PRAYERS.forEach(function (item) {
+          var pTime = String(todayPrayerMap[item.k] || "").split(" ")[0].slice(0, 5);
+          var stamp = dayKey + "_" + item.k;
+          if (pTime && pTime === hhmm && playedStamp !== stamp) {
+            playedStamp = stamp;
+            var autoKey = (item.k === "Fajr" && adhanSel.value === "makkah") ? "fajr" : adhanSel.value;
+            triggerAdhan(autoKey);
+            adhanStatus.textContent = "اوس د " + item.label + " وخت شو (" + to12(pTime) + ").";
+            if ("Notification" in window && Notification.permission === "granted") {
+              new Notification("★ ستومان — " + item.label, { body: "د لمانځه وخت شو (" + to12(pTime) + ")" });
+            }
+          }
+        });
+      }
+      setInterval(checkAutoFivePrayers, 15000);
 
       document.getElementById("compassBtn").onclick = function () {
         if (window.DeviceOrientationEvent) {
