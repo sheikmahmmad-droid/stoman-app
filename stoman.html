@@ -21,19 +21,20 @@
       width: 100%;
       max-width: 430px;
       min-height: 100vh;
-      padding: 10px 14px 24px;
+      padding: 12px 14px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
     .brand {
+      width: 100%;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      padding: 0 56px;
+      gap: 3px;
+      padding: 0 58px;
     }
     .brand h1 {
       font-size: 28px;
@@ -163,29 +164,24 @@
       font-size: 12px;
       color: #f3ead0;
     }
-    .silver-row {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
     .silver-btn {
-      min-height: 42px;
-      padding: 6px 12px;
+      width: 100%;
+      min-height: 44px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1.4px solid #f4f7fa;
       background: linear-gradient(180deg, #f4f7fa 0%, #d4dce4 52%, #aeb9c4 100%);
       color: #07162e;
       text-decoration: none;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12.8px;
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.35;
       text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
       box-shadow:
         0 8px 18px rgba(0, 0, 0, 0.5),
@@ -195,9 +191,6 @@
     }
     .silver-btn:active {
       transform: translateY(2px);
-    }
-    .silver-btn.full {
-      width: 100%;
     }
   </style>
 </head>
@@ -230,14 +223,12 @@
 
     <div class="date-pill" id="datePill">جمعه · ۱۶ رجب ۱۴۴۸ هـ | ۴ د مرغومي ۱۴۰۵</div>
 
-    <section class="silver-row">
-      <a class="silver-btn" id="namazBtn" href="./index.html">🕌 هوا، لمونځونه، قبله او دعاوې</a>
-      <button type="button" class="silver-btn" id="langBtn">🌐 ژبه وټاکئ · PS</button>
-    </section>
-
-    <a class="silver-btn full" id="quranBtn" href="./quran.html">📖 قرآن کریم · پښتو ژباړه</a>
-    <a class="silver-btn full" id="mirasBtn" href="./miras.html">⚖️ د میراث اسانه وېش</a>
-    <a class="silver-btn full" id="portalBtn" href="./portal.html">🕌 اسلامي پورټل (ټولې برخې)</a>
+    <a class="silver-btn" id="hawaBtn" href="./index.html">☁️ هوا، لمونځونه، قبله، ۳ جنتریانې او دعاوې</a>
+    <button type="button" class="silver-btn" id="langBtn">🌐 ژبه وټاکئ · PS</button>
+    <a class="silver-btn" id="quranBtn" href="./quran.html">📖 قرآن کریم · پښتو ژباړه</a>
+    <a class="silver-btn" id="mirasBtn" href="./miras.html">⚖️ د میراث اسانه وېش</a>
+    <a class="silver-btn" id="portalBtn" href="./portal.html">🕌 اسلامي پورټل (ټولې برخې)</a>
+    <a class="silver-btn" id="wuduBtn" href="./namaz.html">🧼 اودس، غسل، تیمم او لمانځه لارښود</a>
   </main>
 
   <script>
@@ -273,11 +264,12 @@
           clock: "ستومان",
           sub: "د وخت او لمانځه اپلیکېشن",
           next: "راتلونکی لمونځ",
-          namaz: "🕌 هوا، لمونځونه، قبله او دعاوې",
+          hawa: "☁️ هوا، لمونځونه، قبله، ۳ جنتریانې او دعاوې",
           lang: "🌐 ژبه وټاکئ · PS",
           quran: "📖 قرآن کریم · پښتو ژباړه",
           miras: "⚖️ د میراث اسانه وېش",
           portal: "🕌 اسلامي پورټل (ټولې برخې)",
+          wudu: "🧼 اودس، غسل، تیمم او لمانځه لارښود",
           cityQuetta: "کوټه، پاکستان",
           cityKabul: "کابل، افغانستان",
           sideTitle: "اوسنی<br>موقعیت",
@@ -289,11 +281,12 @@
           clock: "ستومان",
           sub: "وقت اور نماز کی ایپلیکیشن",
           next: "اگلی نماز",
-          namaz: "🕌 موسم، نمازیں، قبلہ اور دعائیں",
+          hawa: "☁️ موسم، نمازیں، قبلہ، 3 کیلنڈر اور دعائیں",
           lang: "🌐 زبان منتخب کریں · UR",
           quran: "📖 قرآن کریم · اردو ترجمہ",
           miras: "⚖️ وراثت کی آسان تقسیم",
           portal: "🕌 اسلامی پورٹل (تمام حصے)",
+          wudu: "🧼 وضو، غسل، تیمم اور نماز گائیڈ",
           cityQuetta: "کوئٹہ، پاکستان",
           cityKabul: "کابل، افغانستان",
           sideTitle: "موجودہ<br>مقام",
@@ -305,11 +298,12 @@
           clock: "ستومان",
           sub: "تطبيق الوقت والصلاة",
           next: "الصلاة القادمة",
-          namaz: "🕌 الطقس والصلاة والقبلة والأدعية",
+          hawa: "☁️ الطقس والصلاة والقبلة والتقاويم الـ3 والأدعية",
           lang: "🌐 اختر اللغة · AR",
           quran: "📖 القرآن الكريم · التفسير والترجمة",
           miras: "⚖️ القسمة الميسرة للميراث",
           portal: "🕌 البوابة الإسلامية (جميع الأقسام)",
+          wudu: "🧼 دليل الوضوء والغسل والتيمم والصلاة",
           cityQuetta: "كويتا، باكستان",
           cityKabul: "كابل، أفغانستان",
           sideTitle: "الموقع<br>الحالي",
@@ -321,11 +315,12 @@
           clock: "Stoman",
           sub: "Time & Prayer App",
           next: "Next Prayer",
-          namaz: "🕌 Weather, Prayer, Qibla & Duas",
+          hawa: "☁️ Weather, Prayer, Qibla, 3 Calendars & Duas",
           lang: "🌐 Language · EN",
           quran: "📖 Holy Quran · Translation",
           miras: "⚖️ Easy Inheritance Calculator",
           portal: "🕌 Islamic Portal (All Sections)",
+          wudu: "🧼 Wudu, Ghusl, Tayammum & Prayer Guide",
           cityQuetta: "Quetta, Pakistan",
           cityKabul: "Kabul, Afghanistan",
           sideTitle: "Current<br>Location",
@@ -426,11 +421,12 @@
         document.getElementById("brandTitle").textContent = pack.title;
         document.getElementById("clockBrand").textContent = pack.clock;
         document.getElementById("brandSub").textContent = pack.sub;
-        document.getElementById("namazBtn").textContent = pack.namaz;
+        document.getElementById("hawaBtn").textContent = pack.hawa;
         document.getElementById("langBtn").textContent = pack.lang;
         document.getElementById("quranBtn").textContent = pack.quran;
         document.getElementById("mirasBtn").textContent = pack.miras;
         document.getElementById("portalBtn").textContent = pack.portal;
+        document.getElementById("wuduBtn").textContent = pack.wudu;
         document.getElementById("datePill").textContent = pack.dateText;
 
         var cityLabel = matchedProvince
