@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07162e" />
+  <title>ستومان - 3D ډیزاین</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: #f8f5e9;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(228, 193, 99, 0.14), transparent 52%),
+        linear-gradient(180deg, #07162e 0%, #040d1d 100%);
+      display: flex;
+      justify-content: center;
+    }
+    .screen {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      padding: 18px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+    .brand {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #e4c163;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 240, 190, 0.4);
+    }
+    .brand p {
+      font-size: 14px;
+      color: #dce4f0;
+    }
+    .status-pill {
+      margin-top: 4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(16, 37, 70, 0.92), rgba(8, 22, 46, 0.96));
+      border: 1px solid rgba(228, 193, 99, 0.55);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      color: #f3ead0;
+      text-align: center;
+    }
+    .clock-bezel {
+      width: 228px;
+      height: 228px;
+      padding: 10px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3d785 0%, #c89a38 48%, #8f671e 100%);
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.68),
+        0 -2px 8px rgba(255, 232, 165, 0.25),
+        inset 0 2px 4px rgba(255, 250, 225, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+    .clock-dial {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, #122d57 0%, #07162e 74%, #040d1b 100%);
+      box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.72), inset 0 -3px 10px rgba(228, 193, 99, 0.14);
+    }
+    .clock-dial svg { width: 100%; height: 100%; display: block; }
+    .clock-brand {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      font-weight: 700;
+      color: #e4c163;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+    }
+    .date-box {
+      position: absolute;
+      right: 26px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #f5f7fa;
+      color: #07162e;
+      border: 1px solid #b8c2cc;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+      font-size: 9.5px;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .prayer-card {
+      width: 100%;
+      border-radius: 20px;
+      padding: 12px 10px;
+      background: linear-gradient(180deg, rgba(16, 37, 70, 0.94) 0%, rgba(8, 22, 45, 0.98) 100%);
+      border: 1.4px solid rgba(228, 193, 99, 0.68);
+      box-shadow:
+        0 14px 26px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+    .next-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f4dca0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .p-cell {
+      padding: 7px 3px;
+      border-radius: 12px;
+      background: rgba(4, 13, 29, 0.58);
+      border: 1px solid rgba(228, 193, 99, 0.22);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+      color: #dce4f0;
+    }
+    .p-cell.active {
+      background: linear-gradient(180deg, rgba(228, 193, 99, 0.34), rgba(168, 128, 44, 0.28));
+      border: 1.4px solid #e4c163;
+      box-shadow: 0 4px 12px rgba(228, 193, 99, 0.28), inset 0 1px 0 rgba(255, 245, 200, 0.45);
+      color: #fff6dc;
+      font-weight: 700;
+    }
+    .p-time { direction: ltr; font-size: 11.5px; }
+    .date-pill {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(16, 37, 70, 0.9), rgba(8, 22, 46, 0.96));
+      border: 1.2px solid rgba(228, 193, 99, 0.58);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      text-align: center;
+      font-size: 12.5px;
+      color: #f3ead0;
+    }
+    .silver-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .silver-btn {
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.4px solid #f4f7fa;
+      background: linear-gradient(180deg, #f4f7fa 0%, #d4dce4 52%, #aeb9c4 100%);
+      color: #07162e;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.5),
+        inset 0 2px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(70, 84, 98, 0.35);
+      transition: transform 0.12s ease;
+    }
+    .silver-btn:active {
+      transform: translateY(2px);
+    }
+    .silver-btn.full {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <header class="brand">
+      <h1>★ ستومان</h1>
+      <p>د وخت او لمانځه اپلیکېشن</p>
+      <div class="status-pill" id="statusPill">کوټه، پاکستان · 2°C ☀️ · ظهر 12:32 PM</div>
+    </header>
+
+    <div class="clock-bezel">
+      <div class="clock-dial">
+        <div class="clock-brand">ستومان</div>
+        <div class="date-box" id="dateBox">DEC 25</div>
+        <svg viewBox="0 0 200 200">
+          <g id="dialMarks"></g>
+          <line id="hourHand" x1="100" y1="100" x2="100" y2="55" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+          <line id="minHand" x1="100" y1="100" x2="100" y2="35" stroke="#eef2f6" stroke-width="3" stroke-linecap="round" />
+          <line id="secHand" x1="100" y1="114" x2="100" y2="27" stroke="#d94343" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="100" cy="100" r="4.8" fill="#e4c163" stroke="#ffffff" stroke-width="1.2" />
+        </svg>
+      </div>
+    </div>
+
+    <section class="prayer-card">
+      <div class="next-title" id="nextTitle">راتلونکی لمونځ: ظهر · 12:32 PM</div>
+      <div class="prayer-grid" id="prayerGrid"></div>
+    </section>
+
+    <div class="date-pill" id="datePill">جمعه · ۱۶ رجب ۱۴۴۸ هـ | ۴ د مرغومي ۱۴۰۵</div>
+
+    <section class="silver-row">
+      <a class="silver-btn" href="./namaz.html">🕌 هوا، لمونځونه، قبله او دعاوې</a>
+      <button type="button" class="silver-btn" id="langBtn">🌐 ژبه وټاکئ · PS</button>
+    </section>
+
+    <a class="silver-btn full" href="./quran.html">📖 قرآن کریم · پښتو ژباړه</a>
+  </main>
+
+  <script>
+    (function () {
+      var marks = document.getElementById("dialMarks");
+      var NS = "http://w3.org";
+      for (var i = 0; i < 60; i++) {
+        var ang = (i * 6 - 90) * Math.PI / 180;
+        var major = i % 5 === 0;
+        var r1 = major ? 83 : 88;
+        var r2 = 94;
+        var ln = document.createElementNS(NS, "line");
+        ln.setAttribute("x1", 100 + r1 * Math.cos(ang));
+        ln.setAttribute("y1", 100 + r1 * Math.sin(ang));
+        ln.setAttribute("x2", 100 + r2 * Math.cos(ang));
+        ln.setAttribute("y2", 100 + r2 * Math.sin(ang));
+        ln.setAttribute("stroke", major ? "#e4c163" : "rgba(228,193,99,0.42)");
+        ln.setAttribute("stroke-width", major ? "2.4" : "1");
+        marks.appendChild(ln);
+      }
+      for (var n = 1; n <= 12; n++) {
+        var a = (n * 30 - 90) * Math.PI / 180;
+        var tx = document.createElementNS(NS, "text");
+        tx.setAttribute("x", 100 + 69 * Math.cos(a));
+        tx.setAttribute("y", 100 + 69 * Math.sin(a) + 5);
+        tx.setAttribute("text-anchor", "middle");
+        tx.setAttribute("fill", "#f2d680");
+        tx.setAttribute("font-size", "13.5");
+        tx.setAttribute("font-weight", "800");
+        tx.textContent = String(n);
+        marks.appendChild(tx);
+
+        var inner = document.createElementNS(NS, "text");
+        inner.setAttribute("x", 100 + 52 * Math.cos(a));
+        inner.setAttribute("y", 100 + 52 * Math.sin(a) + 3.5);
+        inner.setAttribute("text-anchor", "middle");
+        inner.setAttribute("fill", "#9eb2cc");
+        inner.setAttribute("font-size", "8.2");
+        inner.textContent = String(n + 12);
+        marks.appendChild(inner);
+      }
+
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var loc = tz === "Asia/Kabul"
+        ? { name: "کابل، افغانستان", lat: 34.5553, lon: 69.2075, tz: "Asia/Kabul" }
+        : { name: "کوټه، پاکستان", lat: 30.1798, lon: 66.9750, tz: tz || "Asia/Karachi" };
+
+      function tick() {
+        var now = new Date();
+        var s = now.getSeconds();
+        var m = now.getMinutes();
+        var h = now.getHours() % 12;
+        document.getElementById("secHand").setAttribute("transform", "rotate(" + (s * 6) + " 100 100)");
+        document.getElementById("minHand").setAttribute("transform", "rotate(" + (m * 6 + s * 0.1) + " 100 100)");
+        document.getElementById("hourHand").setAttribute("transform", "rotate(" + (h * 30 + m * 0.5) + " 100 100)");
+        var mon = now.toLocaleString("en-US", { month: "short" }).toUpperCase();
+        document.getElementById("dateBox").textContent = mon + " " + now.getDate();
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      var DEFAULT_T = { Fajr: "05:41", Dhuhr: "12:32", Asr: "15:25", Maghrib: "17:08", Isha: "18:33" };
+      var ITEMS = [
+        { k: "Fajr", n: "فجر" },
+        { k: "Dhuhr", n: "ظهر" },
+        { k: "Asr", n: "عصر" },
+        { k: "Maghrib", n: "مغرب" },
+        { k: "Isha", n: "عشاء" }
+      ];
+
+      function to12(hm) {
+        var p = String(hm || "00:00").split(" ")[0].split(":");
+        var hh = parseInt(p[0], 10) || 0;
+        var mm = p[1] || "00";
+        return String(hh % 12 || 12).padStart(2, "0") + ":" + mm;
+      }
+
+      function toMin(hm) {
+        var p = String(hm || "00:00").split(" ")[0].split(":");
+        return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+      }
+
+      function renderPrayers(t) {
+        var now = new Date();
+        var cur = now.getHours() * 60 + now.getMinutes();
+        var nextKey = "Fajr";
+        for (var i = 0; i < ITEMS.length; i++) {
+          if (toMin(t[ITEMS[i].k]) > cur) { nextKey = ITEMS[i].k; break; }
+        }
+        var grid = document.getElementById("prayerGrid");
+        grid.innerHTML = "";
+        ITEMS.forEach(function (it) {
+          var isNext = it.k === nextKey;
+          if (isNext) {
+            document.getElementById("nextTitle").textContent =
+              "راتلونکی لمونځ: " + it.n + " · " + to12(t[it.k]);
+          }
+          var cell = document.createElement("div");
+          cell.className = "p-cell" + (isNext ? " active" : "");
+          cell.innerHTML = "<span>" + it.n + '</span><span class="p-time">' + to12(t[it.k]) + "</span>";
+          grid.appendChild(cell);
+        });
+      }
+      renderPrayers(DEFAULT_T);
+
+      fetch("https://open-meteo.com" + loc.lat + "&longitude=" + loc.lon + "&current=temperature_2m&timezone=auto")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.current) {
+            document.getElementById("statusPill").textContent =
+              loc.name + " · " + Math.round(d.current.temperature_2m) + "°C ☀️";
+          }
+        })
+        .catch(function () {});
+
+      var now = new Date();
+      var dStr = String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear();
+      fetch("https://aladhan.com" + dStr + "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&method=1&school=1")
+        .then(function (r) { return r.json(); })
+        .then(function (p) {
+          if (p && p.data && p.data.timings) renderPrayers(p.data.timings);
+        })
+        .catch(function () {});
+
+      var order = ["ps", "ur", "ar", "en"];
+      var langBtn = document.getElementById("langBtn");
+      langBtn.onclick = function () {
+        var cur = (document.documentElement.lang || "ps").toLowerCase().slice(0, 2);
+        var next = order[(order.indexOf(cur) + 1) % order.length];
+        langBtn.textContent = "🌐 ژبه وټاکئ · " + next.toUpperCase();
+        if (window.STOMAN_SET_LANG) window.STOMAN_SET_LANG(next);
+      };
+    })();
+  </script>
+  <script src="./i18n.js"></script>
+</body>
+</html>
