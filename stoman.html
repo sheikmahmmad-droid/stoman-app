@@ -492,6 +492,53 @@
           fetchByCoords(la, lo);
         }, function () {}, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
       }
+          (function addSideGeoButton() {
+        var old = document.getElementById("sideGeoBtn");
+        if (old) old.remove();
+        var btn = document.createElement("a");
+        btn.id = "sideGeoBtn";
+        btn.href = "./namaz.html";
+        btn.style.cssText =
+          "position:fixed;top:6px;left:4px;z-index:999;width:62px;" +
+          "padding:7px 4px;border-radius:10px;text-decoration:none;" +
+          "background:rgba(7,22,46,0.95);border:1.2px solid #e4c163;" +
+          "color:#f8f5e9;font-size:9.8px;line-height:1.45;text-align:center;" +
+          "display:flex;flex-direction:column;align-items:center;gap:2px;" +
+          "box-shadow:0 6px 14px rgba(0,0,0,0.5);direction:ltr;";
+        document.body.appendChild(btn);
+
+        function paintSide() {
+          var now = new Date();
+          var tm = new Intl.DateTimeFormat("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+            timeZone: loc.tz || undefined
+          }).format(now);
+          var wk = new Intl.DateTimeFormat("en-GB", {
+            weekday: "long",
+            timeZone: loc.tz || undefined
+          }).format(now);
+          var dy = new Intl.DateTimeFormat("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: loc.tz || undefined
+          }).format(now);
+
+          btn.innerHTML =
+            '<span style="color:#e4c163;font-weight:700;direction:rtl;">اوسنی<br>موقعیت</span>' +
+            "<span>" + tm + "</span>" +
+            "<span>" + wk + ",</span>" +
+            "<span>" + dy + "</span>" +
+            "<span>· " + Math.round(activeTemp) + "°C</span>" +
+            '<span style="color:#f4dca0;direction:rtl;">' + weatherText(activeWCode, curLang) + "</span>";
+        }
+        paintSide();
+        setInterval(paintSide, 1000);
+      })();
+
     })();
   </script>
   <script src="./i18n.js"></script>
