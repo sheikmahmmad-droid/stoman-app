@@ -4,45 +4,710 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-  <meta http-equiv="refresh" content="0; url=./portal.html" />
-  <title>ستومان - اسلامي اپلیکېشن</title>
+  <title>د هوا حالات، لمونځونه، قبله، ۳ جنتریانې او دعاوې</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #0d254c, #050f22);
-      color: #e4c163;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      color: #f8f5e9;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(228, 193, 99, 0.14), transparent 52%),
+        linear-gradient(180deg, #07162e 0%, #040d1d 100%);
+      padding: 12px 12px 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back-btn, .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(228, 193, 99, 0.65);
+      background: rgba(13, 31, 60, 0.92);
+      color: #f8e7b0;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #e4c163;
+      text-align: center;
+    }
+    .card {
+      border-radius: 18px;
+      padding: 13px 12px;
+      background: linear-gradient(180deg, rgba(14, 34, 66, 0.94), rgba(8, 22, 45, 0.98));
+      border: 1.2px solid rgba(228, 193, 99, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sec-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #e4c163;
+      text-align: center;
+    }
+    .city-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    select, input[type="date"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 193, 99, 0.5);
+      background: #081832;
+      color: #f8f5e9;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .hero-weather {
+      text-align: center;
+      padding: 6px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      gap: 3px;
+    }
+    .hero-temp {
+      font-size: 46px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      direction: ltr;
+    }
+    .muted {
+      font-size: 12px;
+      color: #c9d4e4;
       text-align: center;
     }
-    a {
-      color: #07162e;
-      background: #e4c163;
-      padding: 9px 18px;
-      border-radius: 999px;
-      text-decoration: none;
+    .advice-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(7, 20, 42, 0.8);
+      border: 1px solid rgba(228, 193, 99, 0.35);
+      font-size: 12.5px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .metric {
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: rgba(7, 20, 42, 0.72);
+      border: 1px solid rgba(228, 193, 99, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12.5px;
+    }
+    .metric strong {
+      font-size: 14px;
+      color: #f8e7b0;
+      direction: ltr;
+    }
+    .hourly {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .h-item {
+      min-width: 72px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: rgba(7, 20, 42, 0.78);
+      border: 1px solid rgba(228, 193, 99, 0.24);
+      text-align: center;
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .row {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(7, 20, 42, 0.7);
+      border: 1px solid rgba(228, 193, 99, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .ltr { direction: ltr; font-weight: 700; color: #f6e7bd; }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn.active {
+      background: rgba(228, 193, 99, 0.25);
+      border-color: #e4c163;
+      color: #fff6dc;
+    }
+    .compass {
+      width: 170px;
+      height: 170px;
+      margin: 4px auto;
+      border-radius: 50%;
+      border: 3px solid #e4c163;
+      background: radial-gradient(circle, #102a52 0%, #061429 80%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .compass-n {
+      position: absolute;
+      top: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #e4c163;
+    }
+    .needle {
+      width: 4px;
+      height: 128px;
+      background: linear-gradient(180deg, #e4c163 0%, #e4c163 50%, #5c6e86 50%, #5c6e86 100%);
+      border-radius: 99px;
+      transition: transform 0.2s ease;
+    }
+    details.dua {
+      border-radius: 11px;
+      background: rgba(7, 20, 42, 0.72);
+      border: 1px solid rgba(228, 193, 99, 0.22);
+      padding: 8px 10px;
+    }
+    details.dua summary {
+      cursor: pointer;
+      font-size: 13px;
       font-weight: 700;
+      color: #f8f5e9;
+      list-style: none;
+    }
+    details.dua .dua-body {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(228, 193, 99, 0.2);
+      font-size: 13px;
+      line-height: 1.85;
+      color: #f3ead0;
     }
   </style>
 </head>
 <body>
-  <div style="font-size:28px;font-weight:700">★ ستومان</div>
-  <a href="./portal.html">اپلیکېشن خلاص کړئ</a>
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-    window.location.replace("./portal.html");
-</script>
-<script src="./i18n.js"></script>
-</body>
-</html>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back-btn" href="./stoman.html">→ بېرته</a>
+      <div class="page-title">د هوا حالات</div>
+      <button type="button" class="pill-btn" id="refreshBtn">↻ تازه</button>
+    </div>
 
+    <section class="card">
+      <div class="city-bar">
+        <select id="citySelect" aria-label="ښار وټاکئ"></select>
+        <button type="button" class="pill-btn" id="gpsBtn" title="ژوندی موقعیت">◎</button>
+      </div>
+      <div class="muted" id="tzLine">Asia/Karachi</div>
+      <div class="hero-weather">
+        <div id="heroIcon" style="font-size:30px;">☀️</div>
+        <div class="hero-temp" id="heroTemp">6°</div>
+        <div id="heroDesc" style="font-size:14.5px;font-weight:700;">لمر</div>
+        <div class="muted" id="feelsLine">محسوسېدونکې تودوخه: 2°</div>
+      </div>
+      <div class="advice-box" id="adviceBox">
+        💡 د نن مشوره: د هوا له بدلون سره سم مناسبې جامې واغوندئ.
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>🌧️ باران</span><strong id="mRain">0.0 mm</strong></div>
+        <div class="metric"><span>💧 رطوبت</span><strong id="mHum">54%</strong></div>
+        <div class="metric"><span>⏱️ د هوا فشار</span><strong id="mPress">1024 hPa</strong></div>
+        <div class="metric"><span>💨 باد</span><strong id="mWind">8 km/h · 306°</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">د راتلونکو ۱۲ ساعتونو وړاندوینه</div>
+      <div class="hourly" id="hourlyList"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">د راتلونکو ۷ ورځو وړاندوینه</div>
+      <div id="dailyList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div class="muted" id="meteoStamp">Open-Meteo Live</div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🕌 د پنځو لمونځونو جدول</div>
+      <div id="prayerRows" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div class="muted" id="prayerNote">کوټه، پاکستان · د حنفي مذهب له مخې</div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🔔 د اذان غږ او خبرتیا</div>
+      <div class="row">
+        <span>د لمانځه خبرتیاوې</span>
+        <button type="button" class="pill-btn active" id="alertToggle">فعال دی ✓</button>
+      </div>
+      <div class="row">
+        <span>د اذان غږ:</span>
+        <select id="adhanSelect" style="max-width:210px;">
+          <option value="makkah">د مکې مکرمې اذان</option>
+          <option value="madinah">د مدینې منورې اذان</option>
+          <option value="beep">نرم زنګ (آفلاین)</option>
+        </select>
+      </div>
+      <div class="row">
+        <span>خپل MP3 فایل:</span>
+        <input type="file" id="mp3Input" accept="audio/*" style="max-width:210px;font-size:11.5px;" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="pill-btn" id="testSoundBtn">د غږ ازموینه</button>
+        <button type="button" class="pill-btn" id="stopSoundBtn">درول</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧭 قبله نما</div>
+      <div class="compass">
+        <div class="compass-n">N</div>
+        <div class="needle" id="qiblaNeedle"></div>
+      </div>
+      <div class="muted" id="qiblaText">کوټه، پاکستان: 257°</div>
+      <div class="btn-row">
+        <button type="button" class="pill-btn" id="compassBtn">د مبایل قطب نما فعاله کړئ</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">د لمر معلومات</div>
+      <div class="row"><span>🌅 د لمر ختل</span><span class="ltr" id="sunRise">07:24 AM</span></div>
+      <div class="row"><span>🌇 د لمر لوېدل</span><span class="ltr" id="sunSet">05:36 PM</span></div>
+      <div class="row"><span>⏳ د ورځې اوږدوالی</span><span class="ltr" id="dayLen">10h 12m</span></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">د موسم معلومات</div>
+      <div class="row"><span>اوسنی موسم</span><span id="seasonName">ژمی</span></div>
+      <div class="row"><span>اوسنۍ میاشت</span><span id="solarMonthName">مرغومی</span></div>
+      <div class="row"><span>⏳ د ورځې اوږدوالی</span><span class="ltr" id="dayLen2">10h 12m</span></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">د سپوږمۍ معلومات</div>
+      <div class="row"><span>🌙 د سپوږمۍ مرحله</span><span class="ltr" id="moonPhase">83%</span></div>
+      <div class="row"><span>د سپوږمۍ ختل</span><span class="ltr" id="moonRise">01:28 PM</span></div>
+      <div class="row"><span>د سپوږمۍ لوېدل</span><span class="ltr" id="moonSet">02:00 AM</span></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">📅 درې جنتریانې</div>
+      <div class="btn-row">
+        <button type="button" class="pill-btn cal-tab" data-cal="hijri">هجري قمري</button>
+        <button type="button" class="pill-btn cal-tab active" data-cal="solar">هجري شمسي</button>
+        <button type="button" class="pill-btn cal-tab" data-cal="greg">میلادي</button>
+      </div>
+      <div class="row">
+        <button type="button" class="pill-btn" id="prevDayBtn">&gt;</button>
+        <div style="text-align:center;">
+          <div id="calMain" class="ltr" style="font-size:13.5px;"></div>
+          <div id="calSub" class="muted"></div>
+        </div>
+        <button type="button" class="pill-btn" id="nextDayBtn">&lt;</button>
+      </div>
+      <div class="row"><span>هجري قمري</span><span id="calHijri"></span></div>
+      <div class="row"><span>هجري شمسي</span><span id="calSolar"></span></div>
+      <div class="row"><span>میلادي</span><span id="calGreg"></span></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">📅 د نېټې اړوونکی</div>
+      <input type="date" id="dateConvInput" />
+      <div class="muted" id="dateConvOut"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">اسلامي دعاوې او آداب</div>
+      <div id="duaList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+
+      var CITIES = [
+        { id: "quetta", name: "کوټه، پاکستان", lat: 30.1798, lon: 66.9750, tz: "Asia/Karachi" },
+        { id: "kabul", name: "کابل، افغانستان", lat: 34.5553, lon: 69.2075, tz: "Asia/Kabul" },
+        { id: "kandahar", name: "کندهار، افغانستان", lat: 31.6289, lon: 65.7372, tz: "Asia/Kabul" },
+        { id: "herat", name: "هرات، افغانستان", lat: 34.3529, lon: 62.2040, tz: "Asia/Kabul" },
+        { id: "mazar", name: "مزار شریف، افغانستان", lat: 36.7090, lon: 67.1109, tz: "Asia/Kabul" },
+        { id: "jalalabad", name: "جلال‌آباد، افغانستان", lat: 34.4265, lon: 70.4515, tz: "Asia/Kabul" },
+        { id: "ghazni", name: "غزني، افغانستان", lat: 33.5451, lon: 68.4174, tz: "Asia/Kabul" },
+        { id: "khost", name: "خوست، افغانستان", lat: 33.3338, lon: 69.9372, tz: "Asia/Kabul" },
+        { id: "kunduz", name: "کندز، افغانستان", lat: 36.7289, lon: 68.8570, tz: "Asia/Kabul" }
+      ];
+
+      var sel = document.getElementById("citySelect");
+      CITIES.forEach(function (c) {
+        var opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.name;
+        sel.appendChild(opt);
+      });
+
+      var deviceTz = "";
+      try { deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var activeCity = deviceTz === "Asia/Kabul" ? CITIES[1] : CITIES[0];
+      sel.value = activeCity.id;
+
+      function wInfo(code) {
+        if (code === 0) return { icon: "☀️", text: "لمر" };
+        if (code <= 3) return { icon: "⛅", text: "ورېځې" };
+        if (code === 45 || code === 48) return { icon: "🌫️", text: "لړه" };
+        if (code >= 51 && code <= 67) return { icon: "🌧️", text: "باران" };
+        if (code >= 71 && code <= 77) return { icon: "❄️", text: "واوره" };
+        return { icon: "🌦️", text: "شېبه باران" };
+      }
+
+      function to12(hm) {
+        var p = String(hm || "00:00").split(" ")[0].split(":");
+        var h = parseInt(p[0], 10) || 0;
+        var m = p[1] || "00";
+        var suf = h >= 12 ? "PM" : "AM";
+        return String(h % 12 || 12).padStart(2, "0") + ":" + m + " " + suf;
+      }
+
+      function qiblaAngle(lat, lon) {
+        var kaLat = 21.4225 * Math.PI / 180;
+        var kaLon = 39.8262 * Math.PI / 180;
+        var la = lat * Math.PI / 180;
+        var lo = lon * Math.PI / 180;
+        var y = Math.sin(kaLon - lo);
+        var x = Math.cos(la) * Math.tan(kaLat) - Math.sin(la) * Math.cos(kaLon - lo);
+        return Math.round((Math.atan2(y, x) * 180 / Math.PI + 360) % 360);
+      }
+
+      var qDeg = 257;
+      function updateQiblaUI(city) {
+        qDeg = qiblaAngle(city.lat, city.lon);
+        document.getElementById("qiblaText").textContent = city.name + ": " + qDeg + "°";
+        document.getElementById("qiblaNeedle").style.transform = "rotate(" + qDeg + "deg)";
+      }
+
+      function durationText(riseIso, setIso) {
+        if (!riseIso || !setIso) return "10h 12m";
+        var diff = Math.max(0, Math.round((new Date(setIso) - new Date(riseIso)) / 60000));
+        return Math.floor(diff / 60) + "h " + (diff % 60) + "m";
+      }
+
+      function formatMinutesClock(totalMins) {
+        var m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+        var h = Math.floor(m / 60);
+        var mm = String(m % 60).padStart(2, "0");
+        return to12(String(h).padStart(2, "0") + ":" + mm);
+      }
+
+      function updateSeasonAndMoon(dateObj) {
+        var monthIdx = dateObj.getMonth();
+        var seasons = ["ژمی", "ژمی", "پسرلی", "پسرلی", "پسرلی", "اوړی", "اوړی", "اوړی", "منی", "منی", "منی", "ژمی"];
+        var solarMonths = ["مرغومی", "سلواغه", "کب", "وری", "غویی", "غبرګولی", "چنګاښ", "زمری", "وږی", "تله", "لړم", "لیندۍ"];
+        document.getElementById("seasonName").textContent = seasons[monthIdx];
+        document.getElementById("solarMonthName").textContent = solarMonths[monthIdx];
+
+        var synodic = 29.53058867;
+        var ref = new Date("2000-01-06T18:14:00Z");
+        var age = (((dateObj - ref) / 86400000) % synodic + synodic) % synodic;
+        var pct = Math.round((1 - Math.cos(2 * Math.PI * age / synodic)) * 50);
+        document.getElementById("moonPhase").textContent = pct + "%";
+
+        var riseMins = 360 + (age / synodic) * 1440;
+        var setMins = riseMins + 735;
+        document.getElementById("moonRise").textContent = formatMinutesClock(riseMins);
+        document.getElementById("moonSet").textContent = formatMinutesClock(setMins);
+      }
+
+      function loadAll(city) {
+        activeCity = city;
+        document.getElementById("tzLine").textContent = city.tz;
+        document.getElementById("prayerNote").textContent = city.name + " · د حنفي مذهب له مخې";
+        updateQiblaUI(city);
+        updateSeasonAndMoon(new Date());
+
+        var wHost = "api." + "open-meteo" + ".com";
+        var wUrl = "https://" + wHost + "/v1/forecast?latitude=" + city.lat +
+          "&longitude=" + city.lon +
+          "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,pressure_msl,wind_speed_10m,wind_direction_10m,weather_code" +
+          "&hourly=temperature_2m,precipitation_probability,weather_code" +
+          "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
+          "&timezone=auto";
+
+        fetch(wUrl)
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.current) {
+              var wi = wInfo(d.current.weather_code);
+              document.getElementById("heroIcon").textContent = wi.icon;
+              document.getElementById("heroTemp").textContent = Math.round(d.current.temperature_2m) + "°";
+              document.getElementById("heroDesc").textContent = wi.text;
+              document.getElementById("feelsLine").textContent =
+                "محسوسېدونکې تودوخه: " + Math.round(d.current.apparent_temperature) + "°";
+              document.getElementById("mRain").textContent = Number(d.current.precipitation || 0).toFixed(1) + " mm";
+              document.getElementById("mHum").textContent = Math.round(d.current.relative_humidity_2m || 0) + "%";
+              document.getElementById("mPress").textContent = Math.round(d.current.pressure_msl || 0) + " hPa";
+              document.getElementById("mWind").textContent =
+                Math.round(d.current.wind_speed_10m || 0) + " km/h · " + Math.round(d.current.wind_direction_10m || 0) + "°";
+              document.getElementById("adviceBox").textContent =
+                (d.current.precipitation > 0 || d.current.weather_code >= 51)
+                  ? "💡 د نن مشوره: باران یا د باران احتمال شته؛ چمتووالی ولرئ."
+                  : (d.current.temperature_2m <= 6
+                    ? "💡 د نن مشوره: هوا یخه ده؛ ګرمې جامې واغوندئ."
+                    : "💡 د نن مشوره: هوا معتدله او د سفر لپاره مناسبه ده.");
+            }
+            if (d && d.hourly && d.hourly.time) {
+              var hBox = document.getElementById("hourlyList");
+              hBox.innerHTML = "";
+              var startIdx = 0;
+              var nowIso = (d.current && d.current.time) ? d.current.time.slice(0, 13) : "";
+              for (var i = 0; i < d.hourly.time.length; i++) {
+                if (nowIso && d.hourly.time[i].slice(0, 13) >= nowIso) { startIdx = i; break; }
+              }
+              for (var k = startIdx; k < Math.min(startIdx + 12, d.hourly.time.length); k++) {
+                var hw = wInfo(d.hourly.weather_code[k]);
+                var item = document.createElement("div");
+                item.className = "h-item";
+                item.innerHTML =
+                  '<span class="ltr">' + to12(d.hourly.time[k].slice(11, 16)) + "</span>" +
+                  "<span>" + hw.icon + "</span>" +
+                  "<strong>" + Math.round(d.hourly.temperature_2m[k]) + "°</strong>" +
+                  '<span class="muted">☂ ' + (d.hourly.precipitation_probability[k] || 0) + "%</span>";
+                hBox.appendChild(item);
+              }
+            }
+            if (d && d.daily && d.daily.time) {
+              var dBox = document.getElementById("dailyList");
+              dBox.innerHTML = "";
+              var wkNames = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
+              for (var j = 0; j < Math.min(7, d.daily.time.length); j++) {
+                var dt = new Date(d.daily.time[j] + "T12:00:00");
+                var dw = wInfo(d.daily.weather_code[j]);
+                var r = document.createElement("div");
+                r.className = "row";
+                r.innerHTML =
+                  "<span>" + dw.icon + " " + wkNames[dt.getDay()] + "</span>" +
+                  '<span class="muted">' + dw.text + "</span>" +
+                  '<span class="ltr">' + (d.daily.precipitation_probability_max[j] || 0) + "% " +
+                  Math.round(d.daily.temperature_2m_min[j]) + "° / " +
+                  Math.round(d.daily.temperature_2m_max[j]) + "°</span>";
+                dBox.appendChild(r);
+              }
+              if (d.daily.sunrise && d.daily.sunset) {
+                document.getElementById("sunRise").textContent = to12(d.daily.sunrise[0].slice(11, 16));
+                document.getElementById("sunSet").textContent = to12(d.daily.sunset[0].slice(11, 16));
+                var dl = durationText(d.daily.sunrise[0], d.daily.sunset[0]);
+                document.getElementById("dayLen").textContent = dl;
+                document.getElementById("dayLen2").textContent = dl;
+              }
+              document.getElementById("meteoStamp").textContent =
+                "Open-Meteo Live · " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+            }
+          })
+          .catch(function () {});
+
+        var now = new Date();
+        var ds = String(now.getDate()).padStart(2, "0") + "-" +
+          String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear();
+        var pHost = "api." + "aladhan" + ".com";
+        var pUrl = "https://" + pHost + "/v1/timings/" + ds +
+          "?latitude=" + city.lat + "&longitude=" + city.lon + "&method=1&school=1";
+        fetch(pUrl)
+          .then(function (r) { return r.json(); })
+          .then(function (p) {
+            if (p && p.data && p.data.timings) {
+              var t = p.data.timings;
+              var rows = [
+                ["سهار (فجر)", t.Fajr],
+                ["لمر ختل", t.Sunrise],
+                ["ماسپښين (ظهر)", t.Dhuhr],
+                ["مازديګر (عصر)", t.Asr],
+                ["ماښام (مغرب)", t.Maghrib],
+                ["ماخستن (عشاء)", t.Isha]
+              ];
+              var pBox = document.getElementById("prayerRows");
+              pBox.innerHTML = "";
+              rows.forEach(function (it) {
+                var div = document.createElement("div");
+                div.className = "row";
+                div.innerHTML = "<span>" + it[0] + '</span><span class="ltr">' + to12(it[1]) + "</span>";
+                pBox.appendChild(div);
+              });
+            }
+          })
+          .catch(function () {});
+      }
+
+      sel.onchange = function () {
+        var found = CITIES.find(function (c) { return c.id === sel.value; }) || CITIES[0];
+        loadAll(found);
+      };
+      document.getElementById("refreshBtn").onclick = function () { loadAll(activeCity); };
+      document.getElementById("gpsBtn").onclick = function () {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          loadAll({
+            id: "gps",
+            name: "اوسنی ژوندی موقعیت",
+            lat: Number(pos.coords.latitude.toFixed(4)),
+            lon: Number(pos.coords.longitude.toFixed(4)),
+            tz: deviceTz || "auto"
+          });
+        });
+      };
+
+      var audioEl = new Audio();
+      document.getElementById("mp3Input").onchange = function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (f) audioEl.src = URL.createObjectURL(f);
+      };
+      document.getElementById("alertToggle").onclick = function () {
+        var on = this.classList.toggle("active");
+        this.textContent = on ? "فعال دی ✓" : "بند دی";
+      };
+      document.getElementById("testSoundBtn").onclick = function () {
+        if (audioEl.src) {
+          audioEl.play().catch(function () {});
+          return;
+        }
+        try {
+          var ctx = new (window.AudioContext || window.webkitAudioContext)();
+          var osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.value = 528;
+          osc.connect(ctx.destination);
+          osc.start();
+          setTimeout(function () { osc.stop(); ctx.close(); }, 700);
+        } catch (e) {}
+      };
+      document.getElementById("stopSoundBtn").onclick = function () {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+      };
+
+      document.getElementById("compassBtn").onclick = function () {
+        if (window.DeviceOrientationEvent) {
+          window.addEventListener("deviceorientation", function (ev) {
+            if (typeof ev.alpha === "number") {
+              document.getElementById("qiblaNeedle").style.transform =
+                "rotate(" + Math.round(qDeg - ev.alpha) + "deg)";
+            }
+          });
+        }
+      };
+
+      var offsetDays = 0;
+      var activeCal = "solar";
+      function formatDates(d) {
+        var hijri = "";
+        var solar = "";
+        var greg = "";
+        try {
+          hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(d);
+        } catch (e) { hijri = d.toDateString(); }
+        try {
+          solar = new Intl.DateTimeFormat("en-US-u-ca-persian", { day: "numeric", month: "short", year: "numeric" }).format(d);
+        } catch (e) { solar = d.toDateString(); }
+        try {
+          greg = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(d);
+        } catch (e) { greg = d.toDateString(); }
+        return { hijri: hijri, solar: solar, greg: greg };
+      }
+
+      function renderCalendar() {
+        var d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        var f = formatDates(d);
+        document.getElementById("calHijri").textContent = f.hijri;
+        document.getElementById("calSolar").textContent = f.solar;
+        document.getElementById("calGreg").textContent = f.greg;
+        document.getElementById("calMain").textContent = f[activeCal];
+        document.getElementById("calSub").textContent = activeCity.tz;
+        updateSeasonAndMoon(d);
+      }
+
+      document.querySelectorAll(".cal-tab").forEach(function (btn) {
+        btn.onclick = function () {
+          document.querySelectorAll(".cal-tab").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeCal = btn.getAttribute("data-cal");
+          renderCalendar();
+        };
+      });
+      document.getElementById("prevDayBtn").onclick = function () { offsetDays -= 1; renderCalendar(); };
+      document.getElementById("nextDayBtn").onclick = function () { offsetDays += 1; renderCalendar(); };
+
+      var conv = document.getElementById("dateConvInput");
+      conv.valueAsDate = new Date();
+      function updateConv() {
+        if (!conv.value) return;
+        var f = formatDates(new Date(conv.value + "T12:00:00"));
+        document.getElementById("dateConvOut").textContent = f.hijri + " | " + f.solar + " | " + f.greg;
+      }
+      conv.onchange = updateConv;
+      updateConv();
+      renderCalendar();
+
+      var DUAS = [
+        ["۱. د باران پر مهال", "اللَّهُمَّ صَيِّبًا نَافِعًا — ای الله! دا باران ګټور وګرځوه."],
+        ["۲. د باران وروسته", "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ — د الله په فضل او رحمت راباندې باران وشو."],
+        ["۳. د باد پر مهال", "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَأَعُوذُ بِكَ مِنْ شَرِّهَا — ای الله! له تا يې خیر غواړم او له شره يې پناه غواړم."],
+        ["۴. د تندر پر مهال", "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ."],
+        ["۵. د نوې میاشتې دعا", "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ."],
+        ["۶. د ماښام دعا", "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ."],
+        ["۷. د سهار دعا", "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ."],
+        ["۸. د ډېر باران پر مهال", "اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا — ای الله! زموږ شاوخوا يې ووروه، نه پر موږ."],
+        ["۹. د لمر تورېدو پر مهال", "د ذکر، دعا، استغفار او دوه رکعته کسوف لمانځه مشغولیت سنت دی."],
+        ["۱۰. د سپوږمۍ تورېدو پر مهال", "د ذکر، تکبیر، دعا، صدقې او خسوف لمانځه اهتمام سنت دی."]
+      ];
+      var duaBox = document.getElementById("duaList");
+      DUAS.forEach(function (d) {
+        var det = document.createElement("details");
+        det.className = "dua";
+        det.innerHTML = "<summary>⌄ " + d[0] + '</summary><div class="dua-body">' + d[1] + "</div>";
+        duaBox.appendChild(det);
+      });
+
+      loadAll(activeCity);
+    })();
+  </script>
 </body>
 </html>
