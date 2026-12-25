@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -204,7 +204,7 @@
     <header class="brand">
       <h1 id="brandTitle">★ ستومان</h1>
       <p id="brandSub">د وخت او لمانځه اپلیکېشن</p>
-      <div class="status-pill" id="statusPill">کوټه، پاکستان · 2°C ☀️</div>
+      <div class="status-pill" id="statusPill">کوټه، پاکستان · 2°C · روښانه آسمان ☀️</div>
     </header>
 
     <div class="clock-bezel">
@@ -222,7 +222,7 @@
     </div>
 
     <section class="prayer-card">
-      <div class="next-title" id="nextTitle">راتلونکی لمونځ: ظهر · 12:32</div>
+      <div class="next-title" id="nextTitle">راتلونکی لمونځ: ماسپښين · 12:32</div>
       <div class="prayer-grid" id="prayerGrid"></div>
     </section>
 
@@ -277,8 +277,7 @@
           cityQuetta: "کوټه، پاکستان",
           cityKabul: "کابل، افغانستان",
           dateText: "جمعه · ۱۶ رجب ۱۴۴۸ هـ | ۴ د مرغومي ۱۴۰۵",
-           prayers: { Fajr: "سهار", Dhuhr: "ماسپښين", Asr: "مازديګر", Maghrib: "ماښام", Isha: "ماخستن" }
-     
+          prayers: { Fajr: "سهار", Dhuhr: "ماسپښين", Asr: "مازديګر", Maghrib: "ماښام", Isha: "ماخستن" }
         },
         ur: {
           title: "★ ستومان",
@@ -328,6 +327,8 @@
       var KEYS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
       var activeTimings = { Fajr: "05:41", Dhuhr: "12:32", Asr: "15:25", Maghrib: "17:08", Isha: "18:33" };
       var activeTemp = 2;
+      var activeWCode = 0;
+      var customCity = "";
 
       var tz = "";
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
@@ -335,6 +336,18 @@
       var loc = isAf
         ? { lat: 34.5553, lon: 69.2075, tz: "Asia/Kabul" }
         : { lat: 30.1798, lon: 66.9750, tz: tz || "Asia/Karachi" };
+
+      function weatherText(code, lang) {
+        var map = {
+          clear: { ps: "روښانه آسمان ☀️", ur: "صاف آسمان ☀️", ar: "سماء صافية ☀️", en: "Clear Sky ☀️" },
+          cloud: { ps: "نیمه وریځ ⛅", ur: "جزوی ابر آلود ⛅", ar: "غائم جزئياً ⛅", en: "Partly Cloudy ⛅" },
+          fog: { ps: "غبار / لړه 🌫️", ur: "دھند 🌫️", ar: "ضباب 🌫️", en: "Fog 🌫️" },
+          rain: { ps: "باران 🌧️", ur: "بارش 🌧️", ar: "مطر 🌧️", en: "Rain 🌧️" },
+          snow: { ps: "واوره ❄️", ur: "برف باری ❄️", ar: "ثلوج ❄️", en: "Snow ❄️" }
+        };
+        var k = code === 0 ? "clear" : code <= 3 ? "cloud" : (code === 45 || code === 48) ? "fog" : (code >= 71 && code <= 77) ? "snow" : "rain";
+        return map[k][lang] || map[k].ps;
+      }
 
       function getSavedLang() {
         try {
@@ -380,8 +393,10 @@
         document.getElementById("quranBtn").textContent = pack.quran;
         document.getElementById("portalBtn").textContent = pack.portal;
         document.getElementById("datePill").textContent = pack.dateText;
+
+        var cityLabel = customCity || (isAf ? pack.cityKabul : pack.cityQuetta);
         document.getElementById("statusPill").textContent =
-          (isAf ? pack.cityKabul : pack.cityQuetta) + " · " + Math.round(activeTemp) + "°C ☀️";
+          cityLabel + " · " + Math.round(activeTemp) + "°C · " + weatherText(activeWCode, curLang);
 
         var now = new Date();
         var curMin = now.getHours() * 60 + now.getMinutes();
@@ -427,56 +442,6 @@
       tick();
       setInterval(tick, 1000);
 
-      var weatherUrl = ["https:", "", "open-meteo.com", "v1", "forecast"].join("/") +
-        "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&current=temperature_2m&timezone=auto";
-      fetch(weatherUrl)
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (d && d.current && typeof d.current.temperature_2m === "number") {
-            activeTemp = d.current.temperature_2m;
-            renderAll(curLang);
-          }
-        })
-        .catch(function () {});
-
-      var now = new Date();
-      var dStr = String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear();
-      var prayerUrl = ["https:", "", "aladhan.com", "v1", "timings", dStr].join("/") +
-        "?latitude=" + loc.lat + "&longitude=" + loc.lon + "&method=1&school=1";
-      fetch(prayerUrl)
-        .then(function (r) { return r.json(); })
-        .then(function (p) {
-          if (p && p.data && p.data.timings) {
-            activeTimings = p.data.timings;
-            renderAll(curLang);
-          }
-        })
-        .catch(function () {});
-    })();
-        function weatherText(code, lang) {
-        var map = {
-          clear: { ps: "روښانه آسمان ☀️", ur: "صاف آسمان ☀️", ar: "سماء صافية ☀️", en: "Clear Sky ☀️" },
-          cloud: { ps: "نیمه وریځ ⛅", ur: "جزوی ابر آلود ⛅", ar: "غائم جزئياً ⛅", en: "Partly Cloudy ⛅" },
-          fog: { ps: "غبار / لړه 🌫️", ur: "دھند 🌫️", ar: "ضباب 🌫️", en: "Fog 🌫️" },
-          rain: { ps: "باران 🌧️", ur: "بارش 🌧️", ar: "مطر 🌧️", en: "Rain 🌧️" },
-          snow: { ps: "واوره ❄️", ur: "برف باری ❄️", ar: "ثلوج ❄️", en: "Snow ❄️" }
-        };
-        var k = code === 0 ? "clear" : code <= 3 ? "cloud" : (code === 45 || code === 48) ? "fog" : (code >= 71 && code <= 77) ? "snow" : "rain";
-        return (map[k][lang] || map[k].ps);
-      }
-
-      var activeWCode = 0;
-      var customCity = "";
-
-      function syncGeoPill() {
-        var pack = UI[curLang] || UI.ps;
-        var cityLabel = customCity || (isAf ? pack.cityKabul : pack.cityQuetta);
-        var pill = document.getElementById("statusPill");
-        if (pill) {
-          pill.textContent = cityLabel + " · " + Math.round(activeTemp) + "°C · " + weatherText(activeWCode, curLang);
-        }
-      }
-
       function fetchByCoords(lat, lon) {
         var wUrl = ["https:", "", "open-meteo.com", "v1", "forecast"].join("/") +
           "?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&timezone=auto";
@@ -486,7 +451,7 @@
             if (d && d.current) {
               if (typeof d.current.temperature_2m === "number") activeTemp = d.current.temperature_2m;
               if (typeof d.current.weather_code === "number") activeWCode = d.current.weather_code;
-              syncGeoPill();
+              renderAll(curLang);
             }
           })
           .catch(function () {});
@@ -501,11 +466,12 @@
             if (p && p.data && p.data.timings) {
               activeTimings = p.data.timings;
               renderAll(curLang);
-              syncGeoPill();
             }
           })
           .catch(function () {});
       }
+
+      fetchByCoords(loc.lat, loc.lon);
 
       try {
         var savedGeo = JSON.parse(localStorage.getItem("stoman_live_geo") || "null");
@@ -524,9 +490,9 @@
             localStorage.setItem("stoman_live_geo", JSON.stringify({ lat: la, lon: lo, city: customCity }));
           } catch (e) {}
           fetchByCoords(la, lo);
-        }, function () {}, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });     
+        }, function () {}, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
       }
-      })();
+    })();
   </script>
   <script src="./i18n.js"></script>
 </body>
