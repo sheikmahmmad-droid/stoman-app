@@ -1235,6 +1235,172 @@
     baseBtn.parentNode.insertBefore(kBtn, baseBtn.nextSibling);
   })();
 </script>
-<script src="./i18n.js?v=122"></script>
-</body> 
+<script>
+(function () {
+  var MAP = {
+    "ستومان": { ur: "ستومان", ar: "ستومان", en: "Stoman" },
+    "★ ستومان": { ur: "★ ستومان", ar: "★ ستومان", en: "★ Stoman" },
+    "د ساعت پاڼه": { ur: "گھڑی کا صفحہ", ar: "صفحة الساعة", en: "Clock Page" },
+    "موضوع، کتاب یا وسیله ولټوئ...": {
+      ur: "موضوع، کتاب یا سہولت تلاش کریں...",
+      ar: "ابحث عن موضوع أو كتاب أو أداة...",
+      en: "Search topic, book, or tool..."
+    },
+    "قرآن کریم، تفسیر او ترجمه": {
+      ur: "قرآن کریم، تفسیر اور ترجمہ",
+      ar: "القرآن الكريم والتفسير والترجمة",
+      en: "Holy Quran, Tafsir & Translation"
+    },
+    "د میراث اسانه وېش": {
+      ur: "وراثت کی آسان تقسیم",
+      ar: "القسمة الميسرة للميراث",
+      en: "Easy Inheritance Calculator"
+    },
+    "د زکات اسانه حسابګر": {
+      ur: "زکوٰۃ کا آسان حساب",
+      ar: "حاسبة الزكاة الميسرة",
+      en: "Easy Zakat Calculator"
+    },
+    "د ورځې پیغام او روژه": {
+      ur: "آج کا پیغام اور روزہ",
+      ar: "رسالة اليوم والصيام",
+      en: "Daily Message & Fasting"
+    },
+    "د قضایي لمونځونو او روژو شمېرګر": {
+      ur: "قضا نمازوں اور روزوں کا شمار",
+      ar: "عداد الصلوات والصيام الفائتة",
+      en: "Missed Prayers & Fasts Tracker"
+    },
+    "د الله تعالی ۹۹ نومونه": {
+      ur: "اللہ تعالیٰ کے 99 نام",
+      ar: "أسماء الله الحسنى",
+      en: "99 Names of Allah"
+    },
+    "د سهار او ماښام اذکار": {
+      ur: "صبح و شام کے اذکار",
+      ar: "أذكار الصباح والمساء",
+      en: "Morning & Evening Adhkar"
+    },
+    "تسبیح شمېرګر": {
+      ur: "تسبیح کاؤنٹر",
+      ar: "عداد التسبيح",
+      en: "Tasbih Counter"
+    },
+    "د ماشومانو زده‌کړه": {
+      ur: "بچوں کی تعلیم",
+      ar: "تعليم الأطفال",
+      en: "Kids Learning"
+    },
+    "انځوریز کارت": {
+      ur: "تصویری کارڈ",
+      ar: "بطاقة دعوية",
+      en: "Image Card"
+    },
+    "مکه او مدینه په ژوندۍ بڼه": {
+      ur: "مکہ اور مدینہ براہِ راست",
+      ar: "بث مباشر لمكة والمدينة",
+      en: "Makkah & Madinah Live"
+    },
+    "د هوا حالات": {
+      ur: "موسم کا حال",
+      ar: "حالة الطقس",
+      en: "Weather Forecast"
+    },
+    "د لمانځه زده‌کړه": {
+      ur: "نماز کی تعلیم",
+      ar: "تعليم الصلاة",
+      en: "Prayer Learning"
+    },
+    "د اودس، غسل، تیمم او لمانځه لارښود": {
+      ur: "وضو، غسل، تیمم اور نماز گائیڈ",
+      ar: "دليل الوضوء والغسل والتيمم والصلاة",
+      en: "Wudu, Ghusl, Tayammum & Prayer Guide"
+    },
+    "د جنازې لمونځ، دعاوې او تدفین": {
+      ur: "نمازِ جنازہ، دعائیں اور تدفین",
+      ar: "صلاة الجنازة والأدعية والدفن",
+      en: "Janazah Prayer, Duas & Burial"
+    },
+    "د حج او عمرې بشپړ لارښود": {
+      ur: "حج اور عمرہ کی مکمل گائیڈ",
+      ar: "الدليل الشامل للحج والعمرة",
+      en: "Complete Hajj & Umrah Guide"
+    },
+    "د لمانځه او روژې وختونه": {
+      ur: "نماز اور روزے کے اوقات",
+      ar: "مواقيت الصلاة والصيام",
+      en: "Prayer & Fasting Times"
+    },
+    "تفهیم التفاسیر": {
+      ur: "تفہیم التفاسیر",
+      ar: "تفهيم التفاسير",
+      en: "Tafheem-ul-Tafasir"
+    },
+    "تفهم التفاسیر": {
+      ur: "تفہیم التفاسیر",
+      ar: "تفهيم التفاسير",
+      en: "Tafheem-ul-Tafasir"
+    },
+    "شرعي دمونه": {
+      ur: "شرعی دم اور رقیہ",
+      ar: "الرقية الشرعية",
+      en: "Islamic Ruqyah"
+    },
+    "کتابتون، دعاوې، قبله او درې جنتریانې": {
+      ur: "لائبریری، دعائیں، قبلہ اور تین کیلنڈر",
+      ar: "المكتبة والأدعية والقبلة والتقاويم الثلاثة",
+      en: "Library, Duas, Qibla & 3 Calendars"
+    },
+    "د جوړوونکي په اړه، عکسونه او اړیکه": {
+      ur: "تیار کنندہ کا تعارف، تصاویر اور رابطہ",
+      ar: "عن المطور والصور والتواصل",
+      en: "About Developer, Photos & Contact"
+    }
+  };
+  MAP["د قضايي لمونځونو او روژو شمېرګر"] = MAP["د قضایي لمونځونو او روژو شمېرګر"];
+
+  function clean(s) {
+    return (s || "").replace(/\s+/g, " ").trim();
+  }
+
+  function readLang() {
+    try {
+      var v = (localStorage.getItem("stoman_lang") || localStorage.getItem("lang") || localStorage.getItem("appLang") || "ps").toLowerCase().slice(0, 2);
+      if (v === "ur" || v === "ar" || v === "en") return v;
+    } catch (e) {}
+    return "ps";
+  }
+
+  function run() {
+    var lang = readLang();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    if (lang === "ps") return;
+
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = w.nextNode())) {
+      if (!n.parentNode || n.parentNode.tagName === "SCRIPT" || n.parentNode.tagName === "STYLE") continue;
+      var t = clean(n.nodeValue);
+      var bare = t.replace(/^[★•\s]+/, "").trim();
+      var hit = MAP[t] || MAP[bare];
+      if (hit && hit[lang]) {
+        n.nodeValue = (t.charAt(0) === "★" && hit[lang].charAt(0) !== "★") ? "★ " + hit[lang] : hit[lang];
+      }
+    }
+
+    var ins = document.querySelectorAll("input[placeholder], textarea[placeholder]");
+    for (var i = 0; i < ins.length; i++) {
+      var ph = clean(ins[i].getAttribute("placeholder"));
+      if (MAP[ph] && MAP[ph][lang]) ins[i].setAttribute("placeholder", MAP[ph][lang]);
+    }
+  }
+
+  run();
+  setTimeout(run, 300);
+  setTimeout(run, 900);
+})();
+</script>
+</body>
 </html>
+
