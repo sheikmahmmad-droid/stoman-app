@@ -222,7 +222,7 @@
     </div>
 
     <section class="prayer-card">
-      <div class="next-title" id="nextTitle">راتلونکی لمونځ: ماسپښين · 12:32</div>
+      <div class="next-title" id="nextTitle">راتلونکی لمونځ: مازديګر · 03:25</div>
       <div class="prayer-grid" id="prayerGrid"></div>
     </section>
 
@@ -480,8 +480,8 @@
       setInterval(tick, 1000);
 
       function fetchByCoords(lat, lon) {
-        var wUrl = ["https:", "", "open-meteo.com", "v1", "forecast"].join("/") +
-          "?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&timezone=auto";
+        var wUrl = "https://open-meteo.com" + lat +
+          "&longitude=" + lon + "&current=temperature_2m,weather_code&timezone=auto";
         fetch(wUrl)
           .then(function (r) { return r.json(); })
           .then(function (d) {
@@ -494,8 +494,10 @@
           .catch(function () {});
 
         var nowG = new Date();
-        var ds = String(nowG.getDate()).padStart(2, "0") + "-" + String(nowG.getMonth() + 1).padStart(2, "0") + "-" + nowG.getFullYear();
-        var pUrl = ["https:", "", "aladhan.com", "v1", "timings", ds].join("/") +
+        var ds = String(nowG.getDate()).padStart(2, "0") + "-" +
+          String(nowG.getMonth() + 1).padStart(2, "0") + "-" +
+          nowG.getFullYear();
+        var pUrl = "https://aladhan.com" + ds +
           "?latitude=" + lat + "&longitude=" + lon + "&method=1&school=1";
         fetch(pUrl)
           .then(function (r) { return r.json(); })
