@@ -295,7 +295,10 @@
         <button type="button" class="pill-btn" id="testSoundBtn">د غږ ازموینه</button>
         <button type="button" class="pill-btn" id="stopSoundBtn">درول</button>
       </div>
-      <div class="muted" id="adhanStatus">ستاسو غږ (stoman (2).mp3) تړل شوی دی.</div>
+      <div class="btn-row">
+        <button type="button" class="pill-btn" id="calRemindBtn">📅 په جنتري کې د ۵ لمونځونو یادونه</button>
+      </div>
+      <div class="muted" id="adhanStatus">بشپړ اذان او ستاسو غږ (stoman (2).mp3) چمتو دي.</div>
     </section>
 
     <section class="card">
@@ -490,8 +493,7 @@
         updateQiblaUI(city);
         updateSeasonAndMoon(new Date());
 
-        var wHost = "api." + "open-meteo" + ".com";
-        var wUrl = "https://" + wHost + "/v1/forecast?latitude=" + city.lat +
+        var wUrl = "https://open-meteo.com" + city.lat +
           "&longitude=" + city.lon +
           "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,pressure_msl,wind_speed_10m,wind_direction_10m,weather_code" +
           "&hourly=temperature_2m,precipitation_probability,weather_code" +
@@ -573,8 +575,7 @@
         var now = new Date();
         var ds = String(now.getDate()).padStart(2, "0") + "-" +
           String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear();
-        var pHost = "api." + "aladhan" + ".com";
-        var pUrl = "https://" + pHost + "/v1/timings/" + ds +
+        var pUrl = "https://aladhan.com" + ds +
           "?latitude=" + city.lat + "&longitude=" + city.lon + "&method=1&school=1";
         fetch(pUrl)
           .then(function (r) { return r.json(); })
@@ -615,17 +616,9 @@
       var adhanStatus = document.getElementById("adhanStatus");
       var alertsEnabled = true;
 
-      var ADHAN_FILES = {
-        stoman: "./stoman%20(2).mp3",
-        makkah: "./adhan-makkah.mp3",
-        madinah: "./adhan-madinah.mp3",
-        aqsa: "./adhan-aqsa.mp3",
-        fajr: "./adhan-fajr.mp3"
-      };
-
       try {
         var savedAdhan = localStorage.getItem("stoman_adhan_choice");
-        if (savedAdhan && ADHAN_FILES[savedAdhan]) {
+        if (savedAdhan && ["stoman", "makkah", "madinah", "aqsa", "fajr"].indexOf(savedAdhan) !== -1) {
           adhanSel.value = savedAdhan;
         }
         var savedAlert = localStorage.getItem("stoman_adhan_enabled");
@@ -668,13 +661,14 @@
         } catch (e) {}
       };
 
-           function stopAllSound() {
+      function stopAllSound() {
         audioEl.pause();
         audioEl.currentTime = 0;
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
       }
+
       var FULL_ADHAN_LINES = [
         "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ",
         "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ",
@@ -742,7 +736,7 @@
           return;
         }
         if (chosen === "stoman") {
-          audioEl.src = ADHAN_FILES.stoman;
+          audioEl.src = "./stoman%20(2).mp3";
           audioEl.play().then(function () {
             adhanStatus.textContent = "د شیخ محمد ستومان ځانګړی غږ غږېږي.";
           }).catch(function () {
@@ -751,7 +745,8 @@
           return;
         }
         speakFullAdhan(chosen);
-      } 
+      }
+
       document.getElementById("testSoundBtn").onclick = function () {
         if ("Notification" in window && Notification.permission === "default") {
           Notification.requestPermission().catch(function () {});
@@ -767,6 +762,33 @@
         { k: "Maghrib", label: "د ماښام (مغرب) لمونځ" },
         { k: "Isha", label: "د ماخستن (عشاء) لمونځ" }
       ];
+
+      document.getElementById("calRemindBtn").onclick = function () {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, "0");
+        var d = String(now.getDate()).padStart(2, "0");
+        var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Stoman//PrayerReminders//PS"];
+        FIVE_PRAYERS.forEach(function (item) {
+          var hm = String(todayPrayerMap[item.k] || "05:00").split(" ")[0].slice(0, 5).split(":");
+          ics.push(
+            "BEGIN:VEVENT",
+            "UID:stoman-" + item.k + "@stoman.app",
+            "DTSTART:" + y + m + d + "T" + hm[0] + hm[1] + "00",
+            "DURATION:PT10M",
+            "RRULE:FREQ=DAILY",
+            "SUMMARY:★ ستومان — " + item.label,
+            "BEGIN:VALARM",
+            "TRIGGER:PT0M",
+            "ACTION:DISPLAY",
+            "DESCRIPTION:" + item.label,
+            "END:VALARM",
+            "END:VEVENT"
+          );
+        });
+        ics.push("END:VCALENDAR");
+        window.location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics.join("\r\n"));
+      };
 
       function checkAutoFivePrayers() {
         if (!alertsEnabled) return;
@@ -858,7 +880,7 @@
         ["۴. د تندر پر مهال", "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ."],
         ["۵. د نوې میاشتې دعا", "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ."],
         ["۶. د ماښام دعا", "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ."],
-        ["۷. د سهار دعا", "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ."],
+        ["۷. د سهار دعا", "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ."],
         ["۸. د ډېر باران پر مهال", "اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا — ای الله! زموږ شاوخوا يې ووروه، نه پر موږ."],
         ["۹. د لمر تورېدو پر مهال", "د ذکر، دعا، استغفار او دوه رکعته کسوف لمانځه مشغولیت سنت دی."],
         ["۱۰. د سپوږمۍ تورېدو پر مهال", "د ذکر، تکبیر، دعا، صدقې او خسوف لمانځه اهتمام سنت دی."]
