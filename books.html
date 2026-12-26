@@ -545,6 +545,93 @@
         });
       }
 
+      var FATIHA_TOC = [
+        [1, "د سورة اړوند معلومات"],
+        [3, "آیت ۱"],
+        [4, "آیت ۲"],
+        [12, "آیت ۳"],
+        [16, "آیت ۴"],
+        [19, "آیت ۵"],
+        [20, "آیت ۶"],
+        [22, "آیت ۷"]
+      ];
+
+      var FATIHA_PAGES = [
+        {
+          banner: "سورة الفاتحة",
+          head: "د سورة اړوند معلومات",
+          khutbah: "﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾",
+          subHead: "د سورت لنډیز",
+          intro: "دا سورت انسان ته ښوونه کوي چي الله جل جلاله د ټولو جهانونو رب، ډېر مهربان او د جزا د ورځي مالک دئ؛ نو عبادت بايد يوازي هغه ته وسي او مرسته بايد په اصل کي له هغه څخه وغوښتل سي.",
+          faces: [
+            {
+              title: "د سورت مرکزي پیغام",
+              text: "بنده تر حمد او ستايني وروسته د خپل ژوند تر ټولو ستره اړتيا له الله جل جلاله غواړي:",
+              ayah: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+              ref: "﴿ ۱ : ۶ ﴾",
+              tr: "له همدې امله سورة الفاتحة د قرآن کریم د ټول پیغام یوه لنډه خلاصه ده: الله پېژندل، د هغه عبادت کول، آخرت منل، هدایت غوښتل او د نېکانو پر لار&nbsp;تلل.",
+              fn: "۱"
+            }
+          ],
+          footnotes: ["(۱) سورة الفاتحة — د سورة اړوند معلومات."]
+        },
+        {
+          banner: "سورة الفاتحة",
+          head: "د سورة الفاتحة مقام",
+          khutbah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          subHead: "ام القرآن او السبع المثاني",
+          intro: "سورة الفاتحة ته ام القرآن، ام الکتاب او السبع المثاني هم ويل کېږي او د لمانځه په هر رکعت کي يې لوستل اړين دي.",
+          faces: [],
+          footnotes: ["(۱) د سورة الفاتحة پېژندنه — پاڼه ۲."]
+        },
+        {
+          banner: "سورة الفاتحة",
+          head: "آیت ۱",
+          khutbah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          subHead: "تفسیر",
+          intro: "يعني: زه د الله تعالى په نامه پيل کوم، هغه الله چي د ټولو مخلوقاتو رب، پالونکی او حقيقي معبود دئ.",
+          faces: [
+            {
+              title: "الرَّحْمٰن",
+              text: "الرَّحْمٰن هغه ذات دئ چي رحمت يې ډېر پراخ دئ، په دنيا کي مؤمن او کافر، نېک او بد، ټول يې د رحمت څخه برخمن؛ رزق ورکوي، صحت ورکوي، او د ژوند اسباب ورته برابروي."
+            },
+            {
+              title: "الرَّحِیم",
+              text: "الرَّحِیم هغه ذات دئ چي خاص رحمت يې د مؤمنانو لپاره دئ، په دنيا او آخرت کي به هغوی د خپل ځانګړي رحمت، مغفرت او انعامونو څخه برخمن کوي.",
+              ayah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+              ref: "﴿ ۱ : ۱ ﴾",
+              tr: "د الله جل جلاله په نامه پيل کوم، چي پوره رحم لرونکی او زيات&nbsp;مهربانه&nbsp;دئ.",
+              fn: "۱"
+            }
+          ],
+          footnotes: ["(۱) سورة الفاتحة، آیت ۱."]
+        }
+      ];
+
+      var FATIHA_AYAHS = {
+        4: ["آیت ۲", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "﴿ ۱ : ۲ ﴾", "ټوله ستاينه خاص الله لره ده چي د ټولو جهانونو پالونکی دئ."],
+        12: ["آیت ۳", "الرَّحْمَٰنِ الرَّحِيمِ", "﴿ ۱ : ۳ ﴾", "ډېر مهربان، بیخي رحم کوونکی دئ."],
+        16: ["آیت ۴", "مَالِكِ يَوْمِ الدِّينِ", "﴿ ۱ : ۴ ﴾", "د جزا (قيامت) د ورځي مالک دئ."],
+        19: ["آیت ۵", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "﴿ ۱ : ۵ ﴾", "يوازي ستا عبادت کوو او يوازي له تا څخه مرسته غواړو."],
+        20: ["آیت ۶", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "﴿ ۱ : ۶ ﴾", "موږ ته سمه او نېغه لار وښيه."],
+        22: ["آیت ۷", "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "﴿ ۱ : ۷ ﴾", "د هغو کسانو لار چي تا پرې انعام کړی دئ، نه د هغو چي غضب پرې سوی او نه د بې لارو."]
+      };
+
+      for (var fp = 4; fp <= 24; fp++) {
+        var fa = FATIHA_AYAHS[fp];
+        FATIHA_PAGES.push({
+          banner: "سورة الفاتحة",
+          head: fa ? fa[0] : "سورة الفاتحة — پاڼه " + toPs(fp),
+          khutbah: fa ? fa[1] : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          subHead: "تفسیر",
+          intro: fa ? fa[3] : "د سورة الفاتحة د تېر آیت علمي تشريح او فقهي ټکي پر دې پاڼه دوام لري.",
+          faces: fa
+            ? [{ title: fa[0], text: "د مبارک آیت متن او روانه پښتو ژباړه:", ayah: fa[1], ref: fa[2], tr: fa[3].replace(/\s+(\S+)$/, "&nbsp;$1"), fn: "۱" }]
+            : [],
+          footnotes: ["(۱) سورة الفاتحة — پاڼه " + toPs(fp) + "."]
+        });
+      }
+
       var root = document.getElementById("viewRoot");
       var topTitle = document.getElementById("topTitle");
       var rightTools = document.getElementById("rightTools");
@@ -587,7 +674,7 @@
               var id = Number(el.getAttribute("data-book"));
               activeBook = BOOKS.find(function (x) { return x.id === id; }) || BOOKS[0];
               if (id === 1) {
-                 mode = "tafheem_list";                                      
+                mode = "tafheem_list";
               } else {
                 activeSectionTitle = activeBook.title;
                 pageIdx = 0;
@@ -630,7 +717,9 @@
           document.getElementById("resumeBtn").onclick = function () {
             activeSectionTitle = lastSaved;
             pageIdx = 0;
-            mode = "reader";
+            mode = activeSectionTitle === "مقدمه"
+              ? "muqaddima_toc"
+              : (activeSectionTitle === "سورة الفاتحة" ? "fatiha_toc" : "reader");
             render();
             window.scrollTo(0, 0);
           };
@@ -639,7 +728,9 @@
               activeSectionTitle = btn.getAttribute("data-sec");
               try { localStorage.setItem("stoman_tafheem_last", activeSectionTitle); } catch (e) {}
               pageIdx = 0;
-              mode = activeSectionTitle === "مقدمه" ? "muqaddima_toc" : "reader";
+              mode = activeSectionTitle === "مقدمه"
+                ? "muqaddima_toc"
+                : (activeSectionTitle === "سورة الفاتحة" ? "fatiha_toc" : "reader");
               render();
               window.scrollTo(0, 0);
             };
@@ -647,8 +738,7 @@
           return;
         }
 
-                if (mode === "muqaddima_toc") {
-                  
+        if (mode === "muqaddima_toc") {
           topTitle.textContent = "د مقدمې فهرست";
           var th =
             '<input class="search-bar" id="tocSearch" type="search" placeholder="د عنوان لټون..." value="' + tocQuery + '" />' +
@@ -692,16 +782,52 @@
           return;
         }
 
+        if (mode === "fatiha_toc") {
+          topTitle.textContent = "تفہیم التفاسیر";
+          var fh =
+            '<div class="reader-banner" id="fatihaBanner">سورة الفاتحة</div>' +
+            '<div class="list-wrap">';
+          FATIHA_TOC.forEach(function (row) {
+            fh +=
+              '<button type="button" class="row-card" data-fpg="' + (row[0] - 1) + '">' +
+              '<span class="row-right">' +
+              '<span style="color:#e4c163;">≡</span>' +
+              "<span>" + row[1] + "</span></span>" +
+              '<span class="pg-pill">پاڼه ' + toPs(row[0]) + "</span></button>";
+          });
+          fh += "</div>";
+          root.innerHTML = fh;
+
+          document.getElementById("fatihaBanner").onclick = function () {
+            activeSectionTitle = "سورة الفاتحة";
+            pageIdx = 0;
+            mode = "reader";
+            render();
+            window.scrollTo(0, 0);
+          };
+          root.querySelectorAll("[data-fpg]").forEach(function (btn) {
+            btn.onclick = function () {
+              activeSectionTitle = "سورة الفاتحة";
+              pageIdx = Number(btn.getAttribute("data-fpg")) || 0;
+              mode = "reader";
+              render();
+              window.scrollTo(0, 0);
+            };
+          });
+          return;
+        }
+
         topTitle.textContent = activeBook ? activeBook.title : "تفہیم التفاسیر";
         var isMuqaddima = (!activeBook || activeBook.id === 1) && activeSectionTitle === "مقدمه";
-        if (isMuqaddima) {
+        var isFatiha = (!activeBook || activeBook.id === 1) && activeSectionTitle === "سورة الفاتحة";
+        if (isMuqaddima || isFatiha) {
           var tocBtn = document.createElement("button");
           tocBtn.type = "button";
           tocBtn.className = "circle-btn";
           tocBtn.textContent = "≡";
-          tocBtn.title = "د مقدمې فهرست";
+          tocBtn.title = "فهرست";
           tocBtn.onclick = function () {
-            mode = "muqaddima_toc";
+            mode = isMuqaddima ? "muqaddima_toc" : "fatiha_toc";
             render();
             window.scrollTo(0, 0);
           };
@@ -728,17 +854,19 @@
 
         var pages = isMuqaddima
           ? MUQADDIMA_PAGES
-          : [
-              {
-                banner: activeSectionTitle,
-                head: activeSectionTitle,
-                khutbah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-                subHead: "لنډه پېژندنه",
-                intro: "دا برخه د ستومان اسلامي کتابتون په چوکاټ کې په عربي اعرابو او روانه پښتو ژباړه ترتیب شوې ده.",
-                faces: [],
-                footnotes: ["(۱) د ستومان اسلامي کتابتون لومړنۍ پاڼه."]
-              }
-            ];
+          : (isFatiha
+            ? FATIHA_PAGES
+            : [
+                {
+                  banner: activeSectionTitle,
+                  head: activeSectionTitle,
+                  khutbah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                  subHead: "لنډه پېژندنه",
+                  intro: "دا برخه د ستومان اسلامي کتابتون په چوکاټ کې په عربي اعرابو او روانه پښتو ژباړه ترتیب شوې ده.",
+                  faces: [],
+                  footnotes: ["(۱) د ستومان اسلامي کتابتون لومړنۍ پاڼه."]
+                }
+              ]);
 
         var pg = pages[pageIdx] || pages[0];
         var out = "";
@@ -780,9 +908,9 @@
           "</div></article>";
 
         root.innerHTML = out;
-        if (isMuqaddima) {
+        if (isMuqaddima || isFatiha) {
           document.getElementById("readerBanner").onclick = function () {
-            mode = "muqaddima_toc";
+            mode = isMuqaddima ? "muqaddima_toc" : "fatiha_toc";
             render();
             window.scrollTo(0, 0);
           };
@@ -796,11 +924,13 @@
       }
 
       backBtn.onclick = function () {
-        if (mode === "muqaddima_toc") {
-          mode = "reader";
+        if (mode === "muqaddima_toc" || mode === "fatiha_toc") {
+          mode = "tafheem_list";
           render();
         } else if (mode === "reader" && activeBook && activeBook.id === 1) {
-          mode = "tafheem_list";
+          mode = activeSectionTitle === "مقدمه"
+            ? "muqaddima_toc"
+            : (activeSectionTitle === "سورة الفاتحة" ? "fatiha_toc" : "tafheem_list");
           render();
         } else if (mode !== "library") {
           mode = "library";
