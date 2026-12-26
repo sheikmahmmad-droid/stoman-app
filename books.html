@@ -691,5 +691,54 @@
       render();
     })();
   </script>
+  <script>
+    (function () {
+      var loaded = {};
+      function openBookPages(id, title) {
+        var pages = window.BOOK_DATA && window.BOOK_DATA[id];
+        var root = document.getElementById("viewRoot");
+        var topTitle = document.getElementById("topTitle");
+        if (!pages || !pages.length || !root) return;
+        var idx = 0;
+        if (topTitle) topTitle.textContent = title;
+        function draw() {
+          var p = pages[idx];
+          root.innerHTML =
+            '<div class="reader-banner">' + title + "</div>" +
+            '<article class="paper" style="font-size:15.5px;">' +
+            '<div class="sec-head">' + p.head + "</div>" +
+            (p.ar ? '<div class="arabic-dashed">' + p.ar + "</div>" : "") +
+            "<p>" + p.body + "</p>" +
+            (p.fn ? '<div class="footnotes"><div class="fn-head">▣ حاشيې ▣</div><div class="fn-item">' + p.fn + "</div></div>" : "") +
+            '<div class="pager">' +
+            '<button type="button" class="pg-btn" id="bkPrev"' + (idx <= 0 ? " disabled" : "") + ">› مخکې پاڼه</button>" +
+            '<span class="pg-count">پاڼه ' + (idx + 1) + " / " + pages.length + "</span>" +
+            '<button type="button" class="pg-btn" id="bkNext"' + (idx >= pages.length - 1 ? " disabled" : "") + ">راتلونکې پاڼه ‹</button>" +
+            "</div></article>";
+          document.getElementById("bkPrev").onclick = function () { if (idx > 0) { idx -= 1; draw(); window.scrollTo(0, 0); } };
+          document.getElementById("bkNext").onclick = function () { if (idx < pages.length - 1) { idx += 1; draw(); window.scrollTo(0, 0); } };
+        }
+        draw();
+        window.scrollTo(0, 0);
+      }
+
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-book]") : null;
+        if (!btn) return;
+        var id = Number(btn.getAttribute("data-book"));
+        if (!id || id < 2) return;
+        var title = btn.innerText.replace(/^[۰-۹0-9\s]+/, "").replace(/‹$/, "").trim();
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (window.BOOK_DATA && window.BOOK_DATA[id]) { openBookPages(id, title); return; }
+        if (loaded[id]) return;
+        loaded[id] = true;
+        var sc = document.createElement("script");
+        sc.src = "./book-" + id + ".js";
+        sc.onload = function () { openBookPages(id, title); };
+        document.body.appendChild(sc);
+      }, true);
+    })();
+  </script>
 </body>
 </html>
