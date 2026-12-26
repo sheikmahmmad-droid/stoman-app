@@ -245,7 +245,7 @@
       e.preventDefault();
       e.stopPropagation();
       if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      window.location.href = "./stoman.html";
+      window.location.href = "./index.html";
     }
   }, true);
 
