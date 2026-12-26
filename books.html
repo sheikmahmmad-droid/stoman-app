@@ -49,11 +49,14 @@
       text-align: right; display: flex; align-items: center; justify-content: space-between;
       gap: 10px; cursor: pointer;
     }
-    .row-card.sub-toc { margin-right: 12px; width: calc(100% - 12px); font-size: 13.5px; border-color: rgba(228, 193, 99, 0.34); }
+    .row-card.sub-toc {
+      margin-right: 12px; width: calc(100% - 12px);
+      font-size: 13.5px; border-color: rgba(228, 193, 99, 0.34);
+    }
     .row-right { display: flex; align-items: center; gap: 9px; text-align: right; }
     .num-badge {
-      width: 30px; height: 30px; border-radius: 50%; border: 1.2px solid #e4c163;
-      background: rgba(228, 193, 99, 0.14); color: #f4d67c; font-size: 13px;
+      width: 32px; height: 32px; border-radius: 50%; border: 1.2px solid #e4c163;
+      background: rgba(228, 193, 99, 0.14); color: #f4d67c; font-size: 12.5px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .pg-pill {
@@ -83,7 +86,10 @@
       text-align: center; font-size: 19px; line-height: 2.25; color: #1b222a;
       background: rgba(255, 255, 255, 0.55);
     }
-    .face-title { font-size: 16px; font-weight: 800; color: #7c4d0d; border-right: 3px solid #c89b2b; padding-right: 9px; }
+    .face-title {
+      font-size: 16px; font-weight: 800; color: #7c4d0d;
+      border-right: 3px solid #c89b2b; padding-right: 9px;
+    }
     .paper p { font-size: 15.5px; text-align: justify; color: #1c242d; }
     .ayah-card {
       border-radius: 16px; border: 1.5px solid #d5a93c;
@@ -99,10 +105,16 @@
       border: 1px solid #c59b2d; background: #f6ecc4; color: #6b490c;
       font-size: 11px; margin-right: 4px; white-space: nowrap;
     }
-    .footnotes { border-top: 1.2px dashed #cdb97c; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .footnotes {
+      border-top: 1.2px dashed #cdb97c; padding-top: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
     .fn-head { text-align: center; font-size: 14px; font-weight: 800; color: #21664c; }
     .fn-item { font-size: 13px; color: #2a343d; }
-    .pager { border-top: 1px dashed #d5c79e; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .pager {
+      border-top: 1px dashed #d5c79e; padding-top: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
     .pg-btn {
       padding: 7px 12px; border-radius: 999px; border: 1.3px solid #c89b2b;
       background: #faf4dc; color: #6d4b0e; font-family: inherit;
@@ -123,10 +135,17 @@
   </main>
 
   <script>
+    window.SURAH_DATA = window.SURAH_DATA || {};
+
     (function () {
       var PS = "۰۱۲۳۴۵۶۷۸۹";
       function toPs(n) {
         return String(n).replace(/\d/g, function (d) { return PS[Number(d)]; });
+      }
+      function pad3(n) {
+        var s = String(n);
+        while (s.length < 3) s = "0" + s;
+        return s;
       }
       function esc(s) {
         return String(s || "")
@@ -159,17 +178,52 @@
         [20, "د ماشومانو لمونځ (درسي کتاب)", "📘", false]
       ];
 
-      var TAFHEEM_ITEMS = [
-        ["•", "مقدمه"],
-        ["۱", "سورة الفاتحة"],
-        ["۲", "سورة البقرة"],
-        ["۳", "سورة آل عمران"],
-        ["۴", "سورة النساء"],
-        ["۵", "سورة المائدة"],
-        ["۶", "سورة الأنعام"],
-        ["۷", "سورة الأعراف"],
-        ["۸", "سورة الأنفال"]
+      var SURAH_NAMES = [
+        "سورة الفاتحة", "سورة البقرة", "سورة آل عمران", "سورة النساء", "سورة المائدة",
+        "سورة الأنعام", "سورة الأعراف", "سورة الأنفال", "سورة التوبة", "سورة يونس",
+        "سورة هود", "سورة يوسف", "سورة الرعد", "سورة إبراهيم", "سورة الحجر",
+        "سورة النحل", "سورة الإسراء", "سورة الكهف", "سورة مريم", "سورة طه",
+        "سورة الأنبياء", "سورة الحج", "سورة المؤمنون", "سورة النور", "سورة الفرقان",
+        "سورة الشعراء", "سورة النمل", "سورة القصص", "سورة العنكبوت", "سورة الروم",
+        "سورة لقمان", "سورة السجدة", "سورة الأحزاب", "سورة سبأ", "سورة فاطر",
+        "سورة يس", "سورة الصافات", "سورة ص", "سورة الزمر", "سورة غافر",
+        "سورة فصلت", "سورة الشورى", "سورة الزخرف", "سورة الدخان", "سورة الجاثية",
+        "سورة الأحقاف", "سورة محمد", "سورة الفتح", "سورة الحجرات", "سورة ق",
+        "سورة الذاريات", "سورة الطور", "سورة النجم", "سورة القمر", "سورة الرحمن",
+        "سورة الواقعة", "سورة الحديد", "سورة المجادلة", "سورة الحشر", "سورة الممتحنة",
+        "سورة الصف", "سورة الجمعة", "سورة المنافقون", "سورة التغابن", "سورة الطلاق",
+        "سورة التحريم", "سورة الملك", "سورة القلم", "سورة الحاقة", "سورة المعارج",
+        "سورة نوح", "سورة الجن", "سورة المزمل", "سورة المدثر", "سورة القيامة",
+        "سورة الإنسان", "سورة المرسلات", "سورة النبأ", "سورة النازعات", "سورة عبس",
+        "سورة التكوير", "سورة الانفطار", "سورة المطففين", "سورة الانشقاق", "سورة البروج",
+        "سورة الطارق", "سورة الأعلى", "سورة الغاشية", "سورة الفجر", "سورة البلد",
+        "سورة الشمس", "سورة الليل", "سورة الضحى", "سورة الشرح", "سورة التين",
+        "سورة العلق", "سورة القدر", "سورة البينة", "سورة الزلزلة", "سورة العاديات",
+        "سورة القارعة", "سورة التكاثر", "سورة العصر", "سورة الهمزة", "سورة الفيل",
+        "سورة قريش", "سورة الماعون", "سورة الكوثر", "سورة الكافرون", "سورة النصر",
+        "سورة المسد", "سورة الإخلاص", "سورة الفلق", "سورة الناس"
       ];
+
+      var TAFHEEM_ITEMS = [["•", "مقدمه", 0]];
+      var SURAH_INDEX = {};
+      SURAH_NAMES.forEach(function (nm, i) {
+        var num = i + 1;
+        TAFHEEM_ITEMS.push([toPs(num), nm, num]);
+        SURAH_INDEX[nm] = num;
+      });
+
+      var loadedSurahScripts = {};
+      function loadSurahFile(surahNum, done) {
+        if (!surahNum || surahNum <= 2) { done(); return; }
+        var key = pad3(surahNum);
+        if (loadedSurahScripts[key]) { done(); return; }
+        loadedSurahScripts[key] = true;
+        var sc = document.createElement("script");
+        sc.src = "./surahs/sura-" + key + ".js";
+        sc.onload = function () { done(); };
+        sc.onerror = function () { done(); };
+        document.body.appendChild(sc);
+      }
 
       var MUQADDIMA_TOC = [
         [1, "سريزه", 0], [1, "د قرآن کریم فضیلت", 0], [1, "لومړۍ وجه", 1], [1, "دوهمه وجه", 1],
@@ -352,6 +406,36 @@
         return "reader";
       }
 
+      function openTafheemSection(sec) {
+        activeSectionTitle = sec;
+        try { localStorage.setItem("stoman_tafheem_last", sec); } catch (e) {}
+        pageIdx = 0;
+        tocQuery = "";
+        var sNum = SURAH_INDEX[sec] || 0;
+        loadSurahFile(sNum, function () {
+          mode = sectionToTocMode(sec);
+          render();
+          window.scrollTo(0, 0);
+        });
+      }
+
+      function getExternalSurahPages(sec) {
+        var arr = window.SURAH_DATA && window.SURAH_DATA[sec];
+        if (!arr || !arr.length) return null;
+        return arr.map(function (item, idx) {
+          return {
+            banner: sec,
+            head: item.head || ("آیت " + toPs(idx + 1)),
+            topAyah: "",
+            card: item.ar ? [item.ar, item.ref || "", item.tr || ""] : null,
+            subHead: "تفسیر",
+            intro: item.taf || "",
+            faces: [],
+            footnotes: [item.fn || ("(۱) " + sec + ".")]
+          };
+        });
+      }
+
       function render() {
         rightTools.innerHTML = "";
 
@@ -388,11 +472,16 @@
           var lastSaved = "مقدمه";
           try { lastSaved = localStorage.getItem("stoman_tafheem_last") || "مقدمه"; } catch (e) {}
           var h =
-            '<input class="search-bar" id="surahSearch" type="search" placeholder="د سورت په نوم لټون..." value="' + esc(searchQuery) + '" />' +
+            '<input class="search-bar" id="surahSearch" type="search" placeholder="د سورت په نوم يا شمېره لټون..." value="' + esc(searchQuery) + '" />' +
             '<button type="button" class="last-read" id="resumeBtn">📖 وروستی لوستل سوی: ' + esc(lastSaved) + "</button>" +
             '<div class="list-wrap">';
           TAFHEEM_ITEMS.forEach(function (it) {
-            if (searchQuery && it[1].indexOf(searchQuery) === -1) return;
+            if (
+              searchQuery &&
+              it[1].indexOf(searchQuery) === -1 &&
+              it[0].indexOf(searchQuery) === -1 &&
+              String(it[2]).indexOf(searchQuery) === -1
+            ) return;
             h +=
               '<button type="button" class="row-card" data-sec="' + esc(it[1]) + '">' +
               '<span class="row-right"><span class="num-badge">' + it[0] + "</span>" +
@@ -409,17 +498,11 @@
             if (again) { again.focus(); again.setSelectionRange(searchQuery.length, searchQuery.length); }
           };
           document.getElementById("resumeBtn").onclick = function () {
-            activeSectionTitle = lastSaved; pageIdx = 0; tocQuery = "";
-            mode = sectionToTocMode(activeSectionTitle);
-            render(); window.scrollTo(0, 0);
+            openTafheemSection(lastSaved);
           };
           root.querySelectorAll("[data-sec]").forEach(function (btn) {
             btn.onclick = function () {
-              activeSectionTitle = btn.getAttribute("data-sec");
-              try { localStorage.setItem("stoman_tafheem_last", activeSectionTitle); } catch (e) {}
-              pageIdx = 0; tocQuery = "";
-              mode = sectionToTocMode(activeSectionTitle);
-              render(); window.scrollTo(0, 0);
+              openTafheemSection(btn.getAttribute("data-sec"));
             };
           });
           return;
@@ -490,22 +573,26 @@
           render();
         }));
 
+        var extPages = (!activeBook || activeBook[0] === 1) ? getExternalSurahPages(activeSectionTitle) : null;
+        var sNumForNote = SURAH_INDEX[activeSectionTitle] || 0;
         var pages = isMuqaddima
           ? MUQADDIMA_PAGES
           : (isFatiha
             ? FATIHA_PAGES
             : (isBaqarah
               ? BAQARAH_PAGES
-              : [{
+              : (extPages || [{
                   banner: activeSectionTitle,
                   head: activeSectionTitle,
                   topAyah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
                   card: null,
-                  subHead: "لنډه پېژندنه",
-                  intro: "دا برخه د ستومان اسلامي کتابتون په چوکاټ کې په عربي اعرابو او روانه پښتو ژباړه ترتیب شوې ده.",
+                  subHead: "د جلا فایل چمتووالی",
+                  intro: sNumForNote
+                    ? ("د دې سورت لپاره جلا فایل (surahs/sura-" + pad3(sNumForNote) + ".js) ټاکل شوی دی؛ کله چي بشپړ عربي متن، پښتو ژباړه او تفسیر پکښي کېښودل سي، سمدلاسه دلته ښکاره کېږي.")
+                    : "دا برخه د ستومان اسلامي کتابتون په چوکاټ کې ترتیب شوې ده.",
                   faces: [],
-                  footnotes: ["(۱) د ستومان اسلامي کتابتون لومړنۍ پاڼه."]
-                }]));
+                  footnotes: ["(۱) " + activeSectionTitle + "."]
+                }])));
 
         if (pageIdx < 0) pageIdx = 0;
         if (pageIdx >= pages.length) pageIdx = pages.length - 1;
@@ -593,6 +680,7 @@
         } else if (mode === "reader" && activeBook && activeBook[0] === 1) {
           tocQuery = "";
           mode = sectionToTocMode(activeSectionTitle);
+          if (mode === "reader") mode = "tafheem_list";
           render();
         } else if (mode !== "library") {
           mode = "library"; render();
