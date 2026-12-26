@@ -179,4 +179,101 @@
       "دا آیت د شریعت پر اسانۍ دلیل دی او په پای کي يې د بښني او رحمت دعاوې راغلې دي."
     ]
   };
+  function psNum(n) {
+    var d = "۰۱۲۳۴۵۶۷۸۹";
+    return String(n).replace(/\d/g, function (x) { return d[Number(x)]; });
+  }
+
+  function buildBaqarahPage(row) {
+    var pg = row[0];
+    var label = row[1];
+    var sample = window.BAQARAH_SAMPLE && window.BAQARAH_SAMPLE[pg];
+    return {
+      pg: pg,
+      label: label,
+      head: sample ? sample[0] : label,
+      ar: sample ? sample[1] : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      ref: sample ? sample[2] : "﴿ ۲ — پاڼه " + psNum(pg) + " ﴾",
+      tr: sample ? sample[3] : "د سورة البقرة د " + label + " پښتو ژباړه او علمي تشریح پر " + psNum(pg) + " پاڼه ترتیب سوې ده.",
+      taf: sample ? sample[4] : "د دې آیت عربي نص او بشپړ تفسیر د تفہیم التفاسیر د اصلي ترتیب له مخې په همدې برخه کي ځای پر ځای کېږي."
+    };
+  }
+
+  function showBaqarahToc() {
+    var root = document.getElementById("viewRoot");
+    var topTitle = document.getElementById("topTitle");
+    if (!root || !window.BAQARAH_TOC) return;
+    if (topTitle) topTitle.textContent = "تفہیم التفاسیر";
+    var q = "";
+    function draw() {
+      var html =
+        '<input class="search-bar" id="bqSearch" type="search" placeholder="د آیت لټون..." value="' + q + '" />' +
+        '<div class="reader-banner" id="bqBanner">سورة البقرة</div>' +
+        '<div class="list-wrap">';
+      window.BAQARAH_TOC.forEach(function (row, i) {
+        if (q && row[1].indexOf(q) === -1 && String(row[0]).indexOf(q) === -1) return;
+        html +=
+          '<button type="button" class="row-card" data-bq-idx="' + i + '">' +
+          '<span class="row-right"><span style="color:#e4c163;">≡</span>' +
+          "<span>" + row[1] + "</span></span>" +
+          '<span class="pg-pill">پاڼه ' + psNum(row[0]) + "</span></button>";
+      });
+      html += "</div>";
+      root.innerHTML = html;
+      var s = document.getElementById("bqSearch");
+      s.oninput = function () {
+        q = s.value.trim();
+        draw();
+        var again = document.getElementById("bqSearch");
+        if (again) { again.focus(); again.setSelectionRange(q.length, q.length); }
+      };
+      document.getElementById("bqBanner").onclick = function () { showBaqarahReader(0); };
+      root.querySelectorAll("[data-bq-idx]").forEach(function (btn) {
+        btn.onclick = function () {
+          showBaqarahReader(Number(btn.getAttribute("data-bq-idx")) || 0);
+        };
+      });
+    }
+    draw();
+    window.scrollTo(0, 0);
+ }
+  function showBaqarahReader(idx) {
+    var root = document.getElementById("viewRoot");
+    var list = window.BAQARAH_TOC || [];
+    if (!root || !list.length) return;
+    if (idx < 0) idx = 0;
+    if (idx >= list.length) idx = list.length - 1;
+    var item = buildBaqarahPage(list[idx]);
+    root.innerHTML =
+      '<div class="reader-banner" id="bqReadBanner">سورة البقرة (فهرست)</div>' +
+      '<article class="paper" style="font-size:15.5px;">' +
+      '<div class="sec-head">' + item.head + "</div>" +
+      '<div class="ayah-card">' +
+      '<div class="ayah-ar">' + item.ar + "</div>" +
+      '<div class="ayah-ref">' + item.ref + "</div>" +
+      '<div class="ayah-tr">' + item.tr + '&nbsp;<span class="fn-mark">۱</span></div>' +
+      "</div>" +
+      '<div class="sec-head">تفسیر</div>' +
+      "<p>" + item.taf + "</p>" +
+      '<div class="footnotes"><div class="fn-head">▣ حاشيې ▣</div>' +
+      '<div class="fn-item">(۱) سورة البقرة — پاڼه ' + psNum(item.pg) + ".</div></div>" +
+      '<div class="pager">' +
+      '<button type="button" class="pg-btn" id="bqPrev"' + (idx <= 0 ? " disabled" : "") + ">› مخکې پاڼه</button>" +
+      '<span class="pg-count">پاڼه ' + psNum(idx + 1) + " / " + psNum(list.length) + "</span>" +
+      '<button type="button" class="pg-btn" id="bqNext"' + (idx >= list.length - 1 ? " disabled" : "") + ">راتلونکې پاڼه ‹</button>" +
+      "</div></article>";
+    document.getElementById("bqReadBanner").onclick = showBaqarahToc;
+    document.getElementById("bqPrev").onclick = function () { showBaqarahReader(idx - 1); };
+    document.getElementById("bqNext").onclick = function () { showBaqarahReader(idx + 1); };
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-sec="سورة البقرة"]') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    try { localStorage.setItem("stoman_tafheem_last", "سورة البقرة"); } catch (e) {}
+    showBaqarahToc();
+  }, true);
 })();
