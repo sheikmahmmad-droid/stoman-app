@@ -639,7 +639,7 @@
               activeSectionTitle = btn.getAttribute("data-sec");
               try { localStorage.setItem("stoman_tafheem_last", activeSectionTitle); } catch (e) {}
               pageIdx = 0;
-              mode = "reader";
+              mode = activeSectionTitle === "مقدمه" ? "muqaddima_toc" : "reader";
               render();
               window.scrollTo(0, 0);
             };
@@ -647,7 +647,8 @@
           return;
         }
 
-        if (mode === "muqaddima_toc") {
+                if (mode === "muqaddima_toc") {
+                  
           topTitle.textContent = "د مقدمې فهرست";
           var th =
             '<input class="search-bar" id="tocSearch" type="search" placeholder="د عنوان لټون..." value="' + tocQuery + '" />' +
