@@ -586,10 +586,8 @@
             el.onclick = function () {
               var id = Number(el.getAttribute("data-book"));
               activeBook = BOOKS.find(function (x) { return x.id === id; }) || BOOKS[0];
-                          if (id === 1) {
-                window.location.href = "./tafheem.html";
-                return;
-                            
+              if (id === 1) {
+                 mode = "tafheem_list";                                      
               } else {
                 activeSectionTitle = activeBook.title;
                 pageIdx = 0;
