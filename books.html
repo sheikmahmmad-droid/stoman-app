@@ -4,15 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07162e" />
-  <title>کتابتون — ۲۰ اسلامي کتابونه</title>
+  <title>کتابتون — تفہیم التفاسیر</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
-      background: linear-gradient(180deg, #07162e 0%, #040d1d 100%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(228, 193, 99, 0.14), transparent 50%),
+        linear-gradient(180deg, #07162e 0%, #040d1d 100%);
       color: #f8f5e9;
-      padding: 12px 12px 26px;
+      padding: 10px 12px 26px;
       display: flex;
       justify-content: center;
     }
@@ -21,73 +23,77 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: rgba(11, 28, 56, 0.94);
-      border: 1.3px solid #e4c163;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      gap: 8px;
+      padding: 6px 4px;
+      border-bottom: 1.4px solid rgba(228, 193, 99, 0.55);
     }
-    .top-btn {
-      min-width: 36px;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1.2px solid #e4c163;
-      background: #081832;
-      color: #f8e7b0;
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #e4c163;
+      background: rgba(11, 28, 56, 0.94);
+      color: #f4d67c;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .top-title {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 800;
-      color: #e4c163;
+      color: #f4f1e6;
       text-align: center;
       flex: 1;
     }
-    .search-box {
-      display: none;
-    }
-    .search-box.open {
-      display: block;
-    }
-    .search-box input {
+    .search-bar {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 14px;
-      border: 1.2px solid rgba(228, 193, 99, 0.65);
-      background: #081832;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.3px solid rgba(228, 193, 99, 0.65);
+      background: rgba(8, 22, 46, 0.92);
       color: #f8f5e9;
       font-family: inherit;
       font-size: 13.5px;
+      outline: none;
     }
-    .book-list {
+    .last-read {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(228, 193, 99, 0.45);
+      background: rgba(11, 28, 56, 0.85);
+      color: #f4d67c;
+      font-family: inherit;
+      font-size: 13.5px;
+      text-align: right;
+      cursor: pointer;
+    }
+    .list-wrap {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .book-item {
+    .row-card {
       width: 100%;
-      padding: 12px 13px;
+      padding: 11px 13px;
       border-radius: 16px;
       border: 1.2px solid rgba(228, 193, 99, 0.48);
-      background: linear-gradient(180deg, rgba(14, 34, 66, 0.94), rgba(8, 22, 45, 0.98));
+      background: linear-gradient(180deg, rgba(16, 36, 70, 0.92), rgba(8, 22, 45, 0.96));
       color: #f8f5e9;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       text-align: right;
       display: flex;
@@ -95,289 +101,452 @@
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
     }
-    .book-num {
-      min-width: 28px;
-      height: 28px;
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .num-badge {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: rgba(228, 193, 99, 0.16);
-      border: 1px solid #e4c163;
-      color: #f4d883;
-      font-size: 12.5px;
+      border: 1.2px solid #e4c163;
+      background: rgba(228, 193, 99, 0.14);
+      color: #f4d67c;
+      font-size: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .reader-view {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
+    .sub-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
-    .reader-view.open {
-      display: flex;
-    }
-    .page-paper {
-      background: #fbfaf4;
-      color: #141c24;
-      border-radius: 20px;
-      padding: 20px 18px 24px;
-      border: 1.5px solid #e4c163;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-      line-height: 2.05;
-      font-size: 16px;
-    }
-    .paper-orn {
+    .sub-pill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1.2px solid #e4c163;
+      background: rgba(11, 28, 56, 0.92);
+      color: #f8e7b0;
       text-align: center;
-      color: #c59b2d;
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-    .paper-chap {
-      text-align: center;
-      font-size: 19px;
-      font-weight: 800;
-      color: #0b2447;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #e2dcc6;
-    }
-    .paper-sec {
-      text-align: center;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: #15437c;
-      border-right: 3px solid #c59b2d;
-      padding-right: 10px;
-      margin: 14px 0 10px;
-    }
-    .page-paper p {
-      margin-bottom: 12px;
-      text-align: justify;
-    }
-    .paper-note {
-      color: #0b5d47;
+      text-decoration: none;
+      font-size: 12.5px;
       font-weight: 700;
     }
+    .reader-banner {
+      padding: 13px;
+      border-radius: 16px;
+      border: 1.3px solid #e4c163;
+      background: #07162e;
+      color: #f4d67c;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .paper {
+      background: #f9f6ea;
+      color: #19212b;
+      border-radius: 20px;
+      padding: 20px 16px 18px;
+      border: 1.5px solid #e4c163;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      line-height: 2;
+    }
+    .sec-head {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #5b3b09;
+    }
+    .arabic-dashed {
+      border: 1.3px dashed #b9b29d;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      font-size: 19px;
+      line-height: 2.25;
+      color: #1b222a;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .face-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #7c4d0d;
+      border-right: 3px solid #c89b2b;
+      padding-right: 9px;
+    }
+    .paper p {
+      font-size: 15.5px;
+      text-align: justify;
+      color: #1c242d;
+    }
+    .ayah-card {
+      border-radius: 16px;
+      border: 1.5px solid #d5a93c;
+      background: linear-gradient(180deg, #fcf8e8 0%, #f5eccb 100%);
+      padding: 16px 14px;
+      box-shadow: 0 6px 16px rgba(155, 118, 28, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ayah-ar {
+      text-align: center;
+      font-size: 22px;
+      line-height: 2.2;
+      color: #151c24;
+    }
+    .ayah-ref {
+      text-align: center;
+      font-size: 12.5px;
+      color: #7c5617;
+    }
+    .ayah-tr {
+      font-size: 15px;
+      color: #262f38;
+      line-height: 1.9;
+    }
+    .fn-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #c59b2d;
+      background: #f6ecc4;
+      color: #6b490c;
+      font-size: 11px;
+      margin-right: 4px;
+    }
+    .footnotes {
+      border-top: 1.2px dashed #cdb97c;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fn-head {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #21664c;
+    }
+    .fn-item {
+      font-size: 13px;
+      color: #2a343d;
+    }
     .pager {
+      border-top: 1px dashed #d5c79e;
+      padding-top: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: rgba(11, 28, 56, 0.95);
-      border: 1.3px solid #e4c163;
+      gap: 6px;
     }
-    .pager-count {
-      padding: 5px 14px;
+    .pg-btn {
+      padding: 7px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(228, 193, 99, 0.55);
-      background: #081832;
-      color: #f8e7b0;
+      border: 1.3px solid #c89b2b;
+      background: #faf4dc;
+      color: #6d4b0e;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pg-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .pg-count {
       font-size: 13px;
       font-weight: 700;
-      direction: ltr;
+      color: #2a343d;
     }
   </style>
 </head>
 <body>
   <main class="app">
     <div class="topbar">
-      <a class="top-btn" id="backLink" href="./portal.html">→</a>
-      <div class="top-title" id="headerTitle">✦ کتابتون (۲۰ کتابونه) ✦</div>
-      <button type="button" class="top-btn" id="listToggleBtn">فهرست</button>
-      <button type="button" class="top-btn" id="searchToggleBtn" aria-label="لټون">Q</button>
+      <button type="button" class="circle-btn" id="backBtn" aria-label="بېرته">→</button>
+      <div class="top-title" id="topTitle">کتابتون</div>
+      <div style="display:flex;gap:6px;" id="rightTools"></div>
     </div>
 
-    <div class="search-box" id="searchBox">
-      <input type="search" id="searchInput" placeholder="د کتاب نوم ولټوئ..." />
-    </div>
-
-    <section class="book-list" id="bookList"></section>
-
-    <section class="reader-view" id="readerView">
-      <article class="page-paper" id="pagePaper"></article>
-      <div class="pager">
-        <button type="button" class="top-btn" id="prevPageBtn">&gt; مخکنی</button>
-        <div class="pager-count" id="pagerCount">1 / 2</div>
-        <button type="button" class="top-btn" id="nextPageBtn">راتلونکی &lt;</button>
-      </div>
-    </section>
+    <div id="viewRoot"></div>
   </main>
 
   <script>
     (function () {
-      var PS_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+      var PS = "۰۱۲۳۴۵۶۷۸۹";
       function toPs(n) {
-        return String(n).replace(/\d/g, function (d) { return PS_DIGITS[Number(d)]; });
+        return String(n).replace(/\d/g, function (d) { return PS[Number(d)]; });
       }
 
       var BOOKS = [
-        {
-          id: 1,
-          title: "تفہیم التفاسیر",
-          pages: [
-            {
-              chap: "❶ د تفسیر پېژندنه",
-              sec: "◉ ❶ د قرآن کریم د پوهې ارزښت ◉",
-              body: [
-                "د قرآن کریم تفسیر هغه سپېڅلی علم دی چې د الله تعالی د کلام موخې، احکام، حکمتونه او هدایتونه په سمه شرعي تګلاره روښانه کوي.",
-                "هر مسلمان ته پکار ده چې د قرآن کریم تلاوت له تدبر، ادب او د معتبرو مفسرینو له تشریح سره یوځای وکړي."
-              ],
-              note: "مأخذ: اصول التفسیر او د اهل السنة والجماعة معتبر تفاسیر."
-            }
-          ]
-        },
-        {
-          id: 2,
-          title: "اسلامي عقائد",
-          pages: [
-            {
-              chap: "❶ څو خبري",
-              sec: "◉ ❶ د عقیدې اهمیت ◉",
-              body: [
-                "عقیده د اسلام د ټول دین بنیاد او اساس دی. څنګه چې د یوې ماڼۍ له پاره مضبوط بنیاد ضروري وي، همداسې د مسلمان له پاره صحیح عقیده هم ضروري ده. که د انسان عقیده سمه وي، نو عبادت، اخلاق، معاملات او ټول ژوند يې سم لوري پیدا کوي.",
-                "الله تعالی انسان یوازي د خپل عبادت له پاره پیدا کړی دی، خو عبادت هغه وخت صحیح کېږي چي د انسان عقیده سمه وي. له همدې امله قرآنکریم د توحید، رسالت، آخرت او ایمان بیان ته ډېر اهتمام کړی دی. رسول الله صلی الله علیه وسلم هم تر ټولو لومړی د عقیدې اصلاح پیل کړه. په مکه مکرمه کښي د دیارلسو کلونو زیاتره دعوت د عقیدې، توحید او ایمان پر محور راڅرخېدی.",
-                "ځکه که عقیده خرابه سي، نو ډېر اعمال هم ګټه نه ورکوي. له همدې امله علماوو ویلي دي: «د دین پیل هم عقیده ده او ساتنه يې هم په عقیده کښي ده.»"
-              ],
-              note: "د اهل السنة والجماعة د ماتریدي منهج له مخې د ایمان اصل د زړه تصدیق او د دین د ضروري عقائدو منل دي، او د همدې صحیح اعتقاد پر بنسټ د انسان اعمال قبلېږي. (العقيدة الطحاوية، كتاب التوحيد للماتريدي)"
-            },
-            {
-              chap: "❶ څو خبري",
-              sec: "◉ ❷ د صحیح عقیدې ضرورت ◉",
-              body: [
-                "صحیح عقیده د مسلمان د نجات لار ده. په دنیا او آخرت کښي د انسان بریا د صحیح عقیدې سره تړلې ده.",
-                "د توحید، نبوت، ملائکو، آسماني کتابونو، د قیامت ورځې او تقدیر پر حقانیت کلک باور د مؤمن زړه ته سکون او استقامت ورکوي."
-              ],
-              note: "سرچینه: شرح العقائد النسفية او العقيدة الطحاوية."
-            }
-          ]
-        },
-        { id: 3, title: "د پاکۍ او لمانځه احکام" },
-        { id: 4, title: "د روژې، اعتکاف او صدقة الفطر مسائل" },
-        { id: 5, title: "د زکات او عشر اسانه لارښود" },
-        { id: 6, title: "د حج او عمرې بشپړ لارښود" },
-        { id: 7, title: "سیرت النبی ﷺ لنډ تاریخ" },
-        { id: 8, title: "څلوېښت نبوي حدیثونه له پښتو ژباړې سره" },
-        { id: 9, title: "مسنون دعاوې او سهار ماښام اذکار" },
-        { id: 10, title: "د نکاح، طلاق او کورني ژوند احکام" },
-        { id: 11, title: "د میراث او وصیت شرعي قانون" },
-        { id: 12, title: "د اخلاقو او اسلامي آدابو کتاب" },
-        { id: 13, title: "د والدینو حقوق او صله رحمي" },
-        { id: 14, title: "د حلال رزق او سود پر ضد لارښوونې" },
-        { id: 15, title: "د توبې، استغفار او تقویٰ فضائل" },
-        { id: 16, title: "د جمعې ورځې احکام او فضائل" },
-        { id: 17, title: "د جنازې، کفن او دفن طریقه" },
-        { id: 18, title: "د قربانۍ او عقیقې شرعي مسائل" },
-        { id: 19, title: "د تلاوت او تجوید اسانه قاعده" },
-        { id: 20, title: "د ماشومانو لمونځ (درسي کتاب)" }
+        { id: 1, title: "تفہیم التفاسیر", icon: "📖" },
+        { id: 2, title: "اسلامي عقائد", icon: "📘" },
+        { id: 3, title: "د پاکۍ او لمانځه احکام", icon: "📘" },
+        { id: 4, title: "د روژې احکام", icon: "📘" },
+        { id: 5, title: "د زکات، قربانۍ، سرسايې او اختر احکام", icon: "📘", sub: true },
+        { id: 6, title: "د حج او عمرې لارښود", icon: "🕌" },
+        { id: 7, title: "د اسلام امتیازات او پر اسلام اعتراضات", icon: "📘" },
+        { id: 8, title: "دعاوې او شرعي دمونه", icon: "🤍" },
+        { id: 9, title: "الكافي شرح سراجي", icon: "📘" },
+        { id: 10, title: "د نکاح، طلاق او کورني ژوند احکام", icon: "📘" },
+        { id: 11, title: "سیرت النبی ﷺ لنډ تاریخ", icon: "📘" },
+        { id: 12, title: "څلوېښت نبوي حدیثونه له پښتو ژباړې سره", icon: "📘" },
+        { id: 13, title: "د اخلاقو او اسلامي آدابو کتاب", icon: "📘" },
+        { id: 14, title: "د والدینو حقوق او صله رحمي", icon: "📘" },
+        { id: 15, title: "د حلال رزق او سود پر ضد لارښوونې", icon: "📘" },
+        { id: 16, title: "د توبې، استغفار او تقویٰ فضائل", icon: "📘" },
+        { id: 17, title: "د جمعې ورځې احکام او فضائل", icon: "📘" },
+        { id: 18, title: "د جنازې، کفن او دفن طریقه", icon: "📘" },
+        { id: 19, title: "د تلاوت او تجوید اسانه قاعده", icon: "📘" },
+        { id: 20, title: "د ماشومانو لمونځ (درسي کتاب)", icon: "📘" }
       ];
 
-      BOOKS.forEach(function (b) {
-        if (!b.pages) {
-          b.pages = [
+      var TAFHEEM_ITEMS = [
+        { num: "•", title: "مقدمه" },
+        { num: "۱", title: "سورة الفاتحة" },
+        { num: "۲", title: "سورة البقرة" },
+        { num: "۳", title: "سورة آل عمران" },
+        { num: "۴", title: "سورة النساء" },
+        { num: "۵", title: "سورة المائدة" },
+        { num: "۶", title: "سورة الأنعام" },
+        { num: "۷", title: "سورة الأعراف" },
+        { num: "۸", title: "سورة الأنفال" }
+      ];
+
+      var MUQADDIMA_PAGES = [
+        {
+          banner: "مقدمه",
+          head: "سريزه",
+          khutbah: "نَحْمَدُهُ وَنُصَلِّي وَنُسَلِّمُ عَلَى رَسُولِهِ الْكَرِيمِ، وَعَلَى آلِهِ وَأَصْحَابِهِ حُمَاةِ الدِّينِ الْمَتِينِ، وَعَلَى كُلِّ مَنْ تَابَعَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّينِ. أَمَّا بَعْدُ:",
+          subHead: "د قرآن کریم فضیلت",
+          intro: "تر ټولو وروستی او سپېڅلی کتاب قرآنکریم دئ او تر ټولو کتابونه غوره کتاب دئ، دا ځکه چي د نوموړي کتاب د غوره والي لپاره زياتي وجهي راغلي دي، خو د بېلګي په ډول به يې يو څو وجهي رانقل کړو:",
+          faces: [
             {
-              chap: "❶ لنډه پېژندنه",
-              sec: "◉ ❶ " + b.title + " ◉",
-              body: [
-                "دا کتاب («" + b.title + "») د ستومان اسلامي کتابتون برخه ده او د حنفي فقهې او اهل السنة والجماعة له معتبرو سرچینو سره سم ترتیب شوی دی.",
-                "د دې کتاب بشپړ فصلونه او تفصیلي مسائل په اسانه پښتو ژبه د مطالعې لپاره چمتو شوي دي."
-              ],
-              note: "ستومان اسلامي کتابتون — د مطالعې لپاره له لاندې تڼیو څخه کار واخلئ."
+              title: "لومړۍ وجه",
+              text: "پر کوم چا چي نوموړی کتاب نازل سوی دئ، هغه تر ټولو انبياوو عليهم السلام غوره پيغمبر دئ، ځکه الله جل جلاله فرمايي:",
+              ayah: "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",
+              ref: "﴿ الأنبياء: ۱۰۷ ﴾",
+              tr: "موږ ته يوازي د عالميانو لپاره رحمت لېږلی يې.",
+              fn: "۱"
+            },
+            {
+              title: "دوهمه وجه",
+              text: "د کومي ملائکي په واسطه چي دغه کتاب نازل سوی دئ، هغه ملائکه تر ټولو ملائکو غوره ملائکه ده، ځکه الله جل جلاله فرمايي:"
             }
-          ];
+          ],
+          footnotes: ["(۱) سورة الأنبياء، آية ۱۰۷."]
         }
-      });
+      ];
 
-      var listEl = document.getElementById("bookList");
-      var readerEl = document.getElementById("readerView");
-      var paperEl = document.getElementById("pagePaper");
-      var headerTitle = document.getElementById("headerTitle");
-      var pagerCount = document.getElementById("pagerCount");
-      var searchBox = document.getElementById("searchBox");
-      var searchInput = document.getElementById("searchInput");
+      var root = document.getElementById("viewRoot");
+      var topTitle = document.getElementById("topTitle");
+      var rightTools = document.getElementById("rightTools");
+      var backBtn = document.getElementById("backBtn");
 
-      var curBook = null;
-      var curPage = 0;
+      var mode = "library";
+      var activeBook = null;
+      var activeSectionTitle = "مقدمه";
+      var pageIdx = 0;
+      var fontSize = 15.5;
+      var searchOpen = false;
+      var searchQuery = "";
 
-      function renderList(filter) {
-        var q = String(filter || "").trim();
-        listEl.innerHTML = "";
-        BOOKS.forEach(function (b) {
-          if (q && b.title.indexOf(q) === -1) return;
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "book-item";
-          btn.innerHTML =
-            '<span style="display:flex;align-items:center;gap:10px;">' +
-            '<span class="book-num">' + toPs(b.id) + "</span>" +
-            "<span>" + b.title + "</span></span>" +
-            '<span style="color:#e4c163;">‹</span>';
-          btn.onclick = function () { openBook(b, 0); };
-          listEl.appendChild(btn);
-        });
-      }
-
-      function renderPage() {
-        if (!curBook) return;
-        var pg = curBook.pages[curPage] || curBook.pages[0];
-        var html =
-          '<div class="paper-orn">✦ ❖ ✦</div>' +
-          '<div class="paper-chap">❖ ' + pg.chap + " ❖</div>" +
-          '<div class="paper-sec">' + pg.sec + "</div>";
-        pg.body.forEach(function (para) {
-          html += "<p>" + para + "</p>";
-        });
-        if (pg.note) {
-          html += '<p class="paper-note">' + pg.note + "</p>";
+      function render() {
+        rightTools.innerHTML = "";
+        if (mode === "library") {
+          topTitle.textContent = "کتابتون";
+          var html = '<div class="list-wrap">';
+          BOOKS.forEach(function (b) {
+            html +=
+              '<button type="button" class="row-card" data-book="' + b.id + '">' +
+              '<span class="row-right">' +
+              '<span class="num-badge">' + toPs(b.id) + "</span>" +
+              "<span>" + b.icon + "</span>" +
+              "<span>" + b.title + "</span></span>" +
+              '<span style="color:#e4c163;">‹</span></button>';
+            if (b.sub) {
+              html +=
+                '<div class="sub-btns">' +
+                '<a class="sub-pill" href="./index.html">احکام ولولئ</a>' +
+                '<a class="sub-pill" href="./miras.html">عملي محاسبې</a>' +
+                "</div>";
+            }
+          });
+          html += "</div>";
+          root.innerHTML = html;
+          root.querySelectorAll("[data-book]").forEach(function (el) {
+            el.onclick = function () {
+              var id = Number(el.getAttribute("data-book"));
+              activeBook = BOOKS.find(function (x) { return x.id === id; }) || BOOKS[0];
+              if (id === 1) {
+                mode = "tafheem_list";
+              } else {
+                activeSectionTitle = activeBook.title;
+                pageIdx = 0;
+                mode = "reader";
+              }
+              render();
+              window.scrollTo(0, 0);
+            };
+          });
+          return;
         }
-        paperEl.innerHTML = html;
-        headerTitle.textContent = "✦ " + curBook.title + " ✦";
-        pagerCount.textContent = curBook.pages.length + " / " + (curPage + 1);
+
+        if (mode === "tafheem_list") {
+          topTitle.textContent = "تفہیم التفاسیر";
+          var lastSaved = "مقدمه";
+          try { lastSaved = localStorage.getItem("stoman_tafheem_last") || "مقدمه"; } catch (e) {}
+          var h =
+            '<input class="search-bar" id="surahSearch" type="search" placeholder="د سورت په نوم لټون..." value="' + searchQuery + '" />' +
+            '<button type="button" class="last-read" id="resumeBtn">📖 وروستی لوستل سوی: ' + lastSaved + "</button>" +
+            '<div class="list-wrap">';
+          TAFHEEM_ITEMS.forEach(function (it) {
+            if (searchQuery && it.title.indexOf(searchQuery) === -1) return;
+            h +=
+              '<button type="button" class="row-card" data-sec="' + it.title + '">' +
+              '<span class="row-right">' +
+              '<span class="num-badge">' + it.num + "</span>" +
+              "<span>" + it.title + "</span></span>" +
+              '<span style="color:#e4c163;">‹</span></button>';
+          });
+          h += "</div>";
+          root.innerHTML = h;
+
+          var sIn = document.getElementById("surahSearch");
+          sIn.oninput = function () {
+            searchQuery = sIn.value.trim();
+            render();
+            var again = document.getElementById("surahSearch");
+            if (again) { again.focus(); again.setSelectionRange(searchQuery.length, searchQuery.length); }
+          };
+          document.getElementById("resumeBtn").onclick = function () {
+            activeSectionTitle = lastSaved;
+            pageIdx = 0;
+            mode = "reader";
+            render();
+            window.scrollTo(0, 0);
+          };
+          root.querySelectorAll("[data-sec]").forEach(function (btn) {
+            btn.onclick = function () {
+              activeSectionTitle = btn.getAttribute("data-sec");
+              try { localStorage.setItem("stoman_tafheem_last", activeSectionTitle); } catch (e) {}
+              pageIdx = 0;
+              mode = "reader";
+              render();
+              window.scrollTo(0, 0);
+            };
+          });
+          return;
+        }
+
+        topTitle.textContent = activeBook ? activeBook.title : "تفہیم التفاسیر";
+        var qBtn = document.createElement("button");
+        qBtn.type = "button";
+        qBtn.className = "circle-btn";
+        qBtn.textContent = "Q";
+        qBtn.onclick = function () {
+          searchOpen = !searchOpen;
+          render();
+        };
+        var gearBtn = document.createElement("button");
+        gearBtn.type = "button";
+        gearBtn.className = "circle-btn";
+        gearBtn.textContent = "⚙";
+        gearBtn.onclick = function () {
+          fontSize = fontSize >= 18.5 ? 14.5 : fontSize + 1.5;
+          render();
+        };
+        rightTools.appendChild(qBtn);
+        rightTools.appendChild(gearBtn);
+
+        var isMuqaddima = (!activeBook || activeBook.id === 1) && activeSectionTitle === "مقدمه";
+        var pages = isMuqaddima
+          ? MUQADDIMA_PAGES
+          : [
+              {
+                banner: activeSectionTitle,
+                head: activeSectionTitle,
+                khutbah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                subHead: "لنډه پېژندنه",
+                intro: "دا برخه د ستومان اسلامي کتابتون په چوکاټ کې په عربي اعرابو او روانه پښتو ژباړه ترتیب شوې ده.",
+                faces: [],
+                footnotes: ["(۱) د ستومان اسلامي کتابتون لومړنۍ پاڼه."]
+              }
+            ];
+
+        var pg = pages[pageIdx] || pages[0];
+        var out = "";
+        if (searchOpen) {
+          out += '<input class="search-bar" id="inPageSearch" type="search" placeholder="په پاڼه کې لټون..." />';
+        }
+        out +=
+          '<div class="reader-banner">' + pg.banner + "</div>" +
+          '<article class="paper" style="font-size:' + fontSize + 'px;">' +
+          '<div class="sec-head">' + pg.head + "</div>" +
+          '<div class="arabic-dashed">' + pg.khutbah + "</div>" +
+          '<div class="sec-head">' + pg.subHead + "</div>" +
+          "<p>" + pg.intro + "</p>";
+
+        pg.faces.forEach(function (f) {
+          out += '<div class="face-title">' + f.title + "</div><p>" + f.text + "</p>";
+          if (f.ayah) {
+            out +=
+              '<div class="ayah-card">' +
+              '<div class="ayah-ar">' + f.ayah + "</div>" +
+              '<div class="ayah-ref">' + f.ref + "</div>" +
+              '<div class="ayah-tr">' + f.tr +
+              (f.fn ? ' <span class="fn-mark">' + f.fn + "</span>" : "") +
+              "</div></div>";
+          }
+        });
+
+        out += '<div class="footnotes"><div class="fn-head">▣ حاشيې ▣</div>';
+        pg.footnotes.forEach(function (fn) {
+          out += '<div class="fn-item">' + fn + "</div>";
+        });
+        out += "</div>";
+
+        out +=
+          '<div class="pager">' +
+          '<button type="button" class="pg-btn" id="prevPg"' + (pageIdx <= 0 ? " disabled" : "") + ">› مخکې پاڼه</button>" +
+          '<span class="pg-count">پاڼه ' + toPs(pageIdx + 1) + " / " + toPs(pages.length) + "</span>" +
+          '<button type="button" class="pg-btn" id="nextPg"' + (pageIdx >= pages.length - 1 ? " disabled" : "") + ">راتلونکې پاڼه ‹</button>" +
+          "</div></article>";
+
+        root.innerHTML = out;
+        document.getElementById("prevPg").onclick = function () {
+          if (pageIdx > 0) { pageIdx -= 1; render(); window.scrollTo(0, 0); }
+        };
+        document.getElementById("nextPg").onclick = function () {
+          if (pageIdx < pages.length - 1) { pageIdx += 1; render(); window.scrollTo(0, 0); }
+        };
       }
 
-      function openBook(book, pageIndex) {
-        curBook = book;
-        curPage = pageIndex || 0;
-        listEl.style.display = "none";
-        searchBox.classList.remove("open");
-        readerEl.classList.add("open");
-        renderPage();
-        window.scrollTo(0, 0);
-      }
-
-      function showList() {
-        curBook = null;
-        readerEl.classList.remove("open");
-        listEl.style.display = "flex";
-        headerTitle.textContent = "✦ کتابتون (۲۰ کتابونه) ✦";
-      }
-
-      document.getElementById("listToggleBtn").onclick = showList;
-      document.getElementById("searchToggleBtn").onclick = function () {
-        if (curBook) showList();
-        searchBox.classList.toggle("open");
-        if (searchBox.classList.contains("open")) searchInput.focus();
-      };
-      searchInput.oninput = function () {
-        renderList(searchInput.value);
-      };
-      document.getElementById("prevPageBtn").onclick = function () {
-        if (!curBook || curPage <= 0) return;
-        curPage -= 1;
-        renderPage();
-        window.scrollTo(0, 0);
-      };
-      document.getElementById("nextPageBtn").onclick = function () {
-        if (!curBook || curPage >= curBook.pages.length - 1) return;
-        curPage += 1;
-        renderPage();
-        window.scrollTo(0, 0);
+      backBtn.onclick = function () {
+        if (mode === "reader" && activeBook && activeBook.id === 1) {
+          mode = "tafheem_list";
+          render();
+        } else if (mode !== "library") {
+          mode = "library";
+          render();
+        } else {
+          window.location.href = "./portal.html";
+        }
       };
 
-      renderList("");
+      render();
     })();
   </script>
 </body>
