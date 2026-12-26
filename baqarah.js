@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPEhtml>
 <html lang="ps" dir="rtl">
 <head>
   <meta charset="UTF-8" />
