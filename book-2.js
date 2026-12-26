@@ -17,12 +17,25 @@
       ".aq-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:18px;border:1.3px solid rgba(228,193,99,.65);background:#07162e}" +
       ".aq-btn{padding:7px 14px;border-radius:999px;border:1.3px solid #e4c163;background:rgba(16,36,70,.9);color:#f4d67c;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}" +
       ".aq-btn:disabled{opacity:.42;cursor:default}" +
-      ".aq-pg{padding:6px 14px;border-radius:999px;border:1.3px solid #e4c163;color:#f8f5e9;font-size:13px;font-weight:700}";
+      ".aq-pg{padding:6px 14px;border-radius:999px;border:1.3px solid #e4c163;background:rgba(16,36,70,.75);color:#f8f5e9;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}" +
+      ".aq-toc{display:flex;flex-direction:column;gap:8px}";
     document.head.appendChild(st);
   }
 
-  var PAGES = [
-    '<div class="aq-stars">✦ ❖ ✦</div>' +
+  var TOTAL_PAGES = 136;
+  var STORAGE_KEY = "stoman_aqeedah_page";
+
+  var TOC = [
+    [1, "❶ د عقيدې اهميت او ❷ د صحيح عقيدې ضرورت"],
+    [2, "د باطل څخه انکار او د عقيدې او عمل تړاو"],
+    [3, "❹ د ايمان رکنونه"],
+    [4, "❺ ايمان څو ډولونه لري؟ (اجمالي او تفصيلي)"],
+    [5, "❻ اسلام څه ته وايي؟ او ❼ د اسلام ارکان"]
+  ];
+
+  var PAGES = {
+    1:
+      '<div class="aq-stars">✦ ❖ ✦</div>' +
       '<div class="aq-part">◈◈◈ ❶ څو خبري ◈◈◈</div>' +
       '<div class="aq-stars">✦ ❖ ✦</div>' +
       '<div class="aq-h">● ❶ د عقيدې اهميت ●</div>' +
@@ -31,9 +44,10 @@
       "<p>ځکه که عقيده خرابه سي، نو ډېر اعمال هم ګټه نه ورکوي. له همدې امله علماوو ويلي دي: «د دين پيل هم عقيده ده او ساتنه يې هم په عقيده کښي ده.»</p>" +
       '<div class="aq-src">د اهل السنة والجماعة د ماتريدي منهج له مخي د ايمان اصل د زړه تصديق او د دين د ضروري عقائدو منل دي، او د همدې صحيح اعتقاد پر بنسټ د انسان اعمال قبلېږي. (العقيدة الطحاوية، كتاب التوحيد للماتريدي)</div>' +
       '<div class="aq-h">● ❷ د صحيح عقيدې ضرورت ●</div>' +
-      "<p>صحيح عقيده د مسلمان د نجات لار ده. په دنيا او آخرت کښي د انسان بريا د صحيح عقيدې سره تړلې ده.</p>",
+      "<p>صحيح عقيده د مسلمان د نجات لار ده. په دنيا او آخرت کښي د انسان بريا د صحيح عقيدې سره تړلې ده.</p>" +
+      "<p>الله تعالى فرمايي:</p>",
 
-    "<p>الله تعالى فرمايي:</p>" +
+    2:
       '<div class="aq-ar">﴿فَمَنْ يَكْفُرْ بِالطَّاغُوتِ وَيُؤْمِنْ بِاللَّهِ فَقَدِ اسْتَمْسَكَ بِالْعُرْوَةِ الْوُثْقَىٰ﴾</div>' +
       '<div class="aq-tr"><b>ژباړه:</b> چا چي د باطل څخه انکار وکړ او پر الله تعالى يې ايمان راوړ، نو هغه مضبوطه کړۍ يې نيولې ده.</div>' +
       '<div class="aq-src">(البقرة: ٢٥٦)</div>' +
@@ -45,7 +59,8 @@
       '<div class="aq-tr"><b>ژباړه:</b> هغه کسان چي ايمان يې راوړی دئ او ښه اعمال يې کړي دي.</div>' +
       '<div class="aq-src">د اهل السنة والجماعة د ماتريدي منهج له مخي اعمال د ايمان ثمره او کمال دي، او صحيح عقيده د نېکو اعمالو د قبوليت اساس دئ. (شرح العقائد النسفية، العقيدة الطحاوية)</div>',
 
-    "<p>له همدې امله مسلمان ته پکار ده چي عقيده اصلاح کړي، اعمال برابر کړي او ظاهر او باطن دواړه سم وساتي.</p>" +
+    3:
+      "<p>له همدې امله مسلمان ته پکار ده چي عقيده اصلاح کړي، اعمال برابر کړي او ظاهر او باطن دواړه سم وساتي.</p>" +
       '<div class="aq-h">● ❹ د ايمان رکنونه ●</div>' +
       "<p>د ايمان مشهور رکنونه شپږ دي. رسول الله صلى الله عليه وسلم فرمايلي دي:</p>" +
       '<div class="aq-ar">«أَنْ تُؤْمِنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ»</div>' +
@@ -69,7 +84,8 @@
       '<div><span class="aq-num">⑥</span> پر تقدير ايمان</div>' +
       "</div>",
 
-    "<p>دغه ټول رکنونه د مسلمان د عقيدې بنسټونه دي. که څوک له دغو څخه د يوه رکن انکار وکړي، نو ايمان يې صحيح نه پاته کېږي.</p>" +
+    4:
+      "<p>دغه ټول رکنونه د مسلمان د عقيدې بنسټونه دي. که څوک له دغو څخه د يوه رکن انکار وکړي، نو ايمان يې صحيح نه پاته کېږي.</p>" +
       '<div class="aq-src">(شرح العقائد النسفية)</div>' +
       '<div class="aq-h">● ❺ ايمان څو ډولونه لري؟ ●</div>' +
       "<p>علماوو ايمان په بېلابېلو اعتبارونو تقسيم کړی دئ.</p>" +
@@ -87,7 +103,8 @@
       '<div class="aq-src">د اهل السنة والجماعة د ماتريدي مذهب له مخي د ايمان اصل نه زياتېږي او نه کمېږي، خو د ايمان نور، قوت، آثار او ثمرات په طاعت زياتېږي او په معصيت کمزورېږي. (شرح الفقه الأكبر، شرح العقائد النسفية)</div>' +
       "<p>له همدې امله د عبادت، ذکر او نېکو اعمالو په وسيله د ايمان نور او آثار زياتېږي، او د ګناهونو او غفلت په سبب کمزورېږي.</p>",
 
-    '<div class="aq-h">● ❻ اسلام څه ته وايي؟ ●</div>' +
+    5:
+      '<div class="aq-h">● ❻ اسلام څه ته وايي؟ ●</div>' +
       "<p>اسلام د «سِلْم» څخه اخيستل سوی دئ، چي اطاعت، غاړه ايښوول او فرمانبرداري معنا لري. په شرعي اصطلاح کښي اسلام دې ته وايي چي انسان د الله تعالى حکمونه ومني او ځان د هغه شريعت ته وسپاري.</p>" +
       "<p>مسلمان هغه څوک دئ چي:</p>" +
       '<div class="aq-list">' +
@@ -113,29 +130,87 @@
       '<div><span class="aq-num">④</span> روژه</div>' +
       '<div><span class="aq-num">⑤</span> حج</div>' +
       "</div>"
-  ];
+  };
 
-  function psNum(n) {
-    var d = "۰۱۲۳۴۵۶۷۸۹";
-    return String(n).replace(/\d/g, function (x) { return d[Number(x)]; });
+  function getSavedPage() {
+    try {
+      var n = Number(localStorage.getItem(STORAGE_KEY));
+      if (n >= 1 && n <= TOTAL_PAGES) return n;
+    } catch (e) {}
+    return 1;
   }
 
-  function showAqeedah(idx) {
+  function savePage(p) {
+    try { localStorage.setItem(STORAGE_KEY, String(p)); } catch (e) {}
+  }
+
+  function mountHeaderTools(currentPage) {
+    var tools = document.getElementById("rightTools");
+    if (!tools) return;
+    tools.innerHTML = "";
+    var tocBtn = document.createElement("button");
+    tocBtn.type = "button";
+    tocBtn.className = "aq-btn";
+    tocBtn.textContent = "فهرست";
+    tocBtn.onclick = function () { showAqeedahToc(currentPage); };
+    tools.appendChild(tocBtn);
+  }
+
+  function showAqeedahToc(returnPage) {
     var root = document.getElementById("viewRoot");
     var topTitle = document.getElementById("topTitle");
     if (!root) return;
-    if (idx < 0) idx = 0;
-    if (idx >= PAGES.length) idx = PAGES.length - 1;
+    if (topTitle) topTitle.textContent = "❖ فهرست — اسلامي عقائد ❖";
+    var html = '<div class="aq-toc">';
+    TOC.forEach(function (row) {
+      html +=
+        '<button type="button" class="row-card" data-aq-go="' + row[0] + '">' +
+        '<span class="row-right"><span style="color:#e4c163;">≡</span><span>' + row[1] + "</span></span>" +
+        '<span class="pg-pill">' + TOTAL_PAGES + " / " + row[0] + "</span></button>";
+    });
+    html +=
+      '<button type="button" class="aq-btn" id="aqBackRead" style="width:100%;">بېرته صفحې (' +
+      TOTAL_PAGES + " / " + returnPage + ") ته</button></div>";
+    root.innerHTML = html;
+    root.querySelectorAll("[data-aq-go]").forEach(function (b) {
+      b.onclick = function () { showAqeedah(Number(b.getAttribute("data-aq-go")) || 1); };
+    });
+    document.getElementById("aqBackRead").onclick = function () { showAqeedah(returnPage); };
+    window.scrollTo(0, 0);
+  }
+
+  function showAqeedah(pageNum) {
+    var root = document.getElementById("viewRoot");
+    var topTitle = document.getElementById("topTitle");
+    if (!root) return;
+    var p = Number(pageNum) || 1;
+    if (p < 1) p = 1;
+    if (p > TOTAL_PAGES) p = TOTAL_PAGES;
+    savePage(p);
     if (topTitle) topTitle.textContent = "❖ اسلامي عقائد ❖";
+    mountHeaderTools(p);
+
+    var body = PAGES[p] || (
+      '<div class="aq-h">● اسلامي عقائد — صفحه ' + p + " ●</div>" +
+      "<p>دا صفحه په <code>PAGES[" + p + "]</code> کي د خپلو جلا معلوماتو د اچولو لپاره چمتو ده.</p>"
+    );
+
     root.innerHTML =
-      '<article class="aq-paper">' + PAGES[idx] + "</article>" +
+      '<article class="aq-paper">' + body + "</article>" +
       '<div class="aq-bar">' +
-      '<button type="button" class="aq-btn" id="aqPrev"' + (idx <= 0 ? " disabled" : "") + ">‹ مخکنی</button>" +
-      '<span class="aq-pg">' + psNum(PAGES.length) + " / " + psNum(idx + 1) + "</span>" +
-      '<button type="button" class="aq-btn" id="aqNext"' + (idx >= PAGES.length - 1 ? " disabled" : "") + ">راتلونکی ›</button>" +
+      '<button type="button" class="aq-btn" id="aqPrev"' + (p <= 1 ? " disabled" : "") + ">‹ مخکنی</button>" +
+      '<button type="button" class="aq-pg" id="aqJump" title="صفحې ته ټوپ">' + TOTAL_PAGES + " / " + p + "</button>" +
+      '<button type="button" class="aq-btn" id="aqNext"' + (p >= TOTAL_PAGES ? " disabled" : "") + ">راتلونکی ›</button>" +
       "</div>";
-    document.getElementById("aqPrev").onclick = function () { showAqeedah(idx - 1); window.scrollTo(0, 0); };
-    document.getElementById("aqNext").onclick = function () { showAqeedah(idx + 1); window.scrollTo(0, 0); };
+
+    document.getElementById("aqPrev").onclick = function () { showAqeedah(p - 1); };
+    document.getElementById("aqNext").onclick = function () { showAqeedah(p + 1); };
+    document.getElementById("aqJump").onclick = function () {
+      var ans = window.prompt("د صفحې نمبر وليکئ (1 تر " + TOTAL_PAGES + "):", String(p));
+      var target = Number(ans);
+      if (target >= 1 && target <= TOTAL_PAGES) showAqeedah(target);
+    };
+    window.scrollTo(0, 0);
   }
 
   document.addEventListener("click", function (ev) {
@@ -143,14 +218,13 @@
     if (!btn) return;
     ev.preventDefault();
     ev.stopPropagation();
-    showAqeedah(0);
-    window.scrollTo(0, 0);
+    showAqeedah(getSavedPage());
   }, true);
 
   window.BOOK_DATA = window.BOOK_DATA || {};
-  window.BOOK_DATA[2] = PAGES.map(function () { return { head: "", body: "" }; });
+  window.BOOK_DATA[2] = new Array(TOTAL_PAGES).fill({ head: "", body: "" });
   setTimeout(function () {
     var t = document.getElementById("topTitle");
-    if (t && t.textContent.indexOf("اسلامي عقائد") !== -1) showAqeedah(0);
+    if (t && t.textContent.indexOf("اسلامي عقائد") !== -1) showAqeedah(getSavedPage());
   }, 50);
 })();
