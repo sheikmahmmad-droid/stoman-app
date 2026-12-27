@@ -1,4 +1,4 @@
-const CACHE_NAME = "stoman-offline-v196";
+const CACHE_NAME = "stoman-offline-v199";
 const ASSETS = [
   "./",
   "./index.html",
