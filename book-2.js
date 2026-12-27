@@ -22,7 +22,7 @@
     document.head.appendChild(st);
   }
 
-  var TOTAL_PAGES = 136;
+  var TOTAL_PAGES = 138;
   var STORAGE_KEY = "stoman_aqeedah_page";
 
   var TOC = [
@@ -141,7 +141,6 @@
     var t = document.getElementById("topTitle");
     if (t && t.textContent.indexOf("اسلامي عقائد") !== -1) showAqeedah(getSavedPage());
   }, 50);
-})();
   TOC.push([2, "◉ ③ د عقيدې او اعمالو تعلق"]);
   Object.assign(PAGES, {
     2:
@@ -2771,3 +2770,4 @@
       "<p>له الله تعالی څخه دعا کوو چي دا ناچيزه هڅه په خپل دربار کښي قبوله کړي، د اخلاص، نفع او برکت سبب يې وګرځوي، ليکونکي، لوستونکو او ټولو مسلمانو ته د صحيح عقيدې، نېک عمل او ثابت قدمۍ توفيق ور په برخه کړي، او موږ ټول د قرآنکريم، سنتو او د اهل السنة والجماعة د مستقيمي لاري پيروان وګرځوي.</p>" +
       '<div class="aq-ar">وما توفيقي إلا بالله، عليه توكلت وإليه أنيب.</div>'
   });
+})();
