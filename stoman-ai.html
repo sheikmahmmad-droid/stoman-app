@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ستومان AI — دیني لارښود او نبوي حدیثونه</title>
   <meta name="theme-color" content="#0f5132" />
+  <meta name="description" content="ستومان AI — د دیني پوښتنو لارښود، نبوي حدیثونه، لټون، خوښې، شریکول او د نصب اسانتیا." />
   <link id="pwa-manifest" rel="manifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -273,15 +274,16 @@
     .actions {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 8px 13px;
+      padding: 7px 11px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -293,6 +295,18 @@
     .btn-soft {
       background: var(--primary-soft);
       color: var(--primary-dark);
+    }
+
+    .btn-fav {
+      background: #fff8e1;
+      color: #8a6200;
+      border: 1px solid #ecd38c;
+    }
+
+    .btn-fav.saved {
+      background: #f4b41a;
+      color: #17201b;
+      border-color: #f4b41a;
     }
 
     .notice {
@@ -436,6 +450,7 @@
         </div>
         <select id="categorySelect" aria-label="کټګوري">
           <option value="all">ټول موضوعات</option>
+          <option value="favorites">زما خوښ حدیثونه</option>
           <option value="ethics">اخلاق</option>
           <option value="worship">عبادت</option>
           <option value="parents">والدین</option>
@@ -451,7 +466,7 @@
 
     <section id="ask" class="panel">
       <div class="notice">
-        د پیچلو فقهي یا شرعي مسائلو لپاره د معتبرو علماوو مشوره ضروري ده. د ژوندي AI ځوابونو لپاره خپل سرور (<code>/api/ask</code>) وصل کړئ.
+        د پیچلو فقهي یا شرعي مسائلو لپاره د معتبرو علماوو مشوره ضروري ده. د ژوندي AI ځوابونو لپاره په کوډ کې د <span dir="ltr"><code>API_URL</code></span> لینک ولیکئ.
       </div>
 
       <div class="chips" id="quickChips">
@@ -479,7 +494,7 @@
       <ul>
         <li><strong>Android (Chrome):</strong> په پورتنۍ برخه کې درې نقطې (⋮) کېکاږئ او <strong>Add to Home screen</strong> یا <strong>Install app</strong> وټاکئ.</li>
         <li><strong>iPhone (Safari):</strong> د Share تڼۍ کېکاږئ او <strong>Add to Home Screen</strong> غوره کړئ.</li>
-        <li><strong>APK جوړول:</strong> همدا <code>https://</code> لینک په PWABuilder یا Android WebView کې وکاروئ.</li>
+        <li><strong>APK جوړول:</strong> همدا <span dir="ltr"><code>https://</code></span> لینک په PWABuilder یا Android WebView کې وکاروئ.</li>
       </ul>
       <button id="closeModalBtn" class="btn btn-primary" type="button">بندول</button>
     </div>
@@ -491,8 +506,12 @@
     (function () {
       "use strict";
 
+      // دلته خپل د Cloudflare Worker یا سرور بشپړ لینک ولیکئ
+      const API_URL = "/api/ask";
+
       const CATEGORIES = {
         all: "ټول",
+        favorites: "خوښې",
         ethics: "اخلاق",
         worship: "عبادت",
         parents: "والدین",
@@ -502,19 +521,28 @@
       };
 
       const HADITHS = [
-        { category: "ethics", arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", pashto: "بې له شکه عملونه په نیتونو پورې اړه لري، او هر سړي ته هغه څه دي چې نیت یې کړی وي.", source: "صحیح البخاري (۱)" },
-        { category: "knowledge", arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", pashto: "ستاسو تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې ورزده کړي.", source: "صحیح البخاري (۵۰۲۷)" },
-        { category: "knowledge", arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", pashto: "څوک چې د علم د ترلاسه کولو لپاره لاره ووهي، الله به ورته د جنت لاره اسانه کړي.", source: "صحیح مسلم (۲۶۹۹)" },
-        { category: "ethics", arabic: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", pashto: "مسلمان هغه دی چې نور مسلمانان د هغه له ژبې او لاس څخه خوندي وي.", source: "صحیح البخاري (۱۰)" },
-        { category: "ethics", arabic: "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", pashto: "ستاسو څخه هېڅوک کامل ایماندار نه شي تر څو چې خپل ورور ته هغه څه خوښ نه کړي چې ځان ته یې خوښوي.", source: "صحیح البخاري (۱۳)" },
-        { category: "worship", arabic: "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ", pashto: "بنده خپل رب ته تر ټولو نږدې هغه وخت وي چې په سجده کې وي، نو دعا ډېره وکړئ.", source: "صحیح مسلم (۴۸۲)" },
-        { category: "worship", arabic: "الطُّهُورُ شَطْرُ الإِيمَانِ", pashto: "پاکی او طهارت د ایمان نیمه برخه ده.", source: "صحیح مسلم (۲۲۳)" },
-        { category: "parents", arabic: "رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ، وَسَخَطُ الرَّبِّ فِي سَخَطِ الْوَالِدِ", pashto: "د رب خوښي د پلار په خوښۍ کې ده، او د رب نارضایتي د پلار په نارضایتۍ کې ده.", source: "سنن الترمذي (۱۸۹۹)" },
-        { category: "charity", arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", pashto: "ستاسو موسکا د خپل ورور مخ ته صدقه ده.", source: "سنن الترمذي (۱۹۵۶)" },
-        { category: "charity", arabic: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", pashto: "صدقه هېڅکله مال نه کموي.", source: "صحیح مسلم (۲۵۸۸)" },
-        { category: "dua", arabic: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ ثَقِيلَتَانِ فِي الْمِيزَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ", pashto: "دوه خبرې په ژبه سپکې خو د عمل په تله کې درنې دي: سبحان الله وبحمده، سبحان الله العظیم.", source: "صحیح البخاري (۶۴۰۶)" },
-        { category: "dua", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", pashto: "ای الله! له تا څخه ګټور علم، حلاله روزي، او قبول شوی عمل غواړم.", source: "سنن ابن ماجه (۹۲۵)" }
+        { id: "h1", category: "ethics", arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", pashto: "بې له شکه عملونه په نیتونو پورې اړه لري، او هر سړي ته هغه څه دي چې نیت یې کړی وي.", source: "صحیح البخاري (۱)" },
+        { id: "h2", category: "knowledge", arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", pashto: "ستاسو تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې ورزده کړي.", source: "صحیح البخاري (۵۰۲۷)" },
+        { id: "h3", category: "knowledge", arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", pashto: "څوک چې د علم د ترلاسه کولو لپاره لاره ووهي، الله به ورته د جنت لاره اسانه کړي.", source: "صحیح مسلم (۲۶۹۹)" },
+        { id: "h4", category: "ethics", arabic: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", pashto: "مسلمان هغه دی چې نور مسلمانان د هغه له ژبې او لاس څخه خوندي وي.", source: "صحیح البخاري (۱۰)" },
+        { id: "h5", category: "ethics", arabic: "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", pashto: "ستاسو څخه هېڅوک کامل ایماندار نه شي تر څو چې خپل ورور ته هغه څه خوښ نه کړي چې ځان ته یې خوښوي.", source: "صحیح البخاري (۱۳)" },
+        { id: "h6", category: "worship", arabic: "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ", pashto: "بنده خپل رب ته تر ټولو نږدې هغه وخت وي چې په سجده کې وي، نو دعا ډېره وکړئ.", source: "صحیح مسلم (۴۸۲)" },
+        { id: "h7", category: "worship", arabic: "الطُّهُورُ شَطْرُ الإِيمَانِ", pashto: "پاکی او طهارت د ایمان نیمه برخه ده.", source: "صحیح مسلم (۲۲۳)" },
+        { id: "h8", category: "parents", arabic: "رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ، وَسَخَطُ الرَّبِّ فِي سَخَطِ الْوَالِدِ", pashto: "د رب خوښي د پلار په خوښۍ کې ده، او د رب نارضایتي د پلار په نارضایتۍ کې ده.", source: "سنن الترمذي (۱۸۹۹)" },
+        { id: "h9", category: "charity", arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", pashto: "ستاسو موسکا د خپل ورور مخ ته صدقه ده.", source: "سنن الترمذي (۱۹۵۶)" },
+        { id: "h10", category: "charity", arabic: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", pashto: "صدقه هېڅکله مال نه کموي.", source: "صحیح مسلم (۲۵۸۸)" },
+        { id: "h11", category: "dua", arabic: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ ثَقِيلَتَانِ فِي الْمِيزَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ", pashto: "دوه خبرې په ژبه سپکې خو د عمل په تله کې درنې دي: سبحان الله وبحمده، سبحان الله العظیم.", source: "صحیح البخاري (۶۴۰۶)" },
+        { id: "h12", category: "dua", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", pashto: "ای الله! له تا څخه ګټور علم، حلاله روزي، او قبول شوی عمل غواړم.", source: "سنن ابن ماجه (۹۲۵)" }
       ];
+
+      const FAV_KEY = "stoman_ai_favs_v1";
+      let favIds = [];
+      try {
+        favIds = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+        if (!Array.isArray(favIds)) favIds = [];
+      } catch (e) {
+        favIds = [];
+      }
 
       let currentCategory = "all";
       let deferredPrompt = null;
@@ -527,6 +555,27 @@
       const selectEl = document.getElementById("categorySelect");
       const chipsEl = document.getElementById("categoryChips");
       const toastEl = document.getElementById("toast");
+
+      function saveFavs() {
+        try {
+          localStorage.setItem(FAV_KEY, JSON.stringify(favIds));
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function toggleFav(id) {
+        const idx = favIds.indexOf(id);
+        if (idx === -1) {
+          favIds.push(id);
+          showToast("په خوښو کې خوندي شو.");
+        } else {
+          favIds.splice(idx, 1);
+          showToast("له خوښو لرې شو.");
+        }
+        saveFavs();
+        renderHadiths();
+      }
 
       function normalizeText(str) {
         return String(str || "")
@@ -572,6 +621,15 @@
           showToast("کاپي ونه شوه.");
         }
         document.body.removeChild(ta);
+      }
+
+      function shareHadith(h) {
+        const text = h.arabic + "\n\n" + h.pashto + "\n(" + h.source + ")\n— ستومان AI";
+        if (navigator.share) {
+          navigator.share({ title: "نبوي حدیث — ستومان AI", text: text }).catch(function () {});
+        } else {
+          copyText(text);
+        }
       }
 
       function switchTab(tabName) {
@@ -621,12 +679,29 @@
         const actions = document.createElement("div");
         actions.className = "actions";
 
+        const isSaved = favIds.indexOf(h.id) !== -1;
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "btn btn-fav" + (isSaved ? " saved" : "");
+        favBtn.textContent = isSaved ? "★ خوندي" : "☆ خوښ";
+        favBtn.addEventListener("click", function () {
+          toggleFav(h.id);
+        });
+
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "btn btn-soft";
         copyBtn.textContent = "کاپي";
         copyBtn.addEventListener("click", function () {
           copyText(h.arabic + "\n" + h.pashto + "\n" + h.source);
+        });
+
+        const shareBtn = document.createElement("button");
+        shareBtn.type = "button";
+        shareBtn.className = "btn btn-soft";
+        shareBtn.textContent = "شریکول";
+        shareBtn.addEventListener("click", function () {
+          shareHadith(h);
         });
 
         const askBtn = document.createElement("button");
@@ -642,7 +717,9 @@
           }
         });
 
+        actions.appendChild(favBtn);
         actions.appendChild(copyBtn);
+        actions.appendChild(shareBtn);
         actions.appendChild(askBtn);
         footer.appendChild(srcSpan);
         footer.appendChild(actions);
@@ -684,7 +761,9 @@
         }
 
         const filtered = HADITHS.filter(function (h) {
-          const matchCat = currentCategory === "all" || h.category === currentCategory;
+          const matchCat =
+            currentCategory === "all" ||
+            (currentCategory === "favorites" ? favIds.indexOf(h.id) !== -1 : h.category === currentCategory);
           const matchQ = !q ||
             normalizeText(h.arabic).includes(q) ||
             normalizeText(h.pashto).includes(q) ||
@@ -696,7 +775,10 @@
         if (!filtered.length) {
           const emptyCard = document.createElement("div");
           emptyCard.className = "card";
-          emptyCard.textContent = "د دې لټون له مخې حدیث ونه موندل شو.";
+          emptyCard.textContent =
+            currentCategory === "favorites"
+              ? "تاسو لا تر اوسه کوم حدیث په خوښو کې نه دی خوندي کړی."
+              : "د دې لټون له مخې حدیث ونه موندل شو.";
           listEl.appendChild(emptyCard);
           return;
         }
@@ -769,7 +851,7 @@
           const timeoutId = setTimeout(function () { controller.abort(); }, 10000);
 
           try {
-            const res = await fetch("/api/ask", {
+            const res = await fetch(API_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ question: q }),
@@ -781,7 +863,7 @@
             botDiv.textContent = (data && data.answer) ? String(data.answer) : "ځواب ترلاسه نه شو.";
           } catch (err) {
             clearTimeout(timeoutId);
-            botDiv.textContent = "پوښتنه ثبت شوه. د ژوندي AI ځواب لپاره باید سرور (/api/ask) وصل شي؛ په اوس وخت کې د نبوي حدیثونو برخه په بشپړه توګه کار کوي.";
+            botDiv.textContent = "پوښتنه ثبت شوه. د ژوندي AI ځواب لپاره په کوډ کې خپل سرور (API_URL) وصل کړئ؛ په اوس وخت کې د نبوي حدیثونو برخه په بشپړه توګه کار کوي.";
           }
           chatBox.scrollTop = chatBox.scrollHeight;
         });
