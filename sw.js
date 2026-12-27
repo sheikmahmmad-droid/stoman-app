@@ -1,4 +1,4 @@
-const CACHE_NAME = "stoman-offline-v199";
+const CACHE_NAME = "stoman-offline-v200";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ const ASSETS = [
   "./cards-data.js",
   "./friend.html",
   "./hajj.html",
-  "./janaza.html", 
+  "./janaza.html",
   "./kids.html",
   "./i18n.js",
   "./live.html",
@@ -26,6 +26,7 @@ const ASSETS = [
   "./share-card.html",
   "./siraji.html",
   "./stoman.html",
+  "./stoman-ai.html",
   "./tafsir-ps.json",
   "./tracker.html",
   "./zakat.html"
