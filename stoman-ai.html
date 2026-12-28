@@ -25,9 +25,7 @@
       --shadow: 0 6px 20px rgba(8, 50, 30, 0.06);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -51,11 +49,7 @@
       box-shadow: 0 4px 16px rgba(8, 50, 30, 0.18);
     }
 
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      width: 100%;
-    }
+    .wrap { max-width: 860px; margin: 0 auto; width: 100%; }
 
     .top-bar {
       display: flex;
@@ -65,12 +59,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .logo {
       width: 44px;
@@ -86,17 +75,8 @@
       flex-shrink: 0;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-
-    .brand small {
-      display: block;
-      color: #d9efe4;
-      font-size: 0.8rem;
-    }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    .brand small { display: block; color: #d9efe4; font-size: 0.8rem; }
 
     .install-btn {
       background: #f4b41a;
@@ -110,11 +90,7 @@
       cursor: pointer;
     }
 
-    nav {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    nav { display: flex; gap: 8px; margin-top: 12px; }
 
     .tab-btn {
       flex: 1;
@@ -128,23 +104,11 @@
       cursor: pointer;
     }
 
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary-dark);
-      font-weight: 800;
-    }
+    .tab-btn.active { background: #ffffff; color: var(--primary-dark); font-weight: 800; }
 
-    main {
-      padding: 16px 14px 64px;
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
+    main { padding: 16px 14px 64px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
     .daily-card, .card {
       background: var(--surface);
@@ -156,10 +120,7 @@
       overflow: hidden;
     }
 
-    .daily-card {
-      border-right: 5px solid var(--gold);
-      margin-bottom: 14px;
-    }
+    .daily-card { border-right: 5px solid var(--gold); margin-bottom: 14px; }
 
     .badge {
       display: inline-block;
@@ -173,26 +134,9 @@
       margin-bottom: 8px;
     }
 
-    .toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 6px;
-      align-items: stretch;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-    }
+    .toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .search-row { display: flex; gap: 6px; align-items: stretch; }
+    .search-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
 
     input, select, textarea {
       width: 100%;
@@ -205,9 +149,7 @@
       font-size: 0.95rem;
     }
 
-    .search-wrap input {
-      padding-left: 56px;
-    }
+    .search-wrap input { padding-left: 56px; }
 
     .clear-btn {
       position: absolute;
@@ -224,9 +166,7 @@
       display: none;
     }
 
-    .clear-btn.visible {
-      display: inline-block;
-    }
+    .clear-btn.visible { display: inline-block; }
 
     .search-btn {
       border: none;
@@ -241,12 +181,7 @@
       flex-shrink: 0;
     }
 
-    .chips {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
 
     .chip {
       border: 1px solid var(--border);
@@ -259,12 +194,7 @@
       cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      font-weight: 700;
-    }
+    .chip.active { background: var(--primary); color: #ffffff; border-color: var(--primary); font-weight: 700; }
 
     .arabic {
       font-family: "Amiri", Georgia, serif;
@@ -275,11 +205,7 @@
       overflow-wrap: anywhere;
     }
 
-    .pashto {
-      margin: 0 0 12px;
-      font-size: 0.96rem;
-      overflow-wrap: anywhere;
-    }
+    .pashto { margin: 0 0 12px; font-size: 0.96rem; overflow-wrap: anywhere; }
 
     .card-footer {
       display: flex;
@@ -291,17 +217,8 @@
       padding-top: 10px;
     }
 
-    .source {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .source { color: var(--gold); font-weight: 700; font-size: 0.85rem; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn {
       border: none;
@@ -317,34 +234,12 @@
       justify-content: center;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
+    .btn-fav { background: #fff8e1; color: #8a6200; border: 1px solid #ecd38c; }
+    .btn-fav.saved { background: #f4b41a; color: #17201b; border-color: #f4b41a; }
 
-    .btn-soft {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
-
-    .btn-fav {
-      background: #fff8e1;
-      color: #8a6200;
-      border: 1px solid #ecd38c;
-    }
-
-    .btn-fav.saved {
-      background: #f4b41a;
-      color: #17201b;
-      border-color: #f4b41a;
-    }
-
-    .section-title {
-      margin: 18px 0 10px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
+    .section-title { margin: 18px 0 10px; font-size: 1rem; font-weight: 800; color: var(--primary-dark); }
 
     .notice {
       background: var(--gold-soft);
@@ -356,14 +251,7 @@
       margin-bottom: 12px;
     }
 
-    .chat-box {
-      min-height: 220px;
-      max-height: 380px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .chat-box { min-height: 220px; max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 
     .msg {
       padding: 11px 14px;
@@ -373,29 +261,11 @@
       white-space: pre-wrap;
     }
 
-    .msg.user {
-      background: var(--primary);
-      color: #ffffff;
-      align-self: flex-start;
-    }
+    .msg.user { background: var(--primary); color: #ffffff; align-self: flex-start; }
+    .msg.bot { background: #eef4f0; color: var(--text); border: 1px solid var(--border); align-self: flex-end; }
 
-    .msg.bot {
-      background: #eef4f0;
-      color: var(--text);
-      border: 1px solid var(--border);
-      align-self: flex-end;
-    }
-
-    .composer {
-      display: flex;
-      gap: 8px;
-      flex-direction: column;
-    }
-
-    .composer textarea {
-      min-height: 64px;
-      resize: vertical;
-    }
+    .composer { display: flex; gap: 8px; flex-direction: column; }
+    .composer textarea { min-height: 64px; resize: vertical; }
 
     .toast {
       position: fixed;
@@ -413,10 +283,7 @@
       z-index: 60;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .modal-backdrop {
       position: fixed;
@@ -429,9 +296,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: #ffffff;
@@ -442,18 +307,8 @@
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.25);
     }
 
-    .modal h2 {
-      margin: 0 0 8px;
-      font-size: 1.12rem;
-      color: var(--primary-dark);
-    }
-
-    .modal ul {
-      margin: 8px 0 14px;
-      padding-right: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .modal h2 { margin: 0 0 8px; font-size: 1.12rem; color: var(--primary-dark); }
+    .modal ul { margin: 8px 0 14px; padding-right: 18px; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -483,7 +338,7 @@
       <div class="toolbar">
         <div class="search-row">
           <div class="search-wrap">
-            <input id="searchInput" type="search" autocomplete="off" placeholder="په عربي، پښتو یا ماخذ کې لټون وکړئ..." />
+            <input id="searchInput" type="search" autocomplete="off" placeholder="سلام یا دیني پوښتنه / حدیث ولیکئ..." />
             <button id="clearSearchBtn" class="clear-btn" type="button">پاک</button>
           </div>
           <button id="searchBtn" class="search-btn" type="button">سرچ</button>
@@ -502,24 +357,25 @@
       </div>
 
       <div id="categoryChips" class="chips"></div>
+      <div id="greetingBanner"></div>
       <div id="hadithList"></div>
       <div id="webSearchSection"></div>
     </section>
 
     <section id="ask" class="panel">
       <div class="notice">
-        د پیچلو فقهي یا شرعي مسائلو لپاره د معتبرو علماوو مشوره ضروري ده. د ژوندي AI ځوابونو لپاره په کوډ کې د <span dir="ltr"><code>API_URL</code></span> لینک ولیکئ.
+        د پیچلو فقهي یا شرعي مسائلو لپاره د معتبرو علماوو مشوره ضروري ده. د ژوندي AI ځوابونو او دلائلو لپاره په کوډ کې د <span dir="ltr"><code>API_URL</code></span> لینک ولیکئ.
       </div>
 
       <div class="chips" id="quickChips">
-        <button class="chip" type="button" data-q="د لمانځه د خشوع لپاره مهمې لارښوونې کومې دي؟">خشوع په لمانځه کې</button>
-        <button class="chip" type="button" data-q="د والدینو د خدمت په اړه لنډه دیني لارښوونه راکړئ.">د والدینو احترام</button>
-        <button class="chip" type="button" data-q="د صدقې جاريې فضیلت راوښایئ.">صدقه جارية</button>
+        <button class="chip" type="button" data-q="د لمانځه د خشوع لپاره مهمې لارښوونې او دلائل کوم دي؟">خشوع په لمانځه کې</button>
+        <button class="chip" type="button" data-q="د والدینو د خدمت او احترام په اړه د قرآن او حدیث دلائل راکړئ.">د والدینو احترام</button>
+        <button class="chip" type="button" data-q="د صدقې جاريې فضیلت او دلائل راوښایئ.">صدقه جارية</button>
       </div>
 
       <div class="card">
         <div id="chatBox" class="chat-box">
-          <div class="msg bot">السلام علیکم ورحمت الله وبرکاته! د ستومان AI دیني لارښود ته پخیر راغلاست. خپله پوښتنه ولیکئ.</div>
+          <div class="msg bot">وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه ولیکئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.</div>
         </div>
       </div>
 
@@ -548,8 +404,8 @@
     (function () {
       "use strict";
 
-      // د ژوندي AI بیک‌اینډ لپاره خپل Cloudflare Worker لینک دلته واچوئ
       const API_URL = "/api/ask";
+      const GREETING_REPLY = "وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.";
 
       const CATEGORIES = {
         all: "ټول",
@@ -582,9 +438,7 @@
       try {
         favIds = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
         if (!Array.isArray(favIds)) favIds = [];
-      } catch (e) {
-        favIds = [];
-      }
+      } catch (e) { favIds = []; }
 
       let currentCategory = "all";
       let deferredPrompt = null;
@@ -594,6 +448,7 @@
 
       const dailyEl = document.getElementById("dailyHadith");
       const listEl = document.getElementById("hadithList");
+      const greetingBannerEl = document.getElementById("greetingBanner");
       const webSectionEl = document.getElementById("webSearchSection");
       const searchEl = document.getElementById("searchInput");
       const searchBtn = document.getElementById("searchBtn");
@@ -601,27 +456,6 @@
       const selectEl = document.getElementById("categorySelect");
       const chipsEl = document.getElementById("categoryChips");
       const toastEl = document.getElementById("toast");
-
-      function saveFavs() {
-        try {
-          localStorage.setItem(FAV_KEY, JSON.stringify(favIds));
-        } catch (e) {
-          // ignore
-        }
-      }
-
-      function toggleFav(id) {
-        const idx = favIds.indexOf(id);
-        if (idx === -1) {
-          favIds.push(id);
-          showToast("په خوښو کې خوندي شو.");
-        } else {
-          favIds.splice(idx, 1);
-          showToast("له خوښو لرې شو.");
-        }
-        saveFavs();
-        renderHadiths();
-      }
 
       function normalizeText(str) {
         return String(str || "")
@@ -633,10 +467,21 @@
           .trim();
       }
 
-      function stripHtml(html) {
-        const div = document.createElement("div");
-        div.innerHTML = String(html || "");
-        return (div.textContent || div.innerText || "").trim();
+      function isGreeting(text) {
+        const n = normalizeText(text);
+        return /^(سلام|السلام|السلام عليکم|سلام عليکم|salam|assalamu)/.test(n) && n.length <= 45;
+      }
+
+      function saveFavs() {
+        try { localStorage.setItem(FAV_KEY, JSON.stringify(favIds)); } catch (e) {}
+      }
+
+      function toggleFav(id) {
+        const idx = favIds.indexOf(id);
+        if (idx === -1) { favIds.push(id); showToast("په خوښو کې خوندي شو."); }
+        else { favIds.splice(idx, 1); showToast("له خوښو لرې شو."); }
+        saveFavs();
+        renderHadiths(false);
       }
 
       function showToast(msg) {
@@ -644,18 +489,12 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.classList.remove("show");
-        }, 2200);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
       }
 
       function copyText(text) {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast("کاپي شو.");
-          }).catch(function () {
-            fallbackCopy(text);
-          });
+          navigator.clipboard.writeText(text).then(function () { showToast("کاپي شو."); }).catch(function () { fallbackCopy(text); });
           return;
         }
         fallbackCopy(text);
@@ -669,30 +508,18 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand("copy");
-          showToast("کاپي شو.");
-        } catch (err) {
-          showToast("کاپي ونه شوه.");
-        }
+        try { document.execCommand("copy"); showToast("کاپي شو."); } catch (err) { showToast("کاپي ونه شوه."); }
         document.body.removeChild(ta);
       }
 
       function shareText(title, text) {
-        if (navigator.share) {
-          navigator.share({ title: title, text: text }).catch(function () {});
-        } else {
-          copyText(text);
-        }
+        if (navigator.share) { navigator.share({ title: title, text: text }).catch(function () {}); }
+        else { copyText(text); }
       }
 
       function switchTab(tabName) {
-        document.querySelectorAll(".tab-btn").forEach(function (btn) {
-          btn.classList.toggle("active", btn.dataset.tab === tabName);
-        });
-        document.querySelectorAll(".panel").forEach(function (panel) {
-          panel.classList.toggle("active", panel.id === tabName);
-        });
+        document.querySelectorAll(".tab-btn").forEach(function (btn) { btn.classList.toggle("active", btn.dataset.tab === tabName); });
+        document.querySelectorAll(".panel").forEach(function (panel) { panel.classList.toggle("active", panel.id === tabName); });
       }
 
       function createHadithCard(h, isDaily) {
@@ -738,35 +565,29 @@
         favBtn.type = "button";
         favBtn.className = "btn btn-fav" + (isSaved ? " saved" : "");
         favBtn.textContent = isSaved ? "★ خوندي" : "☆ خوښ";
-        favBtn.addEventListener("click", function () {
-          toggleFav(h.id);
-        });
+        favBtn.addEventListener("click", function () { toggleFav(h.id); });
 
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "btn btn-soft";
         copyBtn.textContent = "کاپي";
-        copyBtn.addEventListener("click", function () {
-          copyText(h.arabic + "\n" + h.pashto + "\n" + h.source);
-        });
+        copyBtn.addEventListener("click", function () { copyText(h.arabic + "\n" + h.pashto + "\n" + h.source); });
 
         const shareBtn = document.createElement("button");
         shareBtn.type = "button";
         shareBtn.className = "btn btn-soft";
         shareBtn.textContent = "شریکول";
-        shareBtn.addEventListener("click", function () {
-          shareText("نبوي حدیث — ستومان AI", h.arabic + "\n\n" + h.pashto + "\n(" + h.source + ")\n— ستومان AI");
-        });
+        shareBtn.addEventListener("click", function () { shareText("نبوي حدیث — ستومان AI", h.arabic + "\n\n" + h.pashto + "\n(" + h.source + ")\n— ستومان AI"); });
 
         const askBtn = document.createElement("button");
         askBtn.type = "button";
         askBtn.className = "btn btn-primary";
-        askBtn.textContent = "تشریح";
+        askBtn.textContent = "تشریح او دلائل";
         askBtn.addEventListener("click", function () {
           switchTab("ask");
           const input = document.getElementById("questionInput");
           if (input) {
-            input.value = "د " + h.source + " حدیث لنډه او واضحه تشریح راکړئ.";
+            input.value = "د «" + h.source + "» حدیث لنډه او واضحه پښتو تشریح او اړوند دلائل راکړئ.";
             input.focus();
           }
         });
@@ -801,10 +622,20 @@
             currentCategory = key;
             if (selectEl) selectEl.value = key;
             renderChips();
-            renderHadiths();
+            renderHadiths(false);
           });
           chipsEl.appendChild(btn);
         });
+      }
+
+      function renderGreetingBanner(show) {
+        if (!greetingBannerEl) return;
+        greetingBannerEl.innerHTML = "";
+        if (!show) return;
+        const card = document.createElement("div");
+        card.className = "daily-card";
+        card.textContent = GREETING_REPLY;
+        greetingBannerEl.appendChild(card);
       }
 
       async function searchWikiLang(lang, query) {
@@ -820,10 +651,12 @@
           const data = await res.json();
           const items = (data && data.query && Array.isArray(data.query.search)) ? data.query.search : [];
           return items.map(function (it) {
+            const div = document.createElement("div");
+            div.innerHTML = String(it.snippet || "");
             return {
               lang: lang,
               title: it.title || "",
-              snippet: stripHtml(it.snippet || ""),
+              snippet: (div.textContent || div.innerText || "").trim(),
               url: "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(it.title || "")
             };
           });
@@ -840,7 +673,7 @@
 
         const heading = document.createElement("div");
         heading.className = "section-title";
-        heading.textContent = "آنلاین سرچ پایلې (ویکیپیډیا)";
+        heading.textContent = "آنلاین سرچ پایلې او معلومات";
         webSectionEl.appendChild(heading);
 
         results.forEach(function (r) {
@@ -875,9 +708,7 @@
           copyBtn.type = "button";
           copyBtn.className = "btn btn-soft";
           copyBtn.textContent = "کاپي";
-          copyBtn.addEventListener("click", function () {
-            copyText(r.title + "\n" + r.snippet + "\n" + r.url);
-          });
+          copyBtn.addEventListener("click", function () { copyText(r.title + "\n" + r.snippet + "\n" + r.url); });
 
           const openLink = document.createElement("a");
           openLink.className = "btn btn-primary";
@@ -901,7 +732,7 @@
 
       async function runWebSearch(rawQuery, force) {
         const q = String(rawQuery || "").trim();
-        if (!q || q.length < 2) {
+        if (!q || q.length < 2 || isGreeting(q)) {
           if (webSectionEl) webSectionEl.innerHTML = "";
           lastWebQuery = "";
           return;
@@ -913,19 +744,12 @@
           webSectionEl.innerHTML = '<div class="card">د «' + q.replace(/</g, "&lt;") + '» لپاره آنلاین سرچ روان دی...</div>';
         }
 
-        const lists = await Promise.all([
-          searchWikiLang("ps", q),
-          searchWikiLang("ar", q),
-          searchWikiLang("en", q)
-        ]);
+        const lists = await Promise.all([searchWikiLang("ps", q), searchWikiLang("ar", q), searchWikiLang("en", q)]);
         const merged = lists[0].concat(lists[1], lists[2]).slice(0, 6);
-
         if (rawQuery !== (searchEl ? searchEl.value : "")) return;
 
         if (!merged.length) {
-          if (webSectionEl) {
-            webSectionEl.innerHTML = '<div class="card">د «' + q.replace(/</g, "&lt;") + '» لپاره آنلاین پایله ونه موندل شوه.</div>';
-          }
+          if (webSectionEl) webSectionEl.innerHTML = '<div class="card">د «' + q.replace(/</g, "&lt;") + '» لپاره آنلاین پایله ونه موندل شوه.</div>';
           return;
         }
         renderWebResults(q, merged);
@@ -935,15 +759,16 @@
         if (!listEl || !searchEl) return;
         const rawQ = searchEl.value || "";
         const q = normalizeText(rawQ);
-        if (clearSearchBtn) {
-          clearSearchBtn.classList.toggle("visible", rawQ.trim().length > 0);
-        }
+        if (clearSearchBtn) clearSearchBtn.classList.toggle("visible", rawQ.trim().length > 0);
+
+        const greetingMode = isGreeting(rawQ);
+        renderGreetingBanner(greetingMode);
 
         const filtered = HADITHS.filter(function (h) {
           const matchCat =
             currentCategory === "all" ||
             (currentCategory === "favorites" ? favIds.indexOf(h.id) !== -1 : h.category === currentCategory);
-          const matchQ = !q ||
+          const matchQ = !q || greetingMode ||
             normalizeText(h.arabic).indexOf(q) !== -1 ||
             normalizeText(h.pashto).indexOf(q) !== -1 ||
             normalizeText(h.source).indexOf(q) !== -1;
@@ -954,18 +779,13 @@
         if (!filtered.length) {
           const emptyCard = document.createElement("div");
           emptyCard.className = "card";
-          emptyCard.textContent =
-            currentCategory === "favorites"
-              ? "په خوښو کې د دې لټون له مخې حدیث ونه موندل شو."
-              : "په حدیثونو کې مستقیمه نتیجه ونه موندل شوه؛ آنلاین سرچ لاندې ښودل کېږي.";
+          emptyCard.textContent = "په حدیثونو کې مستقیمه نتیجه ونه موندل شوه؛ آنلاین سرچ لاندې ښودل کېږي.";
           listEl.appendChild(emptyCard);
         } else {
-          filtered.forEach(function (h) {
-            listEl.appendChild(createHadithCard(h, false));
-          });
+          filtered.forEach(function (h) { listEl.appendChild(createHadithCard(h, false)); });
         }
 
-        if (!rawQ.trim()) {
+        if (!rawQ.trim() || greetingMode) {
           if (webSectionEl) webSectionEl.innerHTML = "";
           lastWebQuery = "";
           return;
@@ -973,34 +793,27 @@
 
         clearTimeout(webSearchTimer);
         if (triggerWeb || !filtered.length) {
-          webSearchTimer = setTimeout(function () {
-            runWebSearch(rawQ, Boolean(triggerWeb));
-          }, triggerWeb ? 0 : 450);
+          webSearchTimer = setTimeout(function () { runWebSearch(rawQ, Boolean(triggerWeb)); }, triggerWeb ? 0 : 450);
         }
       }
 
-      document.querySelectorAll(".tab-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          switchTab(btn.dataset.tab);
-        });
-      });
+      document.querySelectorAll(".tab-btn").forEach(function (btn) { btn.addEventListener("click", function () { switchTab(btn.dataset.tab); }); });
 
       if (searchEl) {
-        searchEl.addEventListener("input", function () {
-          renderHadiths(false);
-        });
+        searchEl.addEventListener("input", function () { renderHadiths(false); });
         searchEl.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            renderHadiths(true);
-          }
+          if (e.key === "Enter") { e.preventDefault(); renderHadiths(true); }
         });
       }
 
       if (searchBtn) {
         searchBtn.addEventListener("click", function () {
           renderHadiths(true);
-          if (listEl) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (greetingBannerEl && isGreeting(searchEl ? searchEl.value : "")) {
+            greetingBannerEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else if (listEl) {
+            listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         });
       }
 
@@ -1025,10 +838,7 @@
       document.querySelectorAll("#quickChips .chip").forEach(function (chip) {
         chip.addEventListener("click", function () {
           const input = document.getElementById("questionInput");
-          if (input) {
-            input.value = chip.dataset.q || "";
-            input.focus();
-          }
+          if (input) { input.value = chip.dataset.q || ""; input.focus(); }
         });
       });
 
@@ -1049,20 +859,32 @@
           chatBox.appendChild(userDiv);
           input.value = "";
 
+          if (isGreeting(q)) {
+            const greetDiv = document.createElement("div");
+            greetDiv.className = "msg bot";
+            greetDiv.textContent = GREETING_REPLY;
+            chatBox.appendChild(greetDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return;
+          }
+
           const botDiv = document.createElement("div");
           botDiv.className = "msg bot";
-          botDiv.textContent = "ځواب چمتو کېږي...";
+          botDiv.textContent = "په پښتو کې سرچ او دلائل چمتو کېږي...";
           chatBox.appendChild(botDiv);
           chatBox.scrollTop = chatBox.scrollHeight;
 
           const controller = new AbortController();
-          const timeoutId = setTimeout(function () { controller.abort(); }, 10000);
+          const timeoutId = setTimeout(function () { controller.abort(); }, 12000);
 
           try {
             const res = await fetch(API_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ question: q }),
+              body: JSON.stringify({
+                question: q,
+                systemPrompt: "تاسو د «ستومان AI» دیني لارښود یاست. په روښانه پښتو ځواب ورکړئ او د قرآن، نبوي حدیثونو او معتبرو علماوو دلائل ذکر کړئ."
+              }),
               signal: controller.signal
             });
             clearTimeout(timeoutId);
@@ -1072,11 +894,20 @@
           } catch (err) {
             clearTimeout(timeoutId);
             const wiki = await searchWikiLang("ps", q);
-            if (wiki.length && wiki[0].snippet) {
-              botDiv.textContent = "د " + wiki[0].title + " په اړه لنډ معلومات:\n" + wiki[0].snippet + "\n\nسرچینه: " + wiki[0].url;
-            } else {
-              botDiv.textContent = "پوښتنه ثبت شوه. د ژوندي AI ځواب لپاره په کوډ کې خپل سرور (API_URL) وصل کړئ.";
+            const matchedHadiths = HADITHS.filter(function (h) {
+              const nq = normalizeText(q);
+              return normalizeText(h.pashto).indexOf(nq) !== -1 || normalizeText(h.arabic).indexOf(nq) !== -1;
+            });
+
+            let reply = "د «" + q + "» په اړه لنډه مرسته:\n";
+            if (matchedHadiths.length) {
+              reply += "\nنبوي حدیث: " + matchedHadiths[0].pashto + " (" + matchedHadiths[0].source + ")";
             }
+            if (wiki.length && wiki[0].snippet) {
+              reply += "\nمعلومات: " + wiki[0].snippet + "\nسرچینه: " + wiki[0].url;
+            }
+            reply += "\n\nد تفصیلي دلائلو لپاره د AI سرور (API_URL) وصل کړئ، او د فقهي مسائلو لپاره د معتبرو علماوو مشوره وکړئ.";
+            botDiv.textContent = reply;
           }
           chatBox.scrollTop = chatBox.scrollHeight;
         });
@@ -1090,11 +921,7 @@
         installBtn.addEventListener("click", async function () {
           if (deferredPrompt) {
             deferredPrompt.prompt();
-            try {
-              await deferredPrompt.userChoice;
-            } catch (err) {
-              // ignore
-            }
+            try { await deferredPrompt.userChoice; } catch (err) {}
             deferredPrompt = null;
             return;
           }
@@ -1102,22 +929,10 @@
         });
       }
 
-      if (closeModalBtn && modal) {
-        closeModalBtn.addEventListener("click", function () {
-          modal.classList.remove("open");
-        });
-      }
+      if (closeModalBtn && modal) { closeModalBtn.addEventListener("click", function () { modal.classList.remove("open"); }); }
+      if (modal) { modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); }); }
 
-      if (modal) {
-        modal.addEventListener("click", function (e) {
-          if (e.target === modal) modal.classList.remove("open");
-        });
-      }
-
-      window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault();
-        deferredPrompt = e;
-      });
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; });
 
       const manifestLink = document.getElementById("pwa-manifest");
       if (manifestLink) {
