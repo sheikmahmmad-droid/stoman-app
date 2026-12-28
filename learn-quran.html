@@ -978,20 +978,29 @@
           hearBtn.textContent = "واورئ";
           hearBtn.addEventListener("click", function () {
             stopAudio();
-            var before = 0;
-            for (var k = 0; k < idx; k++) before += weights[k];
-            var startRatio = before / totalWeight;
-            var endRatio = (before + weights[idx]) / totalWeight;
-            startAudio();
-            var sliceTimer = setInterval(function () {
-              if (!isFinite(player.duration) || player.duration <= 0) return;
-              if (player.currentTime < player.duration * startRatio) {
-                player.currentTime = player.duration * startRatio;
-              } else if (player.currentTime >= player.duration * endRatio) {
-                clearInterval(sliceTimer);
-                stopAudio();
-              }
-            }, 60);
+                        var ayah = ayahs[ayahIdx];
+            var pad = function (n) { return String(n).padStart(3, "0"); };
+            var wordAudioUrl =
+              ["https:", "", "qurancdn.com", "wbw", ""].join("/") +
+              pad(surahNum) + "_" + pad(ayah.numberInSurah) + "_" + pad(idx + 1) + ".mp3";
+
+            var wAudio = new Audio(wordAudioUrl);
+            wAudio.play().catch(function () {
+              var before = 0;
+              for (var k = 0; k < idx; k++) before += weights[k];
+              var startRatio = before / totalWeight;
+              var endRatio = (before + weights[idx]) / totalWeight;
+              startAudio();
+              var sliceTimer = setInterval(function () {
+                if (!isFinite(player.duration) || player.duration <= 0) return;
+                if (player.currentTime < player.duration * startRatio) {
+                  player.currentTime = player.duration * startRatio;
+                } else if (player.currentTime >= player.duration * endRatio) {
+                  clearInterval(sliceTimer);
+                  stopAudio();
+                }
+              }, 60);
+            });
           });
           card.appendChild(arSpan);
           card.appendChild(noteSpan);
