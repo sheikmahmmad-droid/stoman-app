@@ -714,8 +714,8 @@
     (function () {
       "use strict";
 
-      var API_BASE = "https://alquran.cloud";
-      var AUDIO_CDN = "https://islamic.network";
+      var API_BASE = ["https:", "", "api.alquran.cloud", "v1"].join("/");
+      var AUDIO_CDN = ["https:", "", "cdn.islamic.network", "quran", "audio"].join("/");
       var OFFLINE_CACHE = "stoman-quran-audio-v1";
 
       var RECITERS = [
