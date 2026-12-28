@@ -330,7 +330,8 @@
     (function () {
       "use strict";
 
-      const API_URL = "/api/ask";
+      // اختیاري: که Cloudflare Worker ولرئ، دلته یې لینک واچوئ؛ که نه، داخلي دلائل کار کوي
+      const API_URL = "";
       const GREETING_REPLY = "وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.";
 
       const KNOWLEDGE_BASE = [
@@ -439,7 +440,7 @@
           "ځواب: ستاسو د «" + q + "» پوښتنه ثبت شوه. په اسلام کې هر حکم د قرآن، صحیح حدیث، اجماع او قیاس په رڼا کې ارزول کېږي.\n\n" +
           "قرآني دلیل: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾ (النحل: ۴۳).\n" +
           "نبوي دلیل: «مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ» (صحیح البخاري: ۷۱).\n\n" +
-          "یادونه: د بشپړ ژوندي AI ځواب لپاره د سرور (API_URL) نښلول او د ځانګړې فقهي فتوې لپاره له معتبر عالم سره مشوره اړینه ده."
+          "یادونه: د ځانګړې فقهي فتوې لپاره له معتبر عالم سره مشوره اړینه ده."
         );
       }
 
@@ -457,8 +458,11 @@
         const botBubble = appendBubble("په پښتو کې ځواب او دلائل چمتو کېږي...", "bot");
 
         try {
+          if (!API_URL) {
+            throw new Error("local-only");
+          }
           const controller = new AbortController();
-          const t = setTimeout(function () { controller.abort(); }, 9000);
+          const t = setTimeout(function () { controller.abort(); }, 10000);
           const res = await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -466,13 +470,11 @@
             signal: controller.signal
           });
           clearTimeout(t);
-          if (!res.ok) throw new Error("no-api");
-          const data = await res.json();
-          if (data && data.answer) {
-            botBubble.textContent = String(data.answer);
-            return;
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data || !data.answer) {
+            throw new Error("no-answer");
           }
-          throw new Error("empty");
+          botBubble.textContent = String(data.answer);
         } catch (e) {
           botBubble.textContent = formatLocalEvidenceReply(q);
         }
