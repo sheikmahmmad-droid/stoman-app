@@ -1473,14 +1473,9 @@
 })();
 </script>
 <style>
-  @font-face {
-    font-family: 'IndoPakQuran';
-    src: url('https://jsdelivr.net') format('woff2');
-    font-display: swap;
-  }
   #ayah-stage .word,
   .res-word-ar {
-    font-family: 'IndoPakQuran', 'Noto Naskh Arabic', serif !important;
+    font-family: 'Noto Naskh Arabic', serif !important;
     font-weight: 400 !important;
     font-feature-settings: "mark" 0, "mkmk" 0 !important;
   }
@@ -1493,30 +1488,40 @@
 (function () {
   "use strict";
 
+  var stage = document.getElementById("ayah-stage");
+  if (!stage) return;
+
+  var running = false;
+
   function fixShaddaKasra() {
-    document.querySelectorAll("#ayah-stage .word, .res-word-ar").forEach(function (el) {
-      if (el.querySelector(".kasra-low")) return;
-      var txt = el.textContent;
-      if (txt.indexOf("\u0651") === -1 || txt.indexOf("\u0650") === -1) return;
-      var out = "";
-      for (var i = 0; i < txt.length; i++) {
-        var ch = txt[i];
-        var next = txt[i + 1];
-        if ((ch === "\u0651" && next === "\u0650") || (ch === "\u0650" && next === "\u0651")) {
-          out += "\u0651<span class=\"kasra-low\">\u0650</span>";
-          i += 1;
-        } else {
-          out += ch;
+    if (running) return;
+    running = true;
+    try {
+      stage.querySelectorAll(".word").forEach(function (el) {
+        if (el.dataset.kasraDone === "1") return;
+        var txt = el.textContent;
+        el.dataset.kasraDone = "1";
+        if (txt.indexOf("\u0651") === -1 || txt.indexOf("\u0650") === -1) return;
+        var out = "";
+        for (var i = 0; i < txt.length; i++) {
+          var ch = txt[i];
+          var next = txt[i + 1];
+          if ((ch === "\u0651" && next === "\u0650") || (ch === "\u0650" && next === "\u0651")) {
+            out += "\u0651<span class=\"kasra-low\">\u0650</span>";
+            i += 1;
+          } else {
+            out += ch;
+          }
         }
-      }
-      el.innerHTML = out;
-    });
+        el.innerHTML = out;
+      });
+    } finally {
+      running = false;
+    }
   }
 
-  new MutationObserver(fixShaddaKasra).observe(document.body, {
-    childList: true,
-    subtree: true
-  });
+  var obs = new MutationObserver(fixShaddaKasra);
+  obs.observe(stage, { childList: true });
   fixShaddaKasra();
 })();
 </script>
