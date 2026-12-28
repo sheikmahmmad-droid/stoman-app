@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ستومان AI — دیني لارښود او نبوي حدیثونه</title>
   <meta name="theme-color" content="#0f5132" />
-  <meta name="description" content="ستومان AI — د دیني پوښتنو لارښود، نبوي حدیثونه، لټون، خوښې، شریکول او د نصب اسانتیا." />
+  <meta name="description" content="ستومان AI — د دیني پوښتنو لارښود، نبوي حدیثونه، ځیرک لټون، خوښې، شریکول او د نصب اسانتیا." />
   <link id="pwa-manifest" rel="manifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -180,8 +180,16 @@
       margin-bottom: 12px;
     }
 
+    .search-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
     .search-wrap {
       position: relative;
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
     }
@@ -197,15 +205,20 @@
       font-size: 0.95rem;
     }
 
+    .search-wrap input {
+      padding-left: 56px;
+    }
+
     .clear-btn {
       position: absolute;
-      left: 8px;
+      left: 6px;
       border: none;
       background: var(--primary-soft);
       color: var(--primary-dark);
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: none;
@@ -213,6 +226,19 @@
 
     .clear-btn.visible {
       display: inline-block;
+    }
+
+    .search-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .chips {
@@ -285,6 +311,10 @@
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-primary {
@@ -307,6 +337,13 @@
       background: #f4b41a;
       color: #17201b;
       border-color: #f4b41a;
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
     }
 
     .notice {
@@ -444,10 +481,14 @@
       <div id="dailyHadith" class="daily-card"></div>
 
       <div class="toolbar">
-        <div class="search-wrap">
-          <input id="searchInput" type="search" autocomplete="off" placeholder="په عربي، پښتو یا ماخذ کې لټون وکړئ..." />
-          <button id="clearSearchBtn" class="clear-btn" type="button">پاک</button>
+        <div class="search-row">
+          <div class="search-wrap">
+            <input id="searchInput" type="search" autocomplete="off" placeholder="په عربي، پښتو یا ماخذ کې لټون وکړئ..." />
+            <button id="clearSearchBtn" class="clear-btn" type="button">پاک</button>
+          </div>
+          <button id="searchBtn" class="search-btn" type="button">سرچ</button>
         </div>
+
         <select id="categorySelect" aria-label="کټګوري">
           <option value="all">ټول موضوعات</option>
           <option value="favorites">زما خوښ حدیثونه</option>
@@ -462,6 +503,7 @@
 
       <div id="categoryChips" class="chips"></div>
       <div id="hadithList"></div>
+      <div id="webSearchSection"></div>
     </section>
 
     <section id="ask" class="panel">
@@ -506,7 +548,7 @@
     (function () {
       "use strict";
 
-      // دلته خپل د Cloudflare Worker یا سرور بشپړ لینک ولیکئ
+      // د ژوندي AI بیک‌اینډ لپاره خپل Cloudflare Worker لینک دلته واچوئ
       const API_URL = "/api/ask";
 
       const CATEGORIES = {
@@ -547,10 +589,14 @@
       let currentCategory = "all";
       let deferredPrompt = null;
       let toastTimer = null;
+      let webSearchTimer = null;
+      let lastWebQuery = "";
 
       const dailyEl = document.getElementById("dailyHadith");
       const listEl = document.getElementById("hadithList");
+      const webSectionEl = document.getElementById("webSearchSection");
       const searchEl = document.getElementById("searchInput");
+      const searchBtn = document.getElementById("searchBtn");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       const selectEl = document.getElementById("categorySelect");
       const chipsEl = document.getElementById("categoryChips");
@@ -580,8 +626,17 @@
       function normalizeText(str) {
         return String(str || "")
           .replace(/[\u064B-\u065F\u0670]/g, "")
+          .replace(/[يی]/g, "ي")
+          .replace(/[كک]/g, "ک")
+          .replace(/ة/g, "ه")
           .toLowerCase()
           .trim();
+      }
+
+      function stripHtml(html) {
+        const div = document.createElement("div");
+        div.innerHTML = String(html || "");
+        return (div.textContent || div.innerText || "").trim();
       }
 
       function showToast(msg) {
@@ -597,7 +652,7 @@
       function copyText(text) {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           navigator.clipboard.writeText(text).then(function () {
-            showToast("حدیث کاپي شو.");
+            showToast("کاپي شو.");
           }).catch(function () {
             fallbackCopy(text);
           });
@@ -616,17 +671,16 @@
         ta.select();
         try {
           document.execCommand("copy");
-          showToast("حدیث کاپي شو.");
+          showToast("کاپي شو.");
         } catch (err) {
           showToast("کاپي ونه شوه.");
         }
         document.body.removeChild(ta);
       }
 
-      function shareHadith(h) {
-        const text = h.arabic + "\n\n" + h.pashto + "\n(" + h.source + ")\n— ستومان AI";
+      function shareText(title, text) {
         if (navigator.share) {
-          navigator.share({ title: "نبوي حدیث — ستومان AI", text: text }).catch(function () {});
+          navigator.share({ title: title, text: text }).catch(function () {});
         } else {
           copyText(text);
         }
@@ -701,7 +755,7 @@
         shareBtn.className = "btn btn-soft";
         shareBtn.textContent = "شریکول";
         shareBtn.addEventListener("click", function () {
-          shareHadith(h);
+          shareText("نبوي حدیث — ستومان AI", h.arabic + "\n\n" + h.pashto + "\n(" + h.source + ")\n— ستومان AI");
         });
 
         const askBtn = document.createElement("button");
@@ -753,11 +807,136 @@
         });
       }
 
-      function renderHadiths() {
+      async function searchWikiLang(lang, query) {
+        const url =
+          "https://" + lang + ".wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=4&srsearch=" +
+          encodeURIComponent(query);
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, 7000);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) return [];
+          const data = await res.json();
+          const items = (data && data.query && Array.isArray(data.query.search)) ? data.query.search : [];
+          return items.map(function (it) {
+            return {
+              lang: lang,
+              title: it.title || "",
+              snippet: stripHtml(it.snippet || ""),
+              url: "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(it.title || "")
+            };
+          });
+        } catch (e) {
+          clearTimeout(timer);
+          return [];
+        }
+      }
+
+      function renderWebResults(query, results) {
+        if (!webSectionEl) return;
+        webSectionEl.innerHTML = "";
+        if (!query || !results.length) return;
+
+        const heading = document.createElement("div");
+        heading.className = "section-title";
+        heading.textContent = "آنلاین سرچ پایلې (ویکیپیډیا)";
+        webSectionEl.appendChild(heading);
+
+        results.forEach(function (r) {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = r.lang === "ps" ? "پښتو سرچ" : (r.lang === "ar" ? "عربي سرچ" : "انګلیسي سرچ");
+
+          const titleEl = document.createElement("h3");
+          titleEl.style.margin = "0 0 6px";
+          titleEl.style.fontSize = "1rem";
+          titleEl.style.color = "var(--primary-dark)";
+          titleEl.textContent = r.title;
+
+          const snipEl = document.createElement("p");
+          snipEl.className = "pashto";
+          snipEl.textContent = r.snippet || "د نورو معلوماتو لپاره لینک پرانیزئ.";
+
+          const footer = document.createElement("div");
+          footer.className = "card-footer";
+
+          const srcSpan = document.createElement("span");
+          srcSpan.className = "source";
+          srcSpan.textContent = "Wikipedia (" + r.lang.toUpperCase() + ")";
+
+          const actions = document.createElement("div");
+          actions.className = "actions";
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn btn-soft";
+          copyBtn.textContent = "کاپي";
+          copyBtn.addEventListener("click", function () {
+            copyText(r.title + "\n" + r.snippet + "\n" + r.url);
+          });
+
+          const openLink = document.createElement("a");
+          openLink.className = "btn btn-primary";
+          openLink.href = r.url;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+          openLink.textContent = "معلومات وګورئ";
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(openLink);
+          footer.appendChild(srcSpan);
+          footer.appendChild(actions);
+
+          card.appendChild(badge);
+          card.appendChild(titleEl);
+          card.appendChild(snipEl);
+          card.appendChild(footer);
+          webSectionEl.appendChild(card);
+        });
+      }
+
+      async function runWebSearch(rawQuery, force) {
+        const q = String(rawQuery || "").trim();
+        if (!q || q.length < 2) {
+          if (webSectionEl) webSectionEl.innerHTML = "";
+          lastWebQuery = "";
+          return;
+        }
+        if (!force && q === lastWebQuery) return;
+        lastWebQuery = q;
+
+        if (webSectionEl) {
+          webSectionEl.innerHTML = '<div class="card">د «' + q.replace(/</g, "&lt;") + '» لپاره آنلاین سرچ روان دی...</div>';
+        }
+
+        const lists = await Promise.all([
+          searchWikiLang("ps", q),
+          searchWikiLang("ar", q),
+          searchWikiLang("en", q)
+        ]);
+        const merged = lists[0].concat(lists[1], lists[2]).slice(0, 6);
+
+        if (rawQuery !== (searchEl ? searchEl.value : "")) return;
+
+        if (!merged.length) {
+          if (webSectionEl) {
+            webSectionEl.innerHTML = '<div class="card">د «' + q.replace(/</g, "&lt;") + '» لپاره آنلاین پایله ونه موندل شوه.</div>';
+          }
+          return;
+        }
+        renderWebResults(q, merged);
+      }
+
+      function renderHadiths(triggerWeb) {
         if (!listEl || !searchEl) return;
-        const q = normalizeText(searchEl.value);
+        const rawQ = searchEl.value || "";
+        const q = normalizeText(rawQ);
         if (clearSearchBtn) {
-          clearSearchBtn.classList.toggle("visible", q.length > 0);
+          clearSearchBtn.classList.toggle("visible", rawQ.trim().length > 0);
         }
 
         const filtered = HADITHS.filter(function (h) {
@@ -765,9 +944,9 @@
             currentCategory === "all" ||
             (currentCategory === "favorites" ? favIds.indexOf(h.id) !== -1 : h.category === currentCategory);
           const matchQ = !q ||
-            normalizeText(h.arabic).includes(q) ||
-            normalizeText(h.pashto).includes(q) ||
-            normalizeText(h.source).includes(q);
+            normalizeText(h.arabic).indexOf(q) !== -1 ||
+            normalizeText(h.pashto).indexOf(q) !== -1 ||
+            normalizeText(h.source).indexOf(q) !== -1;
           return matchCat && matchQ;
         });
 
@@ -777,15 +956,27 @@
           emptyCard.className = "card";
           emptyCard.textContent =
             currentCategory === "favorites"
-              ? "تاسو لا تر اوسه کوم حدیث په خوښو کې نه دی خوندي کړی."
-              : "د دې لټون له مخې حدیث ونه موندل شو.";
+              ? "په خوښو کې د دې لټون له مخې حدیث ونه موندل شو."
+              : "په حدیثونو کې مستقیمه نتیجه ونه موندل شوه؛ آنلاین سرچ لاندې ښودل کېږي.";
           listEl.appendChild(emptyCard);
+        } else {
+          filtered.forEach(function (h) {
+            listEl.appendChild(createHadithCard(h, false));
+          });
+        }
+
+        if (!rawQ.trim()) {
+          if (webSectionEl) webSectionEl.innerHTML = "";
+          lastWebQuery = "";
           return;
         }
 
-        filtered.forEach(function (h) {
-          listEl.appendChild(createHadithCard(h, false));
-        });
+        clearTimeout(webSearchTimer);
+        if (triggerWeb || !filtered.length) {
+          webSearchTimer = setTimeout(function () {
+            runWebSearch(rawQ, Boolean(triggerWeb));
+          }, triggerWeb ? 0 : 450);
+        }
       }
 
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
@@ -795,13 +986,30 @@
       });
 
       if (searchEl) {
-        searchEl.addEventListener("input", renderHadiths);
+        searchEl.addEventListener("input", function () {
+          renderHadiths(false);
+        });
+        searchEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            renderHadiths(true);
+          }
+        });
+      }
+
+      if (searchBtn) {
+        searchBtn.addEventListener("click", function () {
+          renderHadiths(true);
+          if (listEl) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
       }
 
       if (clearSearchBtn && searchEl) {
         clearSearchBtn.addEventListener("click", function () {
           searchEl.value = "";
-          renderHadiths();
+          lastWebQuery = "";
+          if (webSectionEl) webSectionEl.innerHTML = "";
+          renderHadiths(false);
           searchEl.focus();
         });
       }
@@ -810,7 +1018,7 @@
         selectEl.addEventListener("change", function () {
           currentCategory = selectEl.value;
           renderChips();
-          renderHadiths();
+          renderHadiths(false);
         });
       }
 
@@ -863,7 +1071,12 @@
             botDiv.textContent = (data && data.answer) ? String(data.answer) : "ځواب ترلاسه نه شو.";
           } catch (err) {
             clearTimeout(timeoutId);
-            botDiv.textContent = "پوښتنه ثبت شوه. د ژوندي AI ځواب لپاره په کوډ کې خپل سرور (API_URL) وصل کړئ؛ په اوس وخت کې د نبوي حدیثونو برخه په بشپړه توګه کار کوي.";
+            const wiki = await searchWikiLang("ps", q);
+            if (wiki.length && wiki[0].snippet) {
+              botDiv.textContent = "د " + wiki[0].title + " په اړه لنډ معلومات:\n" + wiki[0].snippet + "\n\nسرچینه: " + wiki[0].url;
+            } else {
+              botDiv.textContent = "پوښتنه ثبت شوه. د ژوندي AI ځواب لپاره په کوډ کې خپل سرور (API_URL) وصل کړئ.";
+            }
           }
           chatBox.scrollTop = chatBox.scrollHeight;
         });
@@ -923,7 +1136,7 @@
 
       renderDaily();
       renderChips();
-      renderHadiths();
+      renderHadiths(false);
     })();
   </script>
 </body>
