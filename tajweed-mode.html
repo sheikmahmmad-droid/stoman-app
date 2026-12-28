@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مکمل قرآن کریم - د تورو وېش او تجوید</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1424;
+      --card: #132238;
+      --gold: #d4af37;
+      --text: #f3f4f6;
+      --muted: #b8c2d1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Naskh Arabic', sans-serif;
+    }
+    .app {
+      max-width: 820px;
+      margin: auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+    }
+    .back-btn,
+    .mode-btn,
+    .surah-select {
+      background: #0d192b;
+      color: var(--text);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .surah-select {
+      flex: 1;
+      min-width: 170px;
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--gold);
+      color: #0b1424;
+      font-weight: 700;
+    }
+    .status {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px;
+      font-size: 15px;
+    }
+    .ayah-card {
+      background: #ffffff;
+      color: #1f1f1f;
+      border-radius: 14px;
+      padding: 16px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--gold);
+    }
+    .ayah-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #d6d0c4;
+      font-size: 13px;
+      color: #4b5563;
+    }
+    .words-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .chunk {
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .main-word {
+      font-family: 'Amiri Quran', serif;
+      font-size: 29px;
+      line-height: 1.85;
+    }
+    .split-word,
+    .translit,
+    .waqf-badge {
+      display: none;
+    }
+    .tajweed-mode .chunk {
+      padding: 8px 9px 6px;
+      min-width: 78px;
+    }
+    .tajweed-mode .tone-0 { background: #e6e7df; }
+    .tajweed-mode .tone-1 { background: #dce8d2; }
+    .tajweed-mode .tone-2 { background: #f8f8f5; border: 1px solid #e5e5dc; }
+    .tajweed-mode .split-word {
+      display: block;
+      font-family: 'Amiri Quran', serif;
+      font-size: 21px;
+      color: #262626;
+      line-height: 1.6;
+    }
+    .tajweed-mode .translit {
+      display: block;
+      direction: ltr;
+      font-family: sans-serif;
+      font-size: 12px;
+      color: #374151;
+      margin-top: 2px;
+    }
+    .tajweed-mode .waqf-badge {
+      display: inline-block;
+      margin-right: 4px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: 'Noto Naskh Arabic', sans-serif;
+      background: #1c5f8c;
+      color: #fff;
+      vertical-align: middle;
+    }
+    .tajweed-mode .waqf-stop {
+      background: #b5382a;
+    }
+  </style>
+</head>
+<body>
+  <div class="app tajweed-mode" id="app">
+    <div class="topbar">
+      <a href="index.html" class="back-btn">← کورپاڼه</a>
+      <select id="surah-select" class="surah-select" aria-label="سورت وټاکئ"></select>
+      <button type="button" id="toggle-mode" class="mode-btn" aria-pressed="true">
+        تقطیع: چالان
+      </button>
+    </div>
+    <div id="content" class="status">د سورتونو لېست راوړل کېږي...</div>
+  </div>
+
+  <script>
+    const API_BASE = "https://api.alquran.cloud/v1";
+    const appEl = document.getElementById("app");
+    const selectEl = document.getElementById("surah-select");
+    const contentEl = document.getElementById("content");
+    const toggleBtn = document.getElementById("toggle-mode");
+
+    const LETTER_MAP = {
+      "ا": "", "أ": "", "إ": "", "آ": "aa", "ٱ": "",
+      "ب": "b", "ت": "t", "ة": "t", "ث": "th", "ج": "j",
+      "ح": "h", "خ": "kh", "د": "d", "ذ": "dh", "ر": "r",
+      "ز": "z", "س": "s", "ش": "sh", "ص": "s", "ض": "d",
+      "ط": "t", "ظ": "z", "ع": "‘", "غ": "gh", "ف": "f",
+      "ق": "q", "ك": "k", "ل": "l", "م": "m", "ن": "n",
+      "ه": "h", "و": "w", "ؤ": "’", "ي": "y", "ى": "aa",
+      "ئ": "’", "ء": "’"
+    };
+
+    const VOWEL_MAP = {
+      "\u064E": "a",   // فتحه
+      "\u064F": "u",   // ضمه
+      "\u0650": "i",   // کسره
+      "\u064B": "an",  // تنوین فتح
+      "\u064C": "un",  // تنوین ضم
+      "\u064D": "in",  // تنوین کسر
+      "\u0670": "aa",  // الف خنجریه
+      "\u0652": ""     // سکون
+    };
+
+    const WAQF_MARKS = {
+      "\u06D6": { label: "دوام ورکړئ", stop: false }, // صلى
+      "\u06D7": { label: "ودرېږئ", stop: true },      // قلى
+      "\u06DA": { label: "جایز وقف", stop: false },   // ج
+      "\u06D8": { label: "ودرېږئ", stop: true },      // م
+      "\u06D9": { label: "مه درېږئ", stop: false }   // لا
+    };
+
+    const DIACRITIC_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED]/;
+
+    function splitIntoUnits(word) {
+      let waqf = null;
+      let clean = "";
+      for (const ch of word) {
+        if (WAQF_MARKS[ch]) {
+          waqf = WAQF_MARKS[ch];
+        } else if (!/[\u06D6-\u06ED]/.test(ch)) {
+          clean += ch;
+        }
+      }
+
+      const units = [];
+      for (const ch of clean) {
+        if (DIACRITIC_RE.test(ch) && units.length > 0) {
+          units[units.length - 1] += ch;
+        } else {
+          units.push(ch);
+        }
+      }
+
+      const translit = units.map(unit => {
+        const base = unit[0];
+        const marks = unit.slice(1);
+        let out = LETTER_MAP[base] ?? "";
+        if (marks.includes("\u0651")) out += out;
+        for (const m of marks) {
+          if (VOWEL_MAP[m] !== undefined) out += VOWEL_MAP[m];
+        }
+        return out;
+      }).filter(Boolean).join(" ");
+
+      return {
+        clean,
+        split: units.join(" "),
+        translit,
+        waqf
+      };
+    }
+
+    function renderSurah(surahData) {
+      contentEl.className = "";
+      contentEl.innerHTML = "";
+
+      surahData.ayahs.forEach((ayah, idx) => {
+        const card = document.createElement("div");
+        card.className = "ayah-card";
+
+        const header = document.createElement("div");
+        header.className = "ayah-header";
+        header.innerHTML = `<span>${surahData.name}</span><span>آیت ${ayah.numberInSurah}</span>`;
+        card.appendChild(header);
+
+        const wrap = document.createElement("div");
+        wrap.className = "words-wrap";
+
+        const words = ayah.text.trim().split(/\s+/);
+        words.forEach((rawWord, wIdx) => {
+          const parsed = splitIntoUnits(rawWord);
+          if (!parsed.clean) return;
+
+          const box = document.createElement("div");
+          box.className = `chunk tone-${(idx + wIdx) % 3}`;
+          const badge = parsed.waqf
+            ? `<span class="waqf-badge ${parsed.waqf.stop ? "waqf-stop" : ""}">${parsed.waqf.label}</span>`
+            : "";
+
+          box.innerHTML = `
+            <div class="main-word">${parsed.clean}${badge}</div>
+            <div class="split-word">${parsed.split}</div>
+            <div class="translit">${parsed.translit}</div>
+          `;
+          wrap.appendChild(box);
+        });
+
+        card.appendChild(wrap);
+        contentEl.appendChild(card);
+      });
+    }
+
+    async function loadSurah(num) {
+      const cacheKey = `stoman_tajweed_surah_${num}`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        renderSurah(JSON.parse(cached));
+        return;
+      }
+
+      contentEl.className = "status";
+      contentEl.textContent = "سورت راوړل کېږي...";
+      try {
+        const res = await fetch(`${API_BASE}/surah/${num}/quran-uthmani`);
+        const json = await res.json();
+        if (json.code !== 200) throw new Error("API error");
+        localStorage.setItem(cacheKey, JSON.stringify(json.data));
+        renderSurah(json.data);
+      } catch (err) {
+        contentEl.className = "status";
+        contentEl.textContent = "د انټرنېټ اړیکه وګورئ؛ دغه سورت لا په حافظه کې نه دی خوندي شوی.";
+      }
+    }
+
+    async function init() {
+      const listKey = "stoman_tajweed_surah_list";
+      let list = JSON.parse(localStorage.getItem(listKey) || "null");
+
+      if (!list) {
+        try {
+          const res = await fetch(`${API_BASE}/surah`);
+          const json = await res.json();
+          if (json.code === 200) {
+            list = json.data;
+            localStorage.setItem(listKey, JSON.stringify(list));
+          }
+        } catch (err) {
+          contentEl.textContent = "لومړی ځل د انټرنېټ اړیکه پکار ده چې د سورتونو لېست راشي.";
+          return;
+        }
+      }
+
+      selectEl.innerHTML = list
+        .map(s => `<option value="${s.number}">${s.number}. ${s.name} (${s.numberOfAyahs} آیتونه)</option>`)
+        .join("");
+
+      const lastSurah = localStorage.getItem("stoman_tajweed_last") || "1";
+      selectEl.value = lastSurah;
+      loadSurah(lastSurah);
+    }
+
+    selectEl.addEventListener("change", () => {
+      localStorage.setItem("stoman_tajweed_last", selectEl.value);
+      loadSurah(selectEl.value);
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      const active = appEl.classList.toggle("tajweed-mode");
+      toggleBtn.setAttribute("aria-pressed", String(active));
+      toggleBtn.textContent = active ? "تقطیع: چالان" : "تقطیع: بند";
+    });
+
+    init();
+  </script>
+</body>
+</html>
