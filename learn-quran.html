@@ -1206,5 +1206,104 @@
   }
 })();
 </script>
+<link rel="stylesheet" href="https://googleapis.com">
+<style>
+  #ayah-stage {
+    gap: 6px 5px !important;
+    line-height: 2.55 !important;
+    padding: 12px 6px 14px !important;
+  }
+  #ayah-stage .word {
+    font-family: 'Scheherazade New', 'Amiri Quran', serif !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    padding: 4px 7px !important;
+  }
+  #ayah-stage .ayah-circle {
+    display: inline-flex !important;
+    vertical-align: middle !important;
+    margin: 0 4px 0 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .harakat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 2px auto 12px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #d7e3e0;
+    border-radius: 14px;
+  }
+  .harakat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: #f4f8f7;
+    color: #1f2933;
+    border: 1px solid #e2ebe9;
+  }
+  .harakat-glyph {
+    font-family: 'Scheherazade New', serif;
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .h-fatha { color: #b91c1c; }
+  .h-kasra { color: #1d4ed8; }
+  .h-damma { color: #047857; }
+  .h-shadda { color: #7e22ce; }
+  .h-sukun { color: #475569; }
+  .h-madd { color: #b45309; }
+</style>
+<script>
+(function () {
+  "use strict";
+
+  const stage = document.getElementById("ayah-stage");
+  if (!stage) return;
+
+  const strip = document.createElement("div");
+  strip.className = "harakat-strip";
+  strip.setAttribute("aria-label", "د دې آیت اعراب");
+  stage.parentNode.insertBefore(strip, stage.nextSibling);
+
+  const HARAKAT_RULES = [
+    { re: /\u064E/, label: "زور", glyph: "بَ", cls: "h-fatha" },
+    { re: /\u0650/, label: "زېر", glyph: "بِ", cls: "h-kasra" },
+    { re: /\u064F/, label: "پېښ", glyph: "بُ", cls: "h-damma" },
+    { re: /\u0651/, label: "شد", glyph: "بّ", cls: "h-shadda" },
+    { re: /\u0652/, label: "سکون", glyph: "بْ", cls: "h-sukun" },
+    { re: /[\u0653\u0670\u06E5\u06E6]/, label: "مد", glyph: "بٰ", cls: "h-madd" }
+  ];
+
+  function updateHarakatStrip() {
+    const text = Array.from(stage.querySelectorAll(".word"))
+      .map(el => el.textContent)
+      .join(" ");
+
+    strip.innerHTML = "";
+    HARAKAT_RULES.forEach(rule => {
+      if (!rule.re.test(text)) return;
+      const chip = document.createElement("span");
+      chip.className = "harakat-chip";
+      chip.innerHTML =
+        "<span class=\"harakat-glyph " + rule.cls + "\">" + rule.glyph + "</span>" +
+        "<span>" + rule.label + "</span>";
+      strip.appendChild(chip);
+    });
+    strip.style.display = strip.children.length ? "flex" : "none";
+  }
+
+  const observer = new MutationObserver(updateHarakatStrip);
+  observer.observe(stage, { childList: true });
+  updateHarakatStrip();
+})();
+</script>
 </body>
 </html>
