@@ -1211,12 +1211,12 @@
         surahNum = Number(num);
         if (resetAyah) ayahIdx = 0;
         stageEl.textContent = "سورت راوړل کېږي...";
-        var key = "stoman_tajweed_surah_" + surahNum;
+        var key = "stoman_indopak_surah_" + surahNum;
         var data = null;
         try { data = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
         if (!data || !data.ayahs) {
           try {
-            var res = await fetch(API_BASE + "/surah/" + surahNum + "/quran-uthmani");
+           var res = await fetch(API_BASE + "/surah/" + surahNum + "/quran-indopak");
             var json = await res.json();
             if (json.code === 200) {
               data = json.data;
