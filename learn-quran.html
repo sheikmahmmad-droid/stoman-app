@@ -1473,39 +1473,51 @@
 })();
 </script>
 <style>
+  @font-face {
+    font-family: 'IndoPakQuran';
+    src: url('https://jsdelivr.net') format('woff2');
+    font-display: swap;
+  }
   #ayah-stage .word,
   .res-word-ar {
-    font-family: 'Noto Naskh Arabic', serif !important;
+    font-family: 'IndoPakQuran', 'Noto Naskh Arabic', serif !important;
     font-weight: 400 !important;
+    font-feature-settings: "mark" 0, "mkmk" 0 !important;
   }
   .kasra-low {
-    position: relative;
-    top: 0.42em;
+    display: inline-block;
+    transform: translateY(0.55em);
   }
 </style>
 <script>
 (function () {
   "use strict";
 
-  function lowerKasraAfterShadda(root) {
-    if (!root) return;
-    root.querySelectorAll(".word, .res-word-ar").forEach(function (el) {
-      if (el.dataset.kasraFixed === "1") return;
-      var raw = el.textContent;
-      if (!/(\u0651\u0650|\u0650\u0651)/.test(raw)) return;
-      el.innerHTML = raw.replace(
-        /(\u0651\u0650|\u0650\u0651)/g,
-        "\u0651<span class=\"kasra-low\">\u0650</span>"
-      );
-      el.dataset.kasraFixed = "1";
+  function fixShaddaKasra() {
+    document.querySelectorAll("#ayah-stage .word, .res-word-ar").forEach(function (el) {
+      if (el.querySelector(".kasra-low")) return;
+      var txt = el.textContent;
+      if (txt.indexOf("\u0651") === -1 || txt.indexOf("\u0650") === -1) return;
+      var out = "";
+      for (var i = 0; i < txt.length; i++) {
+        var ch = txt[i];
+        var next = txt[i + 1];
+        if ((ch === "\u0651" && next === "\u0650") || (ch === "\u0650" && next === "\u0651")) {
+          out += "\u0651<span class=\"kasra-low\">\u0650</span>";
+          i += 1;
+        } else {
+          out += ch;
+        }
+      }
+      el.innerHTML = out;
     });
   }
 
-  var obs = new MutationObserver(function () {
-    lowerKasraAfterShadda(document);
+  new MutationObserver(fixShaddaKasra).observe(document.body, {
+    childList: true,
+    subtree: true
   });
-  obs.observe(document.body, { childList: true, subtree: true });
-  lowerKasraAfterShadda(document);
+  fixShaddaKasra();
 })();
 </script>
 </body>
