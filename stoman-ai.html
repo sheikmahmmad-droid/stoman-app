@@ -3,702 +3,584 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ستومان AI — دیني لارښود او نبوي حدیثونه</title>
+  <title>ستومان AI — دیني پوښتنې او نبوي حدیثونه</title>
   <meta name="theme-color" content="#0f5132" />
-  <meta name="description" content="ستومان AI — د دیني پوښتنو لارښود، نبوي حدیثونه، لټون، کټګورۍ او د نصب اسانتیا." />
   <link id="pwa-manifest" rel="manifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f6f4;
+      --bg: #eef4f0;
       --surface: #ffffff;
       --primary: #0f5132;
-      --primary-dark: #08321e;
-      --primary-soft: #e6f1eb;
-      --gold: #b5830a;
-      --gold-soft: #fdf7e6;
-      --text: #18221d;
-      --muted: #58665f;
-      --border: #d8e3dd;
-      --shadow: 0 8px 24px rgba(8, 50, 30, 0.06);
+      --primary-dark: #07331f;
+      --primary-soft: #e3f0e9;
+      --gold: #f4b41a;
+      --gold-dark: #8a6000;
+      --text: #17221c;
+      --muted: #586960;
+      --border: #d4e2da;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: "Vazirmatn", sans-serif;
-      background: radial-gradient(circle at top right, #e7f2ec 0%, var(--bg) 48%);
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.85;
+    }
+
+    .app {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 860px;
+      margin: 0 auto;
     }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 18px 16px 14px;
+      color: #ffffff;
+      padding: 15px 14px 13px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      box-shadow: 0 4px 18px rgba(8, 50, 30, 0.18);
+      z-index: 20;
+      box-shadow: 0 6px 18px rgba(7, 51, 31, 0.22);
     }
 
-    .wrap {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .top-bar {
+    .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
-    .logo {
+    .moon-badge {
       width: 46px;
       height: 46px;
-      border-radius: 14px;
+      border-radius: 15px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      color: #ffd56b;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #ffd86b;
       flex-shrink: 0;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.28rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
+    .brand-title { display: flex; align-items: center; gap: 6px; font-size: 1.22rem; font-weight: 800; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; display: inline-block; }
+    .brand small { display: block; color: #d7eee3; font-size: 0.8rem; }
 
-    .brand small {
-      display: block;
-      color: #d9efe4;
-      font-size: 0.84rem;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
 
-    .install-btn {
-      background: #f4b41a;
-      color: #17201b;
+    .download-btn {
+      background: var(--gold);
+      color: #16201a;
       border: none;
       border-radius: 12px;
-      padding: 9px 14px;
+      padding: 8px 12px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    nav {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: #fff;
-      color: var(--primary-dark);
-      font-weight: 800;
-    }
-
-    main {
-      padding: 20px 16px 64px;
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .daily-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f8fbf9 100%);
-      border: 1px solid #c9dcd2;
-      border-right: 5px solid var(--gold);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--gold-soft);
-      color: #7c5800;
-      border: 1px solid #ecd38c;
-      border-radius: 999px;
-      padding: 3px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    input, select, textarea {
-      font-family: inherit;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    input, select {
-      flex: 1 1 210px;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--primary-dark);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-family: inherit;
       font-size: 0.84rem;
       cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 700;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
     }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { background: #ffffff; color: var(--primary-dark); }
+
+    .content { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .panel { display: none; }
+    .panel.active { display: flex; flex-direction: column; gap: 12px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
+      padding: 15px;
+      box-shadow: 0 6px 18px rgba(7, 51, 31, 0.05);
     }
 
-    .arabic {
-      font-family: "Amiri", serif;
-      font-size: 1.45rem;
-      line-height: 2.1;
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #ffffff;
       color: var(--primary-dark);
-      margin: 0 0 8px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
-    .pashto {
-      margin: 0 0 12px;
-      font-size: 0.98rem;
+    .chip.active { background: var(--primary); color: #ffffff; border-color: var(--primary); font-weight: 700; }
+
+    .chat-stream { display: flex; flex-direction: column; gap: 10px; min-height: 260px; }
+
+    .bubble {
+      padding: 13px 15px;
+      border-radius: 16px;
+      max-width: 94%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-top: 1px solid #edf2ef;
-      padding-top: 12px;
-    }
+    .bubble.bot { background: #ffffff; border: 1px solid var(--border); align-self: flex-end; }
+    .bubble.user { background: var(--primary); color: #ffffff; align-self: flex-start; }
 
-    .source {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
+    .search-box { display: flex; gap: 8px; align-items: center; }
 
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    .search-box input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
     }
 
     .btn {
       border: none;
       border-radius: 11px;
-      padding: 9px 14px;
+      padding: 9px 13px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
 
-    .btn-soft {
-      background: var(--primary-soft);
+    .arabic {
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1.38rem;
+      line-height: 2.05;
       color: var(--primary-dark);
+      margin: 0 0 8px;
     }
 
-    .notice {
-      background: var(--gold-soft);
-      border: 1px solid #ebd083;
-      color: #654800;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
+    .source { color: var(--gold-dark); font-size: 0.84rem; font-weight: 700; }
 
-    .chat-box {
-      min-height: 260px;
-      max-height: 440px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 4px;
-    }
-
-    .msg {
-      padding: 12px 15px;
-      border-radius: 14px;
-      max-width: 92%;
-      white-space: pre-wrap;
-    }
-
-    .msg.user {
-      background: var(--primary);
-      color: #fff;
-      align-self: flex-start;
-    }
-
-    .msg.bot {
-      background: #eef4f0;
-      color: var(--text);
-      border: 1px solid var(--border);
-      align-self: flex-end;
-    }
-
-    .quick-qs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+    .composer-wrap {
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+      padding: 8px 14px 14px;
+      border-top: 1px solid var(--border);
     }
 
     .composer {
       display: flex;
+      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1.5px solid #9ec4b0;
+      border-radius: 18px;
+      padding: 8px 10px;
     }
 
     .composer textarea {
-      flex: 1 1 260px;
-      min-height: 54px;
-      resize: vertical;
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      min-height: 40px;
+      max-height: 120px;
+      background: transparent;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.25s ease;
-      z-index: 60;
+    .send-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .disclaimer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.45);
       display: none;
-      place-items: center;
+      align-items: center;
+      justify-content: center;
       padding: 16px;
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: grid;
-    }
-
-    .modal {
-      background: #fff;
-      border-radius: 18px;
-      max-width: 460px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal h2 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-    }
-
-    .modal ul {
-      margin: 8px 0 16px;
-      padding-right: 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #ffffff; border-radius: 18px; max-width: 420px; width: 100%; padding: 18px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="top-bar">
+  <div class="app">
+    <header>
+      <div class="top-row">
         <div class="brand">
-          <div class="logo" aria-hidden="true">☪</div>
+          <div class="moon-badge" aria-hidden="true">☾</div>
           <div>
-            <h1>ستومان AI</h1>
-            <small>د دیني پوښتنو لارښود او نبوي حدیثونه</small>
+            <div class="brand-title">ستومان AI <span class="live-dot"></span></div>
+            <small>دیني پوښتنې، دلائل او نبوي حدیثونه</small>
           </div>
         </div>
-        <button id="installBtn" class="install-btn" type="button">نصب / لارښود</button>
-      </div>
-      <nav aria-label="اصلي برخې">
-        <button class="tab-btn active" data-tab="hadith" type="button">نبوي حدیثونه</button>
-        <button class="tab-btn" data-tab="ask" type="button">دیني پوښتنې (AI)</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section id="hadith" class="panel active">
-      <div id="dailyHadith" class="daily-card"></div>
-
-      <div class="toolbar">
-        <input id="searchInput" type="search" placeholder="په عربي، پښتو یا ماخذ کې لټون وکړئ..." />
-        <select id="categorySelect" aria-label="کټګوري">
-          <option value="all">ټول موضوعات</option>
-          <option value="ethics">اخلاق</option>
-          <option value="worship">عبادت</option>
-          <option value="parents">والدین</option>
-          <option value="knowledge">علم</option>
-          <option value="charity">صدقه</option>
-          <option value="dua">دعا او ذکر</option>
-        </select>
-      </div>
-
-      <div id="categoryChips" class="chips"></div>
-      <div id="hadithList"></div>
-    </section>
-
-    <section id="ask" class="panel">
-      <div class="notice">
-        د پیچلو فقهي یا شخصي شرعي مسائلو لپاره د معتبرو علماوو مشوره وکړئ. د ژوندي AI ځوابونو لپاره په کوډ کې د خپل سرور/API نقطه (<code>/api/ask</code>) وصل کړئ.
-      </div>
-
-      <div class="quick-qs">
-        <button class="chip" type="button" data-q="د لمانځه د خشوع لپاره مهمې نبوي لارښوونې کومې دي؟">خشوع په لمانځه کې</button>
-        <button class="chip" type="button" data-q="د والدینو د خدمت او احترام په اړه لنډه دیني لارښونه راکړئ.">د والدینو احترام</button>
-        <button class="chip" type="button" data-q="د صدقې جاريې فضیلت او بېلګې راوښایئ.">صدقه جارية</button>
-      </div>
-
-      <div class="card">
-        <div id="chatBox" class="chat-box">
-          <div class="msg bot">السلام علیکم! د ستومان AI دیني لارښود ته پخیر راغلاست. خپله پوښتنه ولیکئ یا د حدیث له کارت څخه د تشریح تڼۍ وکاروئ.</div>
+        <div class="top-actions">
+          <button id="downloadBtn" class="download-btn" type="button">⬇ نصب</button>
+          <button id="clearChatBtn" class="icon-btn" type="button" title="پاکول">🗑</button>
         </div>
       </div>
 
-      <form id="askForm" class="card composer">
-        <textarea id="questionInput" placeholder="خپله دیني پوښتنه دلته ولیکئ..."></textarea>
-        <button class="btn btn-primary" type="submit">لېږل</button>
-      </form>
-    </section>
-  </main>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="ask" type="button">💬 دیني پوښتنې</button>
+        <button class="tab-btn" data-tab="hadith" type="button">📖 نبوي حدیثونه</button>
+      </div>
+    </header>
 
-  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <main class="content">
+      <section id="ask" class="panel active">
+        <div class="chips" id="quickPrompts">
+          <button class="chip" type="button" data-q="السلام علیکم">سلام</button>
+          <button class="chip" type="button" data-q="د لمانځه د فرضیت او فضیلت دلائل راکړئ.">لمونځ</button>
+          <button class="chip" type="button" data-q="د اودس او طهارت حکم او دلائل څه دي؟">اودس</button>
+          <button class="chip" type="button" data-q="د روژې فضیلت او دلائل راوښایئ.">روژه</button>
+          <button class="chip" type="button" data-q="د زکات او صدقې دلائل راکړئ.">زکات او صدقه</button>
+          <button class="chip" type="button" data-q="د والدینو د خدمت دلائل راکړئ.">والدین</button>
+          <button class="chip" type="button" data-q="د توبې او استغفار دلائل راکړئ.">توبه</button>
+        </div>
+
+        <div id="chatStream" class="chat-stream">
+          <div class="bubble bot">وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب، قرآني او نبوي دلائل درته وړاندې کړم.</div>
+        </div>
+      </section>
+
+      <section id="hadith" class="panel">
+        <div class="card">
+          <div class="search-box">
+            <input id="hadithSearch" type="search" placeholder="په حدیثونو کې لټون وکړئ..." />
+            <button id="hadithSearchBtn" class="btn btn-primary" type="button">سرچ</button>
+          </div>
+          <div id="hadithChips" class="chips" style="margin-top:10px;"></div>
+        </div>
+        <div id="hadithResults"></div>
+      </section>
+    </main>
+
+    <div class="composer-wrap">
+      <form id="composerForm" class="composer">
+        <textarea id="promptInput" placeholder="خپله دیني پوښتنه دلته ولیکئ..."></textarea>
+        <button class="send-btn" type="submit" aria-label="لېږل">➤</button>
+      </form>
+      <div class="disclaimer">د پیچلو شخصي فقهي مسائلو لپاره له معتبر عالم یا مفتي سره مشوره وکړئ.</div>
+    </div>
+  </div>
+
+  <div id="installModal" class="modal-backdrop">
     <div class="modal">
-      <h2 id="modalTitle">د ستومان AI نصبول</h2>
-      <ul>
-        <li><strong>Android (Chrome):</strong> د پورتنۍ درې نقطو (⋮) له لارې <strong>Add to Home screen</strong> یا <strong>Install app</strong> وټاکئ.</li>
-        <li><strong>iPhone (Safari):</strong> د Share تڼۍ کېکاږئ او <strong>Add to Home Screen</strong> غوره کړئ.</li>
-        <li><strong>APK جوړول:</strong> د خپل <code>https://</code> لینک له لارې یې په PWABuilder یا Android WebView کې بسته کړئ.</li>
-      </ul>
+      <h3 style="margin:0 0 8px; color:var(--primary-dark);">د ستومان AI نصبول</h3>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:0.92rem;">
+        په Android (Chrome) کې د <strong>Add to Home screen</strong> یا <strong>Install app</strong> له لارې یې نصب کړئ.
+      </p>
       <button id="closeModalBtn" class="btn btn-primary" type="button">بندول</button>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <script>
-    const CATEGORIES = {
-      all: "ټول",
-      ethics: "اخلاق",
-      worship: "عبادت",
-      parents: "والدین",
-      knowledge: "علم",
-      charity: "صدقه",
-      dua: "دعا او ذکر"
-    };
+    (function () {
+      "use strict";
 
-    const HADITHS = [
-      { category: "ethics", arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", pashto: "بې له شکه عملونه په نیتونو پورې اړه لري، او هر سړي ته هغه څه دي چې نیت یې کړی وي.", source: "صحیح البخاري (۱)" },
-      { category: "knowledge", arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", pashto: "ستاسو تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې ورزده کړي.", source: "صحیح البخاري (۵۰۲۷)" },
-      { category: "knowledge", arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", pashto: "څوک چې د علم د ترلاسه کولو لپاره لاره ووهي، الله به ورته د جنت لاره اسانه کړي.", source: "صحیح مسلم (۲۶۹۹)" },
-      { category: "ethics", arabic: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", pashto: "مسلمان هغه دی چې نور مسلمانان د هغه له ژبې او لاس څخه خوندي وي.", source: "صحیح البخاري (۱۰)" },
-      { category: "ethics", arabic: "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", pashto: "ستاسو څخه هېڅوک ایماندار نه شي تر څو چې خپل ورور ته هغه څه خوښ نه کړي چې ځان ته یې خوښوي.", source: "صحیح البخاري (۱۳)" },
-      { category: "worship", arabic: "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ", pashto: "بنده خپل رب ته تر ټولو نږدې هغه وخت وي چې په سجده کې وي، نو دعا ډېره وکړئ.", source: "صحیح مسلم (۴۸۲)" },
-      { category: "worship", arabic: "الطُّهُورُ شَطْرُ الإِيمَانِ", pashto: "پاکی او طهارت د ایمان نیمه برخه ده.", source: "صحیح مسلم (۲۲۳)" },
-      { category: "parents", arabic: "رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ، وَسَخَطُ الرَّبِّ فِي سَخَطِ الْوَالِدِ", pashto: "د رب خوښي د پلار په خوښۍ کې ده، او د رب نارضایتي د پلار په نارضایتۍ کې ده.", source: "سنن الترمذي (۱۸۹۹)" },
-      { category: "charity", arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", pashto: "ستاسو موسکا د خپل ورور مخ ته صدقه ده.", source: "سنن الترمذي (۱۹۵۶)" },
-      { category: "charity", arabic: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", pashto: "صدقه هېڅکله مال نه کموي.", source: "صحیح مسلم (۲۵۸۸)" },
-      { category: "dua", arabic: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ ثَقِيلَتَانِ فِي الْمِيزَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ", pashto: "دوه خبرې په ژبه سپکې خو د عمل په تله کې درنې دي: سبحان الله وبحمده، سبحان الله العظیم.", source: "صحیح البخاري (۶۴۰۶)" },
-      { category: "dua", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", pashto: "ای الله! له تا څخه ګټور علم، حلاله روزي، او قبول شوی عمل غواړم.", source: "سنن ابن ماجه (۹۲۵)" }
-    ];
+      // اختیاري: که Cloudflare Worker ولرئ، دلته یې لینک واچوئ؛ که نه، داخلي دلائل کار کوي
+      const API_URL = "";
+      const GREETING_REPLY = "وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.";
 
-    const state = { category: "all", query: "" };
-    let deferredPrompt = null;
+      const KNOWLEDGE_BASE = [
+        {
+          keys: ["لمونځ", "لمانځه", "نماز", "خشوع", "سجده", "فرض"],
+          answer: "په اسلام کې پنځه وخته لمونځ فرض عین دی او د دین دوهم لوی رکن بلل کېږي.",
+          quran: "﴿إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ﴾ (العنکبوت: ۴۵) — بې له شکه لمونځ له بدو او ناوړه کارونو منع کوي.",
+          hadith: "«أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ» (صحیح مسلم: ۴۸۲) — بنده په سجده کې رب ته تر ټولو نږدې وي.",
+          note: "د خشوع لپاره ارامي، د معنی پوهېدل او د وخت مراعات مهم دي."
+        },
+        {
+          keys: ["اودس", "طهارت", "پاکی", "غسل"],
+          answer: "طهارت او اودس د لمانځه د صحت شرط دی او د ګناهونو د پاکوالي سبب ګرځي.",
+          quran: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ...﴾ (المائدة: ۶).",
+          hadith: "«الطُّهُورُ شَطْرُ الإِيمَانِ» (صحیح مسلم: ۲۲۳) — پاکی د ایمان نیمه برخه ده.",
+          note: "د اودس په فرائضو او سنتو کې د خپل مذهب معتبره رساله وګورئ."
+        },
+        {
+          keys: ["روژه", "روژې", "رمضان", "امساک"],
+          answer: "د رمضان روژه د تقوا، صبر او نفس د تزکیې لپاره فرض شوې ده.",
+          quran: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ... لَعَلَّكُمْ تَتَّقُونَ﴾ (البقرة: ۱۸۳).",
+          hadith: "«مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ» (صحیح البخاري: ۳۸).",
+          note: "د سفر یا ناروغۍ په حالت کې د قضا او فدیې حکم له عالم څخه وپوښتئ."
+        },
+        {
+          keys: ["زکات", "صدقه", "خیرات", "مرسته", "فقیر"],
+          answer: "زکات په نصاب پوره شوي مال کې واجب حق دی، او صدقه په هر وخت کې د خیر لویه دروازه ده.",
+          quran: "﴿مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ﴾ (البقرة: ۲۶۱).",
+          hadith: "«مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ» (صحیح مسلم: ۲۵۸۸) — صدقه مال نه کموي.",
+          note: "د زکات د دقیق حساب لپاره د معتبرو علماوو لارښود وکاروئ."
+        },
+        {
+          keys: ["والدین", "مور", "پلار", "خدمت", "احترام"],
+          answer: "د مور او پلار اطاعت او نیکي له لویو عبادتونو څخه ده، خو په معصیت کې د هېچا اطاعت نشته.",
+          quran: "﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾ (الإسراء: ۲۳).",
+          hadith: "«رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ» (سنن الترمذي: ۱۸۹۹).",
+          note: "د ژوند په وروستیو کې د هغوی خدمت لا زیات ثواب لري."
+        },
+        {
+          keys: ["توبه", "استغفار", "ګناه", "بخښنه", "مغفرت"],
+          answer: "توبه د ګناه پرېښودل، پښېماني او د نه تکرار کلک هوډ دی؛ د الله رحمت پراخ دی.",
+          quran: "﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ﴾ (الزمر: ۵۳).",
+          hadith: "«التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ» (سنن ابن ماجه: ۴۲۵۰).",
+          note: "که د ګناه اړخ د بنده حق وي، د هغه بښنه یا اداء هم ضروري ده."
+        },
+        {
+          keys: ["علم", "زده کړه", "قرآن", "عالم"],
+          answer: "د دیني علم زده کول د هر مسلمان پر غاړه مهم مسؤلیت دی ترڅو عبادت په بصیرت وشي.",
+          quran: "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾ (المجادلة: ۱۱).",
+          hadith: "«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ» (صحیح مسلم: ۲۶۹۹).",
+          note: "علم باید له عمل او تواضع سره مل وي."
+        }
+      ];
 
-    const hadithList = document.getElementById("hadithList");
-    const dailyHadith = document.getElementById("dailyHadith");
-    const searchInput = document.getElementById("searchInput");
-    const categorySelect = document.getElementById("categorySelect");
-    const categoryChips = document.getElementById("categoryChips");
-    const toast = document.getElementById("toast");
+      const HADITHS = [
+        { cat: "اخلاق", ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", ps: "عملونه په نیتونو پورې اړه لري.", src: "صحیح البخاري (۱)" },
+        { cat: "علم", ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", ps: "غوره کس هغه دی چې قرآن زده کړي او نورو ته یې ورزده کړي.", src: "صحیح البخاري (۵۰۲۷)" },
+        { cat: "والدین", ar: "رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ", ps: "د رب خوښي د پلار په خوښۍ کې ده.", src: "سنن الترمذي (۱۸۹۹)" },
+        { cat: "عبادت", ar: "الطُّهُورُ شَطْرُ الإِيمَانِ", ps: "پاکی د ایمان نیمه برخه ده.", src: "صحیح مسلم (۲۲۳)" },
+        { cat: "صدقه", ar: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", ps: "صدقه مال نه کموي.", src: "صحیح مسلم (۲۵۸۸)" }
+      ];
 
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
-    }
+      let activeCat = "ټول";
+      let deferredPrompt = null;
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      function normalize(s) {
+        return String(s || "").replace(/[\u064B-\u065F\u0670]/g, "").toLowerCase().trim();
+      }
 
-    function renderDailyHadith() {
-      const dayIndex = Math.floor(Date.now() / 86400000) % HADITHS.length;
-      const item = HADITHS[dayIndex];
-      dailyHadith.innerHTML = `
-        <span class="badge">د نن حدیث</span>
-        <p class="arabic">${escapeHtml(item.arabic)}</p>
-        <p class="pashto">${escapeHtml(item.pashto)}</p>
-        <div class="source">${escapeHtml(item.source)}</div>
-      `;
-    }
+      function isGreeting(text) {
+        const n = normalize(text);
+        return /^(سلام|السلام|السلام عليکم|سلام عليکم|salam|assalamu)/.test(n) && n.length <= 45;
+      }
 
-    function renderChips() {
-      categoryChips.innerHTML = Object.entries(CATEGORIES).map(([key, label]) => `
-        <button class="chip ${state.category === key ? "active" : ""}" data-cat="${key}" type="button">${label}</button>
-      `).join("");
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === tab); });
+        document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === tab); });
+      }
 
-      categoryChips.querySelectorAll(".chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.category = btn.dataset.cat;
-          categorySelect.value = state.category;
-          renderChips();
-          renderHadiths();
+      function appendBubble(text, who) {
+        const stream = document.getElementById("chatStream");
+        const div = document.createElement("div");
+        div.className = "bubble " + who;
+        div.textContent = text;
+        stream.appendChild(div);
+        div.scrollIntoView({ behavior: "smooth", block: "end" });
+        return div;
+      }
+
+      function formatLocalEvidenceReply(q) {
+        const nq = normalize(q);
+        const match = KNOWLEDGE_BASE.find(function (item) {
+          return item.keys.some(function (k) { return nq.indexOf(normalize(k)) !== -1; });
         });
-      });
-    }
 
-    function renderHadiths() {
-      const q = state.query.trim().toLowerCase();
-      const filtered = HADITHS.filter((h) => {
-        const matchCat = state.category === "all" || h.category === state.category;
-        const matchText = !q ||
-          h.arabic.toLowerCase().includes(q) ||
-          h.pashto.toLowerCase().includes(q) ||
-          h.source.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
+        if (match) {
+          return (
+            "ځواب: " + match.answer + "\n\n" +
+            "قرآني دلیل: " + match.quran + "\n" +
+            "نبوي دلیل: " + match.hadith + "\n\n" +
+            "فقهي یادونه: " + match.note
+          );
+        }
 
-      if (!filtered.length) {
-        hadithList.innerHTML = `<div class="card">د دې لټون له مخې کوم حدیث ونه موندل شو.</div>`;
-        return;
+        return (
+          "ځواب: ستاسو د «" + q + "» پوښتنه ثبت شوه. په اسلام کې هر حکم د قرآن، صحیح حدیث، اجماع او قیاس په رڼا کې ارزول کېږي.\n\n" +
+          "قرآني دلیل: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾ (النحل: ۴۳).\n" +
+          "نبوي دلیل: «مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ» (صحیح البخاري: ۷۱).\n\n" +
+          "یادونه: د ځانګړې فقهي فتوې لپاره له معتبر عالم سره مشوره اړینه ده."
+        );
       }
 
-      hadithList.innerHTML = filtered.map((h) => {
-        const payload = encodeURIComponent(`${h.arabic}\n${h.pashto}\n${h.source}`);
-        const srcEncoded = encodeURIComponent(h.source);
-        return `
-          <article class="card">
-            <span class="badge">${escapeHtml(CATEGORIES[h.category] || "")}</span>
-            <p class="arabic">${escapeHtml(h.arabic)}</p>
-            <p class="pashto">${escapeHtml(h.pashto)}</p>
-            <div class="card-footer">
-              <span class="source">${escapeHtml(h.source)}</span>
-              <div class="actions">
-                <button class="btn btn-soft" type="button" onclick="copyHadith('${payload}')">کاپي</button>
-                <button class="btn btn-primary" type="button" onclick="askAboutHadith('${srcEncoded}')">تشریح غوښتل</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+      async function handleQuestion(text) {
+        const q = String(text || "").trim();
+        if (!q) return;
+        switchTab("ask");
+        appendBubble(q, "user");
 
-    window.copyHadith = async function(encoded) {
-      const text = decodeURIComponent(encoded);
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("حدیث کاپي شو.");
-      } catch {
-        showToast("کاپي امکان نه درلود.");
+        if (isGreeting(q)) {
+          appendBubble(GREETING_REPLY, "bot");
+          return;
+        }
+
+        const botBubble = appendBubble("په پښتو کې ځواب او دلائل چمتو کېږي...", "bot");
+
+        try {
+          if (!API_URL) {
+            throw new Error("local-only");
+          }
+          const controller = new AbortController();
+          const t = setTimeout(function () { controller.abort(); }, 10000);
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: q }),
+            signal: controller.signal
+          });
+          clearTimeout(t);
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data || !data.answer) {
+            throw new Error("no-answer");
+          }
+          botBubble.textContent = String(data.answer);
+        } catch (e) {
+          botBubble.textContent = formatLocalEvidenceReply(q);
+        }
       }
-    };
 
-    window.askAboutHadith = function(encodedSource) {
-      const source = decodeURIComponent(encodedSource);
-      switchTab("ask");
-      const input = document.getElementById("questionInput");
-      input.value = `د ${source} حدیث لنډه او واضحه تشریح راکړئ.`;
-      input.focus();
-    };
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === tabName);
-      });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    searchInput.addEventListener("input", () => {
-      state.query = searchInput.value;
-      renderHadiths();
-    });
-
-    categorySelect.addEventListener("change", () => {
-      state.category = categorySelect.value;
-      renderChips();
-      renderHadiths();
-    });
-
-    document.querySelectorAll(".quick-qs .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const input = document.getElementById("questionInput");
-        input.value = chip.dataset.q;
-        input.focus();
-      });
-    });
-
-    document.getElementById("askForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("questionInput");
-      const question = input.value.trim();
-      if (!question) return;
-
-      const chatBox = document.getElementById("chatBox");
-      chatBox.innerHTML += `<div class="msg user">${escapeHtml(question)}</div>`;
-      input.value = "";
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      // د ژوندي AI بیک‌اینډ لپاره /api/ask وصل کړئ؛ که موجود نه وي، واضح پیغام ښيي
-      try {
-        const res = await fetch("/api/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question })
+      function renderHadithChips() {
+        const cats = ["ټول", "اخلاق", "علم", "والدین", "عبادت", "صدقه"];
+        const wrap = document.getElementById("hadithChips");
+        wrap.innerHTML = "";
+        cats.forEach(function (c) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (activeCat === c ? " active" : "");
+          btn.textContent = c;
+          btn.addEventListener("click", function () {
+            activeCat = c;
+            renderHadithChips();
+            renderHadiths();
+          });
+          wrap.appendChild(btn);
         });
-        if (!res.ok) throw new Error("No backend");
-        const data = await res.json();
-        chatBox.innerHTML += `<div class="msg bot">${escapeHtml(data.answer || "ځواب ترلاسه نه شو.")}</div>`;
-      } catch {
-        chatBox.innerHTML += `<div class="msg bot">پوښتنه ثبت شوه. په دې نسخه کې د AI سرور (<code>/api/ask</code>) لا نه دی وصل؛ کولای شئ د «نبوي حدیثونه» برخه وکاروئ یا د پیچلو مسائلو لپاره له معتبرو علماوو پوښتنه وکړئ.</div>`;
       }
-      chatBox.scrollTop = chatBox.scrollHeight;
-    });
 
-    const installModal = document.getElementById("installModal");
-    document.getElementById("installBtn").addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        return;
+      function renderHadiths() {
+        const q = normalize(document.getElementById("hadithSearch").value);
+        const list = HADITHS.filter(function (h) {
+          const okCat = activeCat === "ټول" || h.cat === activeCat;
+          const okQ = !q || normalize(h.ar).indexOf(q) !== -1 || normalize(h.ps).indexOf(q) !== -1 || normalize(h.src).indexOf(q) !== -1;
+          return okCat && okQ;
+        });
+
+        const container = document.getElementById("hadithResults");
+        container.innerHTML = "";
+        if (!list.length) {
+          container.innerHTML = '<div class="card">په حدیثونو کې نتیجه ونه موندل شوه؛ د پوښتنې په بکس کې یې ولیکئ.</div>';
+          return;
+        }
+
+        list.forEach(function (h) {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML =
+            '<span class="source">' + h.cat + '</span>' +
+            '<p class="arabic">' + h.ar + '</p>' +
+            '<p style="margin:0 0 10px;">' + h.ps + '</p>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="source">' + h.src + '</span>' +
+              '<button class="btn btn-soft ask-ev-btn" type="button">ځواب او دلائل</button>' +
+            '</div>';
+          card.querySelector(".ask-ev-btn").addEventListener("click", function () {
+            handleQuestion("د «" + h.cat + "» او «" + h.src + "» په اړه بشپړ ځواب او دلائل راکړئ.");
+          });
+          container.appendChild(card);
+        });
       }
-      installModal.classList.add("open");
-    });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      installModal.classList.remove("open");
-    });
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.addEventListener("click", function () { switchTab(b.dataset.tab); }); });
+      document.querySelectorAll("#quickPrompts .chip").forEach(function (c) { c.addEventListener("click", function () { handleQuestion(c.dataset.q); }); });
 
-    installModal.addEventListener("click", (e) => {
-      if (e.target === installModal) installModal.classList.remove("open");
-    });
+      document.getElementById("composerForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const input = document.getElementById("promptInput");
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = "";
+        handleQuestion(val);
+      });
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+      document.getElementById("hadithSearch").addEventListener("input", renderHadiths);
+      document.getElementById("hadithSearchBtn").addEventListener("click", renderHadiths);
 
-    const manifestObj = {
-      name: "ستومان AI",
-      short_name: "ستومان AI",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#f3f6f4",
-      theme_color: "#0f5132",
-      dir: "rtl",
-      lang: "ps"
-    };
-    const manifestLink = document.getElementById("pwa-manifest");
-    if (manifestLink) {
-      manifestLink.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
-    }
+      document.getElementById("clearChatBtn").addEventListener("click", function () {
+        document.getElementById("chatStream").innerHTML = '<div class="bubble bot">' + GREETING_REPLY + '</div>';
+      });
 
-    renderDailyHadith();
-    renderChips();
-    renderHadiths();
+      const modal = document.getElementById("installModal");
+      document.getElementById("downloadBtn").addEventListener("click", async function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (e) {}
+          deferredPrompt = null;
+          return;
+        }
+        modal.classList.add("open");
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; });
+
+      const manifestLink = document.getElementById("pwa-manifest");
+      if (manifestLink) {
+        manifestLink.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+          name: "ستومان AI",
+          short_name: "ستومان AI",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#eef4f0",
+          theme_color: "#0f5132",
+          dir: "rtl",
+          lang: "ps"
+        }));
+      }
+
+      renderHadithChips();
+      renderHadiths();
+    })();
   </script>
 </body>
 </html>
