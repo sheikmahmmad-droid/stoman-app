@@ -3,916 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ستومان AI — دیني پوښتنې او نبوي حدیثونه</title>
-  <meta name="theme-color" content="#0f5132" />
-  <meta name="description" content="ستومان AI — د پښتو دیني پوښتنو لارښود، مستند نبوي حدیثونه، ځیرک لټون، خوښې او شریکول." />
-  <link id="pwa-manifest" rel="manifest" />
-  <!-- Google Fonts: Vazirmatn & Amiri -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emeraldDeep: '#07331f',
-            emeraldMain: '#0f5132',
-            sageBg: '#eef4f0',
-            goldMain: '#f4b41a',
-            goldDark: '#b5830a'
-          },
-          fontFamily: {
-            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
-            arabic: ['Amiri', 'Georgia', 'serif']
-          }
-        }
-      }
-    };
-  </script>
+  <title>ستومان AI — ژوندی دیني لارښود</title>
+  <meta name="theme-color" content="#07162e" />
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      background-color: #eef4f0;
-      color: #17221c;
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
+    :root {
+      --bg1: #07162e;
+      --bg2: #040d1d;
+      --card: #0f2444;
+      --gold: #e4c163;
+      --text: #f7f4eb;
+      --muted: #b8c7dc;
+      --border: rgba(228, 193, 99, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
+      background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      color: var(--text);
       line-height: 1.85;
+      display: flex;
+      justify-content: center;
     }
-
-    .arabic-text {
-      font-family: 'Amiri', Georgia, serif;
-      line-height: 2.15;
+    .app {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 12px 16px;
+      gap: 10px;
     }
-
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.65; transform: scale(1.15); }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
     }
-    .live-dot {
-      animation: livePulse 2.2s infinite ease-in-out;
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #091529;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
     }
-
-    .chat-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .chat-scroll::-webkit-scrollbar-thumb {
-      background-color: #c2d6cb;
+    h1 { font-size: 16px; color: var(--gold); line-height: 1.3; }
+    .sub { font-size: 11.5px; color: var(--muted); }
+    .back-btn {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #091529;
       border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      flex-shrink: 0;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chat {
+      flex: 1;
+      min-height: 300px;
+      max-height: 60vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: rgba(9, 21, 41, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .msg {
+      max-width: 90%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      white-space: pre-line;
+      word-wrap: break-word;
+    }
+    .msg.user {
+      align-self: flex-start;
+      background: var(--gold);
+      color: #07162e;
+      font-weight: 700;
+    }
+    .msg.bot {
+      align-self: flex-end;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    form { display: flex; gap: 8px; align-items: flex-end; }
+    textarea {
+      flex: 1;
+      min-height: 48px;
+      max-height: 110px;
+      resize: none;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .send-btn {
+      height: 48px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #07162e;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
-<body class="bg-sageBg text-[#17221c] min-h-screen flex flex-col">
-
-  <!-- Main App Container -->
-  <div class="w-full max-w-3xl mx-auto min-h-screen flex flex-col bg-sageBg relative">
-
-    <!-- Sticky Emerald Green Header -->
-    <header class="sticky top-0 z-30 bg-gradient-to-br from-emeraldDeep to-emeraldMain text-white px-4 pt-4 pb-3 shadow-lg">
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <!-- Brand & Logo -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl text-[#ffd86b] shrink-0" aria-hidden="true">
-            ☾
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 text-lg sm:text-xl font-extrabold leading-tight">
-              <span>ستومان AI</span>
-              <span class="live-dot w-2.5 h-2.5 rounded-full bg-green-400 inline-block" title="فعال"></span>
-            </div>
-            <p class="text-xs sm:text-sm text-[#d7eee3] m-0 truncate">دیني پوښتنې او نبوي حدیثونه</p>
-          </div>
-        </div>
-
-        <!-- Header Actions -->
-        <div class="flex items-center gap-2">
-          <button id="downloadBtn" type="button" class="bg-goldMain hover:bg-[#e5a60d] active:scale-95 transition text-[#16201a] font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 cursor-pointer">
-            <span>⬇</span>
-            <span>نصب / ډاونلوډ</span>
-          </button>
-          <button id="clearChatBtn" type="button" title="چټ پاکول" aria-label="چټ پاکول" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition border border-white/25 flex items-center justify-center text-base cursor-pointer">
-            🗑
-          </button>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="ico">☪</div>
+        <div>
+          <h1>ستومان AI</h1>
+          <div class="sub">هرې دیني پوښتنې ته سمدستي ځواب</div>
         </div>
       </div>
-
-      <!-- Two Large Tab Buttons -->
-      <nav class="grid grid-cols-2 gap-2.5 mt-3.5" aria-label="اصلي برخې">
-        <button id="tabAskBtn" data-tab="ask" type="button" class="tab-btn bg-white text-emeraldDeep font-extrabold text-sm sm:text-base py-2.5 px-3 rounded-xl shadow-sm transition cursor-pointer">
-          💬 دیني پوښتنې
-        </button>
-        <button id="tabHadithBtn" data-tab="hadith" type="button" class="tab-btn bg-white/15 text-white border border-white/25 font-bold text-sm sm:text-base py-2.5 px-3 rounded-xl transition hover:bg-white/20 cursor-pointer">
-          📖 نبوي حدیثونه
-        </button>
-      </nav>
+      <a class="back-btn" href="./portal.html">→ بېرته</a>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 p-3.5 sm:p-4 flex flex-col gap-3">
-
-      <!-- Tab 1: AI Islamic Q&A Chat -->
-      <section id="askPanel" class="panel flex flex-col gap-3 flex-1">
-        <!-- Hero Welcome Card -->
-        <div class="bg-white border border-[#d4e2da] rounded-2xl p-5 text-center shadow-sm">
-          <div class="w-16 h-16 mx-auto mb-2.5 rounded-2xl bg-[#e3f0e9] text-emeraldMain flex items-center justify-center text-4xl" aria-hidden="true">
-            ☾
-          </div>
-          <h1 class="text-xl font-extrabold text-emeraldDeep m-0">ستومان AI</h1>
-          <p class="text-sm text-[#586960] mt-1 mb-0">
-            سلام وکړئ یا خپله دیني پوښتنه ولیکئ — په روښانه پښتو کې د قرآن، حدیث او معتبرو علماوو له دلائلو سره ځواب ترلاسه کړئ.
-          </p>
-        </div>
-
-        <!-- Quick Prompt Chips -->
-        <div id="quickChips" class="flex flex-wrap gap-2">
-          <button type="button" data-q="السلام علیکم" class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
-            سلام کول
-          </button>
-          <button type="button" data-q="د حج د فرضیت، ارکانو او فضیلت په اړه د قرآن او حدیث دلائل راکړئ." class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
-            د حج دلائل
-          </button>
-          <button type="button" data-q="د لمانځه د فرضیت، خشوع او فضیلت په اړه د قرآن او حدیث دلائل راکړئ." class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
-            د لمانځه دلائل
-          </button>
-          <button type="button" data-q="د والدینو د احترام او خدمت په اړه د قرآن او حدیث دلائل راکړئ." class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
-            د والدینو دلائل
-          </button>
-          <button type="button" data-q="د صدقې او صدقې جاريې فضیلت او دلائل راوښایئ." class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
-            د صدقې دلائل
-          </button>
-        </div>
-
-        <!-- Chat Stream -->
-        <div id="chatStream" class="chat-scroll flex flex-col gap-3 min-h-[240px] pb-2">
-          <!-- Initial greeting bubble inserted by JS -->
-        </div>
-      </section>
-
-      <!-- Tab 2: Hadith Collection -->
-      <section id="hadithPanel" class="panel hidden flex-col gap-3 flex-1">
-        <!-- Daily Hadith Featured Card -->
-        <div id="dailyHadithCard" class="bg-white border border-[#ecd38c] border-r-4 border-r-goldDark rounded-2xl p-4 sm:p-5 shadow-sm">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Search & Filter Toolbar -->
-        <div class="bg-white border border-[#d4e2da] rounded-2xl p-3.5 shadow-sm flex flex-col gap-3">
-          <div class="flex items-stretch gap-2">
-            <input id="hadithSearchInput" type="search" autocomplete="off" placeholder="په حدیثونو کې لټون وکړئ..." class="flex-1 min-w-0 border border-[#d4e2da] rounded-xl px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emeraldMain/30 focus:border-emeraldMain" />
-            <button id="hadithSearchBtn" type="button" class="bg-emeraldMain hover:bg-emeraldDeep text-white font-bold text-sm px-4 rounded-xl transition cursor-pointer shrink-0">
-              سرچ
-            </button>
-            <button id="hadithClearBtn" type="button" class="bg-[#e3f0e9] hover:bg-[#d1e6db] text-emeraldDeep font-bold text-sm px-3.5 rounded-xl transition cursor-pointer shrink-0">
-              پاک
-            </button>
-          </div>
-
-          <select id="categorySelect" aria-label="کټګوري ټاکل" class="w-full border border-[#d4e2da] rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-emeraldMain">
-            <option value="all">ټول موضوعات</option>
-            <option value="favorites">زما خوښې (Favorites)</option>
-            <option value="ethics">اخلاق</option>
-            <option value="worship">عبادت</option>
-            <option value="parents">والدین</option>
-            <option value="knowledge">علم</option>
-            <option value="charity">صدقه</option>
-            <option value="dua">دعا او ذکر</option>
-          </select>
-
-          <!-- Category Filter Chips -->
-          <div id="categoryChips" class="flex flex-wrap gap-2">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Hadith Cards List -->
-        <div id="hadithList" class="flex flex-col gap-3">
-          <!-- Populated dynamically -->
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Sticky Bottom Composer (shown on AI tab) -->
-    <div id="composerBar" class="sticky bottom-0 z-20 bg-sageBg/95 backdrop-blur-sm border-t border-[#d4e2da] px-3.5 pt-2.5 pb-3.5">
-      <form id="askForm" class="flex items-end gap-2 bg-white border-[1.5px] border-[#9ec4b0] rounded-2xl p-2 shadow-sm">
-        <textarea id="questionInput" rows="1" placeholder="خپله دیني پوښتنه دلته ولیکئ..." class="flex-1 bg-transparent border-0 outline-none resize-none text-sm sm:text-base px-2 py-2 max-h-28 overflow-y-auto"></textarea>
-        <button id="sendBtn" type="submit" aria-label="پوښتنه لېږل" class="w-11 h-11 rounded-xl bg-emeraldMain hover:bg-emeraldDeep active:scale-95 transition text-white flex items-center justify-center text-lg shrink-0 cursor-pointer">
-          ➤
-        </button>
-      </form>
-      <p class="text-center text-xs text-[#586960] mt-2 mb-0">
-        د پیچلو شخصي فقهي یا شرعي مسائلو لپاره له یو ځایي معتبر عالم یا مفتي سره مشوره وکړئ.
-      </p>
+    <div class="chips" id="quickChips">
+      <button type="button" class="chip" data-q="د لمانځه د خشوع مهمې لارښوونې کومې دي؟">خشوع په لمانځه کې</button>
+      <button type="button" class="chip" data-q="د زکات نصاب او حکم په لنډو ټکو کې روښانه کړه.">زکات</button>
+      <button type="button" class="chip" data-q="د والدینو حقوق او احترام په قرآن او حدیث کې څه دي؟">والدین</button>
+      <button type="button" class="chip" data-q="د ریښتینې توبې شرطونه کوم دي؟">توبه</button>
     </div>
 
-  </div>
+    <section class="chat" id="chatBox">
+      <div class="msg bot">السلام علیکم ورحمت الله وبرکاته! خپله هره دیني پوښتنه ولیکئ، سمدستي به درته ځواب درکړل شي.</div>
+    </section>
 
-  <!-- Install / APK Modal -->
-  <div id="installModal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-[#d4e2da]">
-      <div class="flex items-center justify-between mb-3">
-        <h2 id="installModalTitle" class="text-lg font-extrabold text-emeraldDeep m-0">د ستومان AI نصبول</h2>
-        <button id="closeInstallModalX" type="button" class="w-8 h-8 rounded-lg bg-[#e3f0e9] text-emeraldDeep font-bold cursor-pointer">✕</button>
-      </div>
-      <ul class="text-sm text-[#3f5048] space-y-2.5 pr-5 list-disc m-0 mb-5">
-        <li><strong>Android (Chrome):</strong> پورته درې نقطې (⋮) کېکاږئ او <strong>Add to Home screen</strong> یا <strong>Install app</strong> وټاکئ.</li>
-        <li><strong>iPhone (Safari):</strong> د <strong>Share</strong> تڼۍ کېکاږئ او بیا <strong>Add to Home Screen</strong> غوره کړئ.</li>
-        <li><strong>APK جوړول (PWABuilder):</strong> همدا د <code>https://</code> ویب پاڼې لینک په <strong>PWABuilder.com</strong> کې ولیکئ ترڅو د Android لپاره APK/AAB کڅوړه چمتو کړئ.</li>
-      </ul>
-      <button id="closeInstallModalBtn" type="button" class="w-full bg-emeraldMain hover:bg-emeraldDeep text-white font-bold py-2.5 rounded-xl transition cursor-pointer">
-        بندول
-      </button>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-emeraldDeep text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg" role="status" aria-live="polite"></div>
+    <form id="askForm">
+      <textarea id="questionInput" placeholder="خپله دیني پوښتنه دلته ولیکئ..."></textarea>
+      <button class="send-btn" type="submit">لېږل</button>
+    </form>
+  </main>
 
   <script>
     (function () {
-      "use strict";
+      const AI_API_URL = "https://workers.dev";
 
-      // ============================================================
-      // 1. Constants & Data
-      // ============================================================
-      // خپل د Cloudflare Worker لینک دلته واچوئ (API کیلي په HTML کې مه ږدئ)
-      const API_URL = "/api/ask";
+      const chatBox = document.getElementById("chatBox");
+      const input = document.getElementById("questionInput");
+      const form = document.getElementById("askForm");
 
-      const GREETING_REPLY =
-        "وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.";
-
-      const SYSTEM_INSTRUCTION =
-        "تاسو د «ستومان AI» دیني لارښود یاست. تل په روښانه، محترمانه، فصیحه او لنډه پښتو ژبه ځواب ورکړئ. " +
-        "د هرې دیني پوښتنې ځواب د قرآن کریم د آیتونو، مستندو نبوي حدیثونو (د ماخذ سره لکه صحیح البخاري، صحیح مسلم، سنن الترمذي) او د معتبرو علماوو د دلائلو په رڼا کې وړاندې کړئ. " +
-        "که پوښتنه پېچلې فقهي یا شخصي شرعي مسئله وي، په نرمۍ سره یادونه وکړئ چې له یو ځایي معتبر عالم یا مفتي سره مشوره وکړي.";
-
-      const CATEGORIES = {
-        all: "ټول",
-        favorites: "خوښې",
-        ethics: "اخلاق",
-        worship: "عبادت",
-        parents: "والدین",
-        knowledge: "علم",
-        charity: "صدقه",
-        dua: "دعا او ذکر"
-      };
-
-      const KNOWLEDGE_BASE = [
-        {
-          keys: ["حج", "عمره", "کعبه", "عرفات", "احرام"],
-          answer: "حج د اسلام پنځم رکن دی او په هغه چا فرض دی چې مالي او بدني استطاعت ولري.",
-          quran: "﴿وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا﴾ (آل عمران: ۹۷).",
-          hadith: "«مَنْ حَجَّ لِلَّهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ» (صحیح البخاري: ۱۵۲۱).",
-          note: "د مناسکو د دقیقو احکامو لپاره د خپل مذهب د حج لارښود یا معتبر عالم سره مشوره وکړئ."
-        },
-        {
-          keys: ["لمونځ", "لمانځه", "نماز", "خشوع", "سجده", "فرض"],
-          answer: "په اسلام کې پنځه وخته لمونځ فرض عین دی او د دین دوهم لوی رکن بلل کېږي.",
-          quran: "﴿إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ﴾ (العنکبوت: ۴۵).",
-          hadith: "«أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ» (صحیح مسلم: ۴۸۲).",
-          note: "د خشوع لپاره ارامي، د معنی پوهېدل او د وخت مراعات مهم دي."
-        },
-        {
-          keys: ["والدین", "مور", "پلار", "خدمت", "احترام"],
-          answer: "د مور او پلار اطاعت او نیکي له لویو عبادتونو څخه ده، خو په معصیت کې د هېچا اطاعت نشته.",
-          quran: "﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾ (الإسراء: ۲۳).",
-          hadith: "«رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ» (سنن الترمذي: ۱۸۹۹).",
-          note: "د ژوند په وروستیو کې د هغوی خدمت لا زیات ثواب لري."
-        },
-        {
-          keys: ["صدقه", "زکات", "خیرات", "مرسته", "فقیر"],
-          answer: "زکات په نصاب پوره شوي مال کې واجب حق دی، او صدقه په هر وخت کې د خیر لویه دروازه ده.",
-          quran: "﴿مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ﴾ (البقرة: ۲۶۱).",
-          hadith: "«مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ» (صحیح مسلم: ۲۵۸۸).",
-          note: "د زکات د دقیق حساب لپاره د معتبرو علماوو لارښود وکاروئ."
-        }
-      ];
-
-      // 12 Authentic Hadiths
-      const HADITHS = [
-        {
-          id: "h1",
-          category: "ethics",
-          arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
-          pashto: "بې له شکه عملونه په نیتونو پورې اړه لري، او هر سړي ته هغه څه دي چې نیت یې کړی وي.",
-          source: "صحیح البخاري (۱)"
-        },
-        {
-          id: "h2",
-          category: "knowledge",
-          arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
-          pashto: "ستاسو تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې ورزده کړي.",
-          source: "صحیح البخاري (۵۰۲۷)"
-        },
-        {
-          id: "h3",
-          category: "knowledge",
-          arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
-          pashto: "څوک چې د علم د ترلاسه کولو لپاره لاره ووهي، الله به ورته د جنت لاره اسانه کړي.",
-          source: "صحیح مسلم (۲۶۹۹)"
-        },
-        {
-          id: "h4",
-          category: "ethics",
-          arabic: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
-          pashto: "مسلمان هغه دی چې نور مسلمانان د هغه له ژبې او لاس څخه خوندي وي.",
-          source: "صحیح البخاري (۱۰)"
-        },
-        {
-          id: "h5",
-          category: "ethics",
-          arabic: "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
-          pashto: "ستاسو څخه هېڅوک کامل ایماندار نه شي تر څو چې خپل ورور ته هغه څه خوښ نه کړي چې ځان ته یې خوښوي.",
-          source: "صحیح البخاري (۱۳)"
-        },
-        {
-          id: "h6",
-          category: "worship",
-          arabic: "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ",
-          pashto: "بنده خپل رب ته تر ټولو نږدې هغه وخت وي چې په سجده کې وي، نو دعا ډېره وکړئ.",
-          source: "صحیح مسلم (۴۸۲)"
-        },
-        {
-          id: "h7",
-          category: "worship",
-          arabic: "الطُّهُورُ شَطْرُ الإِيمَانِ",
-          pashto: "پاکی او طهارت د ایمان نیمه برخه ده.",
-          source: "صحیح مسلم (۲۲۳)"
-        },
-        {
-          id: "h8",
-          category: "parents",
-          arabic: "رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ، وَسَخَطُ الرَّبِّ فِي سَخَطِ الْوَالِدِ",
-          pashto: "د رب خوښي د پلار په خوښۍ کې ده، او د رب نارضایتي د پلار په نارضایتۍ کې ده.",
-          source: "سنن الترمذي (۱۸۹۹)"
-        },
-        {
-          id: "h9",
-          category: "charity",
-          arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
-          pashto: "ستاسو موسکا د خپل ورور مخ ته صدقه ده.",
-          source: "سنن الترمذي (۱۹۵۶)"
-        },
-        {
-          id: "h10",
-          category: "charity",
-          arabic: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",
-          pashto: "صدقه هېڅکله مال نه کموي.",
-          source: "صحیح مسلم (۲۵۸۸)"
-        },
-        {
-          id: "h11",
-          category: "dua",
-          arabic: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ ثَقِيلَتَانِ فِي الْمِيزَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
-          pashto: "دوه خبرې په ژبه سپکې خو د عمل په تله کې درنې دي: سبحان الله وبحمده، سبحان الله العظیم.",
-          source: "صحیح البخاري (۶۴۰۶)"
-        },
-        {
-          id: "h12",
-          category: "dua",
-          arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
-          pashto: "ای الله! له تا څخه ګټور علم، حلاله روزي، او قبول شوی عمل غواړم.",
-          source: "سنن ابن ماجه (۹۲۵)"
-        }
-      ];
-
-      // ============================================================
-      // 2. State & DOM References
-      // ============================================================
-      const FAV_KEY = "stoman_ai_favs_v1";
-      let favIds = [];
-      try {
-        favIds = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-        if (!Array.isArray(favIds)) favIds = [];
-      } catch (err) {
-        favIds = [];
-      }
-
-      let currentCategory = "all";
-      let deferredPrompt = null;
-      let toastTimer = null;
-
-      const tabAskBtn = document.getElementById("tabAskBtn");
-      const tabHadithBtn = document.getElementById("tabHadithBtn");
-      const askPanel = document.getElementById("askPanel");
-      const hadithPanel = document.getElementById("hadithPanel");
-      const composerBar = document.getElementById("composerBar");
-
-      const chatStream = document.getElementById("chatStream");
-      const askForm = document.getElementById("askForm");
-      const questionInput = document.getElementById("questionInput");
-      const clearChatBtn = document.getElementById("clearChatBtn");
-
-      const dailyHadithCard = document.getElementById("dailyHadithCard");
-      const hadithSearchInput = document.getElementById("hadithSearchInput");
-      const hadithSearchBtn = document.getElementById("hadithSearchBtn");
-      const hadithClearBtn = document.getElementById("hadithClearBtn");
-      const categorySelect = document.getElementById("categorySelect");
-      const categoryChips = document.getElementById("categoryChips");
-      const hadithList = document.getElementById("hadithList");
-
-      const downloadBtn = document.getElementById("downloadBtn");
-      const installModal = document.getElementById("installModal");
-      const closeInstallModalBtn = document.getElementById("closeInstallModalBtn");
-      const closeInstallModalX = document.getElementById("closeInstallModalX");
-      const toastEl = document.getElementById("toast");
-
-      // ============================================================
-      // 3. Utility Functions
-      // ============================================================
-      function normalizeText(str) {
-        return String(str || "")
-          .replace(/[\u064B-\u065F\u0670]/g, "")
-          .replace(/[يی]/g, "ي")
-          .replace(/[كک]/g, "ک")
-          .replace(/ة/g, "ه")
-          .toLowerCase()
-          .trim();
-      }
-
-      function isGreeting(text) {
-        const n = normalizeText(text);
-        return /^(سلام|السلام|السلام عليکم|سلام عليکم|اسلام عليکم|salam|assalam|assalamu)/.test(n) && n.length <= 45;
-      }
-
-      function showToast(message) {
-        toastEl.textContent = message;
-        toastEl.classList.remove("opacity-0", "translate-y-4");
-        toastEl.classList.add("opacity-100", "translate-y-0");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.classList.add("opacity-0", "translate-y-4");
-          toastEl.classList.remove("opacity-100", "translate-y-0");
-        }, 2200);
-      }
-
-      function copyToClipboard(text) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          showToast("کاپي شو!");
-        } catch (err) {
-          showToast("کاپي ونه شوه.");
-        }
-        document.body.removeChild(ta);
-      }
-
-      function shareHadith(h) {
-        const text = h.arabic + "\n\n" + h.pashto + "\n(" + h.source + ")\n— ستومان AI";
-        if (navigator.share) {
-          navigator.share({ title: "نبوي حدیث — ستومان AI", text: text }).catch(function () {
-            copyToClipboard(text);
-          });
-        } else {
-          copyToClipboard(text);
-        }
-      }
-
-      function saveFavorites() {
-        try {
-          localStorage.setItem(FAV_KEY, JSON.stringify(favIds));
-        } catch (err) {}
-      }
-
-      function toggleFavorite(id) {
-        const idx = favIds.indexOf(id);
-        if (idx === -1) {
-          favIds.push(id);
-          showToast("په خوښو کې خوندي شو ★");
-        } else {
-          favIds.splice(idx, 1);
-          showToast("له خوښو لرې شو.");
-        }
-        saveFavorites();
-        renderHadiths();
-      }
-
-      // ============================================================
-      // 4. Tab Switching
-      // ============================================================
-      function switchTab(tab) {
-        const isAsk = tab === "ask";
-        askPanel.classList.toggle("hidden", !isAsk);
-        askPanel.classList.toggle("flex", isAsk);
-        hadithPanel.classList.toggle("hidden", isAsk);
-        hadithPanel.classList.toggle("flex", !isAsk);
-        composerBar.classList.toggle("hidden", !isAsk);
-
-        if (isAsk) {
-          tabAskBtn.className = "tab-btn bg-white text-emeraldDeep font-extrabold text-sm sm:text-base py-2.5 px-3 rounded-xl shadow-sm transition cursor-pointer";
-          tabHadithBtn.className = "tab-btn bg-white/15 text-white border border-white/25 font-bold text-sm sm:text-base py-2.5 px-3 rounded-xl transition hover:bg-white/20 cursor-pointer";
-        } else {
-          tabHadithBtn.className = "tab-btn bg-white text-emeraldDeep font-extrabold text-sm sm:text-base py-2.5 px-3 rounded-xl shadow-sm transition cursor-pointer";
-          tabAskBtn.className = "tab-btn bg-white/15 text-white border border-white/25 font-bold text-sm sm:text-base py-2.5 px-3 rounded-xl transition hover:bg-white/20 cursor-pointer";
-        }
-      }
-
-      // ============================================================
-      // 5. Chat & Worker AI Integration
-      // ============================================================
-      function appendBubble(text, role) {
+      function addMessage(text, who) {
         const div = document.createElement("div");
-        if (role === "user") {
-          div.className = "self-start bg-emeraldMain text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm sm:text-base max-w-[90%] shadow-sm whitespace-pre-wrap break-words";
-        } else {
-          div.className = "self-end bg-white text-[#17221c] border border-[#d4e2da] rounded-2xl rounded-tl-sm px-4 py-3 text-sm sm:text-base max-w-[92%] shadow-sm whitespace-pre-wrap break-words";
-        }
+        div.className = "msg " + who;
         div.textContent = text;
-        chatStream.appendChild(div);
-        div.scrollIntoView({ behavior: "smooth", block: "end" });
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
         return div;
       }
 
-      function initChat() {
-        chatStream.innerHTML = "";
-        appendBubble(GREETING_REPLY, "bot");
-      }
-
-      function buildLocalFallback(q) {
-        const nq = normalizeText(q);
-        const kbMatch = KNOWLEDGE_BASE.find(function (item) {
-          return item.keys.some(function (k) { return nq.includes(normalizeText(k)); });
+      document.querySelectorAll("#quickChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          input.value = btn.dataset.q;
+          form.dispatchEvent(new Event("submit"));
         });
+      });
 
-        if (kbMatch) {
-          return (
-            "ځواب: " + kbMatch.answer + "\n\n" +
-            "قرآني دلیل: " + kbMatch.quran + "\n" +
-            "نبوي دلیل: " + kbMatch.hadith + "\n\n" +
-            "فقهي یادونه: " + kbMatch.note
-          );
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+        addMessage(q, "user");
+        const botMsg = addMessage("ځواب چمتو کېږي...", "bot");
+
+        if (!AI_API_URL || AI_API_URL.includes("YOUR-SUBDOMAIN")) {
+          botMsg.textContent = "مهرباني وکړئ په stoman-ai.html کې د AI_API_URL پر ځای د خپل Cloudflare Worker اصلي لینک ولیکئ.";
+          return;
         }
-
-        const hadithMatch = HADITHS.find(function (h) {
-          return normalizeText(h.pashto).includes(nq) || normalizeText(h.category).includes(nq);
-        });
-        if (hadithMatch) {
-          return (
-            "دا مهال له ژوندي AI سرور سره اړیکه ونه شوه، خو اړوند نبوي حدیث:\n\n" +
-            hadithMatch.arabic + "\n" + hadithMatch.pashto + "\n(" + hadithMatch.source + ")"
-          );
-        }
-
-        return (
-          "بښنه غواړو، دا مهال د AI سرور ځواب ترلاسه نه شو. د «" + q + "» په اړه د کره فقهي حکم لپاره له معتبر عالم سره مشوره وکړئ.\n\n" +
-          "قرآني دلیل: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾ (النحل: ۴۳)."
-        );
-      }
-
-      async function callWorkerWithRetry(userQuery, attempt) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(function () { controller.abort(); }, 12000);
 
         try {
-          const response = await fetch(API_URL, {
+          const res = await fetch(AI_API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              question: userQuery,
-              systemInstruction: SYSTEM_INSTRUCTION
-            }),
-            signal: controller.signal
+            body: JSON.stringify({ question: q })
           });
-          clearTimeout(timeoutId);
-
-          if (!response.ok) {
-            if (response.status === 429 && attempt < 2) {
-              const delay = Math.pow(2, attempt) * 1000;
-              await new Promise(function (resolve) { setTimeout(resolve, delay); });
-              return callWorkerWithRetry(userQuery, attempt + 1);
-            }
-            throw new Error("HTTP " + response.status);
-          }
-
-          const result = await response.json();
-          const text = result && result.answer ? String(result.answer).trim() : "";
-          if (!text) throw new Error("Empty response");
-          return text;
+          const data = await res.json();
+          botMsg.textContent = data.answer || ("تېروتنه: HTTP " + res.status);
         } catch (err) {
-          clearTimeout(timeoutId);
-          if (attempt < 1) {
-            const delay = Math.pow(2, attempt) * 1000;
-            await new Promise(function (resolve) { setTimeout(resolve, delay); });
-            return callWorkerWithRetry(userQuery, attempt + 1);
-          }
-          throw err;
-        }
-      }
-
-      async function sendQuestion(rawText) {
-        const q = String(rawText || "").trim();
-        if (!q) return;
-
-        switchTab("ask");
-        appendBubble(q, "user");
-
-        if (isGreeting(q)) {
-          appendBubble(GREETING_REPLY, "bot");
-          return;
-        }
-
-        const botBubble = appendBubble("په پښتو کې ځواب او دلائل چمتو کېږي...", "bot");
-
-        try {
-          const answer = await callWorkerWithRetry(q, 0);
-          botBubble.textContent = answer;
-        } catch (err) {
-          botBubble.textContent = buildLocalFallback(q);
-        }
-        botBubble.scrollIntoView({ behavior: "smooth", block: "end" });
-      }
-
-      // ============================================================
-      // 6. Hadith Rendering & Filtering
-      // ============================================================
-      function renderDailyHadith() {
-        const idx = Math.floor(Date.now() / 86400000) % HADITHS.length;
-        const h = HADITHS[idx];
-        dailyHadithCard.innerHTML = "";
-
-        const badge = document.createElement("span");
-        badge.className = "inline-block bg-[#fdf7e6] text-goldDark border border-[#ecd38c] rounded-full px-3 py-0.5 text-xs font-bold mb-2";
-        badge.textContent = "د نن حدیث";
-
-        const arP = document.createElement("p");
-        arP.className = "arabic-text text-xl sm:text-2xl text-emeraldDeep m-0 mb-2";
-        arP.textContent = h.arabic;
-
-        const psP = document.createElement("p");
-        psP.className = "text-sm sm:text-base text-[#17221c] m-0 mb-2";
-        psP.textContent = h.pashto;
-
-        const src = document.createElement("div");
-        src.className = "text-xs sm:text-sm font-bold text-goldDark";
-        src.textContent = h.source;
-
-        dailyHadithCard.appendChild(badge);
-        dailyHadithCard.appendChild(arP);
-        dailyHadithCard.appendChild(psP);
-        dailyHadithCard.appendChild(src);
-      }
-
-      function renderCategoryChips() {
-        categoryChips.innerHTML = "";
-        Object.keys(CATEGORIES).forEach(function (key) {
-          const isActive = currentCategory === key;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = CATEGORIES[key];
-          btn.className = isActive
-            ? "bg-emeraldMain text-white font-bold text-xs sm:text-sm px-3 py-1.5 rounded-full cursor-pointer transition"
-            : "bg-white text-emeraldDeep border border-[#d4e2da] hover:bg-[#e3f0e9] text-xs sm:text-sm px-3 py-1.5 rounded-full cursor-pointer transition";
-          btn.addEventListener("click", function () {
-            currentCategory = key;
-            categorySelect.value = key;
-            renderCategoryChips();
-            renderHadiths();
-          });
-          categoryChips.appendChild(btn);
-        });
-      }
-
-      function createHadithCard(h) {
-        const card = document.createElement("article");
-        card.className = "bg-white border border-[#d4e2da] rounded-2xl p-4 sm:p-5 shadow-sm";
-
-        const catBadge = document.createElement("span");
-        catBadge.className = "inline-block bg-[#fdf7e6] text-goldDark border border-[#ecd38c] rounded-full px-3 py-0.5 text-xs font-bold mb-2";
-        catBadge.textContent = CATEGORIES[h.category] || "";
-
-        const arP = document.createElement("p");
-        arP.className = "arabic-text text-xl sm:text-2xl text-emeraldDeep m-0 mb-2";
-        arP.textContent = h.arabic;
-
-        const psP = document.createElement("p");
-        psP.className = "text-sm sm:text-base text-[#17221c] m-0 mb-3";
-        psP.textContent = h.pashto;
-
-        const footer = document.createElement("div");
-        footer.className = "flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#edf2ef]";
-
-        const src = document.createElement("span");
-        src.className = "text-xs sm:text-sm font-bold text-goldDark";
-        src.textContent = h.source;
-
-        const actions = document.createElement("div");
-        actions.className = "flex flex-wrap gap-1.5";
-
-        const isSaved = favIds.includes(h.id);
-        const favBtn = document.createElement("button");
-        favBtn.type = "button";
-        favBtn.textContent = isSaved ? "★ خوندي" : "☆ خوښ";
-        favBtn.className = isSaved
-          ? "bg-goldMain text-[#16201a] font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer transition"
-          : "bg-[#fff8e1] text-goldDark border border-[#ecd38c] font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer transition";
-        favBtn.addEventListener("click", function () { toggleFavorite(h.id); });
-
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.textContent = "کاپي";
-        copyBtn.className = "bg-[#e3f0e9] hover:bg-[#d1e6db] text-emeraldDeep font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer transition";
-        copyBtn.addEventListener("click", function () {
-          copyToClipboard(h.arabic + "\n" + h.pashto + "\n(" + h.source + ")");
-        });
-
-        const shareBtn = document.createElement("button");
-        shareBtn.type = "button";
-        shareBtn.textContent = "شریکول";
-        shareBtn.className = "bg-[#e3f0e9] hover:bg-[#d1e6db] text-emeraldDeep font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer transition";
-        shareBtn.addEventListener("click", function () { shareHadith(h); });
-
-        const askBtn = document.createElement("button");
-        askBtn.type = "button";
-        askBtn.textContent = "دلائل غوښتل";
-        askBtn.className = "bg-emeraldMain hover:bg-emeraldDeep text-white font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer transition";
-        askBtn.addEventListener("click", function () {
-          sendQuestion("د «" + h.source + "» حدیث (" + h.pashto + ") لنډه او واضحه پښتو تشریح او اړوند دلائل راکړئ.");
-        });
-
-        actions.appendChild(favBtn);
-        actions.appendChild(copyBtn);
-        actions.appendChild(shareBtn);
-        actions.appendChild(askBtn);
-
-        footer.appendChild(src);
-        footer.appendChild(actions);
-
-        card.appendChild(catBadge);
-        card.appendChild(arP);
-        card.appendChild(psP);
-        card.appendChild(footer);
-
-        return card;
-      }
-
-      function renderHadiths() {
-        const rawQ = hadithSearchInput.value.trim();
-        const q = normalizeText(rawQ);
-
-        const filtered = HADITHS.filter(function (h) {
-          const matchCat =
-            currentCategory === "all" ||
-            (currentCategory === "favorites" ? favIds.includes(h.id) : h.category === currentCategory);
-          const matchQ =
-            !q ||
-            normalizeText(h.arabic).includes(q) ||
-            normalizeText(h.pashto).includes(q) ||
-            normalizeText(h.source).includes(q);
-          return matchCat && matchQ;
-        });
-
-        hadithList.innerHTML = "";
-
-        if (!filtered.length) {
-          const empty = document.createElement("div");
-          empty.className = "bg-white border border-[#d4e2da] rounded-2xl p-5 text-center shadow-sm flex flex-col items-center gap-3";
-
-          const msg = document.createElement("p");
-          msg.className = "text-sm sm:text-base text-[#586960] m-0";
-          msg.textContent = currentCategory === "favorites" && !rawQ
-            ? "تاسو لا تر اوسه کوم حدیث په خوښو کې نه دی خوندي کړی."
-            : "په نبوي حدیثونو کې د دې لټون له مخې مستقیمه نتیجه ونه موندل شوه.";
-
-          empty.appendChild(msg);
-
-          if (rawQ) {
-            const askAiBtn = document.createElement("button");
-            askAiBtn.type = "button";
-            askAiBtn.textContent = "له ستومان AI څخه د «" + rawQ + "» پوښتنه وکړئ";
-            askAiBtn.className = "bg-emeraldMain hover:bg-emeraldDeep text-white font-bold text-sm px-4 py-2.5 rounded-xl cursor-pointer transition";
-            askAiBtn.addEventListener("click", function () {
-              sendQuestion(rawQ);
-            });
-            empty.appendChild(askAiBtn);
-          }
-
-          hadithList.appendChild(empty);
-          return;
-        }
-
-        filtered.forEach(function (h) {
-          hadithList.appendChild(createHadithCard(h));
-        });
-      }
-
-      // ============================================================
-      // 7. Event Listeners
-      // ============================================================
-      tabAskBtn.addEventListener("click", function () { switchTab("ask"); });
-      tabHadithBtn.addEventListener("click", function () { switchTab("hadith"); });
-
-      document.querySelectorAll("#quickChips button").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          sendQuestion(chip.getAttribute("data-q"));
-        });
-      });
-
-      askForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const val = questionInput.value.trim();
-        if (!val) return;
-        questionInput.value = "";
-        questionInput.style.height = "auto";
-        sendQuestion(val);
-      });
-
-      questionInput.addEventListener("input", function () {
-        this.style.height = "auto";
-        this.style.height = Math.min(this.scrollHeight, 112) + "px";
-      });
-
-      clearChatBtn.addEventListener("click", function () {
-        initChat();
-        showToast("چټ پاک شو.");
-      });
-
-      hadithSearchInput.addEventListener("input", renderHadiths);
-      hadithSearchBtn.addEventListener("click", function () {
-        renderHadiths();
-        hadithList.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      hadithClearBtn.addEventListener("click", function () {
-        hadithSearchInput.value = "";
-        renderHadiths();
-        hadithSearchInput.focus();
-      });
-      hadithSearchInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          renderHadiths();
+          botMsg.textContent = "اړیکه ونه نیول شوه: " + err.message;
         }
       });
-
-      categorySelect.addEventListener("change", function () {
-        currentCategory = categorySelect.value;
-        renderCategoryChips();
-        renderHadiths();
-      });
-
-      function openInstallModal() {
-        installModal.classList.remove("hidden");
-        installModal.classList.add("flex");
-      }
-      function closeInstallModal() {
-        installModal.classList.add("hidden");
-        installModal.classList.remove("flex");
-      }
-
-      downloadBtn.addEventListener("click", async function () {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          try { await deferredPrompt.userChoice; } catch (err) {}
-          deferredPrompt = null;
-          return;
-        }
-        openInstallModal();
-      });
-      closeInstallModalBtn.addEventListener("click", closeInstallModal);
-      closeInstallModalX.addEventListener("click", closeInstallModal);
-      installModal.addEventListener("click", function (e) {
-        if (e.target === installModal) closeInstallModal();
-      });
-
-      window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault();
-        deferredPrompt = e;
-      });
-
-      // ============================================================
-      // 8. PWA Manifest via Data URI (GitHub Pages Ready)
-      // ============================================================
-      const manifestLink = document.getElementById("pwa-manifest");
-      if (manifestLink) {
-        const manifestObj = {
-          name: "ستومان AI",
-          short_name: "ستومان AI",
-          start_url: "./",
-          display: "standalone",
-          background_color: "#eef4f0",
-          theme_color: "#0f5132",
-          dir: "rtl",
-          lang: "ps"
-        };
-        manifestLink.href =
-          "data:application/manifest+json;charset=utf-8," +
-          encodeURIComponent(JSON.stringify(manifestObj));
-      }
-
-      // Initialize App
-      initChat();
-      renderDailyHadith();
-      renderCategoryChips();
-      renderHadiths();
     })();
   </script>
 </body>
