@@ -1206,7 +1206,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="https://googleapis.com">
+
 <style>
   #ayah-stage {
     gap: 6px 5px !important;
@@ -1303,6 +1303,173 @@
   const observer = new MutationObserver(updateHarakatStrip);
   observer.observe(stage, { childList: true });
   updateHarakatStrip();
+})();
+</script>
+<style>
+  #result-panel {
+    display: none;
+    margin: 12px 0 18px;
+  }
+  #result-panel.show {
+    display: block;
+  }
+  .res-banner {
+    background: linear-gradient(135deg, #279c7d, #56c39c);
+    color: #fff;
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .res-pct {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .res-word-card {
+    background: #fff;
+    border: 1px solid #e2ebe9;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-word-ar {
+    font-family: 'Scheherazade New', 'Amiri Quran', serif;
+    font-size: 26px;
+    border-bottom: 2px solid #d4a74a;
+    padding: 0 4px;
+  }
+  .res-word-ar.ok {
+    border-bottom-color: #1d9a6c;
+    color: #14805c;
+  }
+  .res-hear-btn {
+    background: #f1f5f4;
+    border: 1px solid #d7e3e0;
+    color: #334155;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .res-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .res-actions button {
+    flex: 1;
+    border-radius: 14px;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .res-retry {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    color: #334155;
+  }
+  .res-next {
+    background: linear-gradient(135deg, #279b7c, #4dc199);
+    border: none;
+    color: #fff;
+  }
+</style>
+<script>
+(function () {
+  "use strict";
+
+  const stage = document.getElementById("ayah-stage");
+  const stopBtn = document.getElementById("big-stop-btn");
+  const playBtn = document.getElementById("play-btn");
+  const nextBtn = document.getElementById("next-btn");
+  if (!stage || !stopBtn) return;
+
+  const panel = document.createElement("div");
+  panel.id = "result-panel";
+  stage.parentNode.insertBefore(panel, document.querySelector(".turn-card"));
+
+  function showResults() {
+    const wordEls = Array.from(stage.querySelectorAll(".word"));
+    if (!wordEls.length) return;
+
+    const total = wordEls.length;
+    const okCount = wordEls.filter(w => w.classList.contains("spoken-ok")).length;
+    const reviewCount = total - okCount;
+    const pct = Math.round((okCount / total) * 100);
+
+    let html =
+      "<div class=\"res-banner\">" +
+      "<div><strong>" + (reviewCount ? "نږدې ده — " + reviewCount + " کلمې سمې کړئ" : "ډېر ښه! ټولې کلمې سمې وې") + "</strong>" +
+      "<div style=\"font-size:12.5px;opacity:.92;\">د " + total + " نه " + okCount + " کلمې روښانې وې</div></div>" +
+      "<div class=\"res-pct\"><span>" + pct + "%</span><span style=\"font-size:10px;font-weight:400;\">مطابقت</span></div>" +
+      "</div>";
+
+    wordEls.forEach((el, idx) => {
+      const isOk = el.classList.contains("spoken-ok");
+      html +=
+        "<div class=\"res-word-card\">" +
+        "<span class=\"res-word-ar" + (isOk ? " ok" : "") + "\">" + el.textContent + "</span>" +
+        "<span style=\"font-size:12.5px;color:#64748b;\">" + (isOk ? "سمه ویل شوې" : "بیاکتنې ته اړتیا لري") + "</span>" +
+        "<button type=\"button\" class=\"res-hear-btn\" data-idx=\"" + idx + "\">واورئ</button>" +
+        "</div>";
+    });
+
+    html +=
+      "<div class=\"res-actions\">" +
+      "<button type=\"button\" class=\"res-retry\" id=\"res-retry-btn\">↻ بیا هڅه وکړئ</button>" +
+      "<button type=\"button\" class=\"res-next\" id=\"res-next-btn\">دوام ←</button>" +
+      "</div>";
+
+    panel.innerHTML = html;
+    panel.classList.add("show");
+
+    panel.querySelectorAll(".res-hear-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-idx"));
+        if (wordEls[i]) wordEls[i].click();
+        else if (playBtn) playBtn.click();
+      });
+    });
+
+    document.getElementById("res-retry-btn").addEventListener("click", () => {
+      panel.classList.remove("show");
+      wordEls.forEach(w => w.classList.remove("spoken-ok", "spoken-miss"));
+    });
+
+    document.getElementById("res-next-btn").addEventListener("click", () => {
+      panel.classList.remove("show");
+      if (nextBtn && !nextBtn.disabled) nextBtn.click();
+    });
+  }
+
+  stopBtn.addEventListener("click", () => setTimeout(showResults, 120));
+  document.addEventListener("click", e => {
+    const btn = e.target && e.target.closest && e.target.closest("button");
+    if (!btn || !btn.textContent.includes("بله کلمه")) return;
+    setTimeout(() => {
+      const left = stage.querySelectorAll(".word:not(.spoken-ok)").length;
+      if (left === 0) showResults();
+    }, 60);
+  });
 })();
 </script>
 </body>
