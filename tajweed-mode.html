@@ -64,6 +64,20 @@
       color: #0b1424;
       font-weight: 700;
     }
+    .audio-notice {
+      display: none;
+      background: #3a1d1d;
+      border: 1px solid #d96b52;
+      color: #ffe4de;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .audio-notice.show {
+      display: block;
+    }
     .status {
       text-align: center;
       color: var(--muted);
@@ -197,30 +211,35 @@
         پښتو ژباړه: چالان
       </button>
     </div>
+    <div id="audio-notice" class="audio-notice"></div>
     <div id="content" class="status">د سورتونو لېست راوړل کېږي...</div>
   </div>
 
   <script>
     const API_BASE = "https://api.alquran.cloud/v1";
     const RECITERS = [
-      { id: "ar.alafasy", name: "مشاري راشد العفاسي", bitrate: 128, style: "مرتل" },
-      { id: "ar.husary", name: "محمود خليل الحصري", bitrate: 128, style: "مرتل" },
-      { id: "ar.minshawi", name: "محمد صديق المنشاوي", bitrate: 128, style: "مرتل" },
-      { id: "ar.sudais", name: "عبدالرحمن السديس", bitrate: 192, style: "مرتل" },
-      { id: "ar.abdulbasit", name: "عبدالباسط عبدالصمد", bitrate: 192, style: "مرتل" }
+      { id: "ar.alafasy", name: "مشاري راشد العفاسي", bitrates: [128, 64], style: "مرتل" },
+      { id: "ar.husary", name: "محمود خليل الحصري", bitrates: [128, 64], style: "مرتل" },
+      { id: "ar.minshawi", name: "محمد صديق المنشاوي", bitrates: [128, 64], style: "مرتل" },
+      { id: "ar.sudais", name: "عبدالرحمن السديس", bitrates: [192, 64], style: "مرتل" },
+      { id: "ar.abdulbasit", name: "عبدالباسط عبدالصمد", bitrates: [192, 64], style: "مرتل" }
     ];
 
     const appEl = document.getElementById("app");
     const selectEl = document.getElementById("surah-select");
     const reciterSelectEl = document.getElementById("reciter-select");
     const contentEl = document.getElementById("content");
+    const noticeEl = document.getElementById("audio-notice");
     const toggleBtn = document.getElementById("toggle-mode");
     const togglePsBtn = document.getElementById("toggle-ps");
     const togglePlayAllBtn = document.getElementById("toggle-play-all");
 
     const player = new Audio();
+    player.preload = "none";
     let currentAyahs = [];
     let currentPlayingIdx = -1;
+    let urlCandidates = [];
+    let candidateIdx = 0;
     let localPashtoData = null;
     let pashtoEditionId = localStorage.getItem("stoman_ps_edition") || "";
 
@@ -232,13 +251,27 @@
       reciterSelectEl.value = savedReciter;
     }
 
+    function showNotice(msg) {
+      if (!msg) {
+        noticeEl.classList.remove("show");
+        noticeEl.textContent = "";
+      } else {
+        noticeEl.textContent = msg;
+        noticeEl.classList.add("show");
+      }
+    }
+
     function getActiveReciter() {
       return RECITERS.find(r => r.id === reciterSelectEl.value) || RECITERS[0];
     }
 
-    function buildAyahAudioUrl(globalAyahNumber) {
+    function getAudioCandidates(globalAyahNumber) {
       const reciter = getActiveReciter();
-      return `https://islamic.network{reciter.bitrate}/${reciter.id}/${globalAyahNumber}.mp3`;
+      const urls = reciter.bitrates.map(
+        br => `https://islamic.network{br}/${reciter.id}/${globalAyahNumber}.mp3`
+      );
+      urls.push(`https://alquran.cloud{reciter.id}/${globalAyahNumber}`);
+      return urls;
     }
 
     const LETTER_MAP = {
@@ -330,6 +363,24 @@
       updatePlayingUI();
     }
 
+    function tryCurrentCandidate(idx) {
+      if (candidateIdx >= urlCandidates.length) {
+        showNotice("د غږ فایل ونه غږېد؛ انټرنېټ یا بل قاري وازموئ.");
+        stopPlayback();
+        return;
+      }
+      player.src = urlCandidates[candidateIdx];
+      player.play().then(() => {
+        showNotice("");
+        updatePlayingUI();
+        const card = contentEl.querySelectorAll(".ayah-card")[idx];
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }).catch(() => {
+        candidateIdx += 1;
+        tryCurrentCandidate(idx);
+      });
+    }
+
     function playAyahAt(idx, forceRestart = false) {
       if (idx < 0 || idx >= currentAyahs.length) {
         stopPlayback();
@@ -343,15 +394,17 @@
 
       const ayah = currentAyahs[idx];
       currentPlayingIdx = idx;
-      player.src = buildAyahAudioUrl(ayah.number);
-      player.play().then(() => {
-        updatePlayingUI();
-        const card = contentEl.querySelectorAll(".ayah-card")[idx];
-        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
-      }).catch(() => {
-        stopPlayback();
-      });
+      urlCandidates = getAudioCandidates(ayah.number);
+      candidateIdx = 0;
+      tryCurrentCandidate(idx);
     }
+
+    player.addEventListener("error", () => {
+      if (currentPlayingIdx !== -1) {
+        candidateIdx += 1;
+        tryCurrentCandidate(currentPlayingIdx);
+      }
+    });
 
     player.addEventListener("ended", () => {
       if (currentPlayingIdx + 1 < currentAyahs.length) {
@@ -475,6 +528,7 @@
 
     async function loadSurah(num) {
       stopPlayback();
+      showNotice("");
       const arKey = `stoman_tajweed_surah_${num}`;
       const psKey = `stoman_ps_surah_${num}`;
       let arData = JSON.parse(localStorage.getItem(arKey) || "null");
