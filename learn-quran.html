@@ -1472,13 +1472,41 @@
   });
 })();
 </script>
-</script>
 <style>
   #ayah-stage .word,
   .res-word-ar {
     font-family: 'Noto Naskh Arabic', serif !important;
     font-weight: 400 !important;
   }
+  .kasra-low {
+    position: relative;
+    top: 0.42em;
+  }
 </style>
+<script>
+(function () {
+  "use strict";
+
+  function lowerKasraAfterShadda(root) {
+    if (!root) return;
+    root.querySelectorAll(".word, .res-word-ar").forEach(function (el) {
+      if (el.dataset.kasraFixed === "1") return;
+      var raw = el.textContent;
+      if (!/(\u0651\u0650|\u0650\u0651)/.test(raw)) return;
+      el.innerHTML = raw.replace(
+        /(\u0651\u0650|\u0650\u0651)/g,
+        "\u0651<span class=\"kasra-low\">\u0650</span>"
+      );
+      el.dataset.kasraFixed = "1";
+    });
+  }
+
+  var obs = new MutationObserver(function () {
+    lowerKasraAfterShadda(document);
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  lowerKasraAfterShadda(document);
+})();
+</script>
 </body>
 </html>
