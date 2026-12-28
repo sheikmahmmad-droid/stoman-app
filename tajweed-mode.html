@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مکمل قرآن کریم - تقطیع او پښتو ژباړه</title>
+  <title>مکمل قرآن کریم - تقطیع، ۵ قاریان او پښتو ژباړه</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -42,7 +42,8 @@
     }
     .back-btn,
     .mode-btn,
-    .surah-select {
+    .surah-select,
+    .reciter-select {
       background: #0d192b;
       color: var(--text);
       border: 1px solid var(--gold);
@@ -53,9 +54,10 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .surah-select {
+    .surah-select,
+    .reciter-select {
       flex: 1;
-      min-width: 160px;
+      min-width: 155px;
     }
     .mode-btn[aria-pressed="true"] {
       background: var(--gold);
@@ -74,17 +76,36 @@
       border-radius: 14px;
       padding: 16px 12px;
       margin-bottom: 14px;
-      border: 1px solid var(--gold);
+      border: 1.5px solid var(--gold);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .ayah-card.playing {
+      border-color: #0f5c4d;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55);
     }
     .ayah-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 1px dashed #d6d0c4;
       font-size: 13px;
       color: #4b5563;
+    }
+    .play-ayah-btn {
+      background: #0f5c4d;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .play-ayah-btn.is-active {
+      background: #b5382a;
     }
     .words-wrap {
       display: flex;
@@ -96,6 +117,7 @@
       border-radius: 8px;
       padding: 4px 6px;
       text-align: center;
+      cursor: pointer;
     }
     .main-word {
       font-family: 'Amiri Quran', serif;
@@ -164,6 +186,10 @@
     <div class="topbar">
       <a href="index.html" class="back-btn">← کورپاڼه</a>
       <select id="surah-select" class="surah-select" aria-label="سورت وټاکئ"></select>
+      <select id="reciter-select" class="reciter-select" aria-label="قاري وټاکئ"></select>
+      <button type="button" id="toggle-play-all" class="mode-btn" aria-pressed="false">
+        ▶ تلاوت
+      </button>
       <button type="button" id="toggle-mode" class="mode-btn" aria-pressed="true">
         تقطیع: چالان
       </button>
@@ -176,17 +202,47 @@
 
   <script>
     const API_BASE = "https://api.alquran.cloud/v1";
+    const RECITERS = [
+      { id: "ar.alafasy", name: "مشاري راشد العفاسي", bitrate: 128, style: "مرتل" },
+      { id: "ar.husary", name: "محمود خليل الحصري", bitrate: 128, style: "مرتل" },
+      { id: "ar.minshawi", name: "محمد صديق المنشاوي", bitrate: 128, style: "مرتل" },
+      { id: "ar.sudais", name: "عبدالرحمن السديس", bitrate: 192, style: "مرتل" },
+      { id: "ar.abdulbasit", name: "عبدالباسط عبدالصمد", bitrate: 192, style: "مرتل" }
+    ];
+
     const appEl = document.getElementById("app");
     const selectEl = document.getElementById("surah-select");
+    const reciterSelectEl = document.getElementById("reciter-select");
     const contentEl = document.getElementById("content");
     const toggleBtn = document.getElementById("toggle-mode");
     const togglePsBtn = document.getElementById("toggle-ps");
+    const togglePlayAllBtn = document.getElementById("toggle-play-all");
 
+    const player = new Audio();
+    let currentAyahs = [];
+    let currentPlayingIdx = -1;
     let localPashtoData = null;
     let pashtoEditionId = localStorage.getItem("stoman_ps_edition") || "";
 
+    reciterSelectEl.innerHTML = RECITERS
+      .map(r => `<option value="${r.id}">${r.name} (${r.style})</option>`)
+      .join("");
+    const savedReciter = localStorage.getItem("stoman_reciter");
+    if (savedReciter && RECITERS.some(r => r.id === savedReciter)) {
+      reciterSelectEl.value = savedReciter;
+    }
+
+    function getActiveReciter() {
+      return RECITERS.find(r => r.id === reciterSelectEl.value) || RECITERS[0];
+    }
+
+    function buildAyahAudioUrl(globalAyahNumber) {
+      const reciter = getActiveReciter();
+      return `https://islamic.network{reciter.bitrate}/${reciter.id}/${globalAyahNumber}.mp3`;
+    }
+
     const LETTER_MAP = {
-      "ا": "", "أ": "", "إ": "", "آ": "aa", "ٱ": "",
+      "ا": "", "أ": "", "إ": "", "آ": "aa", "ٱ": "a",
       "ب": "b", "ت": "t", "ة": "t", "ث": "th", "ج": "j",
       "ح": "h", "خ": "kh", "د": "d", "ذ": "dh", "ر": "r",
       "ز": "z", "س": "s", "ش": "sh", "ص": "s", "ض": "d",
@@ -251,6 +307,60 @@
       return { clean, split: units.join(" "), translit, waqf };
     }
 
+    function updatePlayingUI() {
+      const cards = contentEl.querySelectorAll(".ayah-card");
+      cards.forEach((card, i) => {
+        const isCurrent = i === currentPlayingIdx && !player.paused;
+        card.classList.toggle("playing", isCurrent);
+        const btn = card.querySelector(".play-ayah-btn");
+        if (btn) {
+          btn.classList.toggle("is-active", isCurrent);
+          btn.textContent = isCurrent ? "⏸ درول" : "▶ واورئ";
+        }
+      });
+
+      const isPlayingAny = currentPlayingIdx !== -1 && !player.paused;
+      togglePlayAllBtn.setAttribute("aria-pressed", String(isPlayingAny));
+      togglePlayAllBtn.textContent = isPlayingAny ? "⏸ درول" : "▶ تلاوت";
+    }
+
+    function stopPlayback() {
+      player.pause();
+      currentPlayingIdx = -1;
+      updatePlayingUI();
+    }
+
+    function playAyahAt(idx, forceRestart = false) {
+      if (idx < 0 || idx >= currentAyahs.length) {
+        stopPlayback();
+        return;
+      }
+
+      if (!forceRestart && currentPlayingIdx === idx && !player.paused) {
+        stopPlayback();
+        return;
+      }
+
+      const ayah = currentAyahs[idx];
+      currentPlayingIdx = idx;
+      player.src = buildAyahAudioUrl(ayah.number);
+      player.play().then(() => {
+        updatePlayingUI();
+        const card = contentEl.querySelectorAll(".ayah-card")[idx];
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }).catch(() => {
+        stopPlayback();
+      });
+    }
+
+    player.addEventListener("ended", () => {
+      if (currentPlayingIdx + 1 < currentAyahs.length) {
+        playAyahAt(currentPlayingIdx + 1, true);
+      } else {
+        stopPlayback();
+      }
+    });
+
     function pickTextValue(entry) {
       if (!entry) return "";
       if (typeof entry === "string") return entry;
@@ -299,6 +409,7 @@
     }
 
     function renderSurah(surahData, apiPashtoAyahs) {
+      currentAyahs = surahData.ayahs;
       contentEl.className = "";
       contentEl.innerHTML = "";
 
@@ -308,7 +419,18 @@
 
         const header = document.createElement("div");
         header.className = "ayah-header";
-        header.innerHTML = `<span>${surahData.name}</span><span>آیت ${ayah.numberInSurah}</span>`;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = `${surahData.name} • آیت ${ayah.numberInSurah}`;
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "play-ayah-btn";
+        playBtn.textContent = "▶ واورئ";
+        playBtn.addEventListener("click", () => playAyahAt(idx));
+
+        header.appendChild(titleSpan);
+        header.appendChild(playBtn);
         card.appendChild(header);
 
         const wrap = document.createElement("div");
@@ -330,6 +452,7 @@
             <div class="split-word">${parsed.split}</div>
             <div class="translit">${parsed.translit}</div>
           `;
+          box.addEventListener("click", () => playAyahAt(idx));
           wrap.appendChild(box);
         });
 
@@ -346,9 +469,12 @@
 
         contentEl.appendChild(card);
       });
+
+      updatePlayingUI();
     }
 
     async function loadSurah(num) {
+      stopPlayback();
       const arKey = `stoman_tajweed_surah_${num}`;
       const psKey = `stoman_ps_surah_${num}`;
       let arData = JSON.parse(localStorage.getItem(arKey) || "null");
@@ -356,7 +482,7 @@
 
       if (!arData) {
         contentEl.className = "status";
-        contentEl.textContent = "سورت او پښتو ژباړه راوړل کېږي...";
+        contentEl.textContent = "سورت، غږ او پښتو ژباړه راوړل کېږي...";
         try {
           const res = await fetch(`${API_BASE}/surah/${num}/quran-uthmani`);
           const json = await res.json();
@@ -419,6 +545,21 @@
     selectEl.addEventListener("change", () => {
       localStorage.setItem("stoman_tajweed_last", selectEl.value);
       loadSurah(selectEl.value);
+    });
+
+    reciterSelectEl.addEventListener("change", () => {
+      localStorage.setItem("stoman_reciter", reciterSelectEl.value);
+      if (currentPlayingIdx !== -1 && !player.paused) {
+        playAyahAt(currentPlayingIdx, true);
+      }
+    });
+
+    togglePlayAllBtn.addEventListener("click", () => {
+      if (currentPlayingIdx !== -1 && !player.paused) {
+        stopPlayback();
+      } else if (currentAyahs.length > 0) {
+        playAyahAt(0, true);
+      }
     });
 
     toggleBtn.addEventListener("click", () => {
