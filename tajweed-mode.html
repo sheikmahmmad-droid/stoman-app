@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مکمل قرآن کریم - تقطیع، ۵ قاریان او پښتو ژباړه</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://googleapis.com">
   <style>
     :root {
       --bg: #0b1424;
@@ -217,8 +219,10 @@
 
   <script>
     const API_BASE = "https://api.alquran.cloud/v1";
+    const AUDIO_CDN_BASE = "https://cdn.islamic.network/quran/audio";
+
     const RECITERS = [
-      { id: "ar.alafasy", name: "مشاري راشد العفاسي", bitrates: [128, 64], style: "مرتل" },
+      { id: "ar.alafasy", name: "مشاري راشد العفاسي", bitrates: [128, 64, 32], style: "مرتل" },
       { id: "ar.husary", name: "محمود خليل الحصري", bitrates: [128, 64], style: "مرتل" },
       { id: "ar.minshawi", name: "محمد صديق المنشاوي", bitrates: [128, 64], style: "مرتل" },
       { id: "ar.sudais", name: "عبدالرحمن السديس", bitrates: [192, 64], style: "مرتل" },
@@ -236,16 +240,19 @@
 
     const player = new Audio();
     player.preload = "none";
+
     let currentAyahs = [];
     let currentPlayingIdx = -1;
     let urlCandidates = [];
     let candidateIdx = 0;
+    let playSessionId = 0;
     let localPashtoData = null;
     let pashtoEditionId = localStorage.getItem("stoman_ps_edition") || "";
 
     reciterSelectEl.innerHTML = RECITERS
-      .map(r => `<option value="${r.id}">${r.name} (${r.style})</option>`)
+      .map(r => "<option value=\"" + r.id + "\">" + r.name + " (" + r.style + ")</option>")
       .join("");
+
     const savedReciter = localStorage.getItem("stoman_reciter");
     if (savedReciter && RECITERS.some(r => r.id === savedReciter)) {
       reciterSelectEl.value = savedReciter;
@@ -267,11 +274,9 @@
 
     function getAudioCandidates(globalAyahNumber) {
       const reciter = getActiveReciter();
-      const urls = reciter.bitrates.map(
-        br => `https://islamic.network{br}/${reciter.id}/${globalAyahNumber}.mp3`
+      return reciter.bitrates.map(
+        br => AUDIO_CDN_BASE + "/" + br + "/" + reciter.id + "/" + globalAyahNumber + ".mp3"
       );
-      urls.push(`https://alquran.cloud{reciter.id}/${globalAyahNumber}`);
-      return urls;
     }
 
     const LETTER_MAP = {
@@ -329,7 +334,7 @@
       const translit = units.map(unit => {
         const base = unit[0];
         const marks = unit.slice(1);
-        let out = LETTER_MAP[base] ?? "";
+        let out = LETTER_MAP[base] !== undefined ? LETTER_MAP[base] : "";
         if (marks.includes("\u0651")) out += out;
         for (const m of marks) {
           if (VOWEL_MAP[m] !== undefined) out += VOWEL_MAP[m];
@@ -358,30 +363,37 @@
     }
 
     function stopPlayback() {
+      playSessionId += 1;
       player.pause();
+      player.removeAttribute("src");
+      player.load();
       currentPlayingIdx = -1;
       updatePlayingUI();
     }
 
-    function tryCurrentCandidate(idx) {
+    function tryCurrentCandidate(idx, session) {
+      if (session !== playSessionId) return;
       if (candidateIdx >= urlCandidates.length) {
         showNotice("د غږ فایل ونه غږېد؛ انټرنېټ یا بل قاري وازموئ.");
         stopPlayback();
         return;
       }
+
       player.src = urlCandidates[candidateIdx];
       player.play().then(() => {
+        if (session !== playSessionId) return;
         showNotice("");
         updatePlayingUI();
         const card = contentEl.querySelectorAll(".ayah-card")[idx];
         if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
       }).catch(() => {
+        if (session !== playSessionId) return;
         candidateIdx += 1;
-        tryCurrentCandidate(idx);
+        tryCurrentCandidate(idx, session);
       });
     }
 
-    function playAyahAt(idx, forceRestart = false) {
+    function playAyahAt(idx, forceRestart) {
       if (idx < 0 || idx >= currentAyahs.length) {
         stopPlayback();
         return;
@@ -392,17 +404,19 @@
         return;
       }
 
+      playSessionId += 1;
+      const activeSession = playSessionId;
       const ayah = currentAyahs[idx];
       currentPlayingIdx = idx;
       urlCandidates = getAudioCandidates(ayah.number);
       candidateIdx = 0;
-      tryCurrentCandidate(idx);
+      tryCurrentCandidate(idx, activeSession);
     }
 
     player.addEventListener("error", () => {
       if (currentPlayingIdx !== -1) {
         candidateIdx += 1;
-        tryCurrentCandidate(currentPlayingIdx);
+        tryCurrentCandidate(currentPlayingIdx, playSessionId);
       }
     });
 
@@ -424,7 +438,7 @@
       if (!localPashtoData) return "";
       const sKey = String(surahNum);
       const aKey = String(ayahNum);
-      const colonKey = `${sKey}:${aKey}`;
+      const colonKey = sKey + ":" + aKey;
 
       if (localPashtoData[colonKey]) return pickTextValue(localPashtoData[colonKey]);
       if (localPashtoData[sKey] && localPashtoData[sKey][aKey]) {
@@ -450,7 +464,7 @@
     async function resolvePashtoEdition() {
       if (pashtoEditionId) return pashtoEditionId;
       try {
-        const res = await fetch(`${API_BASE}/edition/language/ps`);
+        const res = await fetch(API_BASE + "/edition/language/ps");
         const json = await res.json();
         if (json.code === 200 && Array.isArray(json.data) && json.data.length > 0) {
           pashtoEditionId = json.data[0].identifier;
@@ -474,13 +488,13 @@
         header.className = "ayah-header";
 
         const titleSpan = document.createElement("span");
-        titleSpan.textContent = `${surahData.name} • آیت ${ayah.numberInSurah}`;
+        titleSpan.textContent = surahData.name + " • آیت " + ayah.numberInSurah;
 
         const playBtn = document.createElement("button");
         playBtn.type = "button";
         playBtn.className = "play-ayah-btn";
         playBtn.textContent = "▶ واورئ";
-        playBtn.addEventListener("click", () => playAyahAt(idx));
+        playBtn.addEventListener("click", () => playAyahAt(idx, false));
 
         header.appendChild(titleSpan);
         header.appendChild(playBtn);
@@ -495,17 +509,31 @@
           if (!parsed.clean) return;
 
           const box = document.createElement("div");
-          box.className = `chunk tone-${(idx + wIdx) % 3}`;
-          const badge = parsed.waqf
-            ? `<span class="waqf-badge ${parsed.waqf.stop ? "waqf-stop" : ""}">${parsed.waqf.label}</span>`
-            : "";
+          box.className = "chunk tone-" + ((idx + wIdx) % 3);
 
-          box.innerHTML = `
-            <div class="main-word">${parsed.clean}${badge}</div>
-            <div class="split-word">${parsed.split}</div>
-            <div class="translit">${parsed.translit}</div>
-          `;
-          box.addEventListener("click", () => playAyahAt(idx));
+          const mainDiv = document.createElement("div");
+          mainDiv.className = "main-word";
+          mainDiv.textContent = parsed.clean;
+
+          if (parsed.waqf) {
+            const badge = document.createElement("span");
+            badge.className = "waqf-badge" + (parsed.waqf.stop ? " waqf-stop" : "");
+            badge.textContent = parsed.waqf.label;
+            mainDiv.appendChild(badge);
+          }
+
+          const splitDiv = document.createElement("div");
+          splitDiv.className = "split-word";
+          splitDiv.textContent = parsed.split;
+
+          const translitDiv = document.createElement("div");
+          translitDiv.className = "translit";
+          translitDiv.textContent = parsed.translit;
+
+          box.appendChild(mainDiv);
+          box.appendChild(splitDiv);
+          box.appendChild(translitDiv);
+          box.addEventListener("click", () => playAyahAt(idx, false));
           wrap.appendChild(box);
         });
 
@@ -529,20 +557,27 @@
     async function loadSurah(num) {
       stopPlayback();
       showNotice("");
-      const arKey = `stoman_tajweed_surah_${num}`;
-      const psKey = `stoman_ps_surah_${num}`;
-      let arData = JSON.parse(localStorage.getItem(arKey) || "null");
-      let psAyahs = JSON.parse(localStorage.getItem(psKey) || "null");
+      const arKey = "stoman_tajweed_surah_" + num;
+      const psKey = "stoman_ps_surah_" + num;
+      let arData = null;
+      let psAyahs = null;
+
+      try {
+        arData = JSON.parse(localStorage.getItem(arKey) || "null");
+        psAyahs = JSON.parse(localStorage.getItem(psKey) || "null");
+      } catch (_) {}
 
       if (!arData) {
         contentEl.className = "status";
         contentEl.textContent = "سورت، غږ او پښتو ژباړه راوړل کېږي...";
         try {
-          const res = await fetch(`${API_BASE}/surah/${num}/quran-uthmani`);
+          const res = await fetch(API_BASE + "/surah/" + num + "/quran-uthmani");
           const json = await res.json();
           if (json.code !== 200) throw new Error("API error");
           arData = json.data;
-          localStorage.setItem(arKey, JSON.stringify(arData));
+          try {
+            localStorage.setItem(arKey, JSON.stringify(arData));
+          } catch (_) {}
         } catch (_) {
           contentEl.className = "status";
           contentEl.textContent = "د انټرنېټ اړیکه وګورئ؛ دغه سورت لا په حافظه کې نه دی خوندي شوی.";
@@ -554,11 +589,13 @@
         const ed = await resolvePashtoEdition();
         if (ed) {
           try {
-            const psRes = await fetch(`${API_BASE}/surah/${num}/${ed}`);
+            const psRes = await fetch(API_BASE + "/surah/" + num + "/" + ed);
             const psJson = await psRes.json();
             if (psJson.code === 200 && psJson.data && psJson.data.ayahs) {
               psAyahs = psJson.data.ayahs;
-              localStorage.setItem(psKey, JSON.stringify(psAyahs));
+              try {
+                localStorage.setItem(psKey, JSON.stringify(psAyahs));
+              } catch (_) {}
             }
           } catch (_) {}
         }
@@ -571,15 +608,20 @@
       await loadLocalPashtoFile();
 
       const listKey = "stoman_tajweed_surah_list";
-      let list = JSON.parse(localStorage.getItem(listKey) || "null");
+      let list = null;
+      try {
+        list = JSON.parse(localStorage.getItem(listKey) || "null");
+      } catch (_) {}
 
       if (!list) {
         try {
-          const res = await fetch(`${API_BASE}/surah`);
+          const res = await fetch(API_BASE + "/surah");
           const json = await res.json();
           if (json.code === 200) {
             list = json.data;
-            localStorage.setItem(listKey, JSON.stringify(list));
+            try {
+              localStorage.setItem(listKey, JSON.stringify(list));
+            } catch (_) {}
           }
         } catch (_) {
           contentEl.textContent = "لومړی ځل د انټرنېټ اړیکه پکار ده چې د سورتونو لېست راشي.";
@@ -588,7 +630,7 @@
       }
 
       selectEl.innerHTML = list
-        .map(s => `<option value="${s.number}">${s.number}. ${s.name} (${s.numberOfAyahs} آیتونه)</option>`)
+        .map(s => "<option value=\"" + s.number + "\">" + s.number + ". " + s.name + " (" + s.numberOfAyahs + " آیتونه)</option>")
         .join("");
 
       const lastSurah = localStorage.getItem("stoman_tajweed_last") || "1";
