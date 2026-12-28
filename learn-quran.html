@@ -15,7 +15,6 @@
       --bg: #f1f6f5;
       --card: #ffffff;
       --ink: #1f2933;
-      --muted: #64748b;
       --red: #e53935;
       --red-soft: #fff2f2;
       --red-border: #f5c2c2;
@@ -167,7 +166,7 @@
       color: #9aa7a4;
       cursor: default;
     }
-    .offline-banner {
+    .status-banner {
       background: #fbf3de;
       border: 1px solid #eedcb1;
       color: #5c4b23;
@@ -179,7 +178,7 @@
       align-items: center;
       gap: 8px;
     }
-    body.is-recording .offline-banner {
+    body.is-recording .status-banner {
       display: none;
     }
     .tools-pill {
@@ -258,7 +257,6 @@
     body.is-recording .tr-text {
       display: none;
     }
-
     .turn-card {
       background: #f5f9f8;
       border: 1px solid #d5e6e1;
@@ -288,7 +286,6 @@
     body.is-recording .turn-card {
       display: none;
     }
-
     .rec-stats {
       display: none;
       justify-content: center;
@@ -386,7 +383,6 @@
     body.is-recording .big-stop-wrap {
       display: flex;
     }
-
     .bottom-dock {
       display: block;
     }
@@ -545,6 +541,7 @@
       color: #b91c1c;
       font-size: 13px;
       margin-bottom: 10px;
+      min-height: 18px;
     }
   </style>
 </head>
@@ -552,7 +549,7 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-right">
-        <a href="index.html" class="back-circle" aria-label="کورپاڼه">‹</a>
+        <a href="./index.html" class="back-circle" aria-label="کورپاڼه">‹</a>
         <div class="surah-meta">
           <select id="surah-select" class="surah-select-top" aria-label="سورت وټاکئ"></select>
           <span class="hero-sub" id="hero-sub">آیت 1 د 7 نه</span>
@@ -580,9 +577,9 @@
       <button type="button" class="nav-pill" id="next-btn">راتلونکی آیت ›</button>
     </div>
 
-    <div class="offline-banner" id="offline-banner">
+    <div class="status-banner" id="status-banner">
       <span>🌙</span>
-      <span id="offline-text">آفلاین تلاوت چمتو کېږي...</span>
+      <span id="status-text">تلاوت د اورېدو لپاره چمتو دی.</span>
     </div>
 
     <div class="tools-pill">
@@ -600,7 +597,7 @@
       <span class="turn-icon">🎙️</span>
       <div class="turn-copy">
         <strong>اوس ستاسو وار دی</strong>
-        <span id="turn-note">مایک باندې کلیک وکړئ او دا آیت تلاوت کړئ. لکه څنګه چې تاسو کلمې وایاست هغه شنه کېږي.</span>
+        <span>مایک باندې کلیک وکړئ او دا آیت تلاوت کړئ. لکه څنګه چې تاسو کلمې وایاست هغه شنه کېږي.</span>
       </div>
     </div>
 
@@ -655,430 +652,559 @@
   </div>
 
   <script>
-    const API_BASE = "https://alquran.cloud";
-    const AUDIO_CDN = "https://islamic.network";
-    const RECITERS = [
-      { id: "ar.sudais", name: "Abdur-Rahman as-Sudais", ps: "عبدالرحمن السديس", bitrates: [192, 64] },
-      { id: "ar.alafasy", name: "Mishary Alafasy", ps: "مشاري راشد العفاسي", bitrates: [128, 64, 32] },
-      { id: "ar.husary", name: "Mahmoud Al-Husary", ps: "محمود خليل الحصري", bitrates: [128, 64] },
-      { id: "ar.minshawi", name: "Mohamed Al-Minshawi", ps: "محمد صديق المنشاوي", bitrates: [128, 64] },
-      { id: "ar.abdulbasit", name: "Abdul Basit", ps: "عبدالباسط عبدالصمد", bitrates: [192, 64] }
-    ];
+    (function () {
+      "use strict";
 
-    const surahSelect = document.getElementById("surah-select");
-    const heroSub = document.getElementById("hero-sub");
-    const progressSub = document.getElementById("progress-sub");
-    const progressFill = document.getElementById("progress-fill");
-    const xpBadge = document.getElementById("xp-badge");
-    const recPill = document.getElementById("rec-pill");
-    const prevBtn = document.getElementById("prev-btn");
-    const nextBtn = document.getElementById("next-btn");
-    const continueBtn = document.getElementById("continue-btn");
-    const offlineText = document.getElementById("offline-text");
-    const stageEl = document.getElementById("ayah-stage");
-    const trEl = document.getElementById("tr-text");
-    const errEl = document.getElementById("err-msg");
-    const fontBtn = document.getElementById("font-btn");
-    const trBtn = document.getElementById("tr-btn");
-    const bookmarkBtn = document.getElementById("bookmark-btn");
-    const starBtn = document.getElementById("star-btn");
-    const playBtn = document.getElementById("play-btn");
-    const reciterLabel = document.getElementById("reciter-label");
-    const timeLabel = document.getElementById("time-label");
-    const eqBars = document.getElementById("eq-bars");
-    const changeReciterBtn = document.getElementById("change-reciter-btn");
-    const micBtn = document.getElementById("mic-btn");
-    const micLabel = document.getElementById("mic-label");
-    const bigStopBtn = document.getElementById("big-stop-btn");
-    const statHeard = document.getElementById("stat-heard");
-    const statMissed = document.getElementById("stat-missed");
-    const statLeft = document.getElementById("stat-left");
-    const modalEl = document.getElementById("reciter-modal");
-    const reciterListEl = document.getElementById("reciter-list");
+      const API_BASE = "https://api.alquran.cloud/v1";
+      const AUDIO_CDN = "https://cdn.islamic.network/quran/audio";
 
-    for (let i = 0; i < 12; i++) {
-      eqBars.appendChild(document.createElement("span"));
-    }
+      const RECITERS = [
+        { id: "ar.sudais", name: "Abdur-Rahman as-Sudais", ps: "عبدالرحمن السديس", bitrates: [192, 64] },
+        { id: "ar.alafasy", name: "Mishary Alafasy", ps: "مشاري راشد العفاسي", bitrates: [128, 64, 32] },
+        { id: "ar.husary", name: "Mahmoud Al-Husary", ps: "محمود خليل الحصري", bitrates: [128, 64] },
+        { id: "ar.minshawi", name: "Mohamed Al-Minshawi", ps: "محمد صديق المنشاوي", bitrates: [128, 64] },
+        { id: "ar.abdulbasit", name: "Abdul Basit", ps: "عبدالباسط عبدالصمد", bitrates: [192, 64] }
+      ];
 
-    const player = new Audio();
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let recognition = null;
-    let recTimer = null;
-    let recSeconds = 0;
-    let isRecording = false;
+      const surahSelect = document.getElementById("surah-select");
+      const heroSub = document.getElementById("hero-sub");
+      const progressSub = document.getElementById("progress-sub");
+      const progressFill = document.getElementById("progress-fill");
+      const xpBadge = document.getElementById("xp-badge");
+      const recPill = document.getElementById("rec-pill");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const continueBtn = document.getElementById("continue-btn");
+      const statusText = document.getElementById("status-text");
+      const stageEl = document.getElementById("ayah-stage");
+      const trEl = document.getElementById("tr-text");
+      const errEl = document.getElementById("err-msg");
+      const fontBtn = document.getElementById("font-btn");
+      const trBtn = document.getElementById("tr-btn");
+      const bookmarkBtn = document.getElementById("bookmark-btn");
+      const starBtn = document.getElementById("star-btn");
+      const playBtn = document.getElementById("play-btn");
+      const reciterLabel = document.getElementById("reciter-label");
+      const timeLabel = document.getElementById("time-label");
+      const eqBars = document.getElementById("eq-bars");
+      const changeReciterBtn = document.getElementById("change-reciter-btn");
+      const micBtn = document.getElementById("mic-btn");
+      const micLabel = document.getElementById("mic-label");
+      const bigStopBtn = document.getElementById("big-stop-btn");
+      const statHeard = document.getElementById("stat-heard");
+      const statMissed = document.getElementById("stat-missed");
+      const statLeft = document.getElementById("stat-left");
+      const modalEl = document.getElementById("reciter-modal");
+      const reciterListEl = document.getElementById("reciter-list");
 
-    let surahNum = 1;
-    let ayahs = [];
-    let ayahIdx = 0;
-    let words = [];
-    let weights = [];
-    let totalWeight = 1;
-    let cursor = 0;
-    let heardCount = 0;
-    let missedCount = 0;
-    let localPashto = null;
-    let fontSize = 36;
-    let activeReciter = RECITERS[0];
-    let audioCandidates = [];
-    let candidateIdx = 0;
-    let xp = Number(localStorage.getItem("stoman_learn_xp") || "0");
-
-    xpBadge.textContent = "⭐ " + xp + " XP";
-
-    function normalizeArabic(s) {
-      return String(s || "")
-        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
-        .replace(/[إأآٱ]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/[^\u0621-\u064A\s]/g, "")
-        .trim();
-    }
-
-    function fmtTime(sec) {
-      if (!isFinite(sec) || sec < 0) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return m + ":" + String(s).padStart(2, "0");
-    }
-
-    function pickText(entry) {
-      if (!entry) return "";
-      if (typeof entry === "string") return entry;
-      return entry.translation || entry.text || entry.ps || entry.tafsir || "";
-    }
-
-    function getPashto(sNum, aNum) {
-      if (!localPashto) return "";
-      const s = String(sNum);
-      const a = String(aNum);
-      if (localPashto[s + ":" + a]) return pickText(localPashto[s + ":" + a]);
-      if (localPashto[s] && localPashto[s][a]) return pickText(localPashto[s][a]);
-      if (Array.isArray(localPashto)) {
-        const hit = localPashto.find(x =>
-          Number(x.surah || x.sura || x.surah_number) === Number(sNum) &&
-          Number(x.ayah || x.aya || x.ayah_number || x.numberInSurah) === Number(aNum)
-        );
-        if (hit) return pickText(hit);
+      for (let i = 0; i < 12; i++) {
+        eqBars.appendChild(document.createElement("span"));
       }
-      return "";
-    }
 
-    function updateRecCounters() {
-      statHeard.textContent = String(heardCount);
-      statMissed.textContent = String(missedCount);
-      statLeft.textContent = String(Math.max(0, words.length - cursor));
-    }
+      const player = new Audio();
+      player.preload = "none";
 
-    function renderAyah() {
-      if (!ayahs.length) return;
-      stopAudio();
-      stopRecording();
-      errEl.textContent = "";
-      cursor = 0;
-      heardCount = 0;
-      missedCount = 0;
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let recTimer = null;
+      let recSeconds = 0;
+      let isRecording = false;
 
-      const ayah = ayahs[ayahIdx];
-      const subText = "آیت " + ayah.numberInSurah + " د " + ayahs.length + " نه";
-      heroSub.textContent = subText;
-      progressSub.textContent = subText;
-      progressFill.style.width = Math.round(((ayahIdx + 1) / ayahs.length) * 100) + "%";
-      prevBtn.disabled = ayahIdx === 0;
-      nextBtn.disabled = ayahIdx === ayahs.length - 1;
+      let surahNum = Number(localStorage.getItem("stoman_learn_surah") || "1");
+      let ayahIdx = Number(localStorage.getItem("stoman_learn_ayah_idx") || "0");
+      let ayahs = [];
+      let words = [];
+      let weights = [];
+      let totalWeight = 1;
+      let cursor = 0;
+      let heardCount = 0;
+      let missedCount = 0;
+      let localPashto = null;
+      let fontSize = 36;
+      let playSession = 0;
+      let audioCandidates = [];
+      let candidateIdx = 0;
+      let xp = Number(localStorage.getItem("stoman_learn_xp") || "0");
 
-      const parts = ayah.text.trim().split(/\s+/).filter(Boolean);
-      stageEl.innerHTML = "";
-      words = [];
-      weights = [];
-      totalWeight = 0;
+      const savedReciterId = localStorage.getItem("stoman_learn_reciter");
+      let activeReciter = RECITERS.find(r => r.id === savedReciterId) || RECITERS[0];
+      reciterLabel.textContent = activeReciter.name;
+      xpBadge.textContent = "⭐ " + xp + " XP";
 
-      parts.forEach((raw, idx) => {
-        const el = document.createElement("span");
-        el.className = "word";
-        el.style.fontSize = fontSize + "px";
-        el.textContent = raw;
-        el.addEventListener("click", () => {
-          if (isFinite(player.duration) && player.duration > 0) {
-            let before = 0;
-            for (let i = 0; i < idx; i++) before += weights[i];
-            player.currentTime = (before / totalWeight) * player.duration;
-          }
-          startAudio();
-        });
-        stageEl.appendChild(el);
-
-        const norm = normalizeArabic(raw);
-        const w = Math.max(2, norm.length);
-        words.push({ el, norm });
-        weights.push(w);
-        totalWeight += w;
-      });
-
-      const numCircle = document.createElement("span");
-      numCircle.className = "ayah-circle";
-      numCircle.textContent = ayah.numberInSurah;
-      stageEl.appendChild(numCircle);
-
-      trEl.textContent = getPashto(surahNum, ayah.numberInSurah);
-      updateRecCounters();
-    }
-
-    function stopAudio() {
-      player.pause();
-      playBtn.textContent = "▶";
-      micBtn.classList.remove("locked");
-      micLabel.textContent = "د تلاوت پیل کولو لپاره کلیک وکړئ";
-      words.forEach(w => w.el.classList.remove("playing-word"));
-      eqBars.querySelectorAll("span").forEach(b => b.classList.remove("lit"));
-    }
-
-    function playNextCandidate() {
-      if (candidateIdx >= audioCandidates.length) {
-        errEl.textContent = "د غږ فایل ونه غږېد؛ انټرنېټ یا بل قاري وازموئ.";
-        stopAudio();
-        return;
+      function normalizeArabic(s) {
+        return String(s || "")
+          .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+          .replace(/[إأآٱ]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/[^\u0621-\u064A\s]/g, "")
+          .trim();
       }
-      player.src = audioCandidates[candidateIdx];
-      player.play().then(() => {
-        errEl.textContent = "";
-        offlineText.textContent = "آفلاین تلاوت چمتو شو";
-        playBtn.textContent = "⏸";
-        micBtn.classList.add("locked");
-        micLabel.textContent = "مایک بند دی – لومړی ټول آیت واورئ";
-      }).catch(() => {
-        candidateIdx += 1;
-        playNextCandidate();
-      });
-    }
 
-    function startAudio() {
-      const ayah = ayahs[ayahIdx];
-      if (!ayah) return;
-      audioCandidates = activeReciter.bitrates.map(
-        br => AUDIO_CDN + "/" + br + "/" + activeReciter.id + "/" + ayah.number + ".mp3"
-      );
-      candidateIdx = 0;
-      playNextCandidate();
-    }
+      function fmtTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ":" + String(s).padStart(2, "0");
+      }
 
-    player.addEventListener("timeupdate", () => {
-      timeLabel.textContent = fmtTime(player.currentTime);
-      if (!isFinite(player.duration) || player.duration <= 0 || !words.length) return;
-      const ratio = player.currentTime / player.duration;
-      const litCount = Math.round(ratio * 12);
-      eqBars.querySelectorAll("span").forEach((b, i) => b.classList.toggle("lit", i < litCount));
+      function pickText(entry) {
+        if (!entry) return "";
+        if (typeof entry === "string") return entry;
+        return entry.translation || entry.text || entry.ps || entry.tafsir || "";
+      }
 
-      const target = ratio * totalWeight;
-      let acc = 0;
-      let activeIdx = 0;
-      for (let i = 0; i < weights.length; i++) {
-        acc += weights[i];
-        if (target <= acc) {
-          activeIdx = i;
-          break;
+      function getPashto(sNum, aNum) {
+        if (!localPashto) return "";
+        const s = String(sNum);
+        const a = String(aNum);
+        if (localPashto[s + ":" + a]) return pickText(localPashto[s + ":" + a]);
+        if (localPashto[s] && localPashto[s][a]) return pickText(localPashto[s][a]);
+        if (Array.isArray(localPashto)) {
+          const hit = localPashto.find(x =>
+            Number(x.surah || x.sura || x.surah_number) === Number(sNum) &&
+            Number(x.ayah || x.aya || x.ayah_number || x.numberInSurah) === Number(aNum)
+          );
+          if (hit) return pickText(hit);
         }
+        return "";
       }
-      words.forEach((w, i) => w.el.classList.toggle("playing-word", i === activeIdx));
-    });
 
-    player.addEventListener("ended", () => {
-      stopAudio();
-    });
+      function buildAudioUrls(globalAyahNumber) {
+        return activeReciter.bitrates.map(
+          br => AUDIO_CDN + "/" + br + "/" + activeReciter.id + "/" + globalAyahNumber + ".mp3"
+        );
+      }
 
-    function processTranscript(text) {
-      const tokens = normalizeArabic(text).split(/\s+/).filter(Boolean);
-      tokens.forEach(tok => {
-        for (let offset = 0; offset < 3; offset++) {
-          const idx = cursor + offset;
-          if (idx >= words.length) break;
-          const target = words[idx].norm;
-          if (!target || tok === target || target.includes(tok) || tok.includes(target)) {
-            for (let skipped = cursor; skipped < idx; skipped++) {
-              words[skipped].el.classList.add("spoken-miss");
-              missedCount += 1;
-            }
-            words[idx].el.classList.add("spoken-ok");
-            heardCount += 1;
-            cursor = idx + 1;
+      function updateRecCounters() {
+        statHeard.textContent = String(heardCount);
+        statMissed.textContent = String(missedCount);
+        statLeft.textContent = String(Math.max(0, words.length - cursor));
+      }
+
+      function savePosition() {
+        try {
+          localStorage.setItem("stoman_learn_surah", String(surahNum));
+          localStorage.setItem("stoman_learn_ayah_idx", String(ayahIdx));
+        } catch (_) {}
+      }
+
+      function stopAudio() {
+        playSession += 1;
+        player.pause();
+        playBtn.textContent = "▶";
+        micBtn.classList.remove("locked");
+        micLabel.textContent = "د تلاوت پیل کولو لپاره کلیک وکړئ";
+        words.forEach(w => w.el.classList.remove("playing-word"));
+        eqBars.querySelectorAll("span").forEach(b => b.classList.remove("lit"));
+      }
+
+      function playNextCandidate(sessionId) {
+        if (sessionId !== playSession) return;
+        if (candidateIdx >= audioCandidates.length) {
+          errEl.textContent = "د غږ فایل ونه غږېد؛ انټرنېټ یا بل قاري وازموئ.";
+          stopAudio();
+          return;
+        }
+        player.src = audioCandidates[candidateIdx];
+        player.play().then(() => {
+          if (sessionId !== playSession) return;
+          errEl.textContent = "";
+          statusText.textContent = "تلاوت روان دی — کلمې یوه په یوه رنګېږي.";
+          playBtn.textContent = "⏸";
+          micBtn.classList.add("locked");
+          micLabel.textContent = "مایک بند دی – لومړی ټول آیت واورئ";
+        }).catch(() => {
+          if (sessionId !== playSession) return;
+          candidateIdx += 1;
+          playNextCandidate(sessionId);
+        });
+      }
+
+      function startAudio() {
+        const ayah = ayahs[ayahIdx];
+        if (!ayah) return;
+        playSession += 1;
+        const activeSession = playSession;
+        audioCandidates = buildAudioUrls(ayah.number);
+        candidateIdx = 0;
+        playNextCandidate(activeSession);
+      }
+
+      player.addEventListener("error", () => {
+        if (!player.paused && candidateIdx + 1 < audioCandidates.length) {
+          candidateIdx += 1;
+          playNextCandidate(playSession);
+        }
+      });
+
+      player.addEventListener("timeupdate", () => {
+        timeLabel.textContent = fmtTime(player.currentTime);
+        if (!isFinite(player.duration) || player.duration <= 0 || !words.length) return;
+        const ratio = player.currentTime / player.duration;
+        const litCount = Math.round(ratio * 12);
+        eqBars.querySelectorAll("span").forEach((b, i) => b.classList.toggle("lit", i < litCount));
+
+        const target = ratio * totalWeight;
+        let acc = 0;
+        let activeIdx = 0;
+        for (let i = 0; i < weights.length; i++) {
+          acc += weights[i];
+          if (target <= acc) {
+            activeIdx = i;
             break;
           }
         }
+        words.forEach((w, i) => w.el.classList.toggle("playing-word", i === activeIdx));
       });
-      updateRecCounters();
 
-      if (cursor >= words.length && words.length > 0) {
-        xp += 10;
-        localStorage.setItem("stoman_learn_xp", String(xp));
-        xpBadge.textContent = "⭐ " + xp + " XP";
+      player.addEventListener("ended", () => {
+        statusText.textContent = "آیت بشپړ شو — اوس په مایک کې خپل تمرین وکړئ.";
+        stopAudio();
+      });
+
+      function renderAyah() {
+        if (!ayahs.length) return;
+        if (ayahIdx < 0 || ayahIdx >= ayahs.length) ayahIdx = 0;
+        savePosition();
+        stopAudio();
         stopRecording();
-      }
-    }
+        errEl.textContent = "";
+        timeLabel.textContent = "0:00";
+        cursor = 0;
+        heardCount = 0;
+        missedCount = 0;
 
-    function stopRecording() {
-      isRecording = false;
-      document.body.classList.remove("is-recording");
-      clearInterval(recTimer);
-      recSeconds = 0;
-      recPill.textContent = "● REC 0:00";
-      if (recognition) {
-        try { recognition.stop(); } catch (_) {}
-      }
-    }
+        const ayah = ayahs[ayahIdx];
+        const subText = "آیت " + ayah.numberInSurah + " د " + ayahs.length + " نه";
+        heroSub.textContent = subText;
+        progressSub.textContent = subText;
+        progressFill.style.width = Math.round(((ayahIdx + 1) / ayahs.length) * 100) + "%";
+        prevBtn.disabled = ayahIdx === 0;
+        nextBtn.disabled = ayahIdx === ayahs.length - 1;
 
-    function startRecording() {
-      if (!SpeechRec) {
-        errEl.textContent = "د مایک لپاره په موبایل کې Chrome براوزر وکاروئ.";
-        return;
-      }
-      stopAudio();
-      errEl.textContent = "";
-      cursor = 0;
-      heardCount = 0;
-      missedCount = 0;
-      words.forEach(w => w.el.classList.remove("spoken-ok", "spoken-miss", "playing-word"));
-      updateRecCounters();
+        const parts = ayah.text.trim().split(/\s+/).filter(Boolean);
+        stageEl.innerHTML = "";
+        words = [];
+        weights = [];
+        totalWeight = 0;
 
-      recognition = new SpeechRec();
-      recognition.lang = "ar-SA";
-      recognition.continuous = true;
-      recognition.interimResults = true;
+        parts.forEach((raw, idx) => {
+          const el = document.createElement("span");
+          el.className = "word";
+          el.style.fontSize = fontSize + "px";
+          el.textContent = raw;
+          el.addEventListener("click", () => {
+            if (isFinite(player.duration) && player.duration > 0) {
+              let before = 0;
+              for (let i = 0; i < idx; i++) before += weights[i];
+              player.currentTime = (before / totalWeight) * player.duration;
+            }
+            startAudio();
+          });
+          stageEl.appendChild(el);
 
-      recognition.onresult = event => {
-        let joined = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          joined += " " + event.results[i][0].transcript;
-        }
-        processTranscript(joined);
-      };
-      recognition.onerror = () => {
-        errEl.textContent = "د مایک اجازه تایید کړئ او انټرنېټ وګورئ.";
-        stopRecording();
-      };
-      recognition.onend = () => {
-        if (isRecording) {
-          try { recognition.start(); } catch (_) { stopRecording(); }
-        }
-      };
-
-      isRecording = true;
-      document.body.classList.add("is-recording");
-      recSeconds = 0;
-      recPill.textContent = "● REC 0:00";
-      recTimer = setInterval(() => {
-        recSeconds += 1;
-        recPill.textContent = "● REC " + fmtTime(recSeconds);
-      }, 1000);
-
-      try { recognition.start(); } catch (_) { stopRecording(); }
-    }
-
-    function renderReciterModal() {
-      reciterListEl.innerHTML = "";
-      RECITERS.forEach(r => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "reciter-option" + (r.id === activeReciter.id ? " selected" : "");
-        b.innerHTML = "<span>" + r.ps + "</span><span>" + r.name + "</span>";
-        b.addEventListener("click", () => {
-          activeReciter = r;
-          reciterLabel.textContent = r.name;
-          modalEl.classList.remove("open");
-          if (!player.paused) startAudio();
+          const norm = normalizeArabic(raw);
+          const w = Math.max(2, norm.length);
+          words.push({ el, norm });
+          weights.push(w);
+          totalWeight += w;
         });
-        reciterListEl.appendChild(b);
+
+        const numCircle = document.createElement("span");
+        numCircle.className = "ayah-circle";
+        numCircle.textContent = ayah.numberInSurah;
+        stageEl.appendChild(numCircle);
+
+        trEl.textContent = getPashto(surahNum, ayah.numberInSurah);
+        updateRecCounters();
+      }
+
+      function processTranscript(text) {
+        const tokens = normalizeArabic(text).split(/\s+/).filter(Boolean);
+        tokens.forEach(tok => {
+          for (let offset = 0; offset < 3; offset++) {
+            const idx = cursor + offset;
+            if (idx >= words.length) break;
+            const target = words[idx].norm;
+            if (!target || tok === target || target.includes(tok) || tok.includes(target)) {
+              for (let skipped = cursor; skipped < idx; skipped++) {
+                words[skipped].el.classList.add("spoken-miss");
+                missedCount += 1;
+              }
+              words[idx].el.classList.add("spoken-ok");
+              heardCount += 1;
+              cursor = idx + 1;
+              break;
+            }
+          }
+        });
+        updateRecCounters();
+
+        if (cursor >= words.length && words.length > 0) {
+          xp += 10;
+          try { localStorage.setItem("stoman_learn_xp", String(xp)); } catch (_) {}
+          xpBadge.textContent = "⭐ " + xp + " XP";
+          statusText.textContent = "آفرین! د دې آیت ټولې کلمې مو بشپړې کړې.";
+          stopRecording();
+        }
+      }
+
+      function stopRecording() {
+        isRecording = false;
+        document.body.classList.remove("is-recording");
+        clearInterval(recTimer);
+        recSeconds = 0;
+        recPill.textContent = "● REC 0:00";
+        if (recognition) {
+          try { recognition.stop(); } catch (_) {}
+        }
+      }
+
+      function startRecording() {
+        if (!SpeechRec) {
+          errEl.textContent = "د مایک لپاره په موبایل کې Chrome براوزر وکاروئ.";
+          return;
+        }
+        stopAudio();
+        errEl.textContent = "";
+        cursor = 0;
+        heardCount = 0;
+        missedCount = 0;
+        words.forEach(w => w.el.classList.remove("spoken-ok", "spoken-miss", "playing-word"));
+        updateRecCounters();
+
+        recognition = new SpeechRec();
+        recognition.lang = "ar-SA";
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onresult = event => {
+          let joined = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            joined += " " + event.results[i][0].transcript;
+          }
+          processTranscript(joined);
+        };
+        recognition.onerror = () => {
+          errEl.textContent = "د مایک اجازه تایید کړئ او انټرنېټ وګورئ.";
+          stopRecording();
+        };
+        recognition.onend = () => {
+          if (isRecording) {
+            try { recognition.start(); } catch (_) { stopRecording(); }
+          }
+        };
+
+        isRecording = true;
+        document.body.classList.add("is-recording");
+        recSeconds = 0;
+        recPill.textContent = "● REC 0:00";
+        recTimer = setInterval(() => {
+          recSeconds += 1;
+          recPill.textContent = "● REC " + fmtTime(recSeconds);
+        }, 1000);
+
+        try { recognition.start(); } catch (_) { stopRecording(); }
+      }
+
+      function renderReciterModal() {
+        reciterListEl.innerHTML = "";
+        RECITERS.forEach(r => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "reciter-option" + (r.id === activeReciter.id ? " selected" : "");
+          b.innerHTML = "<span>" + r.ps + "</span><span>" + r.name + "</span>";
+          b.addEventListener("click", () => {
+            activeReciter = r;
+            reciterLabel.textContent = r.name;
+            try { localStorage.setItem("stoman_learn_reciter", r.id); } catch (_) {}
+            modalEl.classList.remove("open");
+            if (!player.paused) startAudio();
+          });
+          reciterListEl.appendChild(b);
+        });
+      }
+
+      async function loadSurah(num, resetAyah) {
+        surahNum = Number(num);
+        if (resetAyah) ayahIdx = 0;
+        stageEl.textContent = "سورت راوړل کېږي...";
+        const key = "stoman_tajweed_surah_" + surahNum;
+        let data = null;
+        try { data = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
+        if (!data) {
+          try {
+            const res = await fetch(API_BASE + "/surah/" + surahNum + "/quran-uthmani");
+            const json = await res.json();
+            if (json.code === 200) {
+              data = json.data;
+              try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
+            }
+          } catch (_) {}
+        }
+        if (data && data.ayahs) {
+          ayahs = data.ayahs;
+          renderAyah();
+        } else {
+          stageEl.textContent = "د انټرنېټ اړیکه وګورئ.";
+        }
+      }
+
+      async function init() {
+        try {
+          const ps = await fetch("./tafsir-ps.json");
+          if (ps.ok) localPashto = await ps.json();
+        } catch (_) {}
+
+        let list = null;
+        try { list = JSON.parse(localStorage.getItem("stoman_tajweed_surah_list") || "null"); } catch (_) {}
+        if (!list) {
+          try {
+            const res = await fetch(API_BASE + "/surah");
+            const json = await res.json();
+            if (json.code === 200) {
+              list = json.data;
+              try { localStorage.setItem("stoman_tajweed_surah_list", JSON.stringify(list)); } catch (_) {}
+            }
+          } catch (_) {}
+        }
+        if (list) {
+          surahSelect.innerHTML = list
+            .map(s => "<option value=\"" + s.number + "\">" + s.englishName + " (" + s.name + ")</option>")
+            .join("");
+          surahSelect.value = String(surahNum);
+        }
+        loadSurah(surahNum, false);
+      }
+
+      surahSelect.addEventListener("change", () => loadSurah(surahSelect.value, true));
+      playBtn.addEventListener("click", () => {
+        if (player.paused) startAudio();
+        else stopAudio();
       });
-    }
+      micBtn.addEventListener("click", startRecording);
+      bigStopBtn.addEventListener("click", stopRecording);
+      changeReciterBtn.addEventListener("click", () => {
+        renderReciterModal();
+        modalEl.classList.add("open");
+      });
+      modalEl.addEventListener("click", e => {
+        if (e.target === modalEl) modalEl.classList.remove("open");
+      });
+      prevBtn.addEventListener("click", () => {
+        if (ayahIdx > 0) { ayahIdx -= 1; renderAyah(); }
+      });
+      nextBtn.addEventListener("click", () => {
+        if (ayahIdx + 1 < ayahs.length) { ayahIdx += 1; renderAyah(); }
+      });
+      continueBtn.addEventListener("click", () => {
+        if (ayahIdx + 1 < ayahs.length) { ayahIdx += 1; renderAyah(); }
+      });
+      trBtn.addEventListener("click", () => {
+        const hidden = document.body.classList.toggle("hide-tr");
+        trBtn.classList.toggle("active", !hidden);
+      });
+      fontBtn.addEventListener("click", () => {
+        fontSize = fontSize >= 48 ? 30 : fontSize + 4;
+        words.forEach(w => { w.el.style.fontSize = fontSize + "px"; });
+      });
+      bookmarkBtn.addEventListener("click", () => bookmarkBtn.classList.toggle("active"));
+      starBtn.addEventListener("click", () => {
+        const on = starBtn.classList.toggle("active");
+        starBtn.textContent = on ? "★" : "☆";
+      });
 
-    async function loadSurah(num) {
-      surahNum = Number(num);
-      ayahIdx = 0;
-      stageEl.textContent = "سورت راوړل کېږي...";
-      const key = "stoman_tajweed_surah_" + surahNum;
-      let data = null;
-      try { data = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
-      if (!data) {
-        try {
-          const res = await fetch(API_BASE + "/surah/" + surahNum + "/quran-uthmani");
-          const json = await res.json();
-          if (json.code === 200) {
-            data = json.data;
-            try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
-          }
-        } catch (_) {}
-      }
-      if (data && data.ayahs) {
-        ayahs = data.ayahs;
-        renderAyah();
-      } else {
-        stageEl.textContent = "د انټرنېټ اړیکه وګورئ.";
-      }
-    }
-
-    async function init() {
-      try {
-        const ps = await fetch("tafsir-ps.json");
-        if (ps.ok) localPashto = await ps.json();
-      } catch (_) {}
-
-      let list = null;
-      try { list = JSON.parse(localStorage.getItem("stoman_tajweed_surah_list") || "null"); } catch (_) {}
-      if (!list) {
-        try {
-          const res = await fetch(API_BASE + "/surah");
-          const json = await res.json();
-          if (json.code === 200) {
-            list = json.data;
-            try { localStorage.setItem("stoman_tajweed_surah_list", JSON.stringify(list)); } catch (_) {}
-          }
-        } catch (_) {}
-      }
-      if (list) {
-        surahSelect.innerHTML = list
-          .map(s => "<option value=\"" + s.number + "\">" + s.englishName + " (" + s.name + ")</option>")
-          .join("");
-      }
-      loadSurah(1);
-    }
-
-    surahSelect.addEventListener("change", () => loadSurah(surahSelect.value));
-    playBtn.addEventListener("click", () => {
-      if (player.paused) startAudio();
-      else stopAudio();
-    });
-    micBtn.addEventListener("click", startRecording);
-    bigStopBtn.addEventListener("click", stopRecording);
-    changeReciterBtn.addEventListener("click", () => {
-      renderReciterModal();
-      modalEl.classList.add("open");
-    });
-    modalEl.addEventListener("click", e => {
-      if (e.target === modalEl) modalEl.classList.remove("open");
-    });
-    prevBtn.addEventListener("click", () => {
-      if (ayahIdx > 0) { ayahIdx -= 1; renderAyah(); }
-    });
-    nextBtn.addEventListener("click", () => {
-      if (ayahIdx + 1 < ayahs.length) { ayahIdx += 1; renderAyah(); }
-    });
-    continueBtn.addEventListener("click", () => {
-      if (ayahIdx + 1 < ayahs.length) { ayahIdx += 1; renderAyah(); }
-    });
-    trBtn.addEventListener("click", () => {
-      const hidden = document.body.classList.toggle("hide-tr");
-      trBtn.classList.toggle("active", !hidden);
-    });
-    fontBtn.addEventListener("click", () => {
-      fontSize = fontSize >= 48 ? 30 : fontSize + 4;
-      words.forEach(w => { w.el.style.fontSize = fontSize + "px"; });
-    });
-    bookmarkBtn.addEventListener("click", () => bookmarkBtn.classList.toggle("active"));
-    starBtn.addEventListener("click", () => {
-      const on = starBtn.classList.toggle("active");
-      starBtn.textContent = on ? "★" : "☆";
-    });
-
-    init();
+      init();
+    })();
   </script>
+<script>
+(function () {
+  "use strict";
+  const AUDIO_CDN = "https://cdn." + "islamic.network/quran/audio";
+  const OFFLINE_CACHE = "stoman-quran-audio-v1";    const AUDIO_CDN = "https://islamic.network";  
+  const banner = document.getElementById("status-banner");
+  const statusText = document.getElementById("status-text");
+  const surahSelect = document.getElementById("surah-select");
+  const turnCard = document.querySelector(".turn-card");
+
+  if (!banner || !surahSelect) return;
+
+  const dlBtn = document.createElement("button");
+  dlBtn.type = "button";
+  dlBtn.textContent = "⬇ دا سورت آفلاین خوندي کړئ";
+  dlBtn.style.cssText =
+    "margin-right:auto;background:#1d8a72;color:#fff;border:none;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;";
+  banner.appendChild(dlBtn);
+
+  async function saveCurrentSurahOffline() {
+    if (!("caches" in window)) {
+      statusText.textContent = "ستاسو براوزر د آفلاین حافظې ملاتړ نه کوي.";
+      return;
+    }
+
+    const sNum = surahSelect.value || "1";
+    const reciterId = localStorage.getItem("stoman_learn_reciter") || "ar.sudais";
+    const bitrate = (reciterId === "ar.sudais" || reciterId === "ar.abdulbasit") ? 192 : 128;
+
+    let data = null;
+    try {
+      data = JSON.parse(localStorage.getItem("stoman_tajweed_surah_" + sNum) || "null");
+    } catch (_) {}
+
+    if (!data || !Array.isArray(data.ayahs)) {
+      statusText.textContent = "لومړی یو ځل انټرنېټ چالان کړئ چې دا سورت خلاص شي.";
+      return;
+    }
+
+    dlBtn.disabled = true;
+    const cache = await caches.open(OFFLINE_CACHE);
+    const total = data.ayahs.length;
+    let saved = 0;
+
+    for (let i = 0; i < total; i++) {
+      const globalAyah = data.ayahs[i].number;
+      const url = AUDIO_CDN + "/" + bitrate + "/" + reciterId + "/" + globalAyah + ".mp3";
+      statusText.textContent = "آفلاین خوندي کېږي: " + (i + 1) + " / " + total;
+      try {
+        const existing = await cache.match(url);
+        if (existing) {
+          saved += 1;
+        } else {
+          const res = await fetch(url);
+          if (res && res.ok) {
+            await cache.put(url, res.clone());
+            saved += 1;
+          }
+        }
+      } catch (_) {}
+    }
+
+    dlBtn.disabled = false;
+    dlBtn.textContent = saved === total ? "✓ خوندي شو" : "بیا هڅه وکړئ";
+    statusText.textContent = saved + " له " + total + " آیتونو څخه د بې انټرنېټه اورېدو لپاره خوندي شول.";
+  }
+
+  dlBtn.addEventListener("click", saveCurrentSurahOffline);
+
+  if (turnCard) {
+    const manualBtn = document.createElement("button");
+    manualBtn.type = "button";
+    manualBtn.textContent = "بې انټرنېټه تمرین: بله کلمه ✓";
+    manualBtn.style.cssText =
+      "display:block;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px dashed #1d8a72;background:#eaf7f3;color:#146856;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;";
+    turnCard.parentNode.insertBefore(manualBtn, turnCard.nextSibling);
+
+    manualBtn.addEventListener("click", () => {
+      const nextWord = document.querySelector("#ayah-stage .word:not(.spoken-ok)");
+      if (nextWord) {
+        nextWord.classList.add("spoken-ok");
+      } else {
+        document.querySelectorAll("#ayah-stage .word").forEach(w => w.classList.remove("spoken-ok"));
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
