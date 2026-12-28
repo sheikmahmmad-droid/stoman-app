@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مکمل قرآن کریم - د تورو وېش او تجوید</title>
+  <title>مکمل قرآن کریم - تقطیع او پښتو ژباړه</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -28,7 +28,7 @@
     .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
       background: var(--card);
@@ -47,7 +47,7 @@
       color: var(--text);
       border: 1px solid var(--gold);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       font-family: inherit;
       font-size: 14px;
       text-decoration: none;
@@ -55,7 +55,7 @@
     }
     .surah-select {
       flex: 1;
-      min-width: 170px;
+      min-width: 160px;
     }
     .mode-btn[aria-pressed="true"] {
       background: var(--gold);
@@ -143,15 +143,32 @@
     .tajweed-mode .waqf-stop {
       background: #b5382a;
     }
+    .ps-translation {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f4f1e6;
+      border-right: 4px solid #0f5c4d;
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #162336;
+    }
+    .show-ps .ps-translation {
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <div class="app tajweed-mode" id="app">
+  <div class="app tajweed-mode show-ps" id="app">
     <div class="topbar">
       <a href="index.html" class="back-btn">← کورپاڼه</a>
       <select id="surah-select" class="surah-select" aria-label="سورت وټاکئ"></select>
       <button type="button" id="toggle-mode" class="mode-btn" aria-pressed="true">
         تقطیع: چالان
+      </button>
+      <button type="button" id="toggle-ps" class="mode-btn" aria-pressed="true">
+        پښتو ژباړه: چالان
       </button>
     </div>
     <div id="content" class="status">د سورتونو لېست راوړل کېږي...</div>
@@ -163,6 +180,10 @@
     const selectEl = document.getElementById("surah-select");
     const contentEl = document.getElementById("content");
     const toggleBtn = document.getElementById("toggle-mode");
+    const togglePsBtn = document.getElementById("toggle-ps");
+
+    let localPashtoData = null;
+    let pashtoEditionId = localStorage.getItem("stoman_ps_edition") || "";
 
     const LETTER_MAP = {
       "ا": "", "أ": "", "إ": "", "آ": "aa", "ٱ": "",
@@ -176,22 +197,22 @@
     };
 
     const VOWEL_MAP = {
-      "\u064E": "a",   // فتحه
-      "\u064F": "u",   // ضمه
-      "\u0650": "i",   // کسره
-      "\u064B": "an",  // تنوین فتح
-      "\u064C": "un",  // تنوین ضم
-      "\u064D": "in",  // تنوین کسر
-      "\u0670": "aa",  // الف خنجریه
-      "\u0652": ""     // سکون
+      "\u064E": "a",
+      "\u064F": "u",
+      "\u0650": "i",
+      "\u064B": "an",
+      "\u064C": "un",
+      "\u064D": "in",
+      "\u0670": "aa",
+      "\u0652": ""
     };
 
     const WAQF_MARKS = {
-      "\u06D6": { label: "دوام ورکړئ", stop: false }, // صلى
-      "\u06D7": { label: "ودرېږئ", stop: true },      // قلى
-      "\u06DA": { label: "جایز وقف", stop: false },   // ج
-      "\u06D8": { label: "ودرېږئ", stop: true },      // م
-      "\u06D9": { label: "مه درېږئ", stop: false }   // لا
+      "\u06D6": { label: "دوام ورکړئ", stop: false },
+      "\u06D7": { label: "ودرېږئ", stop: true },
+      "\u06DA": { label: "جایز وقف", stop: false },
+      "\u06D8": { label: "ودرېږئ", stop: true },
+      "\u06D9": { label: "مه درېږئ", stop: false }
     };
 
     const DIACRITIC_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED]/;
@@ -227,15 +248,57 @@
         return out;
       }).filter(Boolean).join(" ");
 
-      return {
-        clean,
-        split: units.join(" "),
-        translit,
-        waqf
-      };
+      return { clean, split: units.join(" "), translit, waqf };
     }
 
-    function renderSurah(surahData) {
+    function pickTextValue(entry) {
+      if (!entry) return "";
+      if (typeof entry === "string") return entry;
+      return entry.translation || entry.text || entry.ps || entry.tafsir || "";
+    }
+
+    function getLocalPashtoAyah(surahNum, ayahNum) {
+      if (!localPashtoData) return "";
+      const sKey = String(surahNum);
+      const aKey = String(ayahNum);
+      const colonKey = `${sKey}:${aKey}`;
+
+      if (localPashtoData[colonKey]) return pickTextValue(localPashtoData[colonKey]);
+      if (localPashtoData[sKey] && localPashtoData[sKey][aKey]) {
+        return pickTextValue(localPashtoData[sKey][aKey]);
+      }
+      if (Array.isArray(localPashtoData)) {
+        const found = localPashtoData.find(item =>
+          Number(item.surah || item.sura || item.surah_number) === Number(surahNum) &&
+          Number(item.ayah || item.aya || item.ayah_number || item.numberInSurah) === Number(ayahNum)
+        );
+        if (found) return pickTextValue(found);
+      }
+      return "";
+    }
+
+    async function loadLocalPashtoFile() {
+      try {
+        const res = await fetch("tafsir-ps.json");
+        if (res.ok) localPashtoData = await res.json();
+      } catch (_) {}
+    }
+
+    async function resolvePashtoEdition() {
+      if (pashtoEditionId) return pashtoEditionId;
+      try {
+        const res = await fetch(`${API_BASE}/edition/language/ps`);
+        const json = await res.json();
+        if (json.code === 200 && Array.isArray(json.data) && json.data.length > 0) {
+          pashtoEditionId = json.data[0].identifier;
+          localStorage.setItem("stoman_ps_edition", pashtoEditionId);
+          return pashtoEditionId;
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function renderSurah(surahData, apiPashtoAyahs) {
       contentEl.className = "";
       contentEl.innerHTML = "";
 
@@ -271,33 +334,62 @@
         });
 
         card.appendChild(wrap);
+
+        const localText = getLocalPashtoAyah(surahData.number, ayah.numberInSurah);
+        const apiText = apiPashtoAyahs && apiPashtoAyahs[idx] ? apiPashtoAyahs[idx].text : "";
+        const finalPs = localText || apiText;
+
+        const psBox = document.createElement("div");
+        psBox.className = "ps-translation";
+        psBox.textContent = finalPs || "د دې آیت پښتو ژباړه لا نه ده موندل شوې.";
+        card.appendChild(psBox);
+
         contentEl.appendChild(card);
       });
     }
 
     async function loadSurah(num) {
-      const cacheKey = `stoman_tajweed_surah_${num}`;
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        renderSurah(JSON.parse(cached));
-        return;
+      const arKey = `stoman_tajweed_surah_${num}`;
+      const psKey = `stoman_ps_surah_${num}`;
+      let arData = JSON.parse(localStorage.getItem(arKey) || "null");
+      let psAyahs = JSON.parse(localStorage.getItem(psKey) || "null");
+
+      if (!arData) {
+        contentEl.className = "status";
+        contentEl.textContent = "سورت او پښتو ژباړه راوړل کېږي...";
+        try {
+          const res = await fetch(`${API_BASE}/surah/${num}/quran-uthmani`);
+          const json = await res.json();
+          if (json.code !== 200) throw new Error("API error");
+          arData = json.data;
+          localStorage.setItem(arKey, JSON.stringify(arData));
+        } catch (_) {
+          contentEl.className = "status";
+          contentEl.textContent = "د انټرنېټ اړیکه وګورئ؛ دغه سورت لا په حافظه کې نه دی خوندي شوی.";
+          return;
+        }
       }
 
-      contentEl.className = "status";
-      contentEl.textContent = "سورت راوړل کېږي...";
-      try {
-        const res = await fetch(`${API_BASE}/surah/${num}/quran-uthmani`);
-        const json = await res.json();
-        if (json.code !== 200) throw new Error("API error");
-        localStorage.setItem(cacheKey, JSON.stringify(json.data));
-        renderSurah(json.data);
-      } catch (err) {
-        contentEl.className = "status";
-        contentEl.textContent = "د انټرنېټ اړیکه وګورئ؛ دغه سورت لا په حافظه کې نه دی خوندي شوی.";
+      if (!psAyahs && !getLocalPashtoAyah(num, 1)) {
+        const ed = await resolvePashtoEdition();
+        if (ed) {
+          try {
+            const psRes = await fetch(`${API_BASE}/surah/${num}/${ed}`);
+            const psJson = await psRes.json();
+            if (psJson.code === 200 && psJson.data && psJson.data.ayahs) {
+              psAyahs = psJson.data.ayahs;
+              localStorage.setItem(psKey, JSON.stringify(psAyahs));
+            }
+          } catch (_) {}
+        }
       }
+
+      renderSurah(arData, psAyahs);
     }
 
     async function init() {
+      await loadLocalPashtoFile();
+
       const listKey = "stoman_tajweed_surah_list";
       let list = JSON.parse(localStorage.getItem(listKey) || "null");
 
@@ -309,7 +401,7 @@
             list = json.data;
             localStorage.setItem(listKey, JSON.stringify(list));
           }
-        } catch (err) {
+        } catch (_) {
           contentEl.textContent = "لومړی ځل د انټرنېټ اړیکه پکار ده چې د سورتونو لېست راشي.";
           return;
         }
@@ -333,6 +425,12 @@
       const active = appEl.classList.toggle("tajweed-mode");
       toggleBtn.setAttribute("aria-pressed", String(active));
       toggleBtn.textContent = active ? "تقطیع: چالان" : "تقطیع: بند";
+    });
+
+    togglePsBtn.addEventListener("click", () => {
+      const active = appEl.classList.toggle("show-ps");
+      togglePsBtn.setAttribute("aria-pressed", String(active));
+      togglePsBtn.textContent = active ? "پښتو ژباړه: چالان" : "پښتو ژباړه: بند";
     });
 
     init();
