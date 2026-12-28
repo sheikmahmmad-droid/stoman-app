@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
@@ -34,7 +33,6 @@
     };
   </script>
   <style>
-    /* Custom polish for RTL typography and smooth scrolling */
     html, body {
       margin: 0;
       padding: 0;
@@ -51,7 +49,6 @@
       line-height: 2.15;
     }
 
-    /* Subtle pulse for the live status dot */
     @keyframes livePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.65; transform: scale(1.15); }
@@ -60,7 +57,6 @@
       animation: livePulse 2.2s infinite ease-in-out;
     }
 
-    /* Smooth custom scrollbar for chat */
     .chat-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -135,6 +131,9 @@
         <div id="quickChips" class="flex flex-wrap gap-2">
           <button type="button" data-q="السلام علیکم" class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
             سلام کول
+          </button>
+          <button type="button" data-q="د حج د فرضیت، ارکانو او فضیلت په اړه د قرآن او حدیث دلائل راکړئ." class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
+            د حج دلائل
           </button>
           <button type="button" data-q="د لمانځه د فرضیت، خشوع او فضیلت په اړه د قرآن او حدیث دلائل راکړئ." class="bg-white hover:bg-[#e3f0e9] text-emeraldDeep border border-[#d4e2da] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full transition cursor-pointer">
             د لمانځه دلائل
@@ -240,6 +239,9 @@
       // ============================================================
       // 1. Constants & Data
       // ============================================================
+      // خپل د Cloudflare Worker لینک دلته واچوئ (API کیلي په HTML کې مه ږدئ)
+      const API_URL = "/api/ask";
+
       const GREETING_REPLY =
         "وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.";
 
@@ -258,6 +260,37 @@
         charity: "صدقه",
         dua: "دعا او ذکر"
       };
+
+      const KNOWLEDGE_BASE = [
+        {
+          keys: ["حج", "عمره", "کعبه", "عرفات", "احرام"],
+          answer: "حج د اسلام پنځم رکن دی او په هغه چا فرض دی چې مالي او بدني استطاعت ولري.",
+          quran: "﴿وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا﴾ (آل عمران: ۹۷).",
+          hadith: "«مَنْ حَجَّ لِلَّهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ» (صحیح البخاري: ۱۵۲۱).",
+          note: "د مناسکو د دقیقو احکامو لپاره د خپل مذهب د حج لارښود یا معتبر عالم سره مشوره وکړئ."
+        },
+        {
+          keys: ["لمونځ", "لمانځه", "نماز", "خشوع", "سجده", "فرض"],
+          answer: "په اسلام کې پنځه وخته لمونځ فرض عین دی او د دین دوهم لوی رکن بلل کېږي.",
+          quran: "﴿إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ﴾ (العنکبوت: ۴۵).",
+          hadith: "«أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ» (صحیح مسلم: ۴۸۲).",
+          note: "د خشوع لپاره ارامي، د معنی پوهېدل او د وخت مراعات مهم دي."
+        },
+        {
+          keys: ["والدین", "مور", "پلار", "خدمت", "احترام"],
+          answer: "د مور او پلار اطاعت او نیکي له لویو عبادتونو څخه ده، خو په معصیت کې د هېچا اطاعت نشته.",
+          quran: "﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾ (الإسراء: ۲۳).",
+          hadith: "«رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ» (سنن الترمذي: ۱۸۹۹).",
+          note: "د ژوند په وروستیو کې د هغوی خدمت لا زیات ثواب لري."
+        },
+        {
+          keys: ["صدقه", "زکات", "خیرات", "مرسته", "فقیر"],
+          answer: "زکات په نصاب پوره شوي مال کې واجب حق دی، او صدقه په هر وخت کې د خیر لویه دروازه ده.",
+          quran: "﴿مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ﴾ (البقرة: ۲۶۱).",
+          hadith: "«مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ» (صحیح مسلم: ۲۵۸۸).",
+          note: "د زکات د دقیق حساب لپاره د معتبرو علماوو لارښود وکاروئ."
+        }
+      ];
 
       // 12 Authentic Hadiths
       const HADITHS = [
@@ -393,7 +426,7 @@
       // ============================================================
       function normalizeText(str) {
         return String(str || "")
-          .replace(/[\u064B-\u065F\u0670]/g, "") // strip Arabic diacritics
+          .replace(/[\u064B-\u065F\u0670]/g, "")
           .replace(/[يی]/g, "ي")
           .replace(/[كک]/g, "ک")
           .replace(/ة/g, "ه")
@@ -448,9 +481,7 @@
       function saveFavorites() {
         try {
           localStorage.setItem(FAV_KEY, JSON.stringify(favIds));
-        } catch (err) {
-          // ignore storage errors
-        }
+        } catch (err) {}
       }
 
       function toggleFavorite(id) {
@@ -487,7 +518,7 @@
       }
 
       // ============================================================
-      // 5. Chat & Gemini AI Integration
+      // 5. Chat & Worker AI Integration
       // ============================================================
       function appendBubble(text, role) {
         const div = document.createElement("div");
@@ -507,44 +538,72 @@
         appendBubble(GREETING_REPLY, "bot");
       }
 
-      async function callGeminiWithRetry(userQuery, attempt) {
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      function buildLocalFallback(q) {
+        const nq = normalizeText(q);
+        const kbMatch = KNOWLEDGE_BASE.find(function (item) {
+          return item.keys.some(function (k) { return nq.includes(normalizeText(k)); });
+        });
 
-        const payload = {
-          contents: [{ parts: [{ text: userQuery }] }],
-          systemInstruction: {
-            parts: [{ text: SYSTEM_INSTRUCTION }]
-          }
-        };
+        if (kbMatch) {
+          return (
+            "ځواب: " + kbMatch.answer + "\n\n" +
+            "قرآني دلیل: " + kbMatch.quran + "\n" +
+            "نبوي دلیل: " + kbMatch.hadith + "\n\n" +
+            "فقهي یادونه: " + kbMatch.note
+          );
+        }
+
+        const hadithMatch = HADITHS.find(function (h) {
+          return normalizeText(h.pashto).includes(nq) || normalizeText(h.category).includes(nq);
+        });
+        if (hadithMatch) {
+          return (
+            "دا مهال له ژوندي AI سرور سره اړیکه ونه شوه، خو اړوند نبوي حدیث:\n\n" +
+            hadithMatch.arabic + "\n" + hadithMatch.pashto + "\n(" + hadithMatch.source + ")"
+          );
+        }
+
+        return (
+          "بښنه غواړو، دا مهال د AI سرور ځواب ترلاسه نه شو. د «" + q + "» په اړه د کره فقهي حکم لپاره له معتبر عالم سره مشوره وکړئ.\n\n" +
+          "قرآني دلیل: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾ (النحل: ۴۳)."
+        );
+      }
+
+      async function callWorkerWithRetry(userQuery, attempt) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(function () { controller.abort(); }, 12000);
 
         try {
-          const response = await fetch(apiUrl, {
+          const response = await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              question: userQuery,
+              systemInstruction: SYSTEM_INSTRUCTION
+            }),
+            signal: controller.signal
           });
+          clearTimeout(timeoutId);
 
           if (!response.ok) {
-            if (response.status === 429 && attempt < 3) {
+            if (response.status === 429 && attempt < 2) {
               const delay = Math.pow(2, attempt) * 1000;
               await new Promise(function (resolve) { setTimeout(resolve, delay); });
-              return callGeminiWithRetry(userQuery, attempt + 1);
+              return callWorkerWithRetry(userQuery, attempt + 1);
             }
             throw new Error("HTTP " + response.status);
           }
 
           const result = await response.json();
-          const text = result && result.candidates && result.candidates[0] &&
-                       result.candidates[0].content && result.candidates[0].content.parts &&
-                       result.candidates[0].content.parts[0] && result.candidates[0].content.parts[0].text;
+          const text = result && result.answer ? String(result.answer).trim() : "";
           if (!text) throw new Error("Empty response");
           return text;
         } catch (err) {
-          if (attempt < 2) {
+          clearTimeout(timeoutId);
+          if (attempt < 1) {
             const delay = Math.pow(2, attempt) * 1000;
             await new Promise(function (resolve) { setTimeout(resolve, delay); });
-            return callGeminiWithRetry(userQuery, attempt + 1);
+            return callWorkerWithRetry(userQuery, attempt + 1);
           }
           throw err;
         }
@@ -565,22 +624,10 @@
         const botBubble = appendBubble("په پښتو کې ځواب او دلائل چمتو کېږي...", "bot");
 
         try {
-          const answer = await callGeminiWithRetry(q, 0);
+          const answer = await callWorkerWithRetry(q, 0);
           botBubble.textContent = answer;
         } catch (err) {
-          // Graceful local fallback with matching Hadith if offline/unreachable
-          const nq = normalizeText(q);
-          const match = HADITHS.find(function (h) {
-            return normalizeText(h.pashto).includes(nq) || normalizeText(h.category).includes(nq);
-          });
-          if (match) {
-            botBubble.textContent =
-              "دا مهال له انټرنېټ/سرور سره اړیکه ونه شوه، خو اړوند نبوي حدیث:\n\n" +
-              match.arabic + "\n" + match.pashto + "\n(" + match.source + ")";
-          } else {
-            botBubble.textContent =
-              "بښنه غواړو، دا مهال د ځواب په ترلاسه کولو کې ستونزه راغله. مهرباني وکړئ خپل انټرنېټ وګورئ او بیا هڅه وکړئ.";
-          }
+          botBubble.textContent = buildLocalFallback(q);
         }
         botBubble.scrollIntoView({ behavior: "smooth", block: "end" });
       }
@@ -779,7 +826,6 @@
         sendQuestion(val);
       });
 
-      // Auto-resize textarea
       questionInput.addEventListener("input", function () {
         this.style.height = "auto";
         this.style.height = Math.min(this.scrollHeight, 112) + "px";
@@ -813,7 +859,6 @@
         renderHadiths();
       });
 
-      // Install Modal Logic
       function openInstallModal() {
         installModal.classList.remove("hidden");
         installModal.classList.add("flex");
@@ -872,4 +917,3 @@
   </script>
 </body>
 </html>
-```
