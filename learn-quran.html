@@ -1019,9 +1019,53 @@
         }
         if (openResult) showResults();
       }
+      function stripAl(w) {
+        return w.replace(/^ال/, "");
+      }
+      function wordsMatch(spoken, expected) {
+        if (!expected) return true;
+        if (!spoken) return false;
+        if (spoken === expected) return true;
+        var s = stripAl(spoken);
+        var e = stripAl(expected);
+        if (s && e && (s === e || s.indexOf(e) !== -1 || e.indexOf(s) !== -1)) {
+          return true;
+        }
+        return false;
+      }
 
       function processTranscript(text) {
         var tokens = normalizeArabic(text).split(/\s+/).filter(Boolean);
+        if (!tokens.length) return;
+
+        words.forEach(function (w) {
+          if (w.el.classList.contains("spoken-ok")) return;
+          var matched = tokens.some(function (tok) {
+            return wordsMatch(tok, w.norm);
+          });
+          if (matched) {
+            w.el.classList.remove("spoken-miss");
+            w.el.classList.add("spoken-ok");
+          }
+        });
+
+        heardCount = words.filter(function (w) {
+          return w.el.classList.contains("spoken-ok");
+        }).length;
+        missedCount = words.filter(function (w) {
+          return w.el.classList.contains("spoken-miss");
+        }).length;
+        cursor = heardCount;
+        updateCounters();
+
+        if (heardCount >= words.length && words.length > 0) {
+          xp += 10;
+          try { localStorage.setItem("stoman_learn_xp", String(xp)); } catch (_) {}
+          xpBadge.textContent = "⭐ " + xp + " XP";
+          stopRecording(true);
+        }
+      }
+      var tokens = normalizeArabic(text).split(/\s+/).filter(Boolean);
         tokens.forEach(function (tok) {
           for (var offset = 0; offset < 3; offset++) {
             var idx = cursor + offset;
