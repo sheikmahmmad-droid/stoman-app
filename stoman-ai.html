@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ستومان AI — ژوندی دیني لارښود</title>
+  <title>ستومان AI — دیني لارښود</title>
   <meta name="theme-color" content="#07162e" />
   <style>
     :root {
@@ -15,7 +15,9 @@
       --muted: #b8c7dc;
       --border: rgba(228, 193, 99, 0.35);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       min-height: 100vh;
       font-family: "Noto Naskh Arabic", "Tahoma", sans-serif;
@@ -25,6 +27,7 @@
       display: flex;
       justify-content: center;
     }
+
     .app {
       width: 100%;
       max-width: 520px;
@@ -34,6 +37,7 @@
       padding: 12px 12px 16px;
       gap: 10px;
     }
+
     header {
       display: flex;
       align-items: center;
@@ -44,7 +48,9 @@
       border-radius: 16px;
       padding: 10px 12px;
     }
+
     .brand { display: flex; align-items: center; gap: 9px; }
+
     .ico {
       width: 38px;
       height: 38px;
@@ -58,8 +64,10 @@
       font-size: 18px;
       flex-shrink: 0;
     }
+
     h1 { font-size: 16px; color: var(--gold); line-height: 1.3; }
     .sub { font-size: 11.5px; color: var(--muted); }
+
     .back-btn {
       color: var(--gold);
       text-decoration: none;
@@ -71,7 +79,23 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+
+    .note {
+      background: rgba(228, 193, 99, 0.12);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12px;
+      color: #f4e6be;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
     .chip {
       flex-shrink: 0;
       background: var(--card);
@@ -83,10 +107,11 @@
       font-size: 12px;
       cursor: pointer;
     }
+
     .chat {
       flex: 1;
       min-height: 300px;
-      max-height: 60vh;
+      max-height: 58vh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -96,6 +121,7 @@
       border-radius: 16px;
       padding: 12px;
     }
+
     .msg {
       max-width: 90%;
       padding: 10px 13px;
@@ -104,19 +130,27 @@
       white-space: pre-line;
       word-wrap: break-word;
     }
+
     .msg.user {
       align-self: flex-start;
       background: var(--gold);
       color: #07162e;
       font-weight: 700;
     }
+
     .msg.bot {
       align-self: flex-end;
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    form { display: flex; gap: 8px; align-items: flex-end; }
+
+    form {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
     textarea {
       flex: 1;
       min-height: 48px;
@@ -130,6 +164,7 @@
       font-family: inherit;
       font-size: 13.5px;
     }
+
     .send-btn {
       height: 48px;
       padding: 0 16px;
@@ -152,21 +187,30 @@
         <div class="ico">☪</div>
         <div>
           <h1>ستومان AI</h1>
-          <div class="sub">هرې دیني پوښتنې ته سمدستي ځواب</div>
+          <div class="sub">دیني پوښتنو ته سمدستي ځواب</div>
         </div>
       </div>
       <a class="back-btn" href="./portal.html">→ بېرته</a>
     </header>
 
+    <div class="note">
+      دا عمومي دیني لارښود دی؛ د ځانګړو شرعي مسائلو (لکه طلاق، قسم یا پیچلي میراث) لپاره له معتبرو علماوو مشوره واخلئ.
+    </div>
+
     <div class="chips" id="quickChips">
-      <button type="button" class="chip" data-q="د لمانځه د خشوع مهمې لارښوونې کومې دي؟">خشوع په لمانځه کې</button>
-      <button type="button" class="chip" data-q="د زکات نصاب او حکم په لنډو ټکو کې روښانه کړه.">زکات</button>
-      <button type="button" class="chip" data-q="د والدینو حقوق او احترام په قرآن او حدیث کې څه دي؟">والدین</button>
-      <button type="button" class="chip" data-q="د ریښتینې توبې شرطونه کوم دي؟">توبه</button>
+      <button type="button" class="chip" data-q="د اودس فرضونه کوم دي؟">اودس</button>
+      <button type="button" class="chip" data-q="په لمانځه کې د خشوع لارښوونه">لمونځ</button>
+      <button type="button" class="chip" data-q="د زکات نصاب او حکم څه دی؟">زکات</button>
+      <button type="button" class="chip" data-q="د روژې مهم احکام">روژه</button>
+      <button type="button" class="chip" data-q="د والدینو حقوق او احترام">والدین</button>
+      <button type="button" class="chip" data-q="د توبې شرطونه کوم دي؟">توبه</button>
+      <button type="button" class="chip" data-q="د صدقې جاريې فضیلت">صدقه جاريه</button>
+      <button type="button" class="chip" data-q="د جنازې لمانځه طریقه">جنازه</button>
     </div>
 
     <section class="chat" id="chatBox">
-      <div class="msg bot">السلام علیکم ورحمت الله وبرکاته! خپله هره دیني پوښتنه ولیکئ، سمدستي به درته ځواب درکړل شي.</div>
+      <div class="msg bot">السلام علیکم ورحمت الله وبرکاته!
+زه ستومان AI یم. خپله دیني پوښتنه ولیکئ یا له پورته تڼیو یوه کېکاږئ، سمدستي به درته ځواب درکړل شي.</div>
     </section>
 
     <form id="askForm">
@@ -177,7 +221,125 @@
 
   <script>
     (function () {
-      const AI_API_URL = "https://workers.dev";
+      // که وروسته مو خپل Cloudflare Worker جوړ کړ، يوازې دلته يې پوره لینک ولیکئ:
+      const AI_API_URL = "";
+
+      const TOPICS = [
+        {
+          keys: ["اودس", "وضو", "غسل", "تیمم", "طهارت", "پاکي"],
+          answer:
+            "د طهارت لنډ احکام (د حنفي مذهب له مخې):\n" +
+            "• د اودس ۴ فرضونه: ټول مخ مینځل، دواړه لاسونه له څنګلو سره مینځل، د سر څلورمه برخه مسح کول، او دواړه پښې له بجلکو سره مینځل.\n" +
+            "• د غسل ۳ فرضونه: خوله پوره غرغړه کول، پزې ته تر نرمې برخې اوبه رسول، او پر ټول بدن داسې اوبه تویول چې د ویښته په اندازه ځای وچ پاتې نه شي.\n" +
+            "• تیمم: کله چې اوبه نه وي یا یې کارول زیان رسوي، په پاکه خاوره نیت، پر مخ مسح، او بیا پر دواړو لاسونو تر څنګلو مسح کول دي."
+        },
+        {
+          keys: ["لمونځ", "لمانځه", "خشوع", "قضا", "سجده", "رکوع", "وتر", "سنت", "فرض"],
+          answer:
+            "لمونځ د دین ستنه ده:\n" +
+            "• په لمانځه کې د خشوع لپاره مخکې په ارامۍ اودس وکړئ، د سورة الفاتحه معنا ته پام وکړئ، سترګې د سجدې پر ځای وساتئ او تلوار مه کوئ.\n" +
+            "• که فرض یا د وتر لمونځ قضا شي، ژر تر ژره یې قضا راوړل واجب/لازم دي.\n" +
+            "• نبی کریم ﷺ فرمایلي: بنده خپل رب ته تر ټولو نږدې په سجده کې وي (صحیح مسلم)."
+        },
+        {
+          keys: ["زکات", "نصاب", "سره زر", "سپین زر", "عشر", "فطر", "سرسایه"],
+          answer:
+            "زکات پر هغه عاقل او بالغ مسلمان فرض دی چې د نصاب په اندازه اضافي مال ولري او یو قمري کال پرې تېر شي:\n" +
+            "• د زکات کچه ۲.۵٪ (څلوېښتمه برخه) ده.\n" +
+            "• د حنفي مذهب له مخې د سپینو زرو نصاب ۵۲.۵ تولې (شاوخوا ۶۱۲.۳۶ ګرامه) او د سرو زرو ۷.۵ تولې (شاوخوا ۸۷.۴۸ ګرامه) دی.\n" +
+            "• دقیق حساب د اپلیکېشن په «زکات» برخه کې کولی شئ."
+        },
+        {
+          keys: ["روژه", "روژې", "رمضان", "پېشلمي", "روژه مات", "تراویح", "اعتکاف"],
+          answer:
+            "د رمضان روژه پر هر عاقل، بالغ او روغ مسلمان فرض ده:\n" +
+            "• نیت په زړه کې اراده ده؛ پېشلمي کول سنت او د برکت سبب دی.\n" +
+            "• له لمر لوېدو سمدستي وروسته په روژه مات کې بیړه کول سنت دی.\n" +
+            "• که د هېرې له امله څوک څه وخوري یا وڅښي، روژه یې نه ماتېږي."
+        },
+        {
+          keys: ["حج", "عمره", "طواف", "احرام", "عرفات", "سعي", "زمزم"],
+          answer:
+            "حج پر هغه مسلمان په عمر کې یو ځل فرض دی چې مالي او بدني توان ولري:\n" +
+            "• د حج ۳ فرضونه: احرام تړل، په عرفات کې درېدل (وقوف عرفه)، او طواف زیارت.\n" +
+            "• بشپړ ګام په ګام لارښود د پورټل په «د حج او عمرې بشپړ لارښود» برخه کې شته."
+        },
+        {
+          keys: ["جنازه", "جنازې", "مړی", "کفن", "دفن", "تکبیر"],
+          answer:
+            "د جنازې لمونځ فرض کفایه دی او څلور تکبیرونه لري (بې له رکوع او سجدې):\n" +
+            "۱. له لومړي تکبیر وروسته ثنا (سبحانک اللهم...).\n" +
+            "۲. له دویم تکبیر وروسته درود ابراهیمي.\n" +
+            "۳. له درېیم تکبیر وروسته مړي ته د مغفرت دعا.\n" +
+            "۴. له څلورم تکبیر وروسته سلام ګرځول."
+        },
+        {
+          keys: ["نکاح", "واده", "مهر", "طلاق"],
+          answer:
+            "د نکاح د صحت اساسي شرطونه:\n" +
+            "• د بالغې ښځې او سړي خوښه، په یوه مجلس کې ایجاب او قبول، او د دوو عاقلو بالغو مسلمانو نارینه شاهدانو (یا یو نارینه او دوو ښځو) حضور.\n" +
+            "• مهر د ښځې شرعي حق دی.\n" +
+            "• د طلاق یا کورنیو شخړو د دقیق حکم لپاره له معتبرو علماوو او مفتي صاحب سره نېغ تماس ونیسئ."
+        },
+        {
+          keys: ["قرباني", "اختر", "اضحیه", "عقیقه"],
+          answer:
+            "د حنفي مذهب له مخې قرباني د لوی اختر په ورځو (د ذوالحجې ۱۰، ۱۱ او ۱۲) کې پر هر هغه مقیم، عاقل او بالغ مسلمان واجب ده چې د نصاب په اندازه اضافي مال ولري.\n" +
+            "• پسه یا وزه د یوه کس لپاره ده، او غوا یا اوښ تر اوو کسانو پورې شریکېدلی شي."
+        },
+        {
+          keys: ["والدین", "مور", "پلار", "اولاد", "حقوق"],
+          answer:
+            "له توحید وروسته تر ټولو لوی حق د مور او پلار دی:\n" +
+            "• له هغوی سره په نرمۍ خبرې وکړئ او حتی «اف» مه ورته وایاست (سورة الإسراء: ۲۳).\n" +
+            "• حدیث شریف: د رب خوښي د پلار په خوښۍ کې ده او نارضایتي یې د پلار په نارضایتۍ کې ده (سنن الترمذي)."
+        },
+        {
+          keys: ["صدقه", "خیرات", "جاریه", "انفاق"],
+          answer:
+            "صدقه جاريه هغه نېک عمل دی چې ثواب یې له مرګ وروسته هم روان وي:\n" +
+            "• د اوبو څاه یا سبیل جوړول.\n" +
+            "• ګټور علم خپرول یا د قرآن او دیني کتابونو وقف کول.\n" +
+            "• صالح اولاد چې مور او پلار ته دعا کوي.\n" +
+            "رسول الله ﷺ فرمایلي: صدقه هېڅکله مال نه کموي (صحیح مسلم)."
+        },
+        {
+          keys: ["توبه", "استغفار", "ګناه", "بښنه"],
+          answer:
+            "د ریښتینې توبې درې بنسټیز شرطونه دي:\n" +
+            "۱. سمدستي ګناه پرېښودل.\n" +
+            "۲. پر تېر عمل له زړه پښېماني.\n" +
+            "۳. کلکه اراده چې بیا به دا ګناه نه کوي.\n" +
+            "که حق العبد (د چا مال یا حق) وي، نو بېرته ورکول یا بښنه غوښتل هم لازمي دي."
+        },
+        {
+          keys: ["دعا", "ذکر", "درود", "تسبیح", "اذکار"],
+          answer:
+            "د دعا او ذکر غوره لنډ کلمات:\n" +
+            "• سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ (په ژبه سپکې، په تله درنې).\n" +
+            "• اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.\n" +
+            "• په جمعه او نورو ورځو کې پر نبي کریم ﷺ درود شریف ډېر ووایاست."
+        },
+        {
+          keys: ["قرآن", "تلاوت", "تفسیر", "سورت", "آیت"],
+          answer:
+            "رسول الله ﷺ فرمایلي: ستاسو تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې ورزده کړي (صحیح البخاري).\n" +
+            "د قرآن کریم تلاوت او پښتو ژباړه نېغ په نېغه د اپلیکېشن په «قرآن کریم» برخه کې لوستلی شئ."
+        },
+        {
+          keys: ["میراث", "ترکه", "وراثت", "وصیت"],
+          answer:
+            "د میراث وېش له کفن، دفن، د پورونو ادا کولو او تر درېیمې برخې پورې د روا وصیت له پلي کولو وروسته د قرآن او سنت له مخې ترسره کېږي.\n" +
+            "د دقیق حساب لپاره د اپلیکېشن د «میراث اسانه وېش» برخه وکاروئ او له مفتي صاحب څخه تایید واخلئ."
+        },
+        {
+          keys: ["اخلاق", "رښتیا", "درواغ", "غیبت", "حسد", "صبر", "شکر"],
+          answer:
+            "نېک اخلاق د ایمان له سترو نښو څخه دي:\n" +
+            "• رسول الله ﷺ فرمایلي: مسلمان هغه دی چې نور مسلمانان د هغه له ژبې او لاس څخه خوندي وي (صحیح البخاري).\n" +
+            "• له غیبت، درواغو او حسد څخه ډډه وکړئ او په سختۍ کې صبر او په نعمت کې شکر وباسئ."
+        }
+      ];
 
       const chatBox = document.getElementById("chatBox");
       const input = document.getElementById("questionInput");
@@ -190,6 +352,20 @@
         chatBox.appendChild(div);
         chatBox.scrollTop = chatBox.scrollHeight;
         return div;
+      }
+
+      function localAnswer(question) {
+        const q = question.toLowerCase();
+        for (let i = 0; i < TOPICS.length; i++) {
+          if (TOPICS[i].keys.some((k) => q.includes(k))) {
+            return TOPICS[i].answer;
+          }
+        }
+        return (
+          "ستاسو پوښتنه مې ترلاسه کړه. دا مهال چمتو شوي دیني موضوعات دا دي:\n" +
+          "اودس، غسل، تیمم، لمونځ، قضا، زکات، روژه، حج، عمره، جنازه، نکاح، قرباني، والدین، صدقه جاريه، توبه، دعا، قرآن، اخلاق او میراث.\n" +
+          "مهرباني وکړئ له دې کلمو څخه یوه په خپله پوښتنه کې ولیکئ، یا د دقیقې فتوې لپاره له معتبرو علماوو پوښتنه وکړئ."
+        );
       }
 
       document.querySelectorAll("#quickChips .chip").forEach((btn) => {
@@ -207,22 +383,24 @@
         addMessage(q, "user");
         const botMsg = addMessage("ځواب چمتو کېږي...", "bot");
 
-        if (!AI_API_URL || AI_API_URL.includes("YOUR-SUBDOMAIN")) {
-          botMsg.textContent = "مهرباني وکړئ په stoman-ai.html کې د AI_API_URL پر ځای د خپل Cloudflare Worker اصلي لینک ولیکئ.";
-          return;
+        if (AI_API_URL && AI_API_URL.startsWith("https://")) {
+          try {
+            const res = await fetch(AI_API_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ question: q })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.answer) {
+                botMsg.textContent = data.answer;
+                return;
+              }
+            }
+          } catch (err) {}
         }
 
-        try {
-          const res = await fetch(AI_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question: q })
-          });
-          const data = await res.json();
-          botMsg.textContent = data.answer || ("تېروتنه: HTTP " + res.status);
-        } catch (err) {
-          botMsg.textContent = "اړیکه ونه نیول شوه: " + err.message;
-        }
+        botMsg.textContent = localAnswer(q);
       });
     })();
   </script>
