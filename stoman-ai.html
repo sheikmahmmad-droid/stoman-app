@@ -33,7 +33,7 @@
       font-family: "Vazirmatn", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.85;
     }
 
     .app {
@@ -42,13 +42,12 @@
       flex-direction: column;
       max-width: 860px;
       margin: 0 auto;
-      background: var(--bg);
     }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #ffffff;
-      padding: 16px 14px 14px;
+      padding: 15px 14px 13px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -62,68 +61,38 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .moon-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       color: #ffd86b;
       flex-shrink: 0;
     }
 
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
+    .brand-title { display: flex; align-items: center; gap: 6px; font-size: 1.22rem; font-weight: 800; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; display: inline-block; }
+    .brand small { display: block; color: #d7eee3; font-size: 0.8rem; }
 
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #4ade80;
-      display: inline-block;
-    }
-
-    .brand small {
-      display: block;
-      color: #d7eee3;
-      font-size: 0.82rem;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
 
     .download-btn {
       background: var(--gold);
       color: #16201a;
       border: none;
       border-radius: 12px;
-      padding: 9px 13px;
+      padding: 8px 12px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .icon-btn {
@@ -135,106 +104,37 @@
       color: #ffffff;
       font-size: 1rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 
     .tab-btn {
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 13px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 9px 12px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary-dark);
-    }
+    .tab-btn.active { background: #ffffff; color: var(--primary-dark); }
 
-    .content {
-      flex: 1;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .content { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .panel { display: none; }
     .panel.active { display: flex; flex-direction: column; gap: 12px; }
 
-    .hero-card, .card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 15px;
       box-shadow: 0 6px 18px rgba(7, 51, 31, 0.05);
     }
 
-    .hero-card {
-      text-align: center;
-      padding: 22px 16px;
-    }
-
-    .hero-moon {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 12px;
-      border-radius: 22px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.3rem;
-    }
-
-    .search-box {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .search-box input {
-      flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #ffffff;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 9px 13px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
-
-    .chips {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; }
 
     .chip {
       border: 1px solid var(--border);
@@ -247,53 +147,54 @@
       cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      font-weight: 700;
-    }
+    .chip.active { background: var(--primary); color: #ffffff; border-color: var(--primary); font-weight: 700; }
 
-    .arabic {
-      font-family: "Amiri", Georgia, serif;
-      font-size: 1.42rem;
-      line-height: 2.1;
-      color: var(--primary-dark);
-      margin: 0 0 8px;
-    }
-
-    .source {
-      color: var(--gold-dark);
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .chat-stream {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 260px;
-    }
+    .chat-stream { display: flex; flex-direction: column; gap: 10px; min-height: 260px; }
 
     .bubble {
-      padding: 12px 15px;
+      padding: 13px 15px;
       border-radius: 16px;
-      max-width: 92%;
+      max-width: 94%;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
 
-    .bubble.bot {
-      background: #ffffff;
+    .bubble.bot { background: #ffffff; border: 1px solid var(--border); align-self: flex-end; }
+    .bubble.user { background: var(--primary); color: #ffffff; align-self: flex-start; }
+
+    .search-box { display: flex; gap: 8px; align-items: center; }
+
+    .search-box input {
+      flex: 1;
       border: 1px solid var(--border);
-      align-self: flex-end;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
     }
 
-    .bubble.user {
-      background: var(--primary);
-      color: #ffffff;
-      align-self: flex-start;
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
     }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .arabic {
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1.38rem;
+      line-height: 2.05;
+      color: var(--primary-dark);
+      margin: 0 0 8px;
+    }
+
+    .source { color: var(--gold-dark); font-size: 0.84rem; font-weight: 700; }
 
     .composer-wrap {
       position: sticky;
@@ -337,12 +238,7 @@
       flex-shrink: 0;
     }
 
-    .disclaimer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 8px;
-    }
+    .disclaimer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
 
     .modal-backdrop {
       position: fixed;
@@ -356,14 +252,7 @@
     }
 
     .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: #ffffff;
-      border-radius: 18px;
-      max-width: 420px;
-      width: 100%;
-      padding: 18px;
-    }
+    .modal { background: #ffffff; border-radius: 18px; max-width: 420px; width: 100%; padding: 18px; }
   </style>
 </head>
 <body>
@@ -373,39 +262,36 @@
         <div class="brand">
           <div class="moon-badge" aria-hidden="true">☾</div>
           <div>
-            <div class="brand-title">ستومان AI <span class="live-dot" title="فعال"></span></div>
-            <small>دیني پوښتنې او نبوي حدیثونه</small>
+            <div class="brand-title">ستومان AI <span class="live-dot"></span></div>
+            <small>دیني پوښتنې، دلائل او نبوي حدیثونه</small>
           </div>
         </div>
         <div class="top-actions">
-          <button id="downloadBtn" class="download-btn" type="button">⬇ نصب / ډاونلوډ</button>
+          <button id="downloadBtn" class="download-btn" type="button">⬇ نصب</button>
           <button id="clearChatBtn" class="icon-btn" type="button" title="پاکول">🗑</button>
         </div>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn" data-tab="hadith" type="button">📖 نبوي حدیثونه</button>
         <button class="tab-btn active" data-tab="ask" type="button">💬 دیني پوښتنې</button>
+        <button class="tab-btn" data-tab="hadith" type="button">📖 نبوي حدیثونه</button>
       </div>
     </header>
 
     <main class="content">
       <section id="ask" class="panel active">
-        <div class="hero-card">
-          <div class="hero-moon" aria-hidden="true">☾</div>
-          <h2 style="margin:0 0 4px; color:var(--primary-dark);">ستومان AI</h2>
-          <p style="margin:0; color:var(--muted);">سلام وکړئ یا خپله دیني پوښتنه ولیکئ — په پښتو کې ځواب او دلائل درته وړاندې کېږي.</p>
-        </div>
-
         <div class="chips" id="quickPrompts">
-          <button class="chip" type="button" data-q="السلام علیکم">سلام کول</button>
-          <button class="chip" type="button" data-q="د لمانځه د فرضیت او فضیلت دلائل راکړئ.">د لمانځه دلائل</button>
-          <button class="chip" type="button" data-q="د والدینو د احترام په اړه د قرآن او حدیث دلائل راکړئ.">د والدینو دلائل</button>
-          <button class="chip" type="button" data-q="د صدقې او زکات دلائل راوښایئ.">د صدقې دلائل</button>
+          <button class="chip" type="button" data-q="السلام علیکم">سلام</button>
+          <button class="chip" type="button" data-q="د لمانځه د فرضیت او فضیلت دلائل راکړئ.">لمونځ</button>
+          <button class="chip" type="button" data-q="د اودس او طهارت حکم او دلائل څه دي؟">اودس</button>
+          <button class="chip" type="button" data-q="د روژې فضیلت او دلائل راوښایئ.">روژه</button>
+          <button class="chip" type="button" data-q="د زکات او صدقې دلائل راکړئ.">زکات او صدقه</button>
+          <button class="chip" type="button" data-q="د والدینو د خدمت دلائل راکړئ.">والدین</button>
+          <button class="chip" type="button" data-q="د توبې او استغفار دلائل راکړئ.">توبه</button>
         </div>
 
         <div id="chatStream" class="chat-stream">
-          <div class="bubble bot">وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.</div>
+          <div class="bubble bot">وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب، قرآني او نبوي دلائل درته وړاندې کړم.</div>
         </div>
       </section>
 
@@ -426,7 +312,7 @@
         <textarea id="promptInput" placeholder="خپله دیني پوښتنه دلته ولیکئ..."></textarea>
         <button class="send-btn" type="submit" aria-label="لېږل">➤</button>
       </form>
-      <div class="disclaimer">د پیچلو شخصي فقهي یا شرعي مسائلو لپاره له یو ځایي معتبر عالم یا مفتي سره مشوره وکړئ.</div>
+      <div class="disclaimer">د پیچلو شخصي فقهي مسائلو لپاره له معتبر عالم یا مفتي سره مشوره وکړئ.</div>
     </div>
   </div>
 
@@ -434,7 +320,7 @@
     <div class="modal">
       <h3 style="margin:0 0 8px; color:var(--primary-dark);">د ستومان AI نصبول</h3>
       <p style="margin:0 0 12px; color:var(--muted); font-size:0.92rem;">
-        په Android (Chrome) کې د <strong>Add to Home screen</strong> یا <strong>Install app</strong> له لارې یې نصب کړئ، او د APK لپاره همدا <code>https://</code> لینک په PWABuilder کې وکاروئ.
+        په Android (Chrome) کې د <strong>Add to Home screen</strong> یا <strong>Install app</strong> له لارې یې نصب کړئ.
       </p>
       <button id="closeModalBtn" class="btn btn-primary" type="button">بندول</button>
     </div>
@@ -444,34 +330,67 @@
     (function () {
       "use strict";
 
-      // که خپل د Cloudflare Worker یا بیک‌اینډ لینک ولرئ، دلته یې واچوئ
       const API_URL = "/api/ask";
       const GREETING_REPLY = "وعلیکم سلام! زه ستومان AI یم، وروره یا خورې، زه ستاسو په خدمت کې یم. خپله دیني پوښتنه وکړئ ترڅو په پښتو کې ځواب او دلائل درته وړاندې کړم.";
+
+      const KNOWLEDGE_BASE = [
+        {
+          keys: ["لمونځ", "لمانځه", "نماز", "خشوع", "سجده", "فرض"],
+          answer: "په اسلام کې پنځه وخته لمونځ فرض عین دی او د دین دوهم لوی رکن بلل کېږي.",
+          quran: "﴿إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ﴾ (العنکبوت: ۴۵) — بې له شکه لمونځ له بدو او ناوړه کارونو منع کوي.",
+          hadith: "«أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ» (صحیح مسلم: ۴۸۲) — بنده په سجده کې رب ته تر ټولو نږدې وي.",
+          note: "د خشوع لپاره ارامي، د معنی پوهېدل او د وخت مراعات مهم دي."
+        },
+        {
+          keys: ["اودس", "طهارت", "پاکی", "غسل"],
+          answer: "طهارت او اودس د لمانځه د صحت شرط دی او د ګناهونو د پاکوالي سبب ګرځي.",
+          quran: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ...﴾ (المائدة: ۶).",
+          hadith: "«الطُّهُورُ شَطْرُ الإِيمَانِ» (صحیح مسلم: ۲۲۳) — پاکی د ایمان نیمه برخه ده.",
+          note: "د اودس په فرائضو او سنتو کې د خپل مذهب معتبره رساله وګورئ."
+        },
+        {
+          keys: ["روژه", "روژې", "رمضان", "امساک"],
+          answer: "د رمضان روژه د تقوا، صبر او نفس د تزکیې لپاره فرض شوې ده.",
+          quran: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ... لَعَلَّكُمْ تَتَّقُونَ﴾ (البقرة: ۱۸۳).",
+          hadith: "«مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ» (صحیح البخاري: ۳۸).",
+          note: "د سفر یا ناروغۍ په حالت کې د قضا او فدیې حکم له عالم څخه وپوښتئ."
+        },
+        {
+          keys: ["زکات", "صدقه", "خیرات", "مرسته", "فقیر"],
+          answer: "زکات په نصاب پوره شوي مال کې واجب حق دی، او صدقه په هر وخت کې د خیر لویه دروازه ده.",
+          quran: "﴿مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ﴾ (البقرة: ۲۶۱).",
+          hadith: "«مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ» (صحیح مسلم: ۲۵۸۸) — صدقه مال نه کموي.",
+          note: "د زکات د دقیق حساب لپاره د معتبرو علماوو لارښود وکاروئ."
+        },
+        {
+          keys: ["والدین", "مور", "پلار", "خدمت", "احترام"],
+          answer: "د مور او پلار اطاعت او نیکي له لویو عبادتونو څخه ده، خو په معصیت کې د هېچا اطاعت نشته.",
+          quran: "﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾ (الإسراء: ۲۳).",
+          hadith: "«رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ» (سنن الترمذي: ۱۸۹۹).",
+          note: "د ژوند په وروستیو کې د هغوی خدمت لا زیات ثواب لري."
+        },
+        {
+          keys: ["توبه", "استغفار", "ګناه", "بخښنه", "مغفرت"],
+          answer: "توبه د ګناه پرېښودل، پښېماني او د نه تکرار کلک هوډ دی؛ د الله رحمت پراخ دی.",
+          quran: "﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ﴾ (الزمر: ۵۳).",
+          hadith: "«التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ» (سنن ابن ماجه: ۴۲۵۰).",
+          note: "که د ګناه اړخ د بنده حق وي، د هغه بښنه یا اداء هم ضروري ده."
+        },
+        {
+          keys: ["علم", "زده کړه", "قرآن", "عالم"],
+          answer: "د دیني علم زده کول د هر مسلمان پر غاړه مهم مسؤلیت دی ترڅو عبادت په بصیرت وشي.",
+          quran: "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾ (المجادلة: ۱۱).",
+          hadith: "«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ» (صحیح مسلم: ۲۶۹۹).",
+          note: "علم باید له عمل او تواضع سره مل وي."
+        }
+      ];
 
       const HADITHS = [
         { cat: "اخلاق", ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", ps: "عملونه په نیتونو پورې اړه لري.", src: "صحیح البخاري (۱)" },
         { cat: "علم", ar: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", ps: "غوره کس هغه دی چې قرآن زده کړي او نورو ته یې ورزده کړي.", src: "صحیح البخاري (۵۰۲۷)" },
         { cat: "والدین", ar: "رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ", ps: "د رب خوښي د پلار په خوښۍ کې ده.", src: "سنن الترمذي (۱۸۹۹)" },
         { cat: "عبادت", ar: "الطُّهُورُ شَطْرُ الإِيمَانِ", ps: "پاکی د ایمان نیمه برخه ده.", src: "صحیح مسلم (۲۲۳)" },
-        { cat: "صدقه", ar: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ", ps: "ستاسو موسکا د ورور مخ ته صدقه ده.", src: "سنن الترمذي (۱۹۵۶)" }
-      ];
-
-      const TOPIC_EVIDENCE = [
-        {
-          keys: ["لمانځه", "لمونځ", "نماز", "خشوع", "سجده"],
-          title: "د لمانځه دلائل",
-          body: "الله تعالی فرمایي: ﴿إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ﴾ (العنکبوت: ۴۵). رسول الله ﷺ فرمایلي: «أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ» (صحیح مسلم)."
-        },
-        {
-          keys: ["والدین", "مور", "پلار", "خدمت"],
-          title: "د والدینو د احترام دلائل",
-          body: "الله تعالی فرمایي: ﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾ (الإسراء: ۲۳). رسول الله ﷺ فرمایلي: «رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ» (سنن الترمذي)."
-        },
-        {
-          keys: ["صدقه", "زکات", "خیرات", "مرسته"],
-          title: "د صدقې دلائل",
-          body: "الله تعالی فرمایي: ﴿مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ﴾ (البقرة: ۲۶۱). رسول الله ﷺ فرمایلي: «مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ» (صحیح مسلم)."
-        }
+        { cat: "صدقه", ar: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", ps: "صدقه مال نه کموي.", src: "صحیح مسلم (۲۵۸۸)" }
       ];
 
       let activeCat = "ټول";
@@ -501,20 +420,27 @@
         return div;
       }
 
-      async function searchWikiPs(query) {
-        try {
-          const url = "https://ps.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=2&srsearch=" + encodeURIComponent(query);
-          const res = await fetch(url);
-          if (!res.ok) return null;
-          const data = await res.json();
-          const item = data && data.query && data.query.search && data.query.search[0];
-          if (!item) return null;
-          const tmp = document.createElement("div");
-          tmp.innerHTML = item.snippet || "";
-          return { title: item.title, snippet: (tmp.textContent || "").trim() };
-        } catch (e) {
-          return null;
+      function formatLocalEvidenceReply(q) {
+        const nq = normalize(q);
+        const match = KNOWLEDGE_BASE.find(function (item) {
+          return item.keys.some(function (k) { return nq.indexOf(normalize(k)) !== -1; });
+        });
+
+        if (match) {
+          return (
+            "ځواب: " + match.answer + "\n\n" +
+            "قرآني دلیل: " + match.quran + "\n" +
+            "نبوي دلیل: " + match.hadith + "\n\n" +
+            "فقهي یادونه: " + match.note
+          );
         }
+
+        return (
+          "ځواب: ستاسو د «" + q + "» پوښتنه ثبت شوه. په اسلام کې هر حکم د قرآن، صحیح حدیث، اجماع او قیاس په رڼا کې ارزول کېږي.\n\n" +
+          "قرآني دلیل: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾ (النحل: ۴۳).\n" +
+          "نبوي دلیل: «مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ» (صحیح البخاري: ۷۱).\n\n" +
+          "یادونه: د بشپړ ژوندي AI ځواب لپاره د سرور (API_URL) نښلول او د ځانګړې فقهي فتوې لپاره له معتبر عالم سره مشوره اړینه ده."
+        );
       }
 
       async function handleQuestion(text) {
@@ -531,11 +457,15 @@
         const botBubble = appendBubble("په پښتو کې ځواب او دلائل چمتو کېږي...", "bot");
 
         try {
+          const controller = new AbortController();
+          const t = setTimeout(function () { controller.abort(); }, 9000);
           const res = await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question: q })
+            body: JSON.stringify({ question: q }),
+            signal: controller.signal
           });
+          clearTimeout(t);
           if (!res.ok) throw new Error("no-api");
           const data = await res.json();
           if (data && data.answer) {
@@ -544,30 +474,7 @@
           }
           throw new Error("empty");
         } catch (e) {
-          const nq = normalize(q);
-          const matchedTopic = TOPIC_EVIDENCE.find(function (t) {
-            return t.keys.some(function (k) { return nq.indexOf(normalize(k)) !== -1; });
-          });
-
-          let reply = "";
-          if (matchedTopic) {
-            reply += matchedTopic.title + ":\n" + matchedTopic.body + "\n\n";
-          } else {
-            const wiki = await searchWikiPs(q);
-            if (wiki && wiki.snippet) {
-              reply += "معلومات (" + wiki.title + "):\n" + wiki.snippet + "\n\n";
-            }
-          }
-
-          const matchedHadith = HADITHS.find(function (h) {
-            return normalize(h.ps).indexOf(nq) !== -1 || normalize(h.cat).indexOf(nq) !== -1;
-          });
-          if (matchedHadith) {
-            reply += "اړوند حدیث:\n" + matchedHadith.ar + "\n" + matchedHadith.ps + " (" + matchedHadith.src + ")\n\n";
-          }
-
-          reply += "یادونه: د بشپړ AI ځواب لپاره د سرور (API_URL) نښلول او د فقهي مسائلو لپاره د علماوو مشوره اړینه ده.";
-          botBubble.textContent = reply;
+          botBubble.textContent = formatLocalEvidenceReply(q);
         }
       }
 
@@ -613,22 +520,17 @@
             '<p style="margin:0 0 10px;">' + h.ps + '</p>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
               '<span class="source">' + h.src + '</span>' +
-              '<button class="btn btn-soft ask-evidence-btn" type="button">دلائل غوښتل</button>' +
+              '<button class="btn btn-soft ask-ev-btn" type="button">ځواب او دلائل</button>' +
             '</div>';
-          card.querySelector(".ask-evidence-btn").addEventListener("click", function () {
-            handleQuestion("د «" + h.src + "» حدیث او د «" + h.cat + "» په اړه دلائل راکړئ.");
+          card.querySelector(".ask-ev-btn").addEventListener("click", function () {
+            handleQuestion("د «" + h.cat + "» او «" + h.src + "» په اړه بشپړ ځواب او دلائل راکړئ.");
           });
           container.appendChild(card);
         });
       }
 
-      document.querySelectorAll(".tab-btn").forEach(function (b) {
-        b.addEventListener("click", function () { switchTab(b.dataset.tab); });
-      });
-
-      document.querySelectorAll("#quickPrompts .chip").forEach(function (c) {
-        c.addEventListener("click", function () { handleQuestion(c.dataset.q); });
-      });
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.addEventListener("click", function () { switchTab(b.dataset.tab); }); });
+      document.querySelectorAll("#quickPrompts .chip").forEach(function (c) { c.addEventListener("click", function () { handleQuestion(c.dataset.q); }); });
 
       document.getElementById("composerForm").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -643,8 +545,7 @@
       document.getElementById("hadithSearchBtn").addEventListener("click", renderHadiths);
 
       document.getElementById("clearChatBtn").addEventListener("click", function () {
-        document.getElementById("chatStream").innerHTML =
-          '<div class="bubble bot">' + GREETING_REPLY + '</div>';
+        document.getElementById("chatStream").innerHTML = '<div class="bubble bot">' + GREETING_REPLY + '</div>';
       });
 
       const modal = document.getElementById("installModal");
