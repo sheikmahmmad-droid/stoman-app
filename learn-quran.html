@@ -977,14 +977,30 @@
           hearBtn.className = "res-hear-btn";
           hearBtn.textContent = "واورئ";
           hearBtn.addEventListener("click", function () {
-            if (isFinite(player.duration) && player.duration > 0) {
-              var before = 0;
-              for (var k = 0; k < idx; k++) before += weights[k];
-              player.currentTime = (before / totalWeight) * player.duration;
+            stopAudio();
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+              var u = new SpeechSynthesisUtterance(w.raw);
+              u.lang = "ar-SA";
+              u.rate = 0.78;
+              window.speechSynthesis.speak(u);
+              return;
             }
+            var before = 0;
+            for (var k = 0; k < idx; k++) before += weights[k];
+            var startRatio = before / totalWeight;
+            var endRatio = (before + weights[idx]) / totalWeight;
             startAudio();
+            var sliceTimer = setInterval(function () {
+              if (!isFinite(player.duration) || player.duration <= 0) return;
+              if (player.currentTime < player.duration * startRatio) {
+                player.currentTime = player.duration * startRatio;
+              } else if (player.currentTime >= player.duration * endRatio) {
+                clearInterval(sliceTimer);
+                stopAudio();
+              }
+            }, 60);
           });
-
           card.appendChild(arSpan);
           card.appendChild(noteSpan);
           card.appendChild(hearBtn);
