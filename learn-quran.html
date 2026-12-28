@@ -16,8 +16,6 @@
       --card: #ffffff;
       --ink: #1f2933;
       --red: #e53935;
-      --red-soft: #fff2f2;
-      --red-border: #f5c2c2;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,7 +26,7 @@
     }
     .hero {
       background: linear-gradient(135deg, #27a382, #63cfa5);
-      color: #ffffff;
+      color: #fff;
       padding: 16px 16px 34px;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
@@ -52,7 +50,7 @@
       height: 38px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
+      color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -60,35 +58,24 @@
       font-size: 19px;
       flex-shrink: 0;
     }
-    .surah-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.3;
-      min-width: 0;
-    }
     .surah-select-top {
       background: transparent;
       border: none;
-      color: #ffffff;
+      color: #fff;
       font-family: inherit;
       font-size: 16px;
       font-weight: 700;
       padding: 0;
-      cursor: pointer;
+      max-width: 210px;
     }
     .surah-select-top option {
       color: #1f2933;
-      background: #ffffff;
+      background: #fff;
     }
     .hero-sub {
+      display: block;
       font-size: 13px;
       opacity: 0.94;
-    }
-    .hero-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
     }
     .pill-badge {
       background: rgba(255, 255, 255, 0.24);
@@ -97,21 +84,7 @@
       padding: 4px 10px;
       font-size: 12px;
       font-weight: 700;
-      white-space: nowrap;
     }
-    .rec-pill {
-      display: none;
-      background: rgba(255, 255, 255, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      direction: ltr;
-    }
-    body.is-recording .hero-badges .normal-badge { display: none; }
-    body.is-recording .rec-pill { display: inline-flex; align-items: center; gap: 5px; }
-
     .container {
       max-width: 640px;
       margin: -20px auto 26px;
@@ -141,17 +114,15 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #27a382, #53c79e);
-      transition: width 0.25s ease;
     }
     .nav-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       margin-bottom: 14px;
     }
     .nav-pill {
       background: linear-gradient(135deg, #2ba884, #49be96);
-      color: #ffffff;
+      color: #fff;
       border: none;
       border-radius: 999px;
       padding: 9px 18px;
@@ -160,37 +131,44 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .nav-pill:disabled,
-    body.is-recording .nav-pill {
+    .nav-pill:disabled {
       background: #e8eeec;
       color: #9aa7a4;
-      cursor: default;
     }
     .status-banner {
       background: #fbf3de;
       border: 1px solid #eedcb1;
       color: #5c4b23;
       border-radius: 14px;
-      padding: 9px 14px;
+      padding: 9px 12px;
       font-size: 13px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    body.is-recording .status-banner {
-      display: none;
+    .dl-btn {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
     }
     .tools-pill {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e2ebe9;
       border-radius: 999px;
       padding: 7px 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      margin-bottom: 14px;
     }
     .icon-tool {
       background: none;
@@ -199,27 +177,25 @@
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      padding: 2px 4px;
     }
-    .icon-tool.active {
-      color: var(--teal);
-    }
+    .icon-tool.active { color: var(--teal); }
     .ayah-stage {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 8px 6px;
-      padding: 6px 4px 10px;
-      line-height: 2.2;
+      padding: 12px 6px;
+      line-height: 2.5;
     }
     .word {
-      font-family: 'Amiri Quran', serif;
-      font-size: 36px;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 34px;
+      font-weight: 400;
+      font-feature-settings: "mark" 0, "mkmk" 0;
       color: #111827;
       padding: 4px 8px;
       border-radius: 8px;
-      transition: background 0.14s ease, color 0.14s ease;
       cursor: pointer;
     }
     .word.playing-word {
@@ -227,12 +203,12 @@
       color: #178c73;
     }
     .word.spoken-ok {
-      color: #14805c;
       background: #e5f7f0;
+      color: #14805c;
     }
-    .word.spoken-miss {
-      color: #c62828;
-      background: #fdecec;
+    .kasra-low {
+      display: inline-block;
+      transform: translateY(0.5em);
     }
     .ayah-circle {
       display: inline-flex;
@@ -244,304 +220,88 @@
       border: 1.5px solid #cbd5e1;
       color: #64748b;
       font-size: 14px;
-      margin-right: 4px;
     }
     .tr-text {
       text-align: center;
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.85;
       color: #4b5563;
-      padding: 4px 8px 16px;
+      padding: 4px 8px 14px;
     }
-    body.hide-tr .tr-text,
-    body.is-recording .tr-text {
-      display: none;
-    }
-    .turn-card {
-      background: #f5f9f8;
-      border: 1px solid #d5e6e1;
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .turn-icon {
-      font-size: 22px;
-      color: var(--teal);
-      flex-shrink: 0;
-    }
-    .turn-copy strong {
+    body.hide-tr .tr-text { display: none; }
+    .manual-btn {
       display: block;
-      font-size: 15px;
-      color: var(--teal);
-      margin-bottom: 2px;
-    }
-    .turn-copy span {
-      font-size: 13px;
-      color: #5b6770;
-      line-height: 1.6;
-    }
-    body.is-recording .turn-card {
-      display: none;
-    }
-    .rec-stats {
-      display: none;
-      justify-content: center;
-      gap: 16px;
-      font-size: 13px;
-      color: #5b6770;
-      margin: 4px 0 12px;
-    }
-    .dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-left: 4px;
-    }
-    .dot-green { background: #1d9a6c; }
-    .dot-red { background: #e53935; }
-    .dot-gray { background: #cbd5e1; }
-    .rec-banner {
-      display: none;
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
-      border-radius: 16px;
-      padding: 13px 16px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-    .rec-banner strong {
-      display: block;
-      color: var(--red);
-      font-size: 15px;
-    }
-    .rec-banner span {
-      font-size: 12.5px;
-      color: #8c4a4a;
-    }
-    .wave {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .wave i {
-      display: block;
-      width: 3.5px;
-      height: 10px;
-      background: var(--red);
-      border-radius: 4px;
-      animation: bounce 0.8s infinite ease-in-out;
-    }
-    .wave i:nth-child(2) { animation-delay: 0.12s; height: 18px; }
-    .wave i:nth-child(3) { animation-delay: 0.24s; height: 24px; }
-    .wave i:nth-child(4) { animation-delay: 0.36s; height: 14px; }
-    .wave i:nth-child(5) { animation-delay: 0.48s; height: 22px; }
-    .wave i:nth-child(6) { animation-delay: 0.6s; height: 12px; }
-    @keyframes bounce {
-      0%, 100% { transform: scaleY(0.45); }
-      50% { transform: scaleY(1.1); }
-    }
-    .big-stop-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-top: 22px;
-    }
-    .big-stop-btn {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: none;
-      background: radial-gradient(circle, #ef4444, #dc2626);
-      box-shadow: 0 0 0 10px rgba(239, 68, 68, 0.14);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--teal);
+      background: #eaf7f3;
+      color: #146856;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-    }
-    .big-stop-square {
-      width: 22px;
-      height: 22px;
-      background: #ffffff;
-      border-radius: 5px;
-    }
-    .big-stop-label {
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 600;
-    }
-    body.is-recording .rec-stats,
-    body.is-recording .rec-banner,
-    body.is-recording .big-stop-wrap {
-      display: flex;
-    }
-    .bottom-dock {
-      display: block;
-    }
-    body.is-recording .bottom-dock {
-      display: none;
     }
     .player-card {
       background: linear-gradient(135deg, #279c7d, #62cca3);
-      color: #ffffff;
+      color: #fff;
       border-radius: 20px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(32, 138, 110, 0.18);
     }
     .player-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .play-circle {
       width: 44px;
       height: 44px;
       border-radius: 50%;
       border: none;
-      background: #ffffff;
+      background: #fff;
       color: var(--teal);
       font-size: 17px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .player-mid {
+    .reciter-select {
       flex: 1;
-      min-width: 0;
-    }
-    .reciter-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 6px;
-      gap: 6px;
-    }
-    .reciter-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 600;
-    }
-    .eq-bars {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
-    .eq-bars span {
-      flex: 1;
-      height: 6px;
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.35);
-    }
-    .eq-bars span.lit {
-      background: #ffffff;
-    }
-    .change-btn {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 7px 12px;
+      border-radius: 999px;
+      padding: 6px 10px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
     }
-    .mic-start-btn {
+    .reciter-select option {
+      color: #1f2933;
+      background: #fff;
+    }
+    .mic-btn {
       width: 100%;
       border: none;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 11px;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
-    .mic-start-btn.locked {
-      opacity: 0.78;
-    }
-    .continue-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #279b7c, #4dc199);
-      color: #ffffff;
-      padding: 13px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.48);
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 40;
-      padding: 12px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-sheet {
-      width: 100%;
-      max-width: 520px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 16px;
-    }
-    .modal-sheet h3 {
-      margin: 0 0 12px;
-      font-size: 16px;
-      color: var(--teal);
-    }
-    .reciter-option {
-      width: 100%;
-      text-align: right;
-      border: 1px solid #d7e3e0;
-      background: #f8fbfa;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-    }
-    .reciter-option.selected {
-      border-color: var(--teal);
-      background: #e4f5ef;
-      font-weight: 700;
+    .mic-btn.active {
+      background: var(--red);
     }
     .err-msg {
       text-align: center;
       color: #b91c1c;
       font-size: 13px;
-      margin-bottom: 10px;
-      min-height: 18px;
+      margin-bottom: 8px;
     }
   </style>
 </head>
@@ -550,16 +310,12 @@
     <div class="hero-inner">
       <div class="hero-right">
         <a href="./index.html" class="back-circle" aria-label="کورپاڼه">‹</a>
-        <div class="surah-meta">
-          <select id="surah-select" class="surah-select-top" aria-label="سورت وټاکئ"></select>
-          <span class="hero-sub" id="hero-sub">آیت 1 د 7 نه</span>
+        <div>
+          <select id="surah-select" class="surah-select-top" aria-label="سورت"></select>
+          <span class="hero-sub" id="hero-sub">آیت 1</span>
         </div>
       </div>
-      <div class="hero-badges">
-        <span class="pill-badge normal-badge" id="xp-badge">⭐ 0 XP</span>
-        <span class="pill-badge normal-badge">BETA</span>
-        <span class="rec-pill" id="rec-pill">● REC 0:00</span>
-      </div>
+      <span class="pill-badge" id="xp-badge">⭐ 0 XP</span>
     </div>
   </header>
 
@@ -567,7 +323,7 @@
     <section class="progress-card">
       <div class="progress-top">
         <span>د سورت پرمختګ</span>
-        <span id="progress-sub">آیت 1 د 7 نه</span>
+        <span id="progress-sub">آیت 1</span>
       </div>
       <div class="track"><div class="fill" id="progress-fill"></div></div>
     </section>
@@ -577,159 +333,94 @@
       <button type="button" class="nav-pill" id="next-btn">راتلونکی آیت ›</button>
     </div>
 
-    <div class="status-banner" id="status-banner">
-      <span>🌙</span>
-      <span id="status-text">تلاوت د اورېدو لپاره چمتو دی.</span>
+    <div class="status-banner">
+      <span id="status-text">تلاوت چمتو دی.</span>
+      <button type="button" class="dl-btn" id="dl-btn">⬇ آفلاین خوندي کول</button>
     </div>
 
     <div class="tools-pill">
-      <button type="button" class="icon-tool" id="font-btn" title="د خط کچه">TT</button>
-      <button type="button" class="icon-tool active" id="tr-btn" title="پښتو ژباړه">文A</button>
-      <button type="button" class="icon-tool" id="bookmark-btn" title="نښان">🔖</button>
-      <button type="button" class="icon-tool" id="star-btn" title="خوښه">☆</button>
+      <button type="button" class="icon-tool" id="font-btn">TT</button>
+      <button type="button" class="icon-tool active" id="tr-btn">文A</button>
     </div>
 
     <div class="ayah-stage" id="ayah-stage">سورت راوړل کېږي...</div>
     <div class="tr-text" id="tr-text"></div>
     <div class="err-msg" id="err-msg"></div>
 
-    <div class="turn-card">
-      <span class="turn-icon">🎙️</span>
-      <div class="turn-copy">
-        <strong>اوس ستاسو وار دی</strong>
-        <span>مایک باندې کلیک وکړئ او دا آیت تلاوت کړئ. لکه څنګه چې تاسو کلمې وایاست هغه شنه کېږي.</span>
+    <button type="button" class="manual-btn" id="manual-btn">بې انټرنېټه تمرین: بله کلمه ✓</button>
+
+    <section class="player-card">
+      <div class="player-row">
+        <button type="button" class="play-circle" id="play-btn">▶</button>
+        <select id="reciter-select" class="reciter-select" aria-label="قاري"></select>
+        <span id="time-label" style="font-size:13px;direction:ltr;">0:00</span>
       </div>
-    </div>
-
-    <div class="rec-stats">
-      <span><i class="dot dot-green"></i><b id="stat-heard">0</b> اورېدل شوي</span>
-      <span><i class="dot dot-red"></i><b id="stat-missed">0</b> پاتې شوي</span>
-      <span><i class="dot dot-gray"></i><b id="stat-left">0</b> پاتې</span>
-    </div>
-
-    <div class="rec-banner">
-      <div>
-        <strong>اورېدل کېږي – موږ تاسو اورو</strong>
-        <span>دوام ورکړئ – کله چې پای ته ورسېږي دا به پخپله ودرېږي</span>
-      </div>
-      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-
-    <div class="big-stop-wrap">
-      <button type="button" class="big-stop-btn" id="big-stop-btn" aria-label="درول">
-        <span class="big-stop-square"></span>
-      </button>
-      <span class="big-stop-label">د وختي درولو لپاره کلیک وکړئ</span>
-    </div>
-
-    <div class="bottom-dock">
-      <div class="player-card">
-        <div class="player-row">
-          <button type="button" class="play-circle" id="play-btn" aria-label="غږول">▶</button>
-          <div class="player-mid">
-            <div class="reciter-line">
-              <span class="reciter-name" id="reciter-label">Abdur-Rahman as-Sudais</span>
-              <span id="time-label" style="direction:ltr;">0:00</span>
-            </div>
-            <div class="eq-bars" id="eq-bars"></div>
-          </div>
-          <button type="button" class="change-btn" id="change-reciter-btn">بدل کړئ</button>
-        </div>
-        <button type="button" class="mic-start-btn" id="mic-btn">
-          <span>🎙️</span>
-          <span id="mic-label">د تلاوت پیل کولو لپاره کلیک وکړئ</span>
-        </button>
-      </div>
-      <button type="button" class="continue-btn" id="continue-btn">دوام</button>
-    </div>
+      <button type="button" class="mic-btn" id="mic-btn">🎙️ د مایک تمرین پیل کړئ</button>
+    </section>
   </main>
-
-  <div class="modal-backdrop" id="reciter-modal">
-    <div class="modal-sheet">
-      <h3>قاري وټاکئ</h3>
-      <div id="reciter-list"></div>
-    </div>
-  </div>
 
   <script>
     (function () {
       "use strict";
 
-      const API_BASE = "https://api.alquran.cloud/v1";
-      const AUDIO_CDN = "https://cdn.islamic.network/quran/audio";
+      var API_BASE = "https://alquran.cloud";
+      var AUDIO_CDN = "https://islamic.network";
+      var OFFLINE_CACHE = "stoman-quran-audio-v1";
 
-      const RECITERS = [
-        { id: "ar.sudais", name: "Abdur-Rahman as-Sudais", ps: "عبدالرحمن السديس", bitrates: [192, 64] },
-        { id: "ar.alafasy", name: "Mishary Alafasy", ps: "مشاري راشد العفاسي", bitrates: [128, 64, 32] },
-        { id: "ar.husary", name: "Mahmoud Al-Husary", ps: "محمود خليل الحصري", bitrates: [128, 64] },
-        { id: "ar.minshawi", name: "Mohamed Al-Minshawi", ps: "محمد صديق المنشاوي", bitrates: [128, 64] },
-        { id: "ar.abdulbasit", name: "Abdul Basit", ps: "عبدالباسط عبدالصمد", bitrates: [192, 64] }
+      var RECITERS = [
+        { id: "ar.abdurrahmaansudais", name: "عبدالرحمن السديس", bitrates: [192, 64] },
+        { id: "ar.alafasy", name: "مشاري راشد العفاسي", bitrates: [128, 64] },
+        { id: "ar.husary", name: "محمود خليل الحصري", bitrates: [128, 64] },
+        { id: "ar.minshawi", name: "محمد صديق المنشاوي", bitrates: [128] },
+        { id: "ar.abdulbasitmurattal", name: "عبدالباسط عبدالصمد", bitrates: [192, 64] }
       ];
 
-      const surahSelect = document.getElementById("surah-select");
-      const heroSub = document.getElementById("hero-sub");
-      const progressSub = document.getElementById("progress-sub");
-      const progressFill = document.getElementById("progress-fill");
-      const xpBadge = document.getElementById("xp-badge");
-      const recPill = document.getElementById("rec-pill");
-      const prevBtn = document.getElementById("prev-btn");
-      const nextBtn = document.getElementById("next-btn");
-      const continueBtn = document.getElementById("continue-btn");
-      const statusText = document.getElementById("status-text");
-      const stageEl = document.getElementById("ayah-stage");
-      const trEl = document.getElementById("tr-text");
-      const errEl = document.getElementById("err-msg");
-      const fontBtn = document.getElementById("font-btn");
-      const trBtn = document.getElementById("tr-btn");
-      const bookmarkBtn = document.getElementById("bookmark-btn");
-      const starBtn = document.getElementById("star-btn");
-      const playBtn = document.getElementById("play-btn");
-      const reciterLabel = document.getElementById("reciter-label");
-      const timeLabel = document.getElementById("time-label");
-      const eqBars = document.getElementById("eq-bars");
-      const changeReciterBtn = document.getElementById("change-reciter-btn");
-      const micBtn = document.getElementById("mic-btn");
-      const micLabel = document.getElementById("mic-label");
-      const bigStopBtn = document.getElementById("big-stop-btn");
-      const statHeard = document.getElementById("stat-heard");
-      const statMissed = document.getElementById("stat-missed");
-      const statLeft = document.getElementById("stat-left");
-      const modalEl = document.getElementById("reciter-modal");
-      const reciterListEl = document.getElementById("reciter-list");
+      var surahSelect = document.getElementById("surah-select");
+      var reciterSelect = document.getElementById("reciter-select");
+      var heroSub = document.getElementById("hero-sub");
+      var progressSub = document.getElementById("progress-sub");
+      var progressFill = document.getElementById("progress-fill");
+      var xpBadge = document.getElementById("xp-badge");
+      var prevBtn = document.getElementById("prev-btn");
+      var nextBtn = document.getElementById("next-btn");
+      var statusText = document.getElementById("status-text");
+      var dlBtn = document.getElementById("dl-btn");
+      var stageEl = document.getElementById("ayah-stage");
+      var trEl = document.getElementById("tr-text");
+      var errEl = document.getElementById("err-msg");
+      var fontBtn = document.getElementById("font-btn");
+      var trBtn = document.getElementById("tr-btn");
+      var manualBtn = document.getElementById("manual-btn");
+      var playBtn = document.getElementById("play-btn");
+      var timeLabel = document.getElementById("time-label");
+      var micBtn = document.getElementById("mic-btn");
 
-      for (let i = 0; i < 12; i++) {
-        eqBars.appendChild(document.createElement("span"));
-      }
+      var player = new Audio();
+      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var rec = null;
+      var listening = false;
 
-      const player = new Audio();
-      player.preload = "none";
+      var surahNum = Number(localStorage.getItem("stoman_learn_surah") || "1");
+      var ayahIdx = Number(localStorage.getItem("stoman_learn_ayah_idx") || "0");
+      var xp = Number(localStorage.getItem("stoman_learn_xp") || "0");
+      var ayahs = [];
+      var words = [];
+      var weights = [];
+      var totalWeight = 1;
+      var localPashto = null;
+      var fontSize = 34;
+      var cursor = 0;
+      var candidates = [];
+      var candIdx = 0;
 
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let recognition = null;
-      let recTimer = null;
-      let recSeconds = 0;
-      let isRecording = false;
-
-      let surahNum = Number(localStorage.getItem("stoman_learn_surah") || "1");
-      let ayahIdx = Number(localStorage.getItem("stoman_learn_ayah_idx") || "0");
-      let ayahs = [];
-      let words = [];
-      let weights = [];
-      let totalWeight = 1;
-      let cursor = 0;
-      let heardCount = 0;
-      let missedCount = 0;
-      let localPashto = null;
-      let fontSize = 36;
-      let playSession = 0;
-      let audioCandidates = [];
-      let candidateIdx = 0;
-      let xp = Number(localStorage.getItem("stoman_learn_xp") || "0");
-
-      const savedReciterId = localStorage.getItem("stoman_learn_reciter");
-      let activeReciter = RECITERS.find(r => r.id === savedReciterId) || RECITERS[0];
-      reciterLabel.textContent = activeReciter.name;
       xpBadge.textContent = "⭐ " + xp + " XP";
+      reciterSelect.innerHTML = RECITERS.map(function (r) {
+        return "<option value=\"" + r.id + "\">" + r.name + "</option>";
+      }).join("");
+      var savedRec = localStorage.getItem("stoman_learn_reciter");
+      if (savedRec && RECITERS.some(function (r) { return r.id === savedRec; })) {
+        reciterSelect.value = savedRec;
+      }
 
       function normalizeArabic(s) {
         return String(s || "")
@@ -741,302 +432,148 @@
           .trim();
       }
 
-      function fmtTime(sec) {
-        if (!isFinite(sec) || sec < 0) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return m + ":" + String(s).padStart(2, "0");
-      }
-
-      function pickText(entry) {
-        if (!entry) return "";
-        if (typeof entry === "string") return entry;
-        return entry.translation || entry.text || entry.ps || entry.tafsir || "";
+      function formatWordHtml(raw) {
+        var out = "";
+        for (var i = 0; i < raw.length; i++) {
+          var ch = raw[i];
+          var next = raw[i + 1];
+          if ((ch === "\u0651" && next === "\u0650") || (ch === "\u0650" && next === "\u0651")) {
+            out += "\u0651<span class=\"kasra-low\">\u0650</span>";
+            i += 1;
+          } else {
+            out += ch;
+          }
+        }
+        return out;
       }
 
       function getPashto(sNum, aNum) {
         if (!localPashto) return "";
-        const s = String(sNum);
-        const a = String(aNum);
-        if (localPashto[s + ":" + a]) return pickText(localPashto[s + ":" + a]);
-        if (localPashto[s] && localPashto[s][a]) return pickText(localPashto[s][a]);
-        if (Array.isArray(localPashto)) {
-          const hit = localPashto.find(x =>
-            Number(x.surah || x.sura || x.surah_number) === Number(sNum) &&
-            Number(x.ayah || x.aya || x.ayah_number || x.numberInSurah) === Number(aNum)
-          );
-          if (hit) return pickText(hit);
-        }
+        var s = String(sNum);
+        var a = String(aNum);
+        var val = localPashto[s + ":" + a] || (localPashto[s] && localPashto[s][a]);
+        if (typeof val === "string") return val;
+        if (val) return val.translation || val.text || val.ps || val.tafsir || "";
         return "";
       }
-
-      function buildAudioUrls(globalAyahNumber) {
-        return activeReciter.bitrates.map(
-          br => AUDIO_CDN + "/" + br + "/" + activeReciter.id + "/" + globalAyahNumber + ".mp3"
-        );
-      }
-
-      function updateRecCounters() {
-        statHeard.textContent = String(heardCount);
-        statMissed.textContent = String(missedCount);
-        statLeft.textContent = String(Math.max(0, words.length - cursor));
-      }
-
-      function savePosition() {
-        try {
-          localStorage.setItem("stoman_learn_surah", String(surahNum));
-          localStorage.setItem("stoman_learn_ayah_idx", String(ayahIdx));
-        } catch (_) {}
-      }
-
-      function stopAudio() {
-        playSession += 1;
-        player.pause();
-        playBtn.textContent = "▶";
-        micBtn.classList.remove("locked");
-        micLabel.textContent = "د تلاوت پیل کولو لپاره کلیک وکړئ";
-        words.forEach(w => w.el.classList.remove("playing-word"));
-        eqBars.querySelectorAll("span").forEach(b => b.classList.remove("lit"));
-      }
-
-      function playNextCandidate(sessionId) {
-        if (sessionId !== playSession) return;
-        if (candidateIdx >= audioCandidates.length) {
-          errEl.textContent = "د غږ فایل ونه غږېد؛ انټرنېټ یا بل قاري وازموئ.";
-          stopAudio();
-          return;
-        }
-        player.src = audioCandidates[candidateIdx];
-        player.play().then(() => {
-          if (sessionId !== playSession) return;
-          errEl.textContent = "";
-          statusText.textContent = "تلاوت روان دی — کلمې یوه په یوه رنګېږي.";
-          playBtn.textContent = "⏸";
-          micBtn.classList.add("locked");
-          micLabel.textContent = "مایک بند دی – لومړی ټول آیت واورئ";
-        }).catch(() => {
-          if (sessionId !== playSession) return;
-          candidateIdx += 1;
-          playNextCandidate(sessionId);
-        });
-      }
-
-      function startAudio() {
-        const ayah = ayahs[ayahIdx];
-        if (!ayah) return;
-        playSession += 1;
-        const activeSession = playSession;
-        audioCandidates = buildAudioUrls(ayah.number);
-        candidateIdx = 0;
-        playNextCandidate(activeSession);
-      }
-
-      player.addEventListener("error", () => {
-        if (!player.paused && candidateIdx + 1 < audioCandidates.length) {
-          candidateIdx += 1;
-          playNextCandidate(playSession);
-        }
-      });
-
-      player.addEventListener("timeupdate", () => {
-        timeLabel.textContent = fmtTime(player.currentTime);
-        if (!isFinite(player.duration) || player.duration <= 0 || !words.length) return;
-        const ratio = player.currentTime / player.duration;
-        const litCount = Math.round(ratio * 12);
-        eqBars.querySelectorAll("span").forEach((b, i) => b.classList.toggle("lit", i < litCount));
-
-        const target = ratio * totalWeight;
-        let acc = 0;
-        let activeIdx = 0;
-        for (let i = 0; i < weights.length; i++) {
-          acc += weights[i];
-          if (target <= acc) {
-            activeIdx = i;
-            break;
-          }
-        }
-        words.forEach((w, i) => w.el.classList.toggle("playing-word", i === activeIdx));
-      });
-
-      player.addEventListener("ended", () => {
-        statusText.textContent = "آیت بشپړ شو — اوس په مایک کې خپل تمرین وکړئ.";
-        stopAudio();
-      });
 
       function renderAyah() {
         if (!ayahs.length) return;
         if (ayahIdx < 0 || ayahIdx >= ayahs.length) ayahIdx = 0;
-        savePosition();
-        stopAudio();
-        stopRecording();
+        localStorage.setItem("stoman_learn_surah", String(surahNum));
+        localStorage.setItem("stoman_learn_ayah_idx", String(ayahIdx));
+        player.pause();
+        playBtn.textContent = "▶";
         errEl.textContent = "";
-        timeLabel.textContent = "0:00";
         cursor = 0;
-        heardCount = 0;
-        missedCount = 0;
 
-        const ayah = ayahs[ayahIdx];
-        const subText = "آیت " + ayah.numberInSurah + " د " + ayahs.length + " نه";
-        heroSub.textContent = subText;
-        progressSub.textContent = subText;
+        var ayah = ayahs[ayahIdx];
+        var label = "آیت " + ayah.numberInSurah + " د " + ayahs.length + " نه";
+        heroSub.textContent = label;
+        progressSub.textContent = label;
         progressFill.style.width = Math.round(((ayahIdx + 1) / ayahs.length) * 100) + "%";
         prevBtn.disabled = ayahIdx === 0;
         nextBtn.disabled = ayahIdx === ayahs.length - 1;
 
-        const parts = ayah.text.trim().split(/\s+/).filter(Boolean);
+        var parts = ayah.text.trim().split(/\s+/).filter(Boolean);
         stageEl.innerHTML = "";
         words = [];
         weights = [];
         totalWeight = 0;
 
-        parts.forEach((raw, idx) => {
-          const el = document.createElement("span");
+        parts.forEach(function (raw, idx) {
+          var el = document.createElement("span");
           el.className = "word";
           el.style.fontSize = fontSize + "px";
-          el.textContent = raw;
-          el.addEventListener("click", () => {
+          el.innerHTML = formatWordHtml(raw);
+          el.addEventListener("click", function () {
             if (isFinite(player.duration) && player.duration > 0) {
-              let before = 0;
-              for (let i = 0; i < idx; i++) before += weights[i];
+              var before = 0;
+              for (var i = 0; i < idx; i++) before += weights[i];
               player.currentTime = (before / totalWeight) * player.duration;
             }
             startAudio();
           });
           stageEl.appendChild(el);
 
-          const norm = normalizeArabic(raw);
-          const w = Math.max(2, norm.length);
-          words.push({ el, norm });
+          var norm = normalizeArabic(raw);
+          var w = Math.max(2, norm.length);
+          words.push({ el: el, norm: norm });
           weights.push(w);
           totalWeight += w;
         });
 
-        const numCircle = document.createElement("span");
-        numCircle.className = "ayah-circle";
-        numCircle.textContent = ayah.numberInSurah;
-        stageEl.appendChild(numCircle);
+        var circle = document.createElement("span");
+        circle.className = "ayah-circle";
+        circle.textContent = String(ayah.numberInSurah);
+        stageEl.appendChild(circle);
 
         trEl.textContent = getPashto(surahNum, ayah.numberInSurah);
-        updateRecCounters();
       }
 
-      function processTranscript(text) {
-        const tokens = normalizeArabic(text).split(/\s+/).filter(Boolean);
-        tokens.forEach(tok => {
-          for (let offset = 0; offset < 3; offset++) {
-            const idx = cursor + offset;
-            if (idx >= words.length) break;
-            const target = words[idx].norm;
-            if (!target || tok === target || target.includes(tok) || tok.includes(target)) {
-              for (let skipped = cursor; skipped < idx; skipped++) {
-                words[skipped].el.classList.add("spoken-miss");
-                missedCount += 1;
-              }
-              words[idx].el.classList.add("spoken-ok");
-              heardCount += 1;
-              cursor = idx + 1;
-              break;
-            }
-          }
-        });
-        updateRecCounters();
-
-        if (cursor >= words.length && words.length > 0) {
-          xp += 10;
-          try { localStorage.setItem("stoman_learn_xp", String(xp)); } catch (_) {}
-          xpBadge.textContent = "⭐ " + xp + " XP";
-          statusText.textContent = "آفرین! د دې آیت ټولې کلمې مو بشپړې کړې.";
-          stopRecording();
-        }
+      function getActiveReciter() {
+        return RECITERS.find(function (r) { return r.id === reciterSelect.value; }) || RECITERS[0];
       }
 
-      function stopRecording() {
-        isRecording = false;
-        document.body.classList.remove("is-recording");
-        clearInterval(recTimer);
-        recSeconds = 0;
-        recPill.textContent = "● REC 0:00";
-        if (recognition) {
-          try { recognition.stop(); } catch (_) {}
-        }
-      }
-
-      function startRecording() {
-        if (!SpeechRec) {
-          errEl.textContent = "د مایک لپاره په موبایل کې Chrome براوزر وکاروئ.";
+      function tryCandidate() {
+        if (candIdx >= candidates.length) {
+          errEl.textContent = "د غږ فایل ونه غږېد؛ انټرنېټ یا بل قاري وازموئ.";
+          playBtn.textContent = "▶";
           return;
         }
-        stopAudio();
-        errEl.textContent = "";
-        cursor = 0;
-        heardCount = 0;
-        missedCount = 0;
-        words.forEach(w => w.el.classList.remove("spoken-ok", "spoken-miss", "playing-word"));
-        updateRecCounters();
-
-        recognition = new SpeechRec();
-        recognition.lang = "ar-SA";
-        recognition.continuous = true;
-        recognition.interimResults = true;
-
-        recognition.onresult = event => {
-          let joined = "";
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            joined += " " + event.results[i][0].transcript;
-          }
-          processTranscript(joined);
-        };
-        recognition.onerror = () => {
-          errEl.textContent = "د مایک اجازه تایید کړئ او انټرنېټ وګورئ.";
-          stopRecording();
-        };
-        recognition.onend = () => {
-          if (isRecording) {
-            try { recognition.start(); } catch (_) { stopRecording(); }
-          }
-        };
-
-        isRecording = true;
-        document.body.classList.add("is-recording");
-        recSeconds = 0;
-        recPill.textContent = "● REC 0:00";
-        recTimer = setInterval(() => {
-          recSeconds += 1;
-          recPill.textContent = "● REC " + fmtTime(recSeconds);
-        }, 1000);
-
-        try { recognition.start(); } catch (_) { stopRecording(); }
-      }
-
-      function renderReciterModal() {
-        reciterListEl.innerHTML = "";
-        RECITERS.forEach(r => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "reciter-option" + (r.id === activeReciter.id ? " selected" : "");
-          b.innerHTML = "<span>" + r.ps + "</span><span>" + r.name + "</span>";
-          b.addEventListener("click", () => {
-            activeReciter = r;
-            reciterLabel.textContent = r.name;
-            try { localStorage.setItem("stoman_learn_reciter", r.id); } catch (_) {}
-            modalEl.classList.remove("open");
-            if (!player.paused) startAudio();
-          });
-          reciterListEl.appendChild(b);
+        player.src = candidates[candIdx];
+        player.play().then(function () {
+          errEl.textContent = "";
+          playBtn.textContent = "⏸";
+        }).catch(function () {
+          candIdx += 1;
+          tryCandidate();
         });
       }
+
+      function startAudio() {
+        var ayah = ayahs[ayahIdx];
+        if (!ayah) return;
+        var r = getActiveReciter();
+        candidates = r.bitrates.map(function (br) {
+          return AUDIO_CDN + "/" + br + "/" + r.id + "/" + ayah.number + ".mp3";
+        });
+        candIdx = 0;
+        tryCandidate();
+      }
+
+      player.addEventListener("timeupdate", function () {
+        var sec = Math.floor(player.currentTime || 0);
+        timeLabel.textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+        if (!isFinite(player.duration) || player.duration <= 0 || !words.length) return;
+        var target = (player.currentTime / player.duration) * totalWeight;
+        var acc = 0;
+        var active = 0;
+        for (var i = 0; i < weights.length; i++) {
+          acc += weights[i];
+          if (target <= acc) { active = i; break; }
+        }
+        words.forEach(function (w, i) {
+          w.el.classList.toggle("playing-word", i === active);
+        });
+      });
+
+      player.addEventListener("ended", function () {
+        playBtn.textContent = "▶";
+        words.forEach(function (w) { w.el.classList.remove("playing-word"); });
+      });
 
       async function loadSurah(num, resetAyah) {
         surahNum = Number(num);
         if (resetAyah) ayahIdx = 0;
         stageEl.textContent = "سورت راوړل کېږي...";
-        const key = "stoman_tajweed_surah_" + surahNum;
-        let data = null;
+        var key = "stoman_tajweed_surah_" + surahNum;
+        var data = null;
         try { data = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) {}
-        if (!data) {
+        if (!data || !data.ayahs) {
           try {
-            const res = await fetch(API_BASE + "/surah/" + surahNum + "/quran-uthmani");
-            const json = await res.json();
+            var res = await fetch(API_BASE + "/surah/" + surahNum + "/quran-uthmani");
+            var json = await res.json();
             if (json.code === 200) {
               data = json.data;
               try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
@@ -1053,16 +590,16 @@
 
       async function init() {
         try {
-          const ps = await fetch("./tafsir-ps.json");
+          var ps = await fetch("./tafsir-ps.json");
           if (ps.ok) localPashto = await ps.json();
         } catch (_) {}
 
-        let list = null;
+        var list = null;
         try { list = JSON.parse(localStorage.getItem("stoman_tajweed_surah_list") || "null"); } catch (_) {}
         if (!list) {
           try {
-            const res = await fetch(API_BASE + "/surah");
-            const json = await res.json();
+            var res = await fetch(API_BASE + "/surah");
+            var json = await res.json();
             if (json.code === 200) {
               list = json.data;
               try { localStorage.setItem("stoman_tajweed_surah_list", JSON.stringify(list)); } catch (_) {}
@@ -1070,460 +607,107 @@
           } catch (_) {}
         }
         if (list) {
-          surahSelect.innerHTML = list
-            .map(s => "<option value=\"" + s.number + "\">" + s.englishName + " (" + s.name + ")</option>")
-            .join("");
+          surahSelect.innerHTML = list.map(function (s) {
+            return "<option value=\"" + s.number + "\">" + s.englishName + " (" + s.name + ")</option>";
+          }).join("");
           surahSelect.value = String(surahNum);
         }
         loadSurah(surahNum, false);
       }
 
-      surahSelect.addEventListener("change", () => loadSurah(surahSelect.value, true));
-      playBtn.addEventListener("click", () => {
+      surahSelect.addEventListener("change", function () { loadSurah(surahSelect.value, true); });
+      reciterSelect.addEventListener("change", function () {
+        localStorage.setItem("stoman_learn_reciter", reciterSelect.value);
+        if (!player.paused) startAudio();
+      });
+      playBtn.addEventListener("click", function () {
         if (player.paused) startAudio();
-        else stopAudio();
+        else { player.pause(); playBtn.textContent = "▶"; }
       });
-      micBtn.addEventListener("click", startRecording);
-      bigStopBtn.addEventListener("click", stopRecording);
-      changeReciterBtn.addEventListener("click", () => {
-        renderReciterModal();
-        modalEl.classList.add("open");
-      });
-      modalEl.addEventListener("click", e => {
-        if (e.target === modalEl) modalEl.classList.remove("open");
-      });
-      prevBtn.addEventListener("click", () => {
+      prevBtn.addEventListener("click", function () {
         if (ayahIdx > 0) { ayahIdx -= 1; renderAyah(); }
       });
-      nextBtn.addEventListener("click", () => {
+      nextBtn.addEventListener("click", function () {
         if (ayahIdx + 1 < ayahs.length) { ayahIdx += 1; renderAyah(); }
       });
-      continueBtn.addEventListener("click", () => {
-        if (ayahIdx + 1 < ayahs.length) { ayahIdx += 1; renderAyah(); }
+      fontBtn.addEventListener("click", function () {
+        fontSize = fontSize >= 46 ? 28 : fontSize + 4;
+        words.forEach(function (w) { w.el.style.fontSize = fontSize + "px"; });
       });
-      trBtn.addEventListener("click", () => {
-        const hidden = document.body.classList.toggle("hide-tr");
+      trBtn.addEventListener("click", function () {
+        var hidden = document.body.classList.toggle("hide-tr");
         trBtn.classList.toggle("active", !hidden);
       });
-      fontBtn.addEventListener("click", () => {
-        fontSize = fontSize >= 48 ? 30 : fontSize + 4;
-        words.forEach(w => { w.el.style.fontSize = fontSize + "px"; });
+      manualBtn.addEventListener("click", function () {
+        if (cursor < words.length) {
+          words[cursor].el.classList.add("spoken-ok");
+          cursor += 1;
+          if (cursor === words.length) {
+            xp += 10;
+            localStorage.setItem("stoman_learn_xp", String(xp));
+            xpBadge.textContent = "⭐ " + xp + " XP";
+            statusText.textContent = "آفرین! آیت بشپړ شو.";
+          }
+        } else {
+          cursor = 0;
+          words.forEach(function (w) { w.el.classList.remove("spoken-ok"); });
+        }
       });
-      bookmarkBtn.addEventListener("click", () => bookmarkBtn.classList.toggle("active"));
-      starBtn.addEventListener("click", () => {
-        const on = starBtn.classList.toggle("active");
-        starBtn.textContent = on ? "★" : "☆";
+      dlBtn.addEventListener("click", async function () {
+        if (!("caches" in window) || !ayahs.length) return;
+        var r = getActiveReciter();
+        var cache = await caches.open(OFFLINE_CACHE);
+        var saved = 0;
+        dlBtn.disabled = true;
+        for (var i = 0; i < ayahs.length; i++) {
+          var url = AUDIO_CDN + "/" + r.bitrates[0] + "/" + r.id + "/" + ayahs[i].number + ".mp3";
+          statusText.textContent = "خوندي کېږي: " + (i + 1) + " / " + ayahs.length;
+          try {
+            var hit = await cache.match(url);
+            if (hit) saved += 1;
+            else {
+              var res = await fetch(url);
+              if (res && res.ok) { await cache.put(url, res.clone()); saved += 1; }
+            }
+          } catch (_) {}
+        }
+        dlBtn.disabled = false;
+        statusText.textContent = saved + " / " + ayahs.length + " آیتونه آفلاین خوندي شول.";
+      });
+      micBtn.addEventListener("click", function () {
+        if (!SpeechRec) { errEl.textContent = "د مایک لپاره Chrome وکاروئ."; return; }
+        if (listening) {
+          listening = false;
+          micBtn.classList.remove("active");
+          micBtn.textContent = "🎙️ د مایک تمرین پیل کړئ";
+          try { rec.stop(); } catch (_) {}
+          return;
+        }
+        player.pause();
+        playBtn.textContent = "▶";
+        rec = new SpeechRec();
+        rec.lang = "ar-SA";
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.onresult = function (e) {
+          var txt = "";
+          for (var i = e.resultIndex; i < e.results.length; i++) txt += " " + e.results[i][0].transcript;
+          normalizeArabic(txt).split(/\s+/).filter(Boolean).forEach(function (tok) {
+            if (cursor < words.length && (!words[cursor].norm || words[cursor].norm.indexOf(tok) !== -1 || tok.indexOf(words[cursor].norm) !== -1)) {
+              words[cursor].el.classList.add("spoken-ok");
+              cursor += 1;
+            }
+          });
+        };
+        rec.onerror = function () { listening = false; micBtn.classList.remove("active"); };
+        listening = true;
+        micBtn.classList.add("active");
+        micBtn.textContent = "⏹ اورېدل روان دي — د درولو لپاره کلیک وکړئ";
+        try { rec.start(); } catch (_) {}
       });
 
       init();
     })();
   </script>
-<script>
-(function () {
-  "use strict";
-  const AUDIO_CDN = "https://cdn." + "islamic.network/quran/audio";
-  const OFFLINE_CACHE = "stoman-quran-audio-v1";    const AUDIO_CDN = "https://islamic.network";  
-  const banner = document.getElementById("status-banner");
-  const statusText = document.getElementById("status-text");
-  const surahSelect = document.getElementById("surah-select");
-  const turnCard = document.querySelector(".turn-card");
-
-  if (!banner || !surahSelect) return;
-
-  const dlBtn = document.createElement("button");
-  dlBtn.type = "button";
-  dlBtn.textContent = "⬇ دا سورت آفلاین خوندي کړئ";
-  dlBtn.style.cssText =
-    "margin-right:auto;background:#1d8a72;color:#fff;border:none;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;";
-  banner.appendChild(dlBtn);
-
-  async function saveCurrentSurahOffline() {
-    if (!("caches" in window)) {
-      statusText.textContent = "ستاسو براوزر د آفلاین حافظې ملاتړ نه کوي.";
-      return;
-    }
-
-    const sNum = surahSelect.value || "1";
-    const reciterId = localStorage.getItem("stoman_learn_reciter") || "ar.sudais";
-    const bitrate = (reciterId === "ar.sudais" || reciterId === "ar.abdulbasit") ? 192 : 128;
-
-    let data = null;
-    try {
-      data = JSON.parse(localStorage.getItem("stoman_tajweed_surah_" + sNum) || "null");
-    } catch (_) {}
-
-    if (!data || !Array.isArray(data.ayahs)) {
-      statusText.textContent = "لومړی یو ځل انټرنېټ چالان کړئ چې دا سورت خلاص شي.";
-      return;
-    }
-
-    dlBtn.disabled = true;
-    const cache = await caches.open(OFFLINE_CACHE);
-    const total = data.ayahs.length;
-    let saved = 0;
-
-    for (let i = 0; i < total; i++) {
-      const globalAyah = data.ayahs[i].number;
-      const url = AUDIO_CDN + "/" + bitrate + "/" + reciterId + "/" + globalAyah + ".mp3";
-      statusText.textContent = "آفلاین خوندي کېږي: " + (i + 1) + " / " + total;
-      try {
-        const existing = await cache.match(url);
-        if (existing) {
-          saved += 1;
-        } else {
-          const res = await fetch(url);
-          if (res && res.ok) {
-            await cache.put(url, res.clone());
-            saved += 1;
-          }
-        }
-      } catch (_) {}
-    }
-
-    dlBtn.disabled = false;
-    dlBtn.textContent = saved === total ? "✓ خوندي شو" : "بیا هڅه وکړئ";
-    statusText.textContent = saved + " له " + total + " آیتونو څخه د بې انټرنېټه اورېدو لپاره خوندي شول.";
-  }
-
-  dlBtn.addEventListener("click", saveCurrentSurahOffline);
-
-  if (turnCard) {
-    const manualBtn = document.createElement("button");
-    manualBtn.type = "button";
-    manualBtn.textContent = "بې انټرنېټه تمرین: بله کلمه ✓";
-    manualBtn.style.cssText =
-      "display:block;width:100%;margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px dashed #1d8a72;background:#eaf7f3;color:#146856;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;";
-    turnCard.parentNode.insertBefore(manualBtn, turnCard.nextSibling);
-
-    manualBtn.addEventListener("click", () => {
-      const nextWord = document.querySelector("#ayah-stage .word:not(.spoken-ok)");
-      if (nextWord) {
-        nextWord.classList.add("spoken-ok");
-      } else {
-        document.querySelectorAll("#ayah-stage .word").forEach(w => w.classList.remove("spoken-ok"));
-      }
-    });
-  }
-})();
-</script>
-
-<style>
-  #ayah-stage {
-    gap: 6px 5px !important;
-    line-height: 2.55 !important;
-    padding: 12px 6px 14px !important;
-  }
-  #ayah-stage .word {
-    font-family: 'Scheherazade New', 'Amiri Quran', serif !important;
-    font-weight: 400 !important;
-    letter-spacing: 0 !important;
-    padding: 4px 7px !important;
-  }
-  #ayah-stage .ayah-circle {
-    display: inline-flex !important;
-    vertical-align: middle !important;
-    margin: 0 4px 0 0 !important;
-    flex-shrink: 0 !important;
-  }
-  .harakat-strip {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin: 2px auto 12px;
-    padding: 8px 10px;
-    background: #ffffff;
-    border: 1px solid #d7e3e0;
-    border-radius: 14px;
-  }
-  .harakat-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 600;
-    background: #f4f8f7;
-    color: #1f2933;
-    border: 1px solid #e2ebe9;
-  }
-  .harakat-glyph {
-    font-family: 'Scheherazade New', serif;
-    font-size: 20px;
-    line-height: 1;
-    font-weight: 700;
-  }
-  .h-fatha { color: #b91c1c; }
-  .h-kasra { color: #1d4ed8; }
-  .h-damma { color: #047857; }
-  .h-shadda { color: #7e22ce; }
-  .h-sukun { color: #475569; }
-  .h-madd { color: #b45309; }
-</style>
-<script>
-(function () {
-  "use strict";
-
-  const stage = document.getElementById("ayah-stage");
-  if (!stage) return;
-
-  const strip = document.createElement("div");
-  strip.className = "harakat-strip";
-  strip.setAttribute("aria-label", "د دې آیت اعراب");
-  stage.parentNode.insertBefore(strip, stage.nextSibling);
-
-  const HARAKAT_RULES = [
-    { re: /\u064E/, label: "زور", glyph: "بَ", cls: "h-fatha" },
-    { re: /\u0650/, label: "زېر", glyph: "بِ", cls: "h-kasra" },
-    { re: /\u064F/, label: "پېښ", glyph: "بُ", cls: "h-damma" },
-    { re: /\u0651/, label: "شد", glyph: "بّ", cls: "h-shadda" },
-    { re: /\u0652/, label: "سکون", glyph: "بْ", cls: "h-sukun" },
-    { re: /[\u0653\u0670\u06E5\u06E6]/, label: "مد", glyph: "بٰ", cls: "h-madd" }
-  ];
-
-  function updateHarakatStrip() {
-    const text = Array.from(stage.querySelectorAll(".word"))
-      .map(el => el.textContent)
-      .join(" ");
-
-    strip.innerHTML = "";
-    HARAKAT_RULES.forEach(rule => {
-      if (!rule.re.test(text)) return;
-      const chip = document.createElement("span");
-      chip.className = "harakat-chip";
-      chip.innerHTML =
-        "<span class=\"harakat-glyph " + rule.cls + "\">" + rule.glyph + "</span>" +
-        "<span>" + rule.label + "</span>";
-      strip.appendChild(chip);
-    });
-    strip.style.display = strip.children.length ? "flex" : "none";
-  }
-
-  const observer = new MutationObserver(updateHarakatStrip);
-  observer.observe(stage, { childList: true });
-  updateHarakatStrip();
-})();
-</script>
-<style>
-  #result-panel {
-    display: none;
-    margin: 12px 0 18px;
-  }
-  #result-panel.show {
-    display: block;
-  }
-  .res-banner {
-    background: linear-gradient(135deg, #279c7d, #56c39c);
-    color: #fff;
-    border-radius: 18px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .res-pct {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    border: 3px solid rgba(255, 255, 255, 0.55);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .res-word-card {
-    background: #fff;
-    border: 1px solid #e2ebe9;
-    border-radius: 14px;
-    padding: 10px 14px;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .res-word-ar {
-    font-family: 'Scheherazade New', 'Amiri Quran', serif;
-    font-size: 26px;
-    border-bottom: 2px solid #d4a74a;
-    padding: 0 4px;
-  }
-  .res-word-ar.ok {
-    border-bottom-color: #1d9a6c;
-    color: #14805c;
-  }
-  .res-hear-btn {
-    background: #f1f5f4;
-    border: 1px solid #d7e3e0;
-    color: #334155;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .res-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .res-actions button {
-    flex: 1;
-    border-radius: 14px;
-    padding: 11px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .res-retry {
-    background: #fff;
-    border: 1.5px solid #cbd5e1;
-    color: #334155;
-  }
-  .res-next {
-    background: linear-gradient(135deg, #279b7c, #4dc199);
-    border: none;
-    color: #fff;
-  }
-</style>
-<script>
-(function () {
-  "use strict";
-
-  const stage = document.getElementById("ayah-stage");
-  const stopBtn = document.getElementById("big-stop-btn");
-  const playBtn = document.getElementById("play-btn");
-  const nextBtn = document.getElementById("next-btn");
-  if (!stage || !stopBtn) return;
-
-  const panel = document.createElement("div");
-  panel.id = "result-panel";
-  stage.parentNode.insertBefore(panel, document.querySelector(".turn-card"));
-
-  function showResults() {
-    const wordEls = Array.from(stage.querySelectorAll(".word"));
-    if (!wordEls.length) return;
-
-    const total = wordEls.length;
-    const okCount = wordEls.filter(w => w.classList.contains("spoken-ok")).length;
-    const reviewCount = total - okCount;
-    const pct = Math.round((okCount / total) * 100);
-
-    let html =
-      "<div class=\"res-banner\">" +
-      "<div><strong>" + (reviewCount ? "نږدې ده — " + reviewCount + " کلمې سمې کړئ" : "ډېر ښه! ټولې کلمې سمې وې") + "</strong>" +
-      "<div style=\"font-size:12.5px;opacity:.92;\">د " + total + " نه " + okCount + " کلمې روښانې وې</div></div>" +
-      "<div class=\"res-pct\"><span>" + pct + "%</span><span style=\"font-size:10px;font-weight:400;\">مطابقت</span></div>" +
-      "</div>";
-
-    wordEls.forEach((el, idx) => {
-      const isOk = el.classList.contains("spoken-ok");
-      html +=
-        "<div class=\"res-word-card\">" +
-        "<span class=\"res-word-ar" + (isOk ? " ok" : "") + "\">" + el.textContent + "</span>" +
-        "<span style=\"font-size:12.5px;color:#64748b;\">" + (isOk ? "سمه ویل شوې" : "بیاکتنې ته اړتیا لري") + "</span>" +
-        "<button type=\"button\" class=\"res-hear-btn\" data-idx=\"" + idx + "\">واورئ</button>" +
-        "</div>";
-    });
-
-    html +=
-      "<div class=\"res-actions\">" +
-      "<button type=\"button\" class=\"res-retry\" id=\"res-retry-btn\">↻ بیا هڅه وکړئ</button>" +
-      "<button type=\"button\" class=\"res-next\" id=\"res-next-btn\">دوام ←</button>" +
-      "</div>";
-
-    panel.innerHTML = html;
-    panel.classList.add("show");
-
-    panel.querySelectorAll(".res-hear-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const i = Number(btn.getAttribute("data-idx"));
-        if (wordEls[i]) wordEls[i].click();
-        else if (playBtn) playBtn.click();
-      });
-    });
-
-    document.getElementById("res-retry-btn").addEventListener("click", () => {
-      panel.classList.remove("show");
-      wordEls.forEach(w => w.classList.remove("spoken-ok", "spoken-miss"));
-    });
-
-    document.getElementById("res-next-btn").addEventListener("click", () => {
-      panel.classList.remove("show");
-      if (nextBtn && !nextBtn.disabled) nextBtn.click();
-    });
-  }
-
-  stopBtn.addEventListener("click", () => setTimeout(showResults, 120));
-  document.addEventListener("click", e => {
-    const btn = e.target && e.target.closest && e.target.closest("button");
-    if (!btn || !btn.textContent.includes("بله کلمه")) return;
-    setTimeout(() => {
-      const left = stage.querySelectorAll(".word:not(.spoken-ok)").length;
-      if (left === 0) showResults();
-    }, 60);
-  });
-})();
-</script>
-<style>
-  #ayah-stage .word,
-  .res-word-ar {
-    font-family: 'Noto Naskh Arabic', serif !important;
-    font-weight: 400 !important;
-    font-feature-settings: "mark" 0, "mkmk" 0 !important;
-  }
-  .kasra-low {
-    display: inline-block;
-    transform: translateY(0.55em);
-  }
-</style>
-<script>
-(function () {
-  "use strict";
-
-  var stage = document.getElementById("ayah-stage");
-  if (!stage) return;
-
-  var running = false;
-
-  function fixShaddaKasra() {
-    if (running) return;
-    running = true;
-    try {
-      stage.querySelectorAll(".word").forEach(function (el) {
-        if (el.dataset.kasraDone === "1") return;
-        var txt = el.textContent;
-        el.dataset.kasraDone = "1";
-        if (txt.indexOf("\u0651") === -1 || txt.indexOf("\u0650") === -1) return;
-        var out = "";
-        for (var i = 0; i < txt.length; i++) {
-          var ch = txt[i];
-          var next = txt[i + 1];
-          if ((ch === "\u0651" && next === "\u0650") || (ch === "\u0650" && next === "\u0651")) {
-            out += "\u0651<span class=\"kasra-low\">\u0650</span>";
-            i += 1;
-          } else {
-            out += ch;
-          }
-        }
-        el.innerHTML = out;
-      });
-    } finally {
-      running = false;
-    }
-  }
-
-  var obs = new MutationObserver(fixShaddaKasra);
-  obs.observe(stage, { childList: true });
-  fixShaddaKasra();
-})();
-</script>
 </body>
 </html>
