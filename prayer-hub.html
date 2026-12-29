@@ -1324,4 +1324,104 @@
           var ring = document.getElementById("compass-ring");
           if (Math.abs(diff) <= 5) {
            statusEl.textContent = "تاسو قبلې ته مخامخ یاست";
-          
+           statusEl.classList.add("aligned");
+            ring.classList.add("aligned");
+          } else {
+            statusEl.classList.remove("aligned");
+            ring.classList.remove("aligned");
+            statusEl.textContent = (diff > 0 ? "ښي لوري ته وګرځئ • " : "کیڼ لوري ته وګرځئ • ") + Math.round(Math.abs(diff)) + "°";
+          }
+        }
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission().then(function (state) {
+            if (state === "granted") window.addEventListener("deviceorientation", onOrient);
+          }).catch(function () {});
+        } else {
+          window.addEventListener("deviceorientation", onOrient);
+        }
+      });
+
+      document.getElementById("open-scan-btn").addEventListener("click", function () {
+        document.getElementById("scan-sheet").classList.add("open");
+      });
+      ["cam-input", "gal-input"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          var img = document.getElementById("scan-preview");
+          img.src = URL.createObjectURL(f);
+          img.style.display = "block";
+        });
+      });
+      document.getElementById("scan-to-mosque-btn").addEventListener("click", function () {
+        document.getElementById("scan-sheet").classList.remove("open");
+        draftTimes = {};
+        renderDraftRows();
+        document.getElementById("mosque-sheet").classList.add("open");
+      });
+      document.getElementById("open-mosque-btn").addEventListener("click", function () {
+        draftTimes = {};
+        renderDraftRows();
+        document.getElementById("mosque-sheet").classList.add("open");
+      });
+      document.getElementById("fmt-12-btn").addEventListener("click", function () {
+        use24 = false;
+        this.classList.add("active");
+        document.getElementById("fmt-24-btn").classList.remove("active");
+        renderDraftRows();
+      });
+      document.getElementById("fmt-24-btn").addEventListener("click", function () {
+        use24 = true;
+        this.classList.add("active");
+        document.getElementById("fmt-12-btn").classList.remove("active");
+        renderDraftRows();
+      });
+      document.querySelectorAll("#rem-chips .rem-chip").forEach(function (ch) {
+        ch.addEventListener("click", function () {
+          document.querySelectorAll("#rem-chips .rem-chip").forEach(function (x) { x.classList.remove("active"); });
+          ch.classList.add("active");
+          reminderMin = Number(ch.getAttribute("data-min") || "0");
+        });
+      });
+      document.getElementById("save-time-btn").addEventListener("click", function () {
+        var h = Number(document.getElementById("pick-hour").value);
+        var m = Number(document.getElementById("pick-min").value);
+        if (!use24) {
+          var ap = document.getElementById("pick-ampm").value;
+          if (ap === "PM" && h < 12) h += 12;
+          if (ap === "AM" && h === 12) h = 0;
+        }
+        draftTimes[editingKey] = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+        document.getElementById("time-sheet").classList.remove("open");
+        renderDraftRows();
+      });
+      document.getElementById("save-mosque-btn").addEventListener("click", function () {
+        var name = document.getElementById("mosque-name-input").value.trim() || "زما جومات";
+        if (!Object.keys(draftTimes).length) return;
+        mosques.push({ name: name, times: Object.assign({}, draftTimes), reminderMin: reminderMin });
+        try { localStorage.setItem("stoman_mosques", JSON.stringify(mosques)); } catch (_) {}
+        document.getElementById("mosque-name-input").value = "";
+        document.getElementById("mosque-sheet").classList.remove("open");
+        renderMosques();
+      });
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById(btn.getAttribute("data-close")).classList.remove("open");
+        });
+      });
+      document.getElementById("gps-btn").addEventListener("click", applyGpsPosition);
+
+      renderVoices();
+      renderMosques();
+      updateQiblaStatic();
+      loadToday();
+      if (!hasSavedCoords) applyGpsPosition();
+      setInterval(function () {
+        updateCountdown();
+        checkAutoAdhanSchedule();
+      }, 15000);
+    })();
+  </script>
+</body>
+</html>
+
