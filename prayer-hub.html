@@ -1569,6 +1569,15 @@
           } catch (_) {}
         }
         renderHeroAndRows();
+        renderHeroAndRows();
+      }
+
+      function short12(raw) {
+        
+        var parts = cleanHHMM(raw).split(":");
+        if (parts.length < 2) return "—";
+        var h = Number(parts[0]) % 12 || 12;
+        return h + ":" + String(Number(parts[1])).padStart(2, "0");
       }
 
       async function loadMonth() {
@@ -1577,36 +1586,49 @@
         var names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         document.getElementById("month-title").textContent = names[m - 1] + " " + y;
         var body = document.getElementById("cal-body");
+        var cacheKey = "stoman_cal_" + coords.lat.toFixed(2) + "_" + coords.lon.toFixed(2) + "_" + y + "_" + m;
+        var rowsData = null;
+
         var url = ALADHAN_BASE + "/calendar/" + y + "/" + m +
-          "?latitude=" + coords.lat + "&longitude=" + coords.lon + "&method=1&school=1";
+          "?latitude=" + coords.lat + "&longitude=" + coords.lon + "&method=2&school=1";
         try {
           var res = await fetch(url);
           var json = await res.json();
-          if (json.code === 200 && Array.isArray(json.data)) {
-            var now = new Date();
-            body.innerHTML = "";
-            json.data.forEach(function (entry, idx) {
-              var dayNum = idx + 1;
-              var isToday = y === now.getFullYear() && m === now.getMonth() + 1 && dayNum === now.getDate();
-              var tr = document.createElement("tr");
-              if (isToday) tr.className = "today-row";
-              var t = entry.timings;
-              tr.innerHTML =
-                "<td>" + (isToday ? "<span class=\"day-pill\">" + dayNum + "</span>" : dayNum) + "</td>" +
-                "<td>" + cleanHHMM(t.Fajr) + "</td>" +
-                "<td>" + cleanHHMM(t.Dhuhr) + "</td>" +
-                "<td>" + cleanHHMM(t.Asr) + "</td>" +
-                "<td>" + cleanHHMM(t.Maghrib) + "</td>" +
-                "<td>" + cleanHHMM(t.Isha) + "</td>";
-              body.appendChild(tr);
-            });
-            var firstH = json.data[0].date.hijri;
-            var lastH = json.data[json.data.length - 1].date.hijri;
-            document.getElementById("month-hijri").textContent = firstH.month.en +
-              (lastH.month.en !== firstH.month.en ? " – " + lastH.month.en : "") + " " + lastH.year;
+          if (json.code === 200 && Array.isArray(json.data) && json.data.length) {
+            rowsData = json.data;
+            try { localStorage.setItem(cacheKey, JSON.stringify(rowsData)); } catch (_) {}
           }
-        } catch (_) {}
+        } catch (_) {
+          try { rowsData = JSON.parse(localStorage.getItem(cacheKey) || "null"); } catch (_) {}
+        }
+
+        var now = new Date();
+        var daysInMonth = new Date(y, m, 0).getDate();
+        body.innerHTML = "";
+
+        for (var dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+          var isToday = y === now.getFullYear() && m === now.getMonth() + 1 && dayNum === now.getDate();
+          var tr = document.createElement("tr");
+          if (isToday) tr.className = "today-row";
+          var t = (rowsData && rowsData[dayNum - 1] && rowsData[dayNum - 1].timings) ? rowsData[dayNum - 1].timings : timings;
+          tr.innerHTML =
+            "<td>" + (isToday ? "<span class=\"day-pill\">" + dayNum + "</span>" : dayNum) + "</td>" +
+            "<td>" + short12(t.Fajr) + "</td>" +
+            "<td>" + short12(t.Dhuhr) + "</td>" +
+            "<td>" + short12(t.Asr) + "</td>" +
+            "<td>" + short12(t.Maghrib) + "</td>" +
+            "<td>" + short12(t.Isha) + "</td>";
+          body.appendChild(tr);
+        }
+
+        if (rowsData && rowsData.length) {
+          var firstH = rowsData[0].date.hijri;
+          var lastH = rowsData[rowsData.length - 1].date.hijri;
+          document.getElementById("month-hijri").textContent = firstH.month.en +
+            (lastH.month.en !== firstH.month.en ? " – " + lastH.month.en : "") + " " + lastH.year;
+        }
       }
+
 
       function rangeForPrayer(key) {
         if (key === "Fajr") return fmtTime(timings.Fajr, use24) + " – " + fmtTime(timings.Sunrise, use24);
