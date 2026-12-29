@@ -1896,11 +1896,18 @@
           }, function () {}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
                 }
         var q = updateQiblaCard();
-       function onOrient(e) {
-          var heading = typeof e.webkitCompassHeading === "number"
-            ? e.webkitCompassHeading
-            : (typeof e.alpha === "number" ? (360 - e.alpha) % 360 : null);
+        function onOrient(e) {
+          if (e.type === "deviceorientation" && "ondeviceorientationabsolute" in window && e.absolute !== true) {
+            return;
+          }
+          var heading = null;
+          if (typeof e.webkitCompassHeading === "number" && isFinite(e.webkitCompassHeading)) {
+            heading = e.webkitCompassHeading;
+          } else if (typeof e.alpha === "number" && isFinite(e.alpha)) {
+            heading = (360 - e.alpha) % 360;
+          }
           if (heading === null) return;
+
           var diff = ((q.bearing - heading + 540) % 360) - 180;
           document.getElementById("dial-rotator").style.transform = "rotate(" + diff + "deg)";
           var b = document.getElementById("qibla-banner");
@@ -1925,13 +1932,36 @@
             arr.textContent = "△";
           }
         }
+        window.removeEventListener("deviceorientationabsolute", onOrient, true);
+        window.removeEventListener("deviceorientation", onOrient, true);
         if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
           DeviceOrientationEvent.requestPermission().then(function (st) {
-            if (st === "granted") window.addEventListener("deviceorientation", onOrient);
+            if (st === "granted") window.addEventListener("deviceorientation", onOrient, true);
           }).catch(function () {});
+        } else if ("ondeviceorientationabsolute" in window) {
+          window.addEventListener("deviceorientationabsolute", onOrient, true);
         } else {
-          window.addEventListener("deviceorientation", onOrient);
+          window.addEventListener("deviceorientation", onOrient, true);
         }
+        document.getElementById("qibla-bearing").parentNode.onclick = function () {
+          document.getElementById("qibla-sub").textContent =
+            "موبایل یو ځل د 8 په بڼه وګرځوئ چې قطب‌نما دقیقه شي.";
+          q = updateQiblaCard();
+        };
+        document.getElementById("qibla-dist").parentNode.onclick = function () {
+          document.getElementById("qibla-sub").textContent = "تازه GPS موقعیت لټول کېږي...";
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (pos) {
+              coords = { id: "gps", label: "GPS", lat: pos.coords.latitude, lon: pos.coords.longitude };
+              try { localStorage.setItem("stoman_prayer_coords", JSON.stringify(coords)); } catch (_) {}
+              q = updateQiblaCard();
+              loadDayTimings();
+              document.getElementById("qibla-sub").textContent = "موقعیت او فاصله تازه شول.";
+            }, function () {
+              document.getElementById("qibla-sub").textContent = "د موبایل GPS چالان کړئ.";
+            }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+          }
+        };
       });
       document.getElementById("open-scan-btn").addEventListener("click", function () {
         document.getElementById("scan-sheet").classList.add("open");
