@@ -1887,8 +1887,16 @@
       });
       document.getElementById("open-qibla-btn").addEventListener("click", function () {
         setView("qibla");
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(function (pos) {
+            coords = { id: "gps", label: "GPS", lat: pos.coords.latitude, lon: pos.coords.longitude };
+            try { localStorage.setItem("stoman_prayer_coords", JSON.stringify(coords)); } catch (_) {}
+            q = updateQiblaCard();
+            loadDayTimings();
+          }, function () {}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+                }
         var q = updateQiblaCard();
-        function onOrient(e) {
+       function onOrient(e) {
           var heading = typeof e.webkitCompassHeading === "number"
             ? e.webkitCompassHeading
             : (typeof e.alpha === "number" ? (360 - e.alpha) % 360 : null);
@@ -1999,7 +2007,7 @@
       renderMosques();
       renderHeroAndRows();
       loadDayTimings();
-      if (!hasSavedCoords) requestGps();
+     if (!hasSavedCoords || coords.id === "gps") requestGps();
       setInterval(function () {
         renderHeroAndRows();
         checkAdhanClock();
