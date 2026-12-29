@@ -148,8 +148,7 @@
   setTimeout(function () {
     var t = document.getElementById("topTitle");
     if (t && t.textContent.indexOf(BOOK_TITLE) !== -1) showBookPage(getSavedPage());
-  }, 50);
-})();
+  }, 50); 
   TOC.push([1, "◉ ③ د عقيدې او اعمالو تعلق"]);
   Object.assign(PAGES, {
     1:
