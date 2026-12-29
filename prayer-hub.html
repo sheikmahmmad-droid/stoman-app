@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>د لمانځه وختونه، قبله، زما جوماتونه او اتومات اذان</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://googleapis.com">
+  <style>
+    :root {
+      --mint-1: #2ba884;
+      --mint-2: #58c99e;
+      --teal: #1d8a72;
+      --bg: #f1f6f5;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #5b6770;
+      --border: #dfeae7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Naskh Arabic', sans-serif;
+    }
+    .hero {
+      background: linear-gradient(135deg, #27a382, #63cfa5);
+      color: #ffffff;
+      padding: 16px 16px 32px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+    .hero-inner {
+      max-width: 640px;
+      margin: auto;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hero-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .round-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .hero-loc-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .city-select {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .city-select option {
+      color: #1f2933;
+      background: #ffffff;
+    }
+    .next-card {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .next-name {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 6px 12px;
+      text-align: center;
+      font-size: 13px;
+      min-width: 96px;
+    }
+    .countdown-box strong {
+      display: block;
+      font-size: 16px;
+      direction: ltr;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: -18px auto 28px;
+      padding: 0 14px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 5px 16px rgba(18, 52, 44, 0.06);
+      margin-bottom: 12px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quick-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .quick-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #e6f5f0;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .adhan-banner {
+      display: none;
+      background: #0f5c4d;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .adhan-banner.show { display: flex; }
+    .voice-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      background: #fafdfc;
+    }
+    .voice-option.selected {
+      border-color: var(--teal);
+      background: #e8f8f2;
+    }
+    .voice-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+    }
+    .voice-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: block;
+    }
+    .voice-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+    .prayer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eef3f2;
+    }
+    .prayer-row:last-child { border-bottom: none; }
+    .prayer-row.is-next {
+      background: #eff9f5;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .prayer-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p-badge {
+      background: var(--teal);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11px;
+      margin-right: 4px;
+    }
+    .p-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .p-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p-time {
+      font-size: 15px;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .bell-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--teal);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .bell-btn.muted {
+      background: #dce6e3;
+      color: #64748b;
+    }
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #279b7c, #4dc199);
+      color: #ffffff;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: #f6faf9;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .mosque-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fafdfc;
+    }
+    .mosque-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .mosque-times {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .m-chip {
+      background: #e7f6f1;
+      color: #146856;
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: center;
+    }
+    .cal-table th {
+      background: var(--teal);
+      color: #ffffff;
+      padding: 7px 3px;
+    }
+    .cal-table td {
+      padding: 7px 3px;
+      border-bottom: 1px solid #edf2f1;
+      direction: ltr;
+    }
+    .cal-table tr.today-row {
+      background: #dff5ed;
+      font-weight: 700;
+    }
+    .today-dot {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+    }
+    .qibla-status {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .qibla-status.aligned {
+      border-color: var(--teal);
+      background: #e8f8f2;
+      color: #126b56;
+    }
+    .compass-wrap {
+      width: 230px;
+      height: 230px;
+      margin: 12px auto 18px;
+      border-radius: 50%;
+      border: 5px solid #cde5df;
+      background: #ffffff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .compass-wrap.aligned { border-color: var(--teal); }
+    .kaaba-slot {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px dashed var(--teal);
+      background: #f4fbf9;
+    }
+    .dial-rotator { position: absolute; inset: 0; }
+    .kaaba-marker {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+    }
+    .center-arrow { font-size: 46px; color: var(--teal); }
+    .qibla-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .q-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+    .note-bar {
+      background: #fbf3de;
+      border: 1px solid #eedcb1;
+      color: #5c4b23;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 16px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .text-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .seg-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #f5f9f8;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+      font-weight: 700;
+    }
+    .edit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+    .rem-chip {
+      border: 1px solid var(--border);
+      background: #f6faf9;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .rem-chip.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+      font-weight: 700;
+    }
+    .wheel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      direction: ltr;
+      margin: 12px 0;
+    }
+    .wheel-select {
+      border: 1px solid var(--teal);
+      background: #eef8f5;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-title-wrap">
+          <button type="button" class="round-icon" id="back-btn" aria-label="شاته">‹</button>
+          <div>
+            <h1 id="page-title">د لمانځه وختونه</h1>
+            <div class="hero-loc-row">
+              <select id="city-select" class="city-select" aria-label="ښار وټاکئ"></select>
+              <span style="font-size:12px;opacity:.92;">ISNA • حنفي</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="round-icon" id="gps-btn" title="GPS تازه کول">📍</button>
+      </div>
+      <div class="next-card" id="next-banner">
+        <div>
+          <div style="font-size:12px;opacity:.9;">راتلونکی لمونځ</div>
+          <div class="next-name" id="next-name">—</div>
+          <div style="font-size:13px;direction:ltr;text-align:right;" id="next-time">—</div>
+        </div>
+        <div class="countdown-box">
+          <span>پیلېږي په</span>
+          <strong id="countdown">—</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="adhan-banner" id="adhan-banner">
+      <span id="adhan-banner-text">د اذان وخت دی!</span>
+      <button type="button" class="mini-btn" id="stop-adhan-btn">⏹ درول</button>
+    </div>
+
+    <section id="view-home" class="view active">
+      <div class="quick-grid">
+        <button type="button" class="quick-btn" id="open-month-btn">
+          <span class="quick-ico">📅</span>
+          <span>میاشتنی کالیز</span>
+        </button>
+        <button type="button" class="quick-btn" id="open-qibla-btn">
+          <span class="quick-ico">🧭</span>
+          <span>د قبلې قطب‌نما</span>
+        </button>
+        <button type="button" class="quick-btn" id="open-scan-btn">
+          <span class="quick-ico">📷</span>
+          <span>ساعت سکین کړئ</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <strong>اتومات اذان (۵ غږونه)</strong>
+            <div style="font-size:12px;color:var(--muted);" id="auto-adhan-state">بند دی — د چالانولو لپاره تڼۍ کېکاږئ</div>
+          </div>
+          <button type="button" class="mini-btn" id="toggle-auto-adhan">چالان کړئ</button>
+        </div>
+        <div id="voices-list"></div>
+        <label class="ghost-btn" style="display:block;text-align:center;margin-top:6px;cursor:pointer;">
+          📁 د شیخ محمد ستومان یا خپل ځانګړی MP3 فایل وټاکئ
+          <input type="file" accept="audio/*" id="custom-adhan-file" style="display:none;">
+        </label>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong id="today-date">نن</strong>
+          <span style="font-size:12.5px;color:var(--muted);" id="hijri-date"></span>
+        </div>
+        <div id="today-list">وختونه راوړل کېږي...</div>
+      </div>
+
+      <div class="card">
+        <div style="text-align:center;margin-bottom:10px;">
+          <div style="font-size:28px;">🕌</div>
+          <strong>زما جوماتونه</strong>
+          <div style="font-size:13px;color:var(--muted);">خپل جوماتونه او د هغوی د جماعت وختونه خوندي کړئ.</div>
+        </div>
+        <div id="mosques-list"></div>
+        <button type="button" class="primary-btn" id="open-mosque-btn">جومات ورزیات کړئ</button>
+      </div>
+    </section>
+
+    <section id="view-month" class="view">
+      <div class="card">
+        <div class="month-nav">
+          <button type="button" class="ghost-btn" id="prev-month-btn">‹</button>
+          <div style="text-align:center;">
+            <strong id="month-title">—</strong>
+            <div style="font-size:12px;color:var(--muted);" id="month-hijri"></div>
+          </div>
+          <button type="button" class="ghost-btn" id="next-month-btn">›</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="cal-table">
+            <thead>
+              <tr>
+                <th>ورځ</th>
+                <th>سهار</th>
+                <th>ماسپښین</th>
+                <th>مازدیګر</th>
+                <th>ماښام</th>
+                <th>ماخستن</th>
+              </tr>
+            </thead>
+            <tbody id="cal-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-qibla" class="view">
+      <div class="card">
+        <div class="qibla-status" id="qibla-status">موبایل وګرځوئ تر څو کعبه پورته راشي</div>
+        <div class="compass-wrap" id="compass-ring">
+          <div class="kaaba-slot"></div>
+          <div class="dial-rotator" id="dial-rotator">
+            <span class="kaaba-marker">🕋</span>
+          </div>
+          <span class="center-arrow">▲</span>
+        </div>
+        <div class="qibla-stats">
+          <div class="q-box" id="qibla-bearing">له شمال څخه 257°</div>
+          <div class="q-box" id="qibla-dist">کعبې ته 2,879 کیلومتره</div>
+        </div>
+        <button type="button" class="primary-btn" id="sensor-btn" style="margin-bottom:10px;">قطب‌نما چالان کړئ</button>
+        <div class="note-bar">موبایل مستوى ونیسئ، له فلزاتو او مقناطیس څخه لرې.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet-backdrop" id="scan-sheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <strong>د لمانځه ساعت سکین کړئ</strong>
+        <button type="button" class="ghost-btn" data-close="scan-sheet">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:0;">
+        یوازې ساعت لوستل کېږي؛ انځور وټاکئ او بیا په لاندې تڼۍ کې د جماعت وختونه خوندي کړئ.
+      </p>
+      <label class="edit-row" style="cursor:pointer;">
+        <span>📷 په کمرې سکین کړئ</span>
+        <input type="file" accept="image/*" capture="environment" id="cam-input" style="display:none;">
+      </label>
+      <label class="edit-row" style="cursor:pointer;">
+        <span>🖼️ له ګالرۍ څخه غوره کړئ</span>
+        <input type="file" accept="image/*" id="gal-input" style="display:none;">
+      </label>
+      <img id="scan-preview" alt="" style="display:none;max-width:100%;max-height:180px;margin:8px auto;border-radius:12px;">
+      <button type="button" class="primary-btn" id="scan-to-mosque-btn">د جماعت وختونه ثبت کړئ</button>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="mosque-sheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <strong>جومات ورزیات کړئ</strong>
+        <button type="button" class="ghost-btn" data-close="mosque-sheet">✕</button>
+      </div>
+      <label style="font-size:13.5px;font-weight:700;">د جومات نوم *</label>
+      <input type="text" id="mosque-name-input" class="text-input" placeholder="لکه: جومات النور">
+
+      <div style="font-size:14px;font-weight:700;margin-bottom:6px;">د جماعت وختونه</div>
+      <div class="seg-row">
+        <button type="button" class="seg-btn active" id="fmt-12-btn">AM / PM</button>
+        <button type="button" class="seg-btn" id="fmt-24-btn">24-hour</button>
+      </div>
+      <div id="mosque-prayer-rows"></div>
+
+      <div style="font-size:14px;font-weight:700;margin-top:8px;">ما ته یادونه وکړئ</div>
+      <div class="chip-wrap" id="rem-chips">
+        <button type="button" class="rem-chip active" data-min="0">په وخت</button>
+        <button type="button" class="rem-chip" data-min="5">5 دقیقې مخکې</button>
+        <button type="button" class="rem-chip" data-min="10">10 دقیقې مخکې</button>
+        <button type="button" class="rem-chip" data-min="15">15 دقیقې مخکې</button>
+        <button type="button" class="rem-chip" data-min="30">30 دقیقې مخکې</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="primary-btn" id="save-mosque-btn">✓ وخت خوندي کړئ</button>
+        <button type="button" class="ghost-btn" data-close="mosque-sheet">لغوه</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="time-sheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <strong id="time-sheet-title">د جماعت وخت</strong>
+        <button type="button" class="ghost-btn" data-close="time-sheet">✕</button>
+      </div>
+      <div class="wheel-grid">
+        <select id="pick-hour" class="wheel-select" aria-label="ساعت"></select>
+        <select id="pick-min" class="wheel-select" aria-label="دقیقه"></select>
+        <select id="pick-ampm" class="wheel-select" aria-label="AM/PM">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="primary-btn" id="save-time-btn">ساتل</button>
+        <button type="button" class="ghost-btn" data-close="time-sheet">لغوه</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ALADHAN_BASE = ["https:", "", "aladhan.com", "v1"].join("/");
+
+      var PRESET_CITIES = [
+        { id: "quetta", label: "کوټه (پاکستان)", lat: 30.1798, lon: 66.975 },
+        { id: "chaman", label: "چمن (پاکستان)", lat: 30.921, lon: 66.4597 },
+        { id: "peshawar", label: "پېښور (پاکستان)", lat: 34.0151, lon: 71.5249 },
+        { id: "kabul", label: "کابل (افغانستان)", lat: 34.5553, lon: 69.2075 },
+        { id: "kandahar", label: "کندهار (افغانستان)", lat: 31.6289, lon: 65.7372 },
+        { id: "herat", label: "هرات (افغانستان)", lat: 34.3529, lon: 62.204 },
+        { id: "jalalabad", label: "جلال‌آباد (افغانستان)", lat: 34.4265, lon: 70.4515 },
+        { id: "mazar", label: "مزار شریف (افغانستان)", lat: 36.709, lon: 67.1109 },
+        { id: "gps", label: "اوسنی GPS ځای", lat: 30.1798, lon: 66.975 }
+      ];
+
+      var ADHAN_VOICES = [
+        {
+          id: "stoman",
+          title: "شیخ محمد ستومان (د اپلیکېشن ځانګړی غږ)",
+          sub: "د ریپازیټري فایل: ./audio/stoman-adhan.mp3 یا خپل MP3",
+          url: "./audio/stoman-adhan.mp3",
+          tones: [293.66, 329.63, 392.0, 440.0, 392.0, 329.63]
+        },
+        {
+          id: "makkah",
+          title: "د مکې مکرمې اذان",
+          sub: "د ریپازیټري فایل: ./audio/makkah-adhan.mp3",
+          url: "./audio/makkah-adhan.mp3",
+          tones: [261.63, 329.63, 392.0, 523.25, 392.0]
+        },
+        {
+          id: "madinah",
+          title: "د مدینې منورې اذان",
+          sub: "د ریپازیټري فایل: ./audio/madinah-adhan.mp3",
+          url: "./audio/madinah-adhan.mp3",
+          tones: [246.94, 293.66, 369.99, 440.0, 369.99]
+        },
+        {
+          id: "aqsa",
+          title: "د مسجد اقصیٰ اذان",
+          sub: "د ریپازیټري فایل: ./audio/aqsa-adhan.mp3",
+          url: "./audio/aqsa-adhan.mp3",
+          tones: [220.0, 261.63, 329.63, 392.0, 329.63]
+        },
+        {
+          id: "fajr_special",
+          title: "د سهار ځانګړی اذان",
+          sub: "د ریپازیټري فایل: ./audio/fajr-adhan.mp3",
+          url: "./audio/fajr-adhan.mp3",
+          tones: [196.0, 246.94, 293.66, 349.23, 293.66]
+        }
+      ];
+
+      var PRAYERS = [
+        { key: "Fajr", label: "سهار" },
+        { key: "Dhuhr", label: "ماسپښین" },
+        { key: "Asr", label: "مازدیګر" },
+        { key: "Maghrib", label: "ماښام" },
+        { key: "Isha", label: "ماخستن" },
+        { key: "Jumuah", label: "جمعه" }
+      ];
+
+      var coords = { id: "quetta", lat: 30.1798, lon: 66.975, city: "کوټه (پاکستان)" };
+      var hasSavedCoords = false;
+      try {
+        var sc = JSON.parse(localStorage.getItem("stoman_prayer_coords") || "null");
+        if (sc && typeof sc.lat === "number" && typeof sc.lon === "number") {
+          coords = sc;
+          hasSavedCoords = true;
+        }
+      } catch (_) {}
+
+      var citySelect = document.getElementById("city-select");
+      citySelect.innerHTML = PRESET_CITIES.map(function (c) {
+        return "<option value=\"" + c.id + "\">" + c.label + "</option>";
+      }).join("");
+      citySelect.value = coords.id || "quetta";
+
+      var selectedVoiceId = localStorage.getItem("stoman_adhan_voice") || "stoman";
+      var autoAdhanEnabled = localStorage.getItem("stoman_auto_adhan") === "1";
+      var customAudioObjectUrl = "";
+      var adhanAudio = new Audio();
+      var audioCtx = null;
+      var chimeTimer = null;
+
+      var todayTimings = null;
+      var activeView = "home";
+      var calDate = new Date();
+      var use24 = false;
+      var reminderMin = 0;
+      var draftTimes = {};
+      var editingKey = "";
+      var mosques = [];
+      try { mosques = JSON.parse(localStorage.getItem("stoman_mosques") || "[]"); } catch (_) {}
+      var muted = {};
+      try { muted = JSON.parse(localStorage.getItem("stoman_muted_prayers") || "{}"); } catch (_) {}
+
+      function cleanTime(raw) {
+        return String(raw || "").split(" ")[0].trim();
+      }
+
+      function fmtDisplay(hhmm, force24) {
+        var parts = cleanTime(hhmm).split(":");
+        if (parts.length < 2) return "—";
+        var h = Number(parts[0]);
+        var m = Number(parts[1]);
+        if (force24) return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+        var ap = h >= 12 ? "PM" : "AM";
+        var h12 = h % 12 || 12;
+        return h12 + ":" + String(m).padStart(2, "0") + " " + ap;
+      }
+
+      function getSelectedVoice() {
+        return ADHAN_VOICES.find(function (v) { return v.id === selectedVoiceId; }) || ADHAN_VOICES[0];
+      }
+
+      function stopAdhan() {
+        adhanAudio.pause();
+        adhanAudio.currentTime = 0;
+        clearInterval(chimeTimer);
+        chimeTimer = null;
+        document.getElementById("adhan-banner").classList.remove("show");
+      }
+
+      function playFallbackChime(tones) {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var step = 0;
+          function ringOne() {
+            if (step >= tones.length) {
+              clearInterval(chimeTimer);
+              chimeTimer = null;
+              return;
+            }
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = tones[step];
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.85);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.9);
+            step += 1;
+          }
+          ringOne();
+          chimeTimer = setInterval(ringOne, 950);
+        } catch (_) {}
+      }
+
+      function triggerAdhan(labelText) {
+        stopAdhan();
+        var voice = getSelectedVoice();
+        document.getElementById("adhan-banner-text").textContent = labelText + " • " + voice.title;
+        document.getElementById("adhan-banner").classList.add("show");
+
+        if ("Notification" in window && Notification.permission === "granted") {
+          try { new Notification(labelText, { body: voice.title }); } catch (_) {}
+        }
+
+        var src = (voice.id === "stoman" && customAudioObjectUrl) ? customAudioObjectUrl : voice.url;
+        adhanAudio.src = src;
+        adhanAudio.play().catch(function () {
+          playFallbackChime(voice.tones);
+        });
+      }
+
+      adhanAudio.addEventListener("error", function () {
+        var voice = getSelectedVoice();
+        if (document.getElementById("adhan-banner").classList.contains("show")) {
+          playFallbackChime(voice.tones);
+        }
+      });
+
+      function renderVoices() {
+        var box = document.getElementById("voices-list");
+        box.innerHTML = "";
+        ADHAN_VOICES.forEach(function (v) {
+          var row = document.createElement("div");
+          row.className = "voice-option" + (v.id === selectedVoiceId ? " selected" : "");
+          row.innerHTML =
+            "<div><span class=\"voice-title\">" + v.title + "</span>" +
+            "<span class=\"voice-sub\">" + v.sub + "</span></div>" +
+            "<div class=\"voice-actions\"></div>";
+
+          var testBtn = document.createElement("button");
+          testBtn.type = "button";
+          testBtn.className = "mini-btn";
+          testBtn.textContent = "▶ ازموینه";
+          testBtn.addEventListener("click", function () {
+            selectedVoiceId = v.id;
+            try { localStorage.setItem("stoman_adhan_voice", v.id); } catch (_) {}
+            renderVoices();
+            triggerAdhan("د غږ ازموینه");
+          });
+
+          var pickBtn = document.createElement("button");
+          pickBtn.type = "button";
+          pickBtn.className = "mini-btn" + (v.id === selectedVoiceId ? " active" : "");
+          pickBtn.textContent = v.id === selectedVoiceId ? "ټاکل شوی" : "ټاکل";
+          pickBtn.addEventListener("click", function () {
+            selectedVoiceId = v.id;
+            try { localStorage.setItem("stoman_adhan_voice", v.id); } catch (_) {}
+            renderVoices();
+          });
+
+          var actions = row.querySelector(".voice-actions");
+          actions.appendChild(testBtn);
+          actions.appendChild(pickBtn);
+          box.appendChild(row);
+        });
+
+        var stateEl = document.getElementById("auto-adhan-state");
+        var toggleBtn = document.getElementById("toggle-auto-adhan");
+        if (autoAdhanEnabled) {
+          stateEl.textContent = "چالان دی — د لمانځه او جماعت پر وخت پخپله غږېږي";
+          toggleBtn.textContent = "چالان ✓";
+          toggleBtn.classList.add("active");
+        } else {
+          stateEl.textContent = "بند دی — د چالانولو لپاره تڼۍ کېکاږئ";
+          toggleBtn.textContent = "چالان کړئ";
+          toggleBtn.classList.remove("active");
+        }
+      }
+
+      function checkAutoAdhanSchedule() {
+        if (!autoAdhanEnabled) return;
+        var now = new Date();
+        var stampDay = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+        var curHHMM = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+
+        if (todayTimings) {
+          ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(function (k) {
+            if (muted[k]) return;
+            if (cleanTime(todayTimings[k]) === curHHMM) {
+              var fireKey = "adhan_fired_" + stampDay + "_" + k + "_" + curHHMM;
+              if (localStorage.getItem(fireKey) === "1") return;
+              try { localStorage.setItem(fireKey, "1"); } catch (_) {}
+              var pObj = PRAYERS.find(function (p) { return p.key === k; });
+              triggerAdhan("د " + (pObj ? pObj.label : k) + " اذان وخت شو");
+            }
+          });
+        }
+
+        mosques.forEach(function (m, mIdx) {
+          if (!m.times) return;
+          var rem = Number(m.reminderMin || 0);
+          Object.keys(m.times).forEach(function (pKey) {
+            var parts = cleanTime(m.times[pKey]).split(":");
+            if (parts.length < 2) return;
+            var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(parts[0]), Number(parts[1]), 0);
+            target.setMinutes(target.getMinutes() - rem);
+            var tHHMM = String(target.getHours()).padStart(2, "0") + ":" + String(target.getMinutes()).padStart(2, "0");
+            if (tHHMM === curHHMM) {
+              var mFireKey = "mosque_fired_" + stampDay + "_" + mIdx + "_" + pKey + "_" + curHHMM;
+              if (localStorage.getItem(mFireKey) === "1") return;
+              try { localStorage.setItem(mFireKey, "1"); } catch (_) {}
+              triggerAdhan("د " + m.name + " د جماعت یادونه");
+            }
+          });
+        });
+      }
+
+      function setView(name, title) {
+        activeView = name;
+        document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
+        document.getElementById("view-" + name).classList.add("active");
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("next-banner").style.display = name === "home" ? "flex" : "none";
+      }
+
+      function computeQibla(lat, lon) {
+        var toRad = Math.PI / 180;
+        var toDeg = 180 / Math.PI;
+        var kLat = 21.4225 * toRad;
+        var kLon = 39.8262 * toRad;
+        var uLat = lat * toRad;
+        var uLon = lon * toRad;
+        var dLon = kLon - uLon;
+        var y = Math.sin(dLon);
+        var x = Math.cos(uLat) * Math.tan(kLat) - Math.sin(uLat) * Math.cos(dLon);
+        var bearing = (Math.atan2(y, x) * toDeg + 360) % 360;
+        var R = 6371;
+        var sLat = Math.sin((kLat - uLat) / 2);
+        var sLon = Math.sin(dLon / 2);
+        var a = sLat * sLat + Math.cos(uLat) * Math.cos(kLat) * sLon * sLon;
+        var dist = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        return { bearing: Math.round(bearing), dist: dist };
+      }
+
+      function updateQiblaStatic() {
+        var q = computeQibla(coords.lat, coords.lon);
+        document.getElementById("qibla-bearing").textContent = "له شمال څخه " + q.bearing + "°";
+        document.getElementById("qibla-dist").textContent = "کعبې ته " + q.dist.toLocaleString() + " کیلومتره";
+        return q;
+      }
+
+      function updateCountdown() {
+        if (!todayTimings) return;
+        var now = new Date();
+        var order = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+        var picked = null;
+        for (var i = 0; i < order.length; i++) {
+          var k = order[i];
+          var hm = cleanTime(todayTimings[k]).split(":");
+          var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(hm[0]), Number(hm[1]), 0);
+          if (dt > now) {
+            picked = { key: k, dt: dt, raw: todayTimings[k] };
+            break;
+          }
+        }
+        if (!picked) {
+          var f = cleanTime(todayTimings.Fajr).split(":");
+          picked = {
+            key: "Fajr",
+            dt: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, Number(f[0]), Number(f[1]), 0),
+            raw: todayTimings.Fajr
+          };
+        }
+        var labelObj = PRAYERS.find(function (p) { return p.key === picked.key; });
+        document.getElementById("next-name").textContent = labelObj ? labelObj.label : picked.key;
+        document.getElementById("next-time").textContent = fmtDisplay(picked.raw, false);
+        var diffMin = Math.max(0, Math.floor((picked.dt - now) / 60000));
+        var h = Math.floor(diffMin / 60);
+        var m = diffMin % 60;
+        document.getElementById("countdown").textContent = h + "h " + m + "m";
+        renderTodayRows(picked.key);
+      }
+
+      function renderTodayRows(nextKey) {
+        if (!todayTimings) return;
+        var rows = [
+          { key: "Sunrise", label: "لمر راختل", bell: false },
+          { key: "Fajr", label: "سهار", bell: true },
+          { key: "Dhuhr", label: "ماسپښین", bell: true },
+          { key: "Asr", label: "مازدیګر", bell: true },
+          { key: "Maghrib", label: "ماښام", bell: true },
+          { key: "Isha", label: "ماخستن", bell: true }
+        ];
+        var box = document.getElementById("today-list");
+        box.innerHTML = "";
+        rows.forEach(function (r) {
+          var div = document.createElement("div");
+          div.className = "prayer-row" + (r.key === nextKey ? " is-next" : "");
+          var badge = r.key === nextKey ? "<span class=\"p-badge\">راتلونکی</span>" : "";
+          div.innerHTML =
+            "<div class=\"prayer-meta\"><div><strong>" + r.label + badge + "</strong>" +
+            "<span class=\"p-sub\">د لمانځه په وخت</span></div></div>" +
+            "<div class=\"p-right\"><span class=\"p-time\">" + fmtDisplay(todayTimings[r.key], false) + "</span></div>";
+          if (r.bell) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "bell-btn" + (muted[r.key] ? " muted" : "");
+            b.textContent = muted[r.key] ? "🔕" : "🔔";
+            b.addEventListener("click", function () {
+              muted[r.key] = !muted[r.key];
+              try { localStorage.setItem("stoman_muted_prayers", JSON.stringify(muted)); } catch (_) {}
+              renderTodayRows(nextKey);
+            });
+            div.querySelector(".p-right").appendChild(b);
+          }
+          box.appendChild(div);
+        });
+      }
+
+      function renderMosques() {
+        var box = document.getElementById("mosques-list");
+        box.innerHTML = "";
+        mosques.forEach(function (m, idx) {
+          var card = document.createElement("div");
+          card.className = "mosque-item";
+          var chips = PRAYERS.filter(function (p) { return m.times && m.times[p.key]; })
+            .map(function (p) {
+              return "<span class=\"m-chip\">" + p.label + ": " + fmtDisplay(m.times[p.key], false) + "</span>";
+            }).join("");
+          card.innerHTML =
+            "<div class=\"mosque-head\"><strong>" + m.name + "</strong>" +
+            "<button type=\"button\" class=\"ghost-btn\" style=\"padding:2px 8px;font-size:12px;\">✕</button></div>" +
+            "<div class=\"mosque-times\">" + chips + "</div>";
+          card.querySelector("button").addEventListener("click", function () {
+            mosques.splice(idx, 1);
+            try { localStorage.setItem("stoman_mosques", JSON.stringify(mosques)); } catch (_) {}
+            renderMosques();
+          });
+          box.appendChild(card);
+        });
+      }
+
+      function renderDraftRows() {
+        var box = document.getElementById("mosque-prayer-rows");
+        box.innerHTML = "";
+        PRAYERS.forEach(function (p) {
+          var row = document.createElement("div");
+          row.className = "edit-row";
+          var valText = draftTimes[p.key] ? fmtDisplay(draftTimes[p.key], use24) : "نه دی ټاکل شوی";
+          row.innerHTML =
+            "<strong>" + p.label + "</strong>" +
+            "<button type=\"button\" class=\"ghost-btn\">✎ " + valText + "</button>";
+          row.querySelector("button").addEventListener("click", function () {
+            openTimePicker(p);
+          });
+          box.appendChild(row);
+        });
+      }
+
+      function openTimePicker(prayer) {
+        editingKey = prayer.key;
+        document.getElementById("time-sheet-title").textContent = "د جماعت وخت • " + prayer.label;
+        var hSel = document.getElementById("pick-hour");
+        var mSel = document.getElementById("pick-min");
+        var apSel = document.getElementById("pick-ampm");
+        hSel.innerHTML = "";
+        mSel.innerHTML = "";
+        var maxH = use24 ? 23 : 12;
+        var minH = use24 ? 0 : 1;
+        for (var h = minH; h <= maxH; h++) {
+          hSel.innerHTML += "<option value=\"" + h + "\">" + String(h).padStart(2, "0") + "</option>";
+        }
+        for (var m = 0; m < 60; m++) {
+          mSel.innerHTML += "<option value=\"" + m + "\">" + String(m).padStart(2, "0") + "</option>";
+        }
+        apSel.style.display = use24 ? "none" : "block";
+        document.getElementById("time-sheet").classList.add("open");
+      }
+
+      async function loadToday() {
+        var cacheKey = "stoman_prayer_today_" + coords.lat.toFixed(2) + "_" + coords.lon.toFixed(2);
+        var url = ALADHAN_BASE + "/timings?latitude=" + coords.lat +
+          "&longitude=" + coords.lon + "&method=2&school=1";
+        try {
+          var res = await fetch(url);
+          var json = await res.json();
+          if (json.code === 200 && json.data) {
+            todayTimings = json.data.timings;
+            document.getElementById("today-date").textContent = json.data.date.readable;
+            var h = json.data.date.hijri;
+            document.getElementById("hijri-date").textContent = h.day + " " + h.month.en + " " + h.year;
+            try { localStorage.setItem(cacheKey, JSON.stringify(json.data)); } catch (_) {}
+          }
+        } catch (_) {
+          try {
+            var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+            if (cached) todayTimings = cached.timings;
+          } catch (_) {}
+        }
+        updateCountdown();
+      }
+
+      async function loadMonth() {
+        var y = calDate.getFullYear();
+        var m = calDate.getMonth() + 1;
+        var monthNames = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ];
+        document.getElementById("month-title").textContent = monthNames[m - 1] + " " + y;
+        var body = document.getElementById("cal-body");
+        body.innerHTML = "<tr><td colspan=\"6\">راوړل کېږي...</td></tr>";
+        var url = ALADHAN_BASE + "/calendar/" + y + "/" + m +
+          "?latitude=" + coords.lat + "&longitude=" + coords.lon + "&method=2&school=1";
+        try {
+          var res = await fetch(url);
+          var json = await res.json();
+          if (json.code === 200 && Array.isArray(json.data)) {
+            var now = new Date();
+            body.innerHTML = "";
+            json.data.forEach(function (d, idx) {
+              var dayNum = idx + 1;
+              var isToday = y === now.getFullYear() && m === now.getMonth() + 1 && dayNum === now.getDate();
+              var tr = document.createElement("tr");
+              if (isToday) tr.className = "today-row";
+              var t = d.timings;
+              tr.innerHTML =
+                "<td>" + (isToday ? "<span class=\"today-dot\">" + dayNum + "</span>" : dayNum) + "</td>" +
+                "<td>" + cleanTime(t.Fajr) + "</td>" +
+                "<td>" + cleanTime(t.Dhuhr) + "</td>" +
+                "<td>" + cleanTime(t.Asr) + "</td>" +
+                "<td>" + cleanTime(t.Maghrib) + "</td>" +
+                "<td>" + cleanTime(t.Isha) + "</td>";
+              body.appendChild(tr);
+            });
+            var firstH = json.data[0].date.hijri;
+            document.getElementById("month-hijri").textContent = firstH.month.en + " " + firstH.year;
+          }
+        } catch (_) {
+          body.innerHTML = "<tr><td colspan=\"6\">انټرنېټ وګورئ.</td></tr>";
+        }
+      }
+
+      function applyGpsPosition() {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          coords = {
+            id: "gps",
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            city: "اوسنی GPS ځای"
+          };
+          citySelect.value = "gps";
+          try { localStorage.setItem("stoman_prayer_coords", JSON.stringify(coords)); } catch (_) {}
+          loadToday();
+          updateQiblaStatic();
+          if (activeView === "month") loadMonth();
+        });
+      }
+
+      citySelect.addEventListener("change", function () {
+        if (citySelect.value === "gps") {
+          applyGpsPosition();
+          return;
+        }
+        var found = PRESET_CITIES.find(function (c) { return c.id === citySelect.value; });
+        if (!found) return;
+        coords = { id: found.id, lat: found.lat, lon: found.lon, city: found.label };
+        try { localStorage.setItem("stoman_prayer_coords", JSON.stringify(coords)); } catch (_) {}
+        loadToday();
+        updateQiblaStatic();
+        if (activeView === "month") loadMonth();
+      });
+
+      document.getElementById("toggle-auto-adhan").addEventListener("click", function () {
+        autoAdhanEnabled = !autoAdhanEnabled;
+        try { localStorage.setItem("stoman_auto_adhan", autoAdhanEnabled ? "1" : "0"); } catch (_) {}
+        if (autoAdhanEnabled && "Notification" in window && Notification.permission === "default") {
+          try { Notification.requestPermission(); } catch (_) {}
+        }
+        renderVoices();
+      });
+      document.getElementById("stop-adhan-btn").addEventListener("click", stopAdhan);
+      document.getElementById("custom-adhan-file").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (customAudioObjectUrl) URL.revokeObjectURL(customAudioObjectUrl);
+        customAudioObjectUrl = URL.createObjectURL(f);
+        selectedVoiceId = "stoman";
+        try { localStorage.setItem("stoman_adhan_voice", "stoman"); } catch (_) {}
+        renderVoices();
+        triggerAdhan("د شیخ محمد ستومان غږ چمتو شو");
+      });
+
+      document.getElementById("back-btn").addEventListener("click", function () {
+        if (activeView !== "home") setView("home", "د لمانځه وختونه");
+        else window.location.href = "./index.html";
+      });
+      document.getElementById("open-month-btn").addEventListener("click", function () {
+        setView("month", "میاشتني لمونځونه");
+        loadMonth();
+      });
+      document.getElementById("prev-month-btn").addEventListener("click", function () {
+        calDate.setMonth(calDate.getMonth() - 1);
+        loadMonth();
+      });
+      document.getElementById("next-month-btn").addEventListener("click", function () {
+        calDate.setMonth(calDate.getMonth() + 1);
+        loadMonth();
+      });
+      document.getElementById("open-qibla-btn").addEventListener("click", function () {
+        setView("qibla", "د قبلې قطب‌نما");
+        updateQiblaStatic();
+      });
+      document.getElementById("sensor-btn").addEventListener("click", function () {
+        var q = updateQiblaStatic();
+        function onOrient(e) {
+          var heading = typeof e.webkitCompassHeading === "number"
+            ? e.webkitCompassHeading
+            : (typeof e.alpha === "number" ? (360 - e.alpha) % 360 : null);
+          if (heading === null) return;
+          var diff = ((q.bearing - heading + 540) % 360) - 180;
+          document.getElementById("dial-rotator").style.transform = "rotate(" + diff + "deg)";
+          var statusEl = document.getElementById("qibla-status");
+          var ring = document.getElementById("compass-ring");
+          if (Math.abs(diff) <= 5) {
+           statusEl.textContent = "تاسو قبلې ته مخامخ یاست";
+          
