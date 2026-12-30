@@ -1776,20 +1776,53 @@
         });
       }
 
+            function unlockAdhanOnce() {
+        if ("Notification" in window && Notification.permission === "default") {
+          try { Notification.requestPermission(); } catch (_) {}
+        }
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx && !audioCtx) audioCtx = new Ctx();
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        } catch (_) {}
+      }
+      document.addEventListener("pointerdown", unlockAdhanOnce, { once: true });
+
+      function showAdhanNotification(title, bodyText) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(function (reg) {
+            reg.showNotification(title, {
+              body: bodyText,
+              vibrate: [300, 150, 300, 150, 400],
+              tag: "stoman-adhan",
+              renotify: true
+            });
+          }).catch(function () {
+            try { new Notification(title, { body: bodyText }); } catch (_) {}
+          });
+        } else {
+          try { new Notification(title, { body: bodyText }); } catch (_) {}
+        }
+      }
+
       function checkAdhanClock() {
         if (!masterAdhanOn) return;
         var now = new Date();
         var dayStamp = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
-        var hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        var nowMin = now.getHours() * 60 + now.getMinutes();
 
         ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach(function (k) {
           if (muted[k]) return;
-          if (cleanHHMM(timings[k]) === hhmm) {
-            var fk = "stoman_fired_" + dayStamp + "_" + k + "_" + hhmm;
+          var diff = nowMin - toMinutes(timings[k]);
+          if (diff >= 0 && diff <= 3) {
+            var fk = "stoman_fired_" + dayStamp + "_" + k;
             if (localStorage.getItem(fk) === "1") return;
             try { localStorage.setItem(fk, "1"); } catch (_) {}
             var p = PRAYERS.find(function (x) { return x.key === k; });
-            triggerAdhan("د " + (p ? p.label : k) + " اذان وخت شو");
+            var label = "د " + (p ? p.label : k) + " اذان وخت شو";
+            showAdhanNotification(label, getSelectedVoice().title);
+            triggerAdhan(label);
           }
         });
 
@@ -1797,21 +1830,18 @@
           if (!m.times) return;
           var rem = Number(m.reminderMin || 0);
           Object.keys(m.times).forEach(function (pk) {
-            var sp = cleanHHMM(m.times[pk]).split(":");
-            if (sp.length < 2) return;
-            var t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(sp[0]), Number(sp[1]), 0);
-            t.setMinutes(t.getMinutes() - rem);
-            var thhmm = String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0");
-            if (thhmm === hhmm) {
-              var mk = "stoman_mfired_" + dayStamp + "_" + idx + "_" + pk + "_" + hhmm;
+            var diffM = nowMin - (toMinutes(m.times[pk]) - rem);
+            if (diffM >= 0 && diffM <= 3) {
+              var mk = "stoman_mfired_" + dayStamp + "_" + idx + "_" + pk;
               if (localStorage.getItem(mk) === "1") return;
               try { localStorage.setItem(mk, "1"); } catch (_) {}
-              triggerAdhan("د " + m.name + " د جماعت یادونه");
+              var mLabel = "د " + m.name + " د جماعت یادونه";
+              showAdhanNotification(mLabel, getSelectedVoice().title);
+              triggerAdhan(mLabel);
             }
           });
         });
       }
-
       function requestGps() {
         if (!navigator.geolocation) return;
         navigator.geolocation.getCurrentPosition(function (pos) {
