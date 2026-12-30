@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071124">
-  <title>أسماء الله الحسنى - غږ او پښتو ژباړه</title>
+  <title>أَسْمَاءُ اللَّهِ الْحُسْنَى - غږ او پښتو ژباړه</title>
   <style>
     :root {
       --bg-dark: #050d1d;
       --bg-mid: #10264d;
       --gold: #f6d379;
-      --emerald: #0b4f3a;
-      --emerald-light: #167a59;
+      --gold-bright: #ffe69c;
+      --emerald: #0a4632;
+      --emerald-light: #147353;
       --text-light: #fff9eb;
     }
 
@@ -25,20 +26,20 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(1.5px 1.5px at 14% 10%, rgba(255, 244, 200, 0.9), transparent),
-        radial-gradient(1.3px 1.3px at 86% 14%, rgba(255, 244, 200, 0.75), transparent),
-        radial-gradient(1.4px 1.4px at 24% 25%, rgba(255, 244, 200, 0.6), transparent),
-        radial-gradient(1.2px 1.2px at 76% 26%, rgba(255, 244, 200, 0.7), transparent),
-        radial-gradient(1.5px 1.5px at 10% 78%, rgba(255, 244, 200, 0.65), transparent),
-        radial-gradient(1.3px 1.3px at 92% 82%, rgba(255, 244, 200, 0.7), transparent),
-        radial-gradient(circle at 50% 20%, rgba(246, 211, 121, 0.18), transparent 40%),
+        radial-gradient(1.6px 1.6px at 14% 10%, rgba(255, 244, 200, 0.92), transparent),
+        radial-gradient(1.3px 1.3px at 86% 14%, rgba(255, 244, 200, 0.78), transparent),
+        radial-gradient(1.4px 1.4px at 24% 25%, rgba(255, 244, 200, 0.62), transparent),
+        radial-gradient(1.2px 1.2px at 76% 26%, rgba(255, 244, 200, 0.72), transparent),
+        radial-gradient(1.5px 1.5px at 10% 78%, rgba(255, 244, 200, 0.68), transparent),
+        radial-gradient(1.3px 1.3px at 92% 82%, rgba(255, 244, 200, 0.72), transparent),
+        radial-gradient(circle at 50% 20%, rgba(246, 211, 121, 0.22), transparent 42%),
         radial-gradient(circle at 50% 54%, var(--bg-mid), var(--bg-dark) 78%);
       color: var(--text-light);
       font-family: "Noto Naskh Arabic", "Amiri", "Tahoma", system-ui, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 12px 8px 18px;
+      padding: 10px 8px 18px;
       overflow-x: hidden;
     }
 
@@ -52,8 +53,36 @@
       gap: 4px;
     }
 
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 2px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 38, 77, 0.78);
+      color: var(--gold-bright);
+      border: 1.2px solid rgba(246, 211, 121, 0.65);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .back-btn:active {
+      transform: scale(0.96);
+    }
+
     .title {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 700;
       color: var(--gold);
       display: flex;
@@ -65,33 +94,32 @@
     .title::before,
     .title::after {
       content: "";
-      width: 46px;
+      width: 38px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
     .current-arabic {
-      font-size: 2.9rem;
+      font-size: 3.05rem;
       font-weight: 700;
-      color: #ffe394;
+      color: var(--gold-bright);
       line-height: 1.2;
-      min-height: 3.4rem;
-      text-shadow: 0 0 28px rgba(246, 211, 121, 0.7);
+      min-height: 3.55rem;
+      text-shadow: 0 0 30px rgba(246, 211, 121, 0.78);
     }
 
     .current-pashto {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 600;
       color: var(--text-light);
       min-height: 1.8rem;
-      margin-bottom: 2px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
     .wheel-wrap {
       position: relative;
-      width: min(96vw, 392px);
-      height: min(96vw, 392px);
+      width: min(96vw, 396px);
+      height: min(96vw, 396px);
       margin: 2px auto 8px;
       display: flex;
       align-items: center;
@@ -102,7 +130,7 @@
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 0 22px rgba(246, 211, 121, 0.28));
+      filter: drop-shadow(0 0 24px rgba(246, 211, 121, 0.3));
       cursor: pointer;
     }
 
@@ -130,7 +158,7 @@
       inset: 6px;
       background: linear-gradient(145deg, #133266, #071329);
       border: 2px solid var(--gold);
-      box-shadow: 0 0 14px rgba(246, 211, 121, 0.5);
+      box-shadow: 0 0 14px rgba(246, 211, 121, 0.55);
     }
 
     .center-star::after {
@@ -140,14 +168,32 @@
     .center-star span {
       position: relative;
       z-index: 2;
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 700;
-      color: #ffe394;
+      color: var(--gold-bright);
+    }
+
+    .play-shell {
+      position: relative;
+      width: 92%;
+      max-width: 344px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-shell::before,
+    .play-shell::after {
+      content: "❖";
+      color: var(--gold);
+      font-size: 1.35rem;
+      text-shadow: 0 0 10px rgba(246, 211, 121, 0.75);
+      margin: 0 -8px;
+      z-index: 2;
     }
 
     .play-btn {
-      width: 94%;
-      max-width: 348px;
+      width: 100%;
       border: 2px solid var(--gold);
       border-radius: 999px;
       background: linear-gradient(180deg, var(--emerald-light), var(--emerald));
@@ -162,9 +208,10 @@
       justify-content: center;
       gap: 10px;
       box-shadow:
+        inset 0 0 0 2px rgba(246, 211, 121, 0.25),
         0 0 0 3px rgba(5, 13, 29, 0.92),
-        0 0 0 4.5px rgba(246, 211, 121, 0.72),
-        0 8px 24px rgba(11, 79, 58, 0.65);
+        0 0 0 4.5px rgba(246, 211, 121, 0.75),
+        0 8px 24px rgba(10, 70, 50, 0.7);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
@@ -174,17 +221,30 @@
 
     .play-btn.speaking {
       box-shadow:
+        inset 0 0 0 2px rgba(255, 230, 156, 0.45),
         0 0 0 3px rgba(5, 13, 29, 0.92),
-        0 0 0 5px #ffe394,
-        0 0 28px rgba(246, 211, 121, 0.9);
+        0 0 0 5px var(--gold-bright),
+        0 0 28px rgba(246, 211, 121, 0.92);
+    }
+
+    .speaker-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffe8a3, #c99738);
+      color: #0b241c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .controls-row {
       display: flex;
       gap: 8px;
-      width: 94%;
-      max-width: 348px;
-      margin-top: 6px;
+      width: 90%;
+      max-width: 332px;
+      margin-top: 8px;
     }
 
     .nav-btn {
@@ -193,8 +253,8 @@
       color: var(--gold);
       border: 1px solid rgba(246, 211, 121, 0.45);
       border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 0.88rem;
+      padding: 7px 6px;
+      font-size: 0.86rem;
       font-family: inherit;
       cursor: pointer;
     }
@@ -213,7 +273,12 @@
 </head>
 <body>
   <main class="app">
-    <div class="title">أسماء الله الحسنى</div>
+    <div class="top-bar">
+      <button id="backBtn" class="back-btn" type="button">→ بېرته</button>
+      <span></span>
+    </div>
+
+    <div class="title">أَسْمَاءُ اللَّهِ الْحُسْنَى</div>
     <div id="arabicName" class="current-arabic">الْمُجِيبُ</div>
     <div id="pashtoMeaning" class="current-pashto">دعا قبلوونکی</div>
 
@@ -222,10 +287,16 @@
       <div class="center-star"><span id="nameIndex">۴۵</span></div>
     </div>
 
-    <button id="playBtn" class="play-btn" type="button">
-      <span>غږ او پښتو ژباړه واورئ</span>
-      <span>🔊</span>
-    </button>
+    <div class="play-shell">
+      <button id="playBtn" class="play-btn" type="button">
+        <span>غږ او پښتو ژباړه واورئ</span>
+        <span class="speaker-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://w3.org">
+            <path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.48 4.48 0 0 0 16.5 12z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
 
     <div class="controls-row">
       <button id="prevBtn" class="nav-btn" type="button">مخکینی</button>
@@ -341,11 +412,12 @@
     ];
 
     const RINGS = [
-      { count: 44, rIn: 140, rOut: 194, font: 10.6 },
-      { count: 33, rIn: 92, rOut: 140, font: 9.8 },
-      { count: 23, rIn: 46, rOut: 92, font: 9.0 }
+      { count: 44, rIn: 140, rOut: 194, font: 10.2 },
+      { count: 33, rIn: 92, rOut: 140, font: 9.4 },
+      { count: 23, rIn: 46, rOut: 92, font: 8.6 }
     ];
 
+    const backBtn = document.getElementById("backBtn");
     const arabicEl = document.getElementById("arabicName");
     const pashtoEl = document.getElementById("pashtoMeaning");
     const indexEl = document.getElementById("nameIndex");
@@ -365,6 +437,15 @@
     let autoTimer = null;
     let currentAudio = null;
 
+    backBtn.addEventListener("click", () => {
+      stopSpeech();
+      if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = "./index.html";
+      }
+    });
+
     function toEasternDigits(num) {
       return String(num).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     }
@@ -375,9 +456,9 @@
       const parts = [
         `<defs>`,
         `  <linearGradient id="beamGrad" x1="0" y1="1" x2="0" y2="0">`,
-        `    <stop offset="0%" stop-color="#ffe394" stop-opacity="0.18"/>`,
-        `    <stop offset="65%" stop-color="#ffe394" stop-opacity="0.42"/>`,
-        `    <stop offset="100%" stop-color="#fff4cc" stop-opacity="0.62"/>`,
+        `    <stop offset="0%" stop-color="#ffe69c" stop-opacity="0.22"/>`,
+        `    <stop offset="68%" stop-color="#ffe69c" stop-opacity="0.46"/>`,
+        `    <stop offset="100%" stop-color="#fff6d6" stop-opacity="0.68"/>`,
         `  </linearGradient>`,
         `</defs>`,
         `<circle cx="${cx}" cy="${cy}" r="194" fill="#091936" stroke="#f6d379" stroke-width="2.2"/>`,
@@ -385,7 +466,7 @@
         `<circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#f6d379" stroke-opacity="0.68" stroke-width="1.2"/>`,
         `<circle cx="${cx}" cy="${cy}" r="46" fill="#08152d" stroke="#f6d379" stroke-opacity="0.9" stroke-width="1.5"/>`,
         `<g id="beamGroup" class="beam-group">`,
-        `  <polygon id="beamPoly" points="194,160 206,160 212,6 188,6" fill="url(#beamGrad)" stroke="#ffe394" stroke-opacity="0.85" stroke-width="1"/>`,
+        `  <polygon id="beamPoly" points="195,154 205,154 212,6 188,6" fill="url(#beamGrad)" stroke="#ffe69c" stroke-opacity="0.9" stroke-width="1.1"/>`,
         `</g>`
       ];
 
@@ -408,12 +489,23 @@
           const tx = (cx + rMid * Math.cos(rad)).toFixed(2);
           const ty = (cy + rMid * Math.sin(rad)).toFixed(2);
           const radialRot = centerDeg - 90;
-          const label = NAMES[idx][0].length > 13 ? NAMES[idx][0].slice(0, 11) + "…" : NAMES[idx][0];
+          const fullName = NAMES[idx][0];
 
-          itemMeta[idx] = { angle: centerDeg, rIn: ring.rIn, rOut: ring.rOut, step };
-          parts.push(
-            `<text id="nm-${idx}" x="${tx}" y="${ty}" fill="#f2dfab" font-size="${ring.font}" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(${radialRot} ${tx} ${ty})">${label}</text>`
-          );
+          itemMeta[idx] = { angle: centerDeg, rOut: ring.rOut, step };
+
+          if (fullName === "مَالِكُ الْمُلْكِ") {
+            parts.push(
+              `<text id="nm-${idx}" x="${tx}" y="${ty}" fill="#f2dfab" font-size="7.1" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(${radialRot} ${tx} ${ty})"><tspan x="${tx}" dy="-4">مَالِكُ</tspan><tspan x="${tx}" dy="8">الْمُلْكِ</tspan></text>`
+            );
+          } else if (fullName === "ذُو الْجَلَالِ وَالْإِكْرَامِ") {
+            parts.push(
+              `<text id="nm-${idx}" x="${tx}" y="${ty}" fill="#f2dfab" font-size="6.1" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(${radialRot} ${tx} ${ty})"><tspan x="${tx}" dy="-4">ذُو الْجَلَالِ</tspan><tspan x="${tx}" dy="7.5">وَالْإِكْرَامِ</tspan></text>`
+            );
+          } else {
+            parts.push(
+              `<text id="nm-${idx}" x="${tx}" y="${ty}" fill="#f2dfab" font-size="${ring.font}" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(${radialRot} ${tx} ${ty})">${fullName}</text>`
+            );
+          }
           idx++;
         }
       }
@@ -444,9 +536,9 @@
       const meta = itemMeta[currentIndex];
       if (meta && beamGroup && beamPoly) {
         const halfRad = (meta.step / 2) * (Math.PI / 180);
-        const yIn = (200 - meta.rIn).toFixed(1);
+        const yIn = (200 - 46).toFixed(1);
         const yOut = (200 - meta.rOut).toFixed(1);
-        const dxIn = Math.max(5, meta.rIn * Math.sin(halfRad)).toFixed(1);
+        const dxIn = (46 * Math.sin(halfRad)).toFixed(1);
         const dxOut = Math.max(7, meta.rOut * Math.sin(halfRad)).toFixed(1);
         beamPoly.setAttribute(
           "points",
