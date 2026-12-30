@@ -7,10 +7,9 @@
   <title>أسماء الله الحسنى - غږ او پښتو ژباړه</title>
   <style>
     :root {
-      --bg-dark: #060f21;
-      --bg-mid: #10254a;
+      --bg-dark: #050d1d;
+      --bg-mid: #10264d;
       --gold: #f6d379;
-      --gold-dim: rgba(246, 211, 121, 0.42);
       --emerald: #0b4f3a;
       --emerald-light: #167a59;
       --text-light: #fff9eb;
@@ -26,20 +25,20 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(1.5px 1.5px at 14% 12%, rgba(255, 244, 200, 0.85), transparent),
-        radial-gradient(1.2px 1.2px at 84% 16%, rgba(255, 244, 200, 0.7), transparent),
-        radial-gradient(1.4px 1.4px at 26% 28%, rgba(255, 244, 200, 0.55), transparent),
-        radial-gradient(1.2px 1.2px at 74% 30%, rgba(255, 244, 200, 0.65), transparent),
-        radial-gradient(1.5px 1.5px at 12% 76%, rgba(255, 244, 200, 0.6), transparent),
-        radial-gradient(1.3px 1.3px at 90% 80%, rgba(255, 244, 200, 0.7), transparent),
-        radial-gradient(circle at 50% 22%, rgba(246, 211, 121, 0.16), transparent 42%),
-        radial-gradient(circle at 50% 56%, var(--bg-mid), var(--bg-dark) 76%);
+        radial-gradient(1.5px 1.5px at 14% 10%, rgba(255, 244, 200, 0.9), transparent),
+        radial-gradient(1.3px 1.3px at 86% 14%, rgba(255, 244, 200, 0.75), transparent),
+        radial-gradient(1.4px 1.4px at 24% 25%, rgba(255, 244, 200, 0.6), transparent),
+        radial-gradient(1.2px 1.2px at 76% 26%, rgba(255, 244, 200, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 10% 78%, rgba(255, 244, 200, 0.65), transparent),
+        radial-gradient(1.3px 1.3px at 92% 82%, rgba(255, 244, 200, 0.7), transparent),
+        radial-gradient(circle at 50% 20%, rgba(246, 211, 121, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 54%, var(--bg-mid), var(--bg-dark) 78%);
       color: var(--text-light);
       font-family: "Noto Naskh Arabic", "Amiri", "Tahoma", system-ui, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 14px 10px 20px;
+      padding: 12px 8px 18px;
       overflow-x: hidden;
     }
 
@@ -50,86 +49,73 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .title {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--gold);
-      text-shadow: 0 0 16px rgba(246, 211, 121, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 16px rgba(246, 211, 121, 0.55);
+    }
+
+    .title::before,
+    .title::after {
+      content: "";
+      width: 46px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
     .current-arabic {
-      font-size: 2.95rem;
+      font-size: 2.9rem;
       font-weight: 700;
       color: #ffe394;
-      line-height: 1.22;
-      min-height: 3.6rem;
-      text-shadow: 0 0 26px rgba(246, 211, 121, 0.65);
+      line-height: 1.2;
+      min-height: 3.4rem;
+      text-shadow: 0 0 28px rgba(246, 211, 121, 0.7);
     }
 
     .current-pashto {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 600;
       color: var(--text-light);
-      min-height: 1.9rem;
-      padding: 2px 14px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      min-height: 1.8rem;
+      margin-bottom: 2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
     .wheel-wrap {
       position: relative;
-      width: min(94vw, 376px);
-      height: min(94vw, 376px);
-      margin: 4px auto 8px;
+      width: min(96vw, 392px);
+      height: min(96vw, 392px);
+      margin: 2px auto 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .pointer-beam {
-      position: absolute;
-      top: 2px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 140px;
-      background: linear-gradient(to bottom, rgba(255, 224, 130, 0.48), rgba(255, 224, 130, 0.14) 70%, transparent);
-      border-left: 1px solid rgba(255, 227, 148, 0.8);
-      border-right: 1px solid rgba(255, 227, 148, 0.8);
-      clip-path: polygon(10% 0, 90% 0, 72% 100%, 28% 100%);
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .pointer-tip {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 9px solid transparent;
-      border-right: 9px solid transparent;
-      border-top: 16px solid #ffe394;
-      filter: drop-shadow(0 0 8px rgba(255, 227, 148, 0.95));
-      z-index: 6;
     }
 
     .wheel-svg {
       width: 100%;
       height: 100%;
       display: block;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 0 20px rgba(246, 211, 121, 0.25));
+      filter: drop-shadow(0 0 22px rgba(246, 211, 121, 0.28));
       cursor: pointer;
+    }
+
+    .beam-group {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 200px 200px;
+      pointer-events: none;
     }
 
     .center-star {
       position: absolute;
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -144,7 +130,7 @@
       inset: 6px;
       background: linear-gradient(145deg, #133266, #071329);
       border: 2px solid var(--gold);
-      box-shadow: 0 0 14px rgba(246, 211, 121, 0.45);
+      box-shadow: 0 0 14px rgba(246, 211, 121, 0.5);
     }
 
     .center-star::after {
@@ -160,25 +146,25 @@
     }
 
     .play-btn {
-      width: 96%;
-      max-width: 360px;
+      width: 94%;
+      max-width: 348px;
       border: 2px solid var(--gold);
       border-radius: 999px;
       background: linear-gradient(180deg, var(--emerald-light), var(--emerald));
       color: #fffaf0;
       font-family: inherit;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      padding: 12px 20px;
+      padding: 11px 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       box-shadow:
-        0 0 0 3px rgba(7, 17, 36, 0.9),
-        0 0 0 4.5px rgba(246, 211, 121, 0.65),
-        0 8px 24px rgba(11, 79, 58, 0.6);
+        0 0 0 3px rgba(5, 13, 29, 0.92),
+        0 0 0 4.5px rgba(246, 211, 121, 0.72),
+        0 8px 24px rgba(11, 79, 58, 0.65);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
@@ -188,18 +174,17 @@
 
     .play-btn.speaking {
       box-shadow:
-        0 0 0 3px rgba(7, 17, 36, 0.9),
+        0 0 0 3px rgba(5, 13, 29, 0.92),
         0 0 0 5px #ffe394,
-        0 0 28px rgba(246, 211, 121, 0.85);
+        0 0 28px rgba(246, 211, 121, 0.9);
     }
 
     .controls-row {
       display: flex;
       gap: 8px;
-      width: 96%;
-      max-width: 360px;
+      width: 94%;
+      max-width: 348px;
       margin-top: 6px;
-      justify-content: space-between;
     }
 
     .nav-btn {
@@ -233,8 +218,6 @@
     <div id="pashtoMeaning" class="current-pashto">دعا قبلوونکی</div>
 
     <div class="wheel-wrap" aria-label="د الله د ۹۹ نومونو چرخ">
-      <div class="pointer-tip"></div>
-      <div class="pointer-beam"></div>
       <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 400 400" xmlns="http://w3.org"></svg>
       <div class="center-star"><span id="nameIndex">۴۵</span></div>
     </div>
@@ -358,9 +341,9 @@
     ];
 
     const RINGS = [
-      { count: 44, rIn: 144, rOut: 194, font: 9.2 },
-      { count: 33, rIn: 96, rOut: 144, font: 8.8 },
-      { count: 23, rIn: 48, rOut: 96, font: 8.2 }
+      { count: 44, rIn: 140, rOut: 194, font: 10.6 },
+      { count: 33, rIn: 92, rOut: 140, font: 9.8 },
+      { count: 23, rIn: 46, rOut: 92, font: 9.0 }
     ];
 
     const arabicEl = document.getElementById("arabicName");
@@ -373,11 +356,14 @@
     const autoBtn = document.getElementById("autoBtn");
     const statusText = document.getElementById("statusText");
 
-    const itemAngles = [];
+    const itemMeta = [];
     const itemTexts = [];
+    let beamGroup = null;
+    let beamPoly = null;
     let currentIndex = 44;
     let autoPlay = false;
     let autoTimer = null;
+    let currentAudio = null;
 
     function toEasternDigits(num) {
       return String(num).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -386,12 +372,22 @@
     function buildWheel() {
       const cx = 200;
       const cy = 200;
-      let parts = [];
-
-      parts.push(`<circle cx="${cx}" cy="${cy}" r="194" fill="#091834" stroke="#f6d379" stroke-width="2"/>`);
-      parts.push(`<circle cx="${cx}" cy="${cy}" r="144" fill="none" stroke="#f6d379" stroke-opacity="0.7" stroke-width="1.3"/>`);
-      parts.push(`<circle cx="${cx}" cy="${cy}" r="96" fill="none" stroke="#f6d379" stroke-opacity="0.65" stroke-width="1.2"/>`);
-      parts.push(`<circle cx="${cx}" cy="${cy}" r="48" fill="#08152d" stroke="#f6d379" stroke-opacity="0.85" stroke-width="1.4"/>`);
+      const parts = [
+        `<defs>`,
+        `  <linearGradient id="beamGrad" x1="0" y1="1" x2="0" y2="0">`,
+        `    <stop offset="0%" stop-color="#ffe394" stop-opacity="0.18"/>`,
+        `    <stop offset="65%" stop-color="#ffe394" stop-opacity="0.42"/>`,
+        `    <stop offset="100%" stop-color="#fff4cc" stop-opacity="0.62"/>`,
+        `  </linearGradient>`,
+        `</defs>`,
+        `<circle cx="${cx}" cy="${cy}" r="194" fill="#091936" stroke="#f6d379" stroke-width="2.2"/>`,
+        `<circle cx="${cx}" cy="${cy}" r="140" fill="none" stroke="#f6d379" stroke-opacity="0.72" stroke-width="1.3"/>`,
+        `<circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#f6d379" stroke-opacity="0.68" stroke-width="1.2"/>`,
+        `<circle cx="${cx}" cy="${cy}" r="46" fill="#08152d" stroke="#f6d379" stroke-opacity="0.9" stroke-width="1.5"/>`,
+        `<g id="beamGroup" class="beam-group">`,
+        `  <polygon id="beamPoly" points="194,160 206,160 212,6 188,6" fill="url(#beamGrad)" stroke="#ffe394" stroke-opacity="0.85" stroke-width="1"/>`,
+        `</g>`
+      ];
 
       let idx = 0;
       for (const ring of RINGS) {
@@ -405,23 +401,26 @@
           const y1 = (cy + ring.rIn * Math.sin(bRad)).toFixed(2);
           const x2 = (cx + ring.rOut * Math.cos(bRad)).toFixed(2);
           const y2 = (cy + ring.rOut * Math.sin(bRad)).toFixed(2);
-          parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f6d379" stroke-opacity="0.38" stroke-width="0.75"/>`);
+          parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f6d379" stroke-opacity="0.34" stroke-width="0.7"/>`);
 
           const centerDeg = s * step;
-          itemAngles[idx] = centerDeg;
           const rad = (centerDeg - 90) * (Math.PI / 180);
           const tx = (cx + rMid * Math.cos(rad)).toFixed(2);
           const ty = (cy + rMid * Math.sin(rad)).toFixed(2);
-          const label = NAMES[idx][0].length > 14 ? NAMES[idx][0].slice(0, 12) + "…" : NAMES[idx][0];
+          const radialRot = centerDeg - 90;
+          const label = NAMES[idx][0].length > 13 ? NAMES[idx][0].slice(0, 11) + "…" : NAMES[idx][0];
 
+          itemMeta[idx] = { angle: centerDeg, rIn: ring.rIn, rOut: ring.rOut, step };
           parts.push(
-            `<text id="nm-${idx}" data-idx="${idx}" x="${tx}" y="${ty}" fill="#f7e6b5" font-size="${ring.font}" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(${centerDeg} ${tx} ${ty})">${label}</text>`
+            `<text id="nm-${idx}" x="${tx}" y="${ty}" fill="#f2dfab" font-size="${ring.font}" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(${radialRot} ${tx} ${ty})">${label}</text>`
           );
           idx++;
         }
       }
 
       wheelSvg.innerHTML = parts.join("");
+      beamGroup = document.getElementById("beamGroup");
+      beamPoly = document.getElementById("beamPoly");
 
       for (let i = 0; i < NAMES.length; i++) {
         const el = document.getElementById(`nm-${i}`);
@@ -442,16 +441,27 @@
       pashtoEl.textContent = pashto;
       indexEl.textContent = toEasternDigits(currentIndex + 1);
 
-      const rot = -(itemAngles[currentIndex] || 0);
-      wheelSvg.style.transform = `rotate(${rot}deg)`;
+      const meta = itemMeta[currentIndex];
+      if (meta && beamGroup && beamPoly) {
+        const halfRad = (meta.step / 2) * (Math.PI / 180);
+        const yIn = (200 - meta.rIn).toFixed(1);
+        const yOut = (200 - meta.rOut).toFixed(1);
+        const dxIn = Math.max(5, meta.rIn * Math.sin(halfRad)).toFixed(1);
+        const dxOut = Math.max(7, meta.rOut * Math.sin(halfRad)).toFixed(1);
+        beamPoly.setAttribute(
+          "points",
+          `${200 - Number(dxIn)},${yIn} ${200 + Number(dxIn)},${yIn} ${200 + Number(dxOut)},${yOut} ${200 - Number(dxOut)},${yOut}`
+        );
+        beamGroup.style.transform = `rotate(${meta.angle}deg)`;
+      }
 
       for (let i = 0; i < itemTexts.length; i++) {
         if (!itemTexts[i]) continue;
         if (i === currentIndex) {
-          itemTexts[i].setAttribute("fill", "#fff6cc");
+          itemTexts[i].setAttribute("fill", "#fff9d6");
           itemTexts[i].setAttribute("font-weight", "700");
         } else {
-          itemTexts[i].setAttribute("fill", "#f0dca4");
+          itemTexts[i].setAttribute("fill", "#efdca6");
           itemTexts[i].setAttribute("font-weight", "600");
         }
       }
@@ -472,53 +482,88 @@
         clearTimeout(autoTimer);
         autoTimer = null;
       }
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
       playBtn.classList.remove("speaking");
     }
 
-    function speakCurrent() {
+    function playMp3File(src) {
+      return new Promise((resolve, reject) => {
+        const audio = new Audio(src);
+        currentAudio = audio;
+        audio.onended = () => {
+          currentAudio = null;
+          resolve(true);
+        };
+        audio.onerror = () => {
+          currentAudio = null;
+          reject(new Error("missing"));
+        };
+        audio.play().catch((err) => {
+          currentAudio = null;
+          reject(err);
+        });
+      });
+    }
+
+    function speakFallback(text, lang, prefixes) {
+      return new Promise((resolve) => {
+        if (!("speechSynthesis" in window)) {
+          resolve();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = lang.startsWith("ar") ? 0.85 : 0.9;
+        const voice = pickVoice(prefixes);
+        if (voice) utter.voice = voice;
+        utter.onend = () => resolve();
+        utter.onerror = () => resolve();
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    async function speakCurrent() {
       const [arabic, pashto] = NAMES[currentIndex];
+      const num = currentIndex + 1;
+      const runIndex = currentIndex;
+
       stopSpeech();
+      playBtn.classList.add("speaking");
       statusText.textContent = `${arabic} — ${pashto}`;
 
-      if (!("speechSynthesis" in window)) {
-        statusText.textContent = "دا براوزر غږیز لوستل نه ملاتړ کوي.";
-        return;
+      try {
+        await playMp3File(`audio/ar/${num}.mp3`);
+      } catch (_) {
+        if (currentIndex !== runIndex) return;
+        await speakFallback(arabic, "ar-SA", ["ar"]);
       }
 
-      playBtn.classList.add("speaking");
+      if (currentIndex !== runIndex || !playBtn.classList.contains("speaking")) return;
 
-      const arUtter = new SpeechSynthesisUtterance(arabic);
-      arUtter.lang = "ar-SA";
-      arUtter.rate = 0.85;
-      const arVoice = pickVoice(["ar"]);
-      if (arVoice) arUtter.voice = arVoice;
+      try {
+        await playMp3File(`audio/ps/${num}.mp3`);
+      } catch (_) {
+        if (currentIndex !== runIndex) return;
+        await speakFallback(pashto, "ps-AF", ["ps", "fa", "ur"]);
+      }
 
-      const psUtter = new SpeechSynthesisUtterance(pashto);
-      psUtter.lang = "ps-AF";
-      psUtter.rate = 0.9;
-      const psVoice = pickVoice(["ps", "fa", "ur"]);
-      if (psVoice) psUtter.voice = psVoice;
+      if (currentIndex !== runIndex) return;
+      playBtn.classList.remove("speaking");
 
-      const finish = () => {
-        playBtn.classList.remove("speaking");
-        if (autoPlay) {
-          autoTimer = setTimeout(() => {
-            currentIndex = (currentIndex + 1) % NAMES.length;
-            updateUI();
-            speakCurrent();
-          }, 500);
-        }
-      };
-
-      psUtter.onend = finish;
-      psUtter.onerror = finish;
-      arUtter.onend = () => window.speechSynthesis.speak(psUtter);
-      arUtter.onerror = () => window.speechSynthesis.speak(psUtter);
-
-      window.speechSynthesis.speak(arUtter);
+      if (autoPlay) {
+        autoTimer = setTimeout(() => {
+          currentIndex = (currentIndex + 1) % NAMES.length;
+          updateUI();
+          speakCurrent();
+        }, 500);
+      }
     }
 
     playBtn.addEventListener("click", speakCurrent);
