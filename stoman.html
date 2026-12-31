@@ -257,7 +257,14 @@
         markup += '<text x="' + ix + '" y="' + iy + '" text-anchor="middle" fill="#9eb2cc" font-size="8.2">' + (n + 12) + "</text>";
       }
       document.getElementById("dialMarks").innerHTML = markup;
-
+setTimeout(function () {
+  document.querySelectorAll("a, button").forEach(function (el) {
+    if (!el.textContent || el.textContent.trim() === "") {
+      el.remove();
+    }
+  });
+}, 0);
+      
       var UI = {
         ps: {
           title: "★ ستومان",
