@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ستومان - قبله‌نما، سهار الارم او قرآن راډیو</title>
+  <title>ستومان - قبله‌نما، سهار الارم او راډیو (آفلاین ملاتړ)</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -143,6 +143,7 @@
     }
     .btn.danger { background: #e53935; color: #ffffff; }
     .btn.light { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .btn.offline { background: #2bb673; color: #ffffff; }
     .scan-box {
       position: relative;
       width: 100%;
@@ -184,10 +185,10 @@
       background: #0b241c;
       border: 1px solid rgba(245, 208, 97, 0.35);
       border-radius: 18px;
-      padding: 18px 14px;
+      padding: 16px 12px;
       margin: 10px 0;
     }
-    .radio-icon { font-size: 46px; margin-bottom: 6px; }
+    .radio-icon { font-size: 44px; margin-bottom: 6px; }
     .play-circle {
       width: 68px;
       height: 68px;
@@ -205,7 +206,7 @@
     }
     select, input[type="time"] {
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       border: none;
       border-radius: 10px;
       padding: 9px 12px;
@@ -233,7 +234,7 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="qiblaPanel" type="button">قبله‌نما</button>
       <button class="tab-btn" data-tab="fajrPanel" type="button">سهار الارم</button>
-      <button class="tab-btn" data-tab="radioPanel" type="button">قرآن راډیو</button>
+      <button class="tab-btn" data-tab="radioPanel" type="button">راډیو او تلاوت</button>
     </div>
 
     <section class="panel active" id="qiblaPanel">
@@ -260,7 +261,7 @@
     </section>
 
     <section class="panel" id="fajrPanel">
-      <div class="note">د سهار لمانځه وخت وټاکئ؛ کله چې الارم پیل شي، د بندولو لپاره جای‌نماز سکن کړئ.</div>
+      <div class="note">د سهار لمانځه وخت وټاکئ؛ کله چې الارم پیل شي، د بندولو لپاره جای‌نماز سکن کړئ (۱۰۰٪ بې انټرنېټه).</div>
       <div>
         <input type="time" id="fajrTime" value="05:30" />
         <button class="btn" id="saveAlarmBtn" type="button">الارم ثبت کړئ</button>
@@ -284,13 +285,17 @@
     <section class="panel" id="radioPanel">
       <div class="radio-card">
         <div class="radio-icon">📻</div>
-        <select id="stationSelect" aria-label="د قرآن راډیو سټیشن">
+        <select id="stationSelect" aria-label="د راډیو سټیشن">
           <option value="tarateel">تراتیل قرآن راډیو (۲۴ ساعته)</option>
           <option value="sakeenah">آیات السکينة راډیو (ارام تلاوت)</option>
           <option value="cairo">د قاهرې قرآن کریم راډیو</option>
           <option value="saudi">د سعودي عربستان قرآن راډیو</option>
-          <option value="fatihah">آفلاین نمونه: سورة الفاتحة (۱ آیت)</option>
+          <option value="fatihah">آفلاین تلاوت: سورة الفاتحة (مکمل)</option>
         </select>
+        <div>
+          <button class="btn light" id="loadAfBtn" type="button">د افغانستان راډیوګانې راوله</button>
+          <button class="btn offline" id="saveOfflineAudioBtn" type="button">الفاتحه بې انټرنېټه خوندي کړئ</button>
+        </div>
         <button class="play-circle" id="radioPlayBtn" type="button">▶</button>
         <div class="note" id="radioStatus">د اورېدو لپاره تڼۍ کېکاږئ</div>
       </div>
@@ -303,6 +308,13 @@
   </div>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    const AUDIO_CACHE = "stoman-extras-offline-v1";
+    const AF_STORAGE_KEY = "stoman_af_stations_v1";
+
     const tabBtns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".panel");
     tabBtns.forEach((btn) => {
@@ -318,6 +330,13 @@
     const KAABA_LNG = 39.8262;
     let userLat = 30.1798;
     let userLng = 66.9750;
+    try {
+      const savedCoords = JSON.parse(localStorage.getItem("stoman_coords_v1") || "null");
+      if (savedCoords && typeof savedCoords.lat === "number" && typeof savedCoords.lng === "number") {
+        userLat = savedCoords.lat;
+        userLng = savedCoords.lng;
+      }
+    } catch {}
     let qiblaBearing = 257.1;
     let headingDeg = 0;
 
@@ -384,17 +403,20 @@
 
     document.getElementById("gpsBtn").addEventListener("click", () => {
       if (!navigator.geolocation) {
-        qiblaStatus.textContent = "دا موبایل GPS نه لري؛ ډیفالټ زاویه کارول کېږي";
+        qiblaStatus.textContent = "دا موبایل GPS نه لري؛ خوندي شوې زاویه کارول کېږي";
         return;
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userLat = pos.coords.latitude;
           userLng = pos.coords.longitude;
+          try {
+            localStorage.setItem("stoman_coords_v1", JSON.stringify({ lat: userLat, lng: userLng }));
+          } catch {}
           qiblaBearing = calcQibla(userLat, userLng);
           updateQiblaUI();
           if (qiblaMap.style.display === "block") updateMapUrl();
-          qiblaStatus.textContent = "دقیق GPS موقعیت واخیستل شو";
+          qiblaStatus.textContent = "دقیق GPS موقعیت واخیستل شو او آفلاین خوندي شو";
         },
         () => {
           qiblaStatus.textContent = "GPS اجازه ونه کړل شوه؛ د کوټې ډیفالټ زاویه روانه ده";
@@ -562,53 +584,159 @@
     const radioPlayBtn = document.getElementById("radioPlayBtn");
     const radioStatus = document.getElementById("radioStatus");
     const radioAudio = document.getElementById("radioAudio");
+    const loadAfBtn = document.getElementById("loadAfBtn");
+    const saveOfflineAudioBtn = document.getElementById("saveOfflineAudioBtn");
 
     const STATIONS = {
       tarateel: ["https:", "", "backup.qurango.net", "radio", "tarateel"].join("/"),
       sakeenah: ["https:", "", "backup.qurango.net", "radio", "sakeenah"].join("/"),
       cairo: ["https:", "", "radiojar.com", "8s5u5tpdtwzuv"].join("/"),
       saudi: ["https:", "", "radiojar.com", "0tpy1h0kxtzuv"].join("/"),
-      fatihah: ["https:", "", "everyayah.com", "data", "Alafasy_128kbps", "001001.mp3"].join("/")
+      fatihah: ["https:", "", "cdn.islamic.network", "quran", "audio-surah", "128", "ar.alafasy", "1.mp3"].join("/")
     };
 
-    function getStationUrl() {
-      return STATIONS[stationSelect.value] || STATIONS.fatihah;
+    let activeBlobUrl = null;
+
+    function appendAfOptions(items) {
+      Array.from(stationSelect.querySelectorAll("option[data-af='1']")).forEach((el) => el.remove());
+      items.forEach((st) => {
+        if (!st || !st.url) return;
+        const opt = document.createElement("option");
+        opt.value = st.url;
+        opt.dataset.af = "1";
+        opt.textContent = "AF - " + st.name;
+        stationSelect.appendChild(opt);
+      });
     }
 
-    function startRadio() {
-      radioStatus.textContent = "سټیشن سره نښلېدل روان دي...";
-      radioAudio.src = getStationUrl();
+    try {
+      const savedAf = JSON.parse(localStorage.getItem(AF_STORAGE_KEY) || "[]");
+      if (Array.isArray(savedAf) && savedAf.length) {
+        appendAfOptions(savedAf);
+      }
+    } catch {}
+
+    loadAfBtn.addEventListener("click", async () => {
+      loadAfBtn.disabled = true;
+      radioStatus.textContent = "د افغانستان فعاله راډیوګانې لټول کېږي...";
+      try {
+        const apiUrl = [
+          "https:",
+          "",
+          "de1.api.radio-browser.info",
+          "json",
+          "stations",
+          "bycountrycodeexact",
+          "AF?hidebroken=true&limit=25&order=clickcount&reverse=true"
+        ].join("/");
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("af_failed");
+        const list = await res.json();
+        const usable = (list || [])
+          .filter((s) => s.url_resolved && s.url_resolved.startsWith("https://"))
+          .map((s) => ({
+            name: (s.name || "افغان راډیو").trim(),
+            url: s.url_resolved
+          }));
+        if (!usable.length) {
+          radioStatus.textContent = "دا مهال فعاله HTTPS افغان راډیو ونه موندل شوه";
+        } else {
+          appendAfOptions(usable);
+          try {
+            localStorage.setItem(AF_STORAGE_KEY, JSON.stringify(usable));
+          } catch {}
+          radioStatus.textContent = usable.length + " افغان راډیوګانې لیست ته ورزیاتې شوې";
+        }
+      } catch {
+        radioStatus.textContent = "انټرنېټ نشته؛ پخوانی خوندي شوی لیست پر خپل ځای دی";
+      }
+      loadAfBtn.disabled = false;
+    });
+
+    saveOfflineAudioBtn.addEventListener("click", async () => {
+      saveOfflineAudioBtn.disabled = true;
+      radioStatus.textContent = "سورة الفاتحة بې انټرنېټه خوندي کېږي...";
+      try {
+        const res = await fetch(STATIONS.fatihah);
+        if (!res.ok) throw new Error("audio_save_failed");
+        const cache = "caches" in window ? await caches.open(AUDIO_CACHE) : null;
+        if (cache) {
+          await cache.put(STATIONS.fatihah, res.clone());
+        }
+        radioStatus.textContent = "سورة الفاتحة خوندي شوه؛ اوس بې انټرنېټه هم چلېږي";
+      } catch {
+        radioStatus.textContent = "د خوندي کولو لپاره یو ځل انټرنېټ چالان کړئ";
+      }
+      saveOfflineAudioBtn.disabled = false;
+    });
+
+    function getStationUrl() {
+      const val = stationSelect.value;
+      if (val && val.startsWith("https://")) return val;
+      return STATIONS[val] || STATIONS.fatihah;
+    }
+
+    async function startRadio() {
+      const targetUrl = getStationUrl();
+      radioStatus.textContent = "نښلېدل روان دي...";
+      radioAudio.pause();
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+
+      if (targetUrl === STATIONS.fatihah && "caches" in window) {
+        try {
+          const cache = await caches.open(AUDIO_CACHE);
+          const cached = await cache.match(targetUrl);
+          if (cached) {
+            const blob = await cached.blob();
+            activeBlobUrl = URL.createObjectURL(blob);
+            radioAudio.src = activeBlobUrl;
+            await radioAudio.play();
+            radioPlayBtn.textContent = "⏸";
+            radioStatus.textContent = "آفلاین تلاوت روان دی (بې انټرنېټه)";
+            return;
+          }
+        } catch {}
+      }
+
+      if (!navigator.onLine) {
+        radioPlayBtn.textContent = "▶";
+        radioStatus.textContent = "انټرنېټ نشته؛ د سورة الفاتحة آفلاین تلاوت وټاکئ";
+        return;
+      }
+
+      radioAudio.src = targetUrl;
       radioAudio.load();
       radioAudio.play()
         .then(() => {
           radioPlayBtn.textContent = "⏸";
-          radioStatus.textContent = "ژوندی تلاوت روان دی...";
+          radioStatus.textContent = "تلاوت یا راډیو روانه ده...";
         })
         .catch(() => {
           radioPlayBtn.textContent = "▶";
-          radioStatus.textContent = "دا سټیشن چل نه شو؛ بل سټیشن یا آفلاین نمونه وټاکئ";
+          radioStatus.textContent = "دا سټیشن چل نه شو؛ بل سټیشن یا آفلاین تلاوت وټاکئ";
         });
     }
 
     radioAudio.addEventListener("error", () => {
       radioPlayBtn.textContent = "▶";
-      radioStatus.textContent = "د سټیشن غږ ترلاسه نه شو؛ بل سټیشن یا آفلاین نمونه وټاکئ";
+      radioStatus.textContent = "د دې سټیشن غږ ترلاسه نه شو؛ بل سټیشن یا آفلاین تلاوت وټاکئ";
     });
 
     radioPlayBtn.addEventListener("click", () => {
       if (!radioAudio.paused) {
         radioAudio.pause();
         radioPlayBtn.textContent = "▶";
-        radioStatus.textContent = "راډیو ودرول شوه";
+        radioStatus.textContent = "ودرول شوه";
         return;
       }
       startRadio();
     });
 
     stationSelect.addEventListener("change", () => {
-      if (!radioAudio.paused) {
-        startRadio();
-      }
+      startRadio();
     });
   </script>
 </body>
