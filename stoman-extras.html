@@ -285,11 +285,11 @@
       <div class="radio-card">
         <div class="radio-icon">📻</div>
         <select id="stationSelect" aria-label="د قرآن راډیو سټیشن">
-          <option value="https://qurango.net">تراتیل قرآن راډیو (۲۴ ساعته)</option>
-          <option value="https://qurango.net">آیات السکينة راډیو (ارام تلاوت)</option>
-          <option value="https://radiojar.com">د قاهرې قرآن کریم راډیو</option>
-          <option value="https://radiojar.com">د سعودي عربستان قرآن راډیو</option>
-          <option value="https://everyayah.com">آفلاین نمونه: سورة الفاتحة (۱ آیت)</option>
+          <option value="tarateel">تراتیل قرآن راډیو (۲۴ ساعته)</option>
+          <option value="sakeenah">آیات السکينة راډیو (ارام تلاوت)</option>
+          <option value="cairo">د قاهرې قرآن کریم راډیو</option>
+          <option value="saudi">د سعودي عربستان قرآن راډیو</option>
+          <option value="fatihah">آفلاین نمونه: سورة الفاتحة (۱ آیت)</option>
         </select>
         <button class="play-circle" id="radioPlayBtn" type="button">▶</button>
         <div class="note" id="radioStatus">د اورېدو لپاره تڼۍ کېکاږئ</div>
@@ -356,9 +356,10 @@
         (userLat - 0.08).toFixed(4) + "%2C" +
         (userLng + 0.08).toFixed(4) + "%2C" +
         (userLat + 0.08).toFixed(4);
+      const osmBase = ["https:", "", "www.openstreetmap.org", "export", "embed.html"].join("/");
       qiblaMap.src =
-        "https://openstreetmap.org" +
-        bbox + "&layer=mapnik&marker=" +
+        osmBase + "?bbox=" + bbox +
+        "&layer=mapnik&marker=" +
         userLat.toFixed(4) + "%2C" + userLng.toFixed(4);
     }
 
@@ -426,7 +427,10 @@
     const camVideo = document.getElementById("camVideo");
     const scanCanvas = document.getElementById("scanCanvas");
     const scanProgress = document.getElementById("scanProgress");
-    let savedAlarm = localStorage.getItem("stoman_fajr_time") || "";
+    let savedAlarm = "";
+    try {
+      savedAlarm = localStorage.getItem("stoman_fajr_time") || "";
+    } catch {}
     let alarmCtx = null;
     let alarmTimer = null;
     let camStream = null;
@@ -484,7 +488,9 @@
 
     document.getElementById("saveAlarmBtn").addEventListener("click", () => {
       savedAlarm = fajrTime.value;
-      localStorage.setItem("stoman_fajr_time", savedAlarm);
+      try {
+        localStorage.setItem("stoman_fajr_time", savedAlarm);
+      } catch {}
       alarmStatus.textContent = "د سهار الارم ثبت شو: " + savedAlarm;
     });
 
@@ -557,9 +563,21 @@
     const radioStatus = document.getElementById("radioStatus");
     const radioAudio = document.getElementById("radioAudio");
 
+    const STATIONS = {
+      tarateel: ["https:", "", "backup.qurango.net", "radio", "tarateel"].join("/"),
+      sakeenah: ["https:", "", "backup.qurango.net", "radio", "sakeenah"].join("/"),
+      cairo: ["https:", "", "radiojar.com", "8s5u5tpdtwzuv"].join("/"),
+      saudi: ["https:", "", "radiojar.com", "0tpy1h0kxtzuv"].join("/"),
+      fatihah: ["https:", "", "everyayah.com", "data", "Alafasy_128kbps", "001001.mp3"].join("/")
+    };
+
+    function getStationUrl() {
+      return STATIONS[stationSelect.value] || STATIONS.fatihah;
+    }
+
     function startRadio() {
       radioStatus.textContent = "سټیشن سره نښلېدل روان دي...";
-      radioAudio.src = stationSelect.value;
+      radioAudio.src = getStationUrl();
       radioAudio.load();
       radioAudio.play()
         .then(() => {
