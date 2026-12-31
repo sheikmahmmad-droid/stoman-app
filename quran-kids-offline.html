@@ -47,7 +47,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 12px;
     }
     .net-badge {
@@ -61,9 +61,18 @@
       background: rgba(255, 255, 255, 0.16);
       padding: 10px 12px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
       min-height: 40px;
       line-height: 1.5;
+    }
+    .heard-box {
+      font-size: 13px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      min-height: 32px;
+      color: #ffe082;
     }
     .ayah-words {
       display: flex;
@@ -86,9 +95,7 @@
       align-items: center;
       transition: background 0.2s, transform 0.15s, border-color 0.2s;
     }
-    .word-btn:active {
-      transform: scale(0.96);
-    }
+    .word-btn:active { transform: scale(0.96); }
     .word-btn .ar {
       font-size: 29px;
       line-height: 1.45;
@@ -109,17 +116,13 @@
       background: #2bb673;
       border-color: #b7ffda;
     }
-    .word-btn.correct .bar {
-      background: #d8ffeb;
-    }
+    .word-btn.correct .bar { background: #d8ffeb; }
     .word-btn.wrong {
       background: #e53935;
       border-color: #ffcdd2;
       animation: shake 0.35s ease;
     }
-    .word-btn.wrong .bar {
-      background: #ffebee;
-    }
+    .word-btn.wrong .bar { background: #ffebee; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -135,7 +138,7 @@
     .btn {
       border: none;
       border-radius: 14px;
-      padding: 9px 13px;
+      padding: 10px 14px;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
@@ -143,12 +146,18 @@
       color: #102a5c;
       text-decoration: none;
     }
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
+    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn.mic {
+      background: #ffd166;
+      color: #2b2100;
+      width: 100%;
+      font-size: 15px;
+      padding: 12px;
     }
-    .btn.mic { background: #ffd166; color: #2b2100; }
-    .btn.mic.listening { background: #ff5252; color: #ffffff; }
+    .btn.mic.listening {
+      background: #ff3d3d;
+      color: #ffffff;
+    }
     .btn.ok { background: #2bb673; color: #ffffff; }
     .btn.bad { background: #e53935; color: #ffffff; }
     .btn.save { background: #143678; color: #ffffff; font-size: 12px; }
@@ -169,10 +178,11 @@
     </div>
 
     <div class="status-box" id="statusBox">سورت وټاکئ یا پر کلمه کلیک وکړئ</div>
+    <div class="heard-box" id="heardBox">مایک لا بند دی</div>
     <div class="ayah-words" id="wordsBox"></div>
 
     <div class="controls">
-      <button class="btn mic" id="micBtn" type="button">مایک چالان کړئ</button>
+      <button class="btn mic" id="micBtn" type="button">🎤 مایک چالان کړئ (کلمه ولولئ)</button>
       <button class="btn ok" id="markOkBtn" type="button">سمه ده (شین)</button>
       <button class="btn bad" id="markBadBtn" type="button">غلطه ده (سور الارم)</button>
     </div>
@@ -196,15 +206,16 @@
     const WBW_BASE = ["https:", "", "qurancdn.com", "wbw"].join("/");
     const AYAH_BASE = ["https:", "", "everyayah.com", "data", "Alafasy_128kbps"].join("/");
     const CDN_AYAH_BASE = ["https:", "", "cdn.islamic.network", "quran", "audio", "128", "ar.alafasy"].join("/");
-    const DATA_CACHE = "stoman-quran-offline-v5";
+    const DATA_CACHE = "stoman-quran-offline-v6";
 
     const surahSelect = document.getElementById("surahSelect");
     const ayahInput = document.getElementById("ayahInput");
     const loadBtn = document.getElementById("loadBtn");
     const saveSurahBtn = document.getElementById("saveSurahBtn");
     const netBadge = document.getElementById("netBadge");
-    const wordsBox = document.getElementById("wordsBox");
     const statusBox = document.getElementById("statusBox");
+    const heardBox = document.getElementById("heardBox");
+    const wordsBox = document.getElementById("wordsBox");
     const micBtn = document.getElementById("micBtn");
     const markOkBtn = document.getElementById("markOkBtn");
     const markBadBtn = document.getElementById("markBadBtn");
@@ -219,12 +230,14 @@
     let maxAyahs = 8;
     let chaptersMap = {};
     try {
-      chaptersMap = JSON.parse(localStorage.getItem("stoman_chapters_v5") || "{}");
+      chaptersMap = JSON.parse(localStorage.getItem("stoman_chapters_v6") || "{}");
     } catch {
       chaptersMap = {};
     }
     let wordButtons = [];
     let targetIndex = 0;
+    let isListening = false;
+    let rec = null;
 
     function updateNetBadge() {
       netBadge.textContent = navigator.onLine
@@ -259,7 +272,7 @@
           chaptersMap[s.number] = { name: s.name, count: s.numberOfAyahs };
         });
         try {
-          localStorage.setItem("stoman_chapters_v5", JSON.stringify(chaptersMap));
+          localStorage.setItem("stoman_chapters_v6", JSON.stringify(chaptersMap));
         } catch {}
         fillSurahs();
         maxAyahs = (chaptersMap[currentSurah] && chaptersMap[currentSurah].count) || 8;
@@ -306,12 +319,12 @@
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(220, ctx.currentTime);
         osc.frequency.setValueAtTime(160, ctx.currentTime + 0.14);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.35);
+        osc.stop(ctx.currentTime + 0.38);
       } catch {}
     }
 
@@ -329,7 +342,7 @@
       };
       player.src = getWordAudioUrl(surah, ayah, pos);
       player.play().catch(() => {
-        statusBox.textContent = "دا غږ لا په موبایل کې نه دی خوندي شوی";
+        statusBox.textContent = "د غږ اورېدو لپاره انټرنېټ وګورئ یا سورت خوندي کړئ";
       });
     }
 
@@ -350,12 +363,14 @@
         statusBox.textContent = "آفرین! سمه ده، بلې کلمې ته لاړ شئ";
         if (targetIndex + 1 < wordButtons.length) {
           markCurrent(targetIndex + 1);
+        } else {
+          statusBox.textContent = "ماشاءالله! دا مکمل آیت سم ولوستل شو";
         }
       } else {
         activeBtn.classList.remove("correct");
         activeBtn.classList.add("wrong");
         playAlarmBeep();
-        statusBox.textContent = "غلطه شوه! سم غږ واورئ او بیا هڅه وکړئ";
+        statusBox.textContent = "غلطه شوه! سم غږ واورئ او بیا یې ووایاست";
         playWordAudio(currentSurah, currentAyah, activeBtn.dataset.pos);
       }
     }
@@ -370,7 +385,7 @@
       wordsBox.innerHTML = "";
       statusBox.textContent = "آیت راوړل کېږي...";
 
-      const key = "stoman_ayah_v5_" + currentSurah + "_" + currentAyah;
+      const key = "stoman_ayah_v6_" + currentSurah + "_" + currentAyah;
       let record = null;
 
       try {
@@ -422,7 +437,7 @@
       });
 
       markCurrent(0);
-      statusBox.textContent = "کلمه ټچ کړئ، مایک وکاروئ، یا سمه/غلطه نښه کړئ";
+      statusBox.textContent = "کلمه ټچ کړئ یا مایک چالان کړئ او ویې وایاست";
     }
 
     saveSurahBtn.addEventListener("click", async () => {
@@ -439,7 +454,7 @@
           const words = splitAyahToWords(ayahs[i].text, currentSurah, aNum);
           try {
             localStorage.setItem(
-              "stoman_ayah_v5_" + currentSurah + "_" + aNum,
+              "stoman_ayah_v6_" + currentSurah + "_" + aNum,
               JSON.stringify({ words: words, globalNumber: ayahs[i].number })
             );
           } catch {}
@@ -459,42 +474,89 @@
       saveSurahBtn.disabled = false;
     });
 
+    function checkSpokenWords(transcriptList) {
+      const activeBtn = wordButtons[targetIndex];
+      if (!activeBtn) return;
+      const expected = activeBtn.dataset.clean;
+      if (!expected) return;
+
+      const matched = transcriptList.some((raw) => {
+        const spoken = normalizeArabic(raw);
+        if (!spoken) return false;
+        const tokens = raw.split(/\s+/).map(normalizeArabic).filter(Boolean);
+        return (
+          spoken === expected ||
+          spoken.includes(expected) ||
+          tokens.some((tok) => tok === expected || (tok.length >= 2 && expected.includes(tok)))
+        );
+      });
+
+      setWordResult(matched);
+    }
+
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
-      const rec = new SpeechRecognition();
+      rec = new SpeechRecognition();
       rec.lang = "ar-SA";
+      rec.continuous = true;
       rec.interimResults = false;
-      rec.maxAlternatives = 3;
+      rec.maxAlternatives = 5;
 
-      micBtn.addEventListener("click", () => {
-        if (!wordButtons.length) return;
-        try {
-          micBtn.classList.add("listening");
-          statusBox.textContent = "غوږ نیول شوی... کلمه ولولئ";
-          rec.start();
-        } catch {
+      rec.addEventListener("result", (e) => {
+        const latest = e.results[e.results.length - 1];
+        if (!latest || !latest.isFinal) return;
+        const alternatives = Array.from(latest).map((r) => (r.transcript || "").trim());
+        heardBox.textContent = "تاسو وویل: " + (alternatives[0] || "...");
+        checkSpokenWords(alternatives);
+      });
+
+      rec.addEventListener("error", (e) => {
+        if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+          isListening = false;
           micBtn.classList.remove("listening");
+          micBtn.textContent = "🎤 مایک چالان کړئ (کلمه ولولئ)";
+          heardBox.textContent = "د مایک اجازه (Allow) بنده ده؛ په Chrome کې اجازه ورکړئ";
         }
       });
 
-      rec.addEventListener("result", (e) => {
-        micBtn.classList.remove("listening");
-        const activeBtn = wordButtons[targetIndex];
-        if (!activeBtn) return;
-        const expected = activeBtn.dataset.clean;
-        const spokenList = Array.from(e.results[0]).map((r) => normalizeArabic(r.transcript));
-        const matched = spokenList.some((s) => s && (s.includes(expected) || expected.includes(s)));
-        setWordResult(matched && expected.length > 0);
+      rec.addEventListener("end", () => {
+        if (isListening) {
+          try {
+            rec.start();
+          } catch {}
+        } else {
+          micBtn.classList.remove("listening");
+          micBtn.textContent = "🎤 مایک چالان کړئ (کلمه ولولئ)";
+        }
       });
 
-      rec.addEventListener("end", () => micBtn.classList.remove("listening"));
-      rec.addEventListener("error", () => {
-        micBtn.classList.remove("listening");
-        statusBox.textContent = "مایک کار ونه کړ؛ د سمه/غلطه تڼۍ وکاروئ";
+      micBtn.addEventListener("click", async () => {
+        if (!wordButtons.length) return;
+        if (isListening) {
+          isListening = false;
+          try { rec.stop(); } catch {}
+          heardBox.textContent = "مایک بند شو";
+          return;
+        }
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            stream.getTracks().forEach((t) => t.stop());
+          }
+          isListening = true;
+          micBtn.classList.add("listening");
+          micBtn.textContent = "🛑 مایک چالان دی (بندولو لپاره کلیک وکړئ)";
+          heardBox.textContent = "غوږ نیول شوی... نښه شوې کلمه په لوړ غږ ووایاست";
+          rec.start();
+        } catch {
+          isListening = false;
+          micBtn.classList.remove("listening");
+          heardBox.textContent = "دا براوزر مایک ته اجازه نه ورکوي؛ په Google Chrome کې یې خلاص کړئ";
+        }
       });
     } else {
       micBtn.addEventListener("click", () => {
-        statusBox.textContent = "د سمه ده (شین) او غلطه ده (سور الارم) تڼۍ وکاروئ";
+        heardBox.textContent = "دا براوزر مایک نه لري؛ همدا لینک په Google Chrome کې خلاص کړئ";
       });
     }
 
