@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ستومان - ۲۰٬۰۰۰ غوره ویناوې</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --accent: #d4a017;
+      --text: #1b2a24;
+      --muted: #5c6f67;
+      --border: #dce5e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    .daily-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .daily-label {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .daily-text {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .controls {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    input, select, button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    input, select {
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary-light);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e9f2ed;
+      color: var(--primary);
+      border: 1px solid #cce0d5;
+      padding: 6px 11px;
+      font-size: 0.85rem;
+    }
+
+    .btn-fav.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .stats {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quote-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .quote-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .quote-body {
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+    }
+
+    .quote-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-size: 0.88rem;
+      display: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ستومان — ۲۰٬۰۰۰ غوره ویناوې</h1>
+    <p>اخلاقي، علمي، صبر، عمل او د ژوند د لارښوونې ټولګه</p>
+  </header>
+
+  <main class="container">
+    <section class="daily-box">
+      <div class="daily-label">د نن ورځې ځانګړې وینا</div>
+      <div class="daily-text" id="dailyQuote">ویناوې راپورته کېږي...</div>
+      <div class="quote-actions">
+        <button class="btn-secondary" id="randomBtn">بله ناڅاپي وینا</button>
+        <button class="btn-secondary" id="copyDailyBtn">کاپي کول</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="په ۲۰٬۰۰۰ ویناوو کې لټون وکړئ...">
+      <select id="categoryFilter">
+        <option value="ALL">ټولې موضوعګانې</option>
+        <option value="صبر او توکل">صبر او توکل</option>
+        <option value="علم او پوهه">علم او پوهه</option>
+        <option value="اخلاق او ادب">اخلاق او ادب</option>
+        <option value="وخت او عمل">وخت او عمل</option>
+        <option value="زړه سواندي او خدمت">زړه سواندي او خدمت</option>
+        <option value="ریښتینولي او امانت">ریښتینولي او امانت</option>
+        <option value="کورنۍ او درنښت">کورنۍ او درنښت</option>
+        <option value="قناعت او شکر">قناعت او شکر</option>
+        <option value="هوډ او بریا">هوډ او بریا</option>
+        <option value="ملګرتیا او ټولنه">ملګرتیا او ټولنه</option>
+      </select>
+      <button id="favFilterBtn">خوښې شوې ویناوې</button>
+    </section>
+
+    <div class="stats">
+      <span id="countInfo">د quotes.json لوستل روان دي...</span>
+      <span id="pageInfo">پاڼه 1</span>
+    </div>
+
+    <section id="quotesList"></section>
+
+    <div class="pagination">
+      <button class="btn-secondary" id="prevBtn">مخکینۍ پاڼه</button>
+      <span id="pagerText">1 / 1</span>
+      <button class="btn-secondary" id="nextBtn">راتلونکې پاڼه</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">کاپي شوه</div>
+
+  <script>
+    const DATA_URL = "quotes.json";
+    const FAV_KEY = "stoman_quotes_favorites_v1";
+
+    let allQuotes = [];
+    let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+    let showFavOnly = false;
+    let currentPage = 1;
+    const perPage = 25;
+
+    const quotesList = document.getElementById("quotesList");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const favFilterBtn = document.getElementById("favFilterBtn");
+    const countInfo = document.getElementById("countInfo");
+    const pageInfo = document.getElementById("pageInfo");
+    const pagerText = document.getElementById("pagerText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dailyQuoteEl = document.getElementById("dailyQuote");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 1600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("وینا کاپي شوه"));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("وینا کاپي شوه");
+      }
+    }
+
+    function setDailyQuote(customIndex) {
+      if (allQuotes.length === 0) return;
+      const today = new Date();
+      const seed = (today.getFullYear() * 10000) + ((today.getMonth() + 1) * 100) + today.getDate();
+      const idx = typeof customIndex === "number" ? customIndex : (seed % allQuotes.length);
+      dailyQuoteEl.textContent = allQuotes[idx].text;
+    }
+
+    function getFilteredQuotes() {
+      const q = searchInput.value.trim();
+      const cat = categoryFilter.value;
+
+      return allQuotes.filter(item => {
+        if (showFavOnly && !favorites.has(item.id)) return false;
+        if (cat !== "ALL" && item.category !== cat) return false;
+        if (q && !item.text.includes(q) && !item.category.includes(q) && String(item.id) !== q) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      if (allQuotes.length === 0) return;
+
+      const filtered = getFilteredQuotes();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * perPage;
+      const items = filtered.slice(start, start + perPage);
+
+      countInfo.textContent = `موندل شوې ویناوې: ${filtered.length} / ${allQuotes.length}`;
+      pageInfo.textContent = `پاڼه ${currentPage} له ${totalPages}`;
+      pagerText.textContent = `${currentPage} / ${totalPages}`;
+      prevBtn.disabled = currentPage <= 1;
+      nextBtn.disabled = currentPage >= totalPages;
+
+      quotesList.innerHTML = "";
+
+      if (items.length === 0) {
+        quotesList.innerHTML = `<div class="quote-card">کومه وینا ونه موندل شوه.</div>`;
+        return;
+      }
+
+      for (const item of items) {
+        const card = document.createElement("article");
+        card.className = "quote-card";
+
+        const head = document.createElement("div");
+        head.className = "quote-head";
+        head.textContent = `#${item.id} — ${item.category}`;
+
+        const body = document.createElement("div");
+        body.className = "quote-body";
+        body.textContent = item.text;
+
+        const actions = document.createElement("div");
+        actions.className = "quote-actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn-secondary";
+        copyBtn.textContent = "کاپي";
+        copyBtn.onclick = () => copyText(`${item.text}\n— ستومان اپلیکېشن`);
+
+        const shareBtn = document.createElement("button");
+        shareBtn.className = "btn-secondary";
+        shareBtn.textContent = "شریکول";
+        shareBtn.onclick = () => {
+          const shareMsg = `${item.text}\n— ستومان اپلیکېشن`;
+          if (navigator.share) {
+            navigator.share({ text: shareMsg }).catch(() => {});
+          } else {
+            copyText(shareMsg);
+          }
+        };
+
+        const favBtn = document.createElement("button");
+        const isFav = favorites.has(item.id);
+        favBtn.className = `btn-secondary btn-fav ${isFav ? "active" : ""}`;
+        favBtn.textContent = isFav ? "خوښه شوې" : "خوښول";
+        favBtn.onclick = () => {
+          if (favorites.has(item.id)) {
+            favorites.delete(item.id);
+          } else {
+            favorites.add(item.id);
+          }
+          localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+          render();
+        };
+
+        actions.append(copyBtn, shareBtn, favBtn);
+        card.append(head, body, actions);
+        quotesList.appendChild(card);
+      }
+    }
+
+    async function loadQuotes() {
+      try {
+        const response = await fetch(DATA_URL);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        allQuotes = Array.isArray(data) ? data : [];
+        setDailyQuote();
+        render();
+      } catch (err) {
+        dailyQuoteEl.textContent = "د quotes.json فایل ونه موندل شو.";
+        countInfo.textContent = "تېروتنه: د quotes.json فایل له quotes.html سره په یوه فولډر کې کېږدئ.";
+        quotesList.innerHTML = `<div class="quote-card">د quotes.json په لوستلو کې ستونزه راغله. ډاډ ترلاسه کړئ چې فایل اپلوډ شوی دی او پاڼه د سرور (لکه GitHub Pages یا Vercel) له لارې خلاصه شوې ده.</div>`;
+      }
+    }
+
+    searchInput.addEventListener("input", () => {
+      currentPage = 1;
+      render();
+    });
+
+    categoryFilter.addEventListener("change", () => {
+      currentPage = 1;
+      render();
+    });
+
+    favFilterBtn.addEventListener("click", () => {
+      showFavOnly = !showFavOnly;
+      favFilterBtn.textContent = showFavOnly ? "ټولې ویناوې ښودل" : "خوښې شوې ویناوې";
+      currentPage = 1;
+      render();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentPage++;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      if (allQuotes.length === 0) return;
+      const rand = Math.floor(Math.random() * allQuotes.length);
+      setDailyQuote(rand);
+    });
+
+    document.getElementById("copyDailyBtn").addEventListener("click", () => {
+      if (allQuotes.length === 0) return;
+      copyText(`${dailyQuoteEl.textContent}\n— ستومان اپلیکېشن`);
+    });
+
+    loadQuotes();
+  </script>
+</body>
+</html>
