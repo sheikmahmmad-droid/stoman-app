@@ -692,7 +692,53 @@
     document.getElementById("copyDailyBtn").addEventListener("click", () => {
       copyText(`${dailyQuoteEl.textContent}\n— ستومان اپلیکېشن`);
     });
+const famousQuotes = [
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "تخیل تر علم ډېر مهم دی؛ علم محدود دی، خو تخیل ټوله نړۍ راچاپېروي. — البرټ آینسټاین"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "مهمه خبره دا ده چې پوښتنه کول بند نه کړئ؛ پلټنه د خپل شتون خپل دلیل لري. — البرټ آینسټاین"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "څوک چې هېڅکله تېروتنه نه وي کړې، هېڅ نوی کار یې نه دی ازمویلی. — البرټ آینسټاین"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "رښتینې پوهه دا ده چې سړی د خپلې ناپوهۍ کچه وپېژني. — کنفیوشس"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "اورم او هېروم یې، وینم او په یاد یې ساتم، عمل پرې کوم او پرې پوهېږم. — کنفیوشس"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "درنښت خپل ځان ته وکړه، نور به هم ستا درنښت وکړي. — کنفیوشس"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "هر لوی کار تر بشپړېدو پورې ناشونی ښکاري. — نیلسن منډیلا"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "زده کړه هېڅکله ذهن نه ستړی کوي. — لیونارډو داوینچي"
+  },
+  {
+    category: "مشهورې نړیوالې ویناوې",
+    text: "فهم وکړه چه ضایع درڅخه نشي / لکه دریې بې بها دی دا نفس — خوشحال خان خټک"
+  }
+];
 
+allQuotes.unshift(...famousQuotes.map(q => ({ id: 0, ...q })));
+allQuotes.forEach((item, idx) => { item.id = idx + 1; });
+
+const famousOption = document.createElement("option");
+famousOption.value = "مشهورې نړیوالې ویناوې";
+famousOption.textContent = "مشهورې نړیوالې ویناوې";
+categoryFilter.insertBefore(famousOption, categoryFilter.options[1]);
+categoryFilter.value = "ALL";
     setDailyQuote();
     render();
   </script>
