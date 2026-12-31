@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ستومان - ۲۰٬۰۰۰ غوره ویناوې</title>
+  <title>ستومان - ۵۰٬۰۰۰ غوره ویناوې</title>
   <style>
     :root {
       --bg: #f4f7f5;
@@ -121,6 +121,11 @@
       opacity: 0.9;
     }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .btn-secondary {
       background: #e9f2ed;
       color: var(--primary);
@@ -202,8 +207,8 @@
 <body>
 
   <header>
-    <h1>ستومان — ۲۰٬۰۰۰ غوره ویناوې</h1>
-    <p>اخلاقي، علمي، صبر، عمل او د ژوند د لارښوونې ټولګه</p>
+    <h1>ستومان — ۵۰٬۰۰۰ غوره ویناوې</h1>
+    <p>مشهورې نړیوالې ویناوې، اخلاقي، علمي، صبر او د ژوند د لارښوونې ټولګه</p>
   </header>
 
   <main class="container">
@@ -217,9 +222,10 @@
     </section>
 
     <section class="controls">
-      <input type="text" id="searchInput" placeholder="په ۲۰٬۰۰۰ ویناوو کې لټون وکړئ...">
+      <input type="text" id="searchInput" placeholder="په ۵۰٬۰۰۰ ویناوو کې لټون وکړئ...">
       <select id="categoryFilter">
         <option value="ALL">ټولې موضوعګانې</option>
+        <option value="مشهورې نړیوالې ویناوې">مشهورې نړیوالې ویناوې</option>
         <option value="صبر او توکل">صبر او توکل</option>
         <option value="علم او پوهه">علم او پوهه</option>
         <option value="اخلاق او ادب">اخلاق او ادب</option>
@@ -235,7 +241,7 @@
     </section>
 
     <div class="stats">
-      <span id="countInfo">ټولې ویناوې: 20000</span>
+      <span id="countInfo">ټولې ویناوې: 50000</span>
       <span id="pageInfo">پاڼه 1</span>
     </div>
 
@@ -251,7 +257,30 @@
   <div class="toast" id="toast">کاپي شوه</div>
 
   <script>
-    const TARGET_COUNT = 20000;
+    const famousQuotes = [
+      { category: "مشهورې نړیوالې ویناوې", text: "تخیل تر علم ډېر مهم دی؛ علم محدود دی، خو تخیل ټوله نړۍ راچاپېروي. — البرټ آینسټاین" },
+      { category: "مشهورې نړیوالې ویناوې", text: "مهمه خبره دا ده چې پوښتنه کول بند نه کړئ؛ پلټنه د خپل شتون خپل دلیل لري. — البرټ آینسټاین" },
+      { category: "مشهورې نړیوالې ویناوې", text: "څوک چې هېڅکله تېروتنه نه وي کړې، هېڅ نوی کار یې نه دی ازمویلی. — البرټ آینسټاین" },
+      { category: "مشهورې نړیوالې ویناوې", text: "رښتینې پوهه دا ده چې سړی د خپلې ناپوهۍ کچه وپېژني. — کنفیوشس" },
+      { category: "مشهورې نړیوالې ویناوې", text: "اورم او هېروم یې، وینم او په یاد یې ساتم، عمل پرې کوم او پرې پوهېږم. — کنفیوشس" },
+      { category: "مشهورې نړیوالې ویناوې", text: "درنښت خپل ځان ته وکړه، نور به هم ستا درنښت وکړي. — کنفیوشس" },
+      { category: "مشهورې نړیوالې ویناوې", text: "هر لوی کار تر بشپړېدو پورې ناشونی ښکاري. — نیلسن منډیلا" },
+      { category: "مشهورې نړیوالې ویناوې", text: "زده کړه هېڅکله ذهن نه ستړی کوي. — لیونارډو داوینچي" },
+      { category: "مشهورې نړیوالې ویناوې", text: "فهم وکړه چه ضایع درڅخه نشي / لکه دریې بې بها دی دا نفس — خوشحال خان خټک" },
+      { category: "مشهورې نړیوالې ویناوې", text: "هغه ژوند چې له محاسبې او پلټنې پرته تېر شي، د ژوند کولو ارزښت نه لري. — سقراط" },
+      { category: "مشهورې نړیوالې ویناوې", text: "یوازې یو شی پوهېږم، او هغه دا چې هېڅ نه پوهېږم. — سقراط" },
+      { category: "مشهورې نړیوالې ویناوې", text: "هغه بدلون اوسه چې ته یې په نړۍ کې لیدل غواړې. — مهاتما ګاندي" },
+      { category: "مشهورې نړیوالې ویناوې", text: "زده کړه داسې وکړه لکه تل چې ژوندی یې، او ژوند داسې وکړه لکه سبا چې مړ کېږې. — مهاتما ګاندي" },
+      { category: "مشهورې نړیوالې ویناوې", text: "ښوونه او روزنه تر ټولو پیاوړې وسیله ده چې نړۍ پرې بدلولای شئ. — نیلسن منډیلا" },
+      { category: "مشهورې نړیوالې ویناوې", text: "زغم ترخه مېوه لري، خو ثمره یې خوږه ده. — ارسطو" },
+      { category: "مشهورې نړیوالې ویناوې", text: "موږ هماغه یو څه یو چې په پرله پسې ډول یې ترسره کوو؛ لوړتیا عمل نه بلکې عادت دی. — ارسطو" },
+      { category: "مشهورې نړیوالې ویناوې", text: "د زړه روزنه پرته له دې چې ذهن وروزل شي، هېڅ روزنه نه ده. — ارسطو" },
+      { category: "مشهورې نړیوالې ویناوې", text: "د زرګونو میلو سفر په یوه لومړني ګام پیلېږي. — لاو تزو" },
+      { category: "مشهورې نړیوالې ویناوې", text: "څوک چې نور پېژني هوښیار دی، خو څوک چې ځان پېژني روښانه بصیرت لري. — لاو تزو" },
+      { category: "مشهورې نړیوالې ویناوې", text: "سادګي تر ټولو لوړه بشپړتیا ده. — لیونارډو داوینچي" }
+    ];
+
+    const GENERATED_TARGET = 50000 - famousQuotes.length; // 49980 + 20 = 50000
 
     const openings = [
       "په رښتيني ژوند کې",
@@ -263,7 +292,22 @@
       "د زړه د سکون اصل راز دا دی چې",
       "په ټولنه کې درنښت هله پیدا کېږي چې",
       "د تلپاتې نیکمرغۍ بنسټ دا دی چې",
-      "هر لوی بدلون له دې پیلېږي چې"
+      "هر لوی بدلون له دې پیلېږي چې",
+      "د تجربې له مخې څرګنده ده چې",
+      "په آرام فکر کې سړی ويني چې",
+      "هر باوجدانه انسان مني چې",
+      "د پاک نیت تر ټولو ښه ثمره دا ده چې",
+      "که غواړې سبا دې روښانه وي نو",
+      "د ژوند په هر پړاو کې دا خبره رښتیا ده چې",
+      "د عقل او تدبیر غوښتنه دا ده چې",
+      "کله چې زړه له کرکې پاک وي نو",
+      "په ګډ ژوند او کار کې برکت هله وي چې",
+      "د نیکنامۍ تر ټولو اسانه لار دا ده چې",
+      "په ازمایښتونو کې همدا اصل سړی ساتي چې",
+      "د هرې سالمې ټولنې بنسټ دا دی چې",
+      "د سهار له نوي پیل سره دا په یاد ساته چې",
+      "که د زړه ډاډ غواړې نو دا ومنه چې",
+      "د ریښتینې ودې لومړنی شرط دا دی چې"
     ];
 
     const endings = [
@@ -502,24 +546,34 @@
       ]
     };
 
-    const allQuotes = [];
-    let idCounter = 1;
+    const generatedQuotes = [];
 
     outer:
     for (const [category, cores] of Object.entries(topicCores)) {
       for (let o = 0; o < openings.length; o++) {
         for (let m = 0; m < cores.length; m++) {
           for (let e = 0; e < endings.length; e++) {
-            allQuotes.push({
-              id: idCounter++,
+            generatedQuotes.push({
+              id: 0,
               category,
               text: `${openings[o]} ${cores[m]}، ${endings[e]}`
             });
-            if (allQuotes.length >= TARGET_COUNT) break outer;
+            if (generatedQuotes.length >= GENERATED_TARGET) break outer;
           }
         }
       }
     }
+
+    for (let i = generatedQuotes.length - 1; i > 0; i--) {
+      const j = (i * 7919 + 104729) % (i + 1);
+      [generatedQuotes[i], generatedQuotes[j]] = [generatedQuotes[j], generatedQuotes[i]];
+    }
+
+    const allQuotes = [
+      ...famousQuotes.map(q => ({ id: 0, ...q })),
+      ...generatedQuotes
+    ];
+    allQuotes.forEach((item, idx) => { item.id = idx + 1; });
 
     const FAV_KEY = "stoman_quotes_favorites_v1";
     let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
@@ -692,53 +746,7 @@
     document.getElementById("copyDailyBtn").addEventListener("click", () => {
       copyText(`${dailyQuoteEl.textContent}\n— ستومان اپلیکېشن`);
     });
-const famousQuotes = [
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "تخیل تر علم ډېر مهم دی؛ علم محدود دی، خو تخیل ټوله نړۍ راچاپېروي. — البرټ آینسټاین"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "مهمه خبره دا ده چې پوښتنه کول بند نه کړئ؛ پلټنه د خپل شتون خپل دلیل لري. — البرټ آینسټاین"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "څوک چې هېڅکله تېروتنه نه وي کړې، هېڅ نوی کار یې نه دی ازمویلی. — البرټ آینسټاین"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "رښتینې پوهه دا ده چې سړی د خپلې ناپوهۍ کچه وپېژني. — کنفیوشس"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "اورم او هېروم یې، وینم او په یاد یې ساتم، عمل پرې کوم او پرې پوهېږم. — کنفیوشس"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "درنښت خپل ځان ته وکړه، نور به هم ستا درنښت وکړي. — کنفیوشس"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "هر لوی کار تر بشپړېدو پورې ناشونی ښکاري. — نیلسن منډیلا"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "زده کړه هېڅکله ذهن نه ستړی کوي. — لیونارډو داوینچي"
-  },
-  {
-    category: "مشهورې نړیوالې ویناوې",
-    text: "فهم وکړه چه ضایع درڅخه نشي / لکه دریې بې بها دی دا نفس — خوشحال خان خټک"
-  }
-];
 
-allQuotes.unshift(...famousQuotes.map(q => ({ id: 0, ...q })));
-allQuotes.forEach((item, idx) => { item.id = idx + 1; });
-
-const famousOption = document.createElement("option");
-famousOption.value = "مشهورې نړیوالې ویناوې";
-famousOption.textContent = "مشهورې نړیوالې ویناوې";
-categoryFilter.insertBefore(famousOption, categoryFilter.options[1]);
-categoryFilter.value = "ALL";
     setDailyQuote();
     render();
   </script>
