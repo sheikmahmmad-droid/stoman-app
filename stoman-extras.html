@@ -79,6 +79,10 @@
       align-items: center;
       justify-content: center;
     }
+    .dial-wrap.arrow-only {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: #0a241c;
+    }
     .arrow-rotator {
       width: 100%;
       height: 100%;
@@ -120,7 +124,7 @@
     }
     .note {
       font-size: 13px;
-      opacity: 0.9;
+      opacity: 0.92;
       margin: 6px 0 12px;
       line-height: 1.5;
     }
@@ -200,6 +204,8 @@
       justify-content: center;
     }
     select, input[type="time"] {
+      width: 100%;
+      max-width: 320px;
       border: none;
       border-radius: 10px;
       padding: 9px 12px;
@@ -207,7 +213,10 @@
       font-weight: bold;
       color: #102a22;
       background: #ffffff;
-      margin: 6px;
+      margin: 6px auto;
+    }
+    input[type="time"] {
+      width: auto;
     }
     .map-frame {
       width: 100%;
@@ -277,9 +286,10 @@
         <div class="radio-icon">📻</div>
         <select id="stationSelect" aria-label="د قرآن راډیو سټیشن">
           <option value="https://qurango.net">تراتیل قرآن راډیو (۲۴ ساعته)</option>
-          <option value="https://qurango.net">شیخ مشاری العفاسی راډیو</option>
-          <option value="https://qurango.net">قاری عبدالباسط مجود راډیو</option>
-          <option value="https://everyayah.com">آفلاین نمونه: سورة الفاتحة</option>
+          <option value="https://qurango.net">آیات السکينة راډیو (ارام تلاوت)</option>
+          <option value="https://radiojar.com">د قاهرې قرآن کریم راډیو</option>
+          <option value="https://radiojar.com">د سعودي عربستان قرآن راډیو</option>
+          <option value="https://everyayah.com">آفلاین نمونه: سورة الفاتحة (۱ آیت)</option>
         </select>
         <button class="play-circle" id="radioPlayBtn" type="button">▶</button>
         <div class="note" id="radioStatus">د اورېدو لپاره تڼۍ کېکاږئ</div>
@@ -340,6 +350,18 @@
       qiblaDeg.textContent = qiblaBearing.toFixed(1) + "° " + compassLabel(qiblaBearing);
     }
 
+    function updateMapUrl() {
+      const bbox =
+        (userLng - 0.08).toFixed(4) + "%2C" +
+        (userLat - 0.08).toFixed(4) + "%2C" +
+        (userLng + 0.08).toFixed(4) + "%2C" +
+        (userLat + 0.08).toFixed(4);
+      qiblaMap.src =
+        "https://openstreetmap.org" +
+        bbox + "&layer=mapnik&marker=" +
+        userLat.toFixed(4) + "%2C" + userLng.toFixed(4);
+    }
+
     qiblaBearing = calcQibla(userLat, userLng);
     updateQiblaUI();
 
@@ -350,13 +372,11 @@
         if (btn.dataset.mode === "map") {
           qiblaVisual.style.display = "none";
           qiblaMap.style.display = "block";
-          qiblaMap.src = "https://openstreetmap.org" +
-            (userLng - 0.08) + "%2C" + (userLat - 0.08) + "%2C" +
-            (userLng + 0.08) + "%2C" + (userLat + 0.08) +
-            "&layer=mapnik&marker=" + userLat + "%2C" + userLng;
+          updateMapUrl();
         } else {
           qiblaMap.style.display = "none";
           qiblaVisual.style.display = "flex";
+          qiblaVisual.classList.toggle("arrow-only", btn.dataset.mode === "arrow");
         }
       });
     });
@@ -372,6 +392,7 @@
           userLng = pos.coords.longitude;
           qiblaBearing = calcQibla(userLat, userLng);
           updateQiblaUI();
+          if (qiblaMap.style.display === "block") updateMapUrl();
           qiblaStatus.textContent = "دقیق GPS موقعیت واخیستل شو";
         },
         () => {
@@ -380,19 +401,23 @@
       );
     });
 
+    let sensorAttached = false;
     document.getElementById("sensorBtn").addEventListener("click", async () => {
       if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
         try { await DeviceOrientationEvent.requestPermission(); } catch {}
       }
-      window.addEventListener("deviceorientation", (e) => {
-        if (typeof e.webkitCompassHeading === "number") {
-          headingDeg = e.webkitCompassHeading;
-          updateQiblaUI();
-        } else if (typeof e.alpha === "number") {
-          headingDeg = (360 - e.alpha) % 360;
-          updateQiblaUI();
-        }
-      });
+      if (!sensorAttached) {
+        sensorAttached = true;
+        window.addEventListener("deviceorientation", (e) => {
+          if (typeof e.webkitCompassHeading === "number") {
+            headingDeg = e.webkitCompassHeading;
+            updateQiblaUI();
+          } else if (typeof e.alpha === "number") {
+            headingDeg = (360 - e.alpha) % 360;
+            updateQiblaUI();
+          }
+        });
+      }
       qiblaStatus.textContent = "قطب‌نما سینسر فعال شو؛ موبایل هوار ونیسئ";
     });
 
@@ -484,6 +509,15 @@
         alarmStatus.textContent = "دا براوزر کمره نه پرانیزي؛ په Chrome کې یې خلاص کړئ";
         return;
       }
+      if (scanTimer) {
+        clearInterval(scanTimer);
+        scanTimer = null;
+      }
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+      }
+      scanProgress.style.width = "0%";
       try {
         camStream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: "environment" } }
@@ -523,14 +557,10 @@
     const radioStatus = document.getElementById("radioStatus");
     const radioAudio = document.getElementById("radioAudio");
 
-    radioPlayBtn.addEventListener("click", () => {
-      if (!radioAudio.paused) {
-        radioAudio.pause();
-        radioPlayBtn.textContent = "▶";
-        radioStatus.textContent = "راډیو ودرول شوه";
-        return;
-      }
+    function startRadio() {
+      radioStatus.textContent = "سټیشن سره نښلېدل روان دي...";
       radioAudio.src = stationSelect.value;
+      radioAudio.load();
       radioAudio.play()
         .then(() => {
           radioPlayBtn.textContent = "⏸";
@@ -538,14 +568,28 @@
         })
         .catch(() => {
           radioPlayBtn.textContent = "▶";
-          radioStatus.textContent = "د ژوندۍ راډیو لپاره انټرنېټ وګورئ یا آفلاین نمونه وټاکئ";
+          radioStatus.textContent = "دا سټیشن چل نه شو؛ بل سټیشن یا آفلاین نمونه وټاکئ";
         });
+    }
+
+    radioAudio.addEventListener("error", () => {
+      radioPlayBtn.textContent = "▶";
+      radioStatus.textContent = "د سټیشن غږ ترلاسه نه شو؛ بل سټیشن یا آفلاین نمونه وټاکئ";
+    });
+
+    radioPlayBtn.addEventListener("click", () => {
+      if (!radioAudio.paused) {
+        radioAudio.pause();
+        radioPlayBtn.textContent = "▶";
+        radioStatus.textContent = "راډیو ودرول شوه";
+        return;
+      }
+      startRadio();
     });
 
     stationSelect.addEventListener("change", () => {
       if (!radioAudio.paused) {
-        radioAudio.src = stationSelect.value;
-        radioAudio.play().catch(() => {});
+        startRadio();
       }
     });
   </script>
