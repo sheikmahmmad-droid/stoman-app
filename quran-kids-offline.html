@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ستومان - مکمل ۱۱۴ سورتونه د ماشومانو زده‌کړه</title>
+  <title>ستومان - ۱۱۴ سورتونه آفلاین د ماشومانو زده‌کړه</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -29,7 +29,7 @@
     .top-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     select, input {
       border: none;
@@ -41,14 +41,28 @@
       font-weight: bold;
     }
     select { flex: 1; }
-    input { width: 72px; text-align: center; }
+    input { width: 70px; text-align: center; }
+    .offline-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .net-badge {
+      padding: 5px 9px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.22);
+      font-weight: bold;
+    }
     .status-box {
       font-size: 14px;
       background: rgba(255, 255, 255, 0.16);
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       margin-bottom: 14px;
-      min-height: 36px;
+      min-height: 38px;
     }
     .ayah-words {
       display: flex;
@@ -91,17 +105,13 @@
       background: #2bb673;
       border-color: #b7ffda;
     }
-    .word-btn.correct .bar {
-      background: #d8ffeb;
-    }
+    .word-btn.correct .bar { background: #d8ffeb; }
     .word-btn.wrong {
       background: #e53935;
       border-color: #ffcdd2;
       animation: shake 0.35s ease;
     }
-    .word-btn.wrong .bar {
-      background: #ffebee;
-    }
+    .word-btn.wrong .bar { background: #ffebee; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -112,25 +122,23 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
+      margin-bottom: 10px;
     }
     .btn {
       border: none;
       border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 14px;
+      padding: 9px 13px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
       background: #ffffff;
       color: #102a5c;
     }
-    .btn.mic {
-      background: #ffd166;
-      color: #2b2100;
-    }
-    .btn.mic.listening {
-      background: #ff5252;
-      color: #ffffff;
-    }
+    .btn.mic { background: #ffd166; color: #2b2100; }
+    .btn.mic.listening { background: #ff5252; color: #ffffff; }
+    .btn.ok { background: #2bb673; color: #ffffff; }
+    .btn.bad { background: #e53935; color: #ffffff; }
+    .btn.save { background: #143678; color: #ffffff; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -141,11 +149,21 @@
       <button class="btn" id="loadBtn">راوله</button>
     </div>
 
-    <div class="status-box" id="statusBox">سورت او آیت وټاکئ یا پر کلمه کلیک وکړئ</div>
+    <div class="offline-bar">
+      <span class="net-badge" id="netBadge">حالت کتل کېږي...</span>
+      <button class="btn save" id="saveSurahBtn">دا سورت بې انټرنېټه خوندي کړئ</button>
+    </div>
+
+    <div class="status-box" id="statusBox">سورت وټاکئ یا پر کلمه کلیک وکړئ</div>
     <div class="ayah-words" id="wordsBox"></div>
 
     <div class="controls">
-      <button class="btn mic" id="micBtn">مایک چالان کړئ (ولولئ)</button>
+      <button class="btn mic" id="micBtn">مایک چالان کړئ</button>
+      <button class="btn ok" id="markOkBtn">سمه ده (شین)</button>
+      <button class="btn bad" id="markBadBtn">غلطه ده (سور الارم)</button>
+    </div>
+
+    <div class="controls">
       <button class="btn" id="fullAyahBtn">مکمل آیت واورئ</button>
       <button class="btn" id="prevAyahBtn">مخکېنی</button>
       <button class="btn" id="nextAyahBtn">بل آیت</button>
@@ -155,12 +173,21 @@
   </div>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    const DATA_CACHE = "stoman-quran-offline-v2";
     const surahSelect = document.getElementById("surahSelect");
     const ayahInput = document.getElementById("ayahInput");
     const loadBtn = document.getElementById("loadBtn");
+    const saveSurahBtn = document.getElementById("saveSurahBtn");
+    const netBadge = document.getElementById("netBadge");
     const wordsBox = document.getElementById("wordsBox");
     const statusBox = document.getElementById("statusBox");
     const micBtn = document.getElementById("micBtn");
+    const markOkBtn = document.getElementById("markOkBtn");
+    const markBadBtn = document.getElementById("markBadBtn");
     const fullAyahBtn = document.getElementById("fullAyahBtn");
     const prevAyahBtn = document.getElementById("prevAyahBtn");
     const nextAyahBtn = document.getElementById("nextAyahBtn");
@@ -169,33 +196,44 @@
     let currentSurah = 99;
     let currentAyah = 2;
     let maxAyahs = 8;
-    let chaptersMap = {};
+    let chaptersMap = JSON.parse(localStorage.getItem("stoman_chapters_v2") || "{}");
     let wordButtons = [];
     let targetIndex = 0;
 
-    for (let i = 1; i <= 114; i++) {
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = `${i}. سورت`;
-      if (i === currentSurah) opt.selected = true;
-      surahSelect.appendChild(opt);
+    function updateNetBadge() {
+      netBadge.textContent = navigator.onLine
+        ? "انټرنېټ شته (د خوندي کولو لپاره چمتو)"
+        : "آفلاین حالت (بې انټرنېټه)";
     }
+    window.addEventListener("online", updateNetBadge);
+    window.addEventListener("offline", updateNetBadge);
+    updateNetBadge();
+
+    function fillSurahs() {
+      surahSelect.innerHTML = "";
+      for (let i = 1; i <= 114; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = chaptersMap[i]?.name
+          ? `${i}. ${chaptersMap[i].name}`
+          : `${i}. سورت`;
+        if (i === currentSurah) opt.selected = true;
+        surahSelect.appendChild(opt);
+      }
+    }
+    fillSurahs();
 
     async function loadChapters() {
       try {
-        const res = await fetch("https://quran.com");
-        const data = await res.json();
-        if (!data.chapters) return;
-        surahSelect.innerHTML = "";
-        data.chapters.forEach((ch) => {
-          chaptersMap[ch.id] = ch.verses_count;
-          const opt = document.createElement("option");
-          opt.value = ch.id;
-          opt.textContent = `${ch.id}. سورة ${ch.name_arabic}`;
-          if (ch.id === currentSurah) opt.selected = true;
-          surahSelect.appendChild(opt);
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const json = await res.json();
+        if (!Array.isArray(json.data)) return;
+        json.data.forEach((s) => {
+          chaptersMap[s.number] = { name: s.name, count: s.numberOfAyahs };
         });
-        maxAyahs = chaptersMap[currentSurah] || 8;
+        localStorage.setItem("stoman_chapters_v2", JSON.stringify(chaptersMap));
+        fillSurahs();
+        maxAyahs = chaptersMap[currentSurah]?.count || 8;
         ayahInput.max = maxAyahs;
       } catch {}
     }
@@ -212,6 +250,21 @@
         .replace(/ة/g, "ه")
         .replace(/[^\u0621-\u064A]/g, "")
         .trim();
+    }
+
+    function splitAyahToWords(ayahText, surah, ayah) {
+      let cleaned = (ayahText || "")
+        .replace(/[\u06D6-\u06ED\u06DD\u06DE\u06E9]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      const bismillah = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+      if (surah !== 1 && surah !== 9 && ayah === 1 && cleaned.startsWith(bismillah)) {
+        cleaned = cleaned.slice(bismillah.length).trim();
+      }
+      return cleaned
+        .split(" ")
+        .map((t) => t.trim())
+        .filter((t) => normalizeArabic(t).length > 0);
     }
 
     function playAlarmBeep() {
@@ -231,12 +284,14 @@
       osc.stop(ctx.currentTime + 0.35);
     }
 
-    function playWordAudio(audioPath, surah, ayah, wordPos) {
-      const fallback = `wbw/${pad3(surah)}_${pad3(ayah)}_${pad3(wordPos)}.mp3`;
-      const rel = audioPath || fallback;
-      player.src = rel.startsWith("http") ? rel : `https://qurancdn.com{rel}`;
+    function getWordAudioUrl(surah, ayah, pos) {
+      return `https://qurancdn.com{pad3(surah)}_${pad3(ayah)}_${pad3(pos)}.mp3`;
+    }
+
+    function playWordAudio(surah, ayah, pos) {
+      player.src = getWordAudioUrl(surah, ayah, pos);
       player.play().catch(() => {
-        statusBox.textContent = "د انټرنېټ یا غږ فایل اړیکه وګورئ";
+        statusBox.textContent = "دا غږ لا په موبایل کې نه دی خوندي شوی";
       });
     }
 
@@ -248,9 +303,28 @@
       }
     }
 
+    function setWordResult(isCorrect) {
+      const activeBtn = wordButtons[targetIndex];
+      if (!activeBtn) return;
+      if (isCorrect) {
+        activeBtn.classList.remove("wrong", "current");
+        activeBtn.classList.add("correct");
+        statusBox.textContent = "آفرین! سمه ده، بلې کلمې ته لاړ شئ";
+        if (targetIndex + 1 < wordButtons.length) {
+          markCurrent(targetIndex + 1);
+        }
+      } else {
+        activeBtn.classList.remove("correct");
+        activeBtn.classList.add("wrong");
+        playAlarmBeep();
+        statusBox.textContent = "غلطه شوه! سم غږ واورئ او بیا هڅه وکړئ";
+        playWordAudio(currentSurah, currentAyah, activeBtn.dataset.pos);
+      }
+    }
+
     async function loadAyah(surah, ayah) {
       currentSurah = Math.min(114, Math.max(1, Number(surah) || 1));
-      maxAyahs = chaptersMap[currentSurah] || 286;
+      maxAyahs = chaptersMap[currentSurah]?.count || 286;
       currentAyah = Math.min(maxAyahs, Math.max(1, Number(ayah) || 1));
       surahSelect.value = currentSurah;
       ayahInput.max = maxAyahs;
@@ -258,40 +332,73 @@
       wordsBox.innerHTML = "";
       statusBox.textContent = "آیت راوړل کېږي...";
 
+      const key = `stoman_ayah_v2_${currentSurah}_${currentAyah}`;
+      let words = null;
+
       try {
         const res = await fetch(
-          `https://quran.com{currentSurah}:${currentAyah}?words=true&word_fields=text_uthmani,audio_url`
+          `https://alquran.cloud{currentSurah}:${currentAyah}/quran-uthmani`
         );
-        const data = await res.json();
-        const words = (data.verse?.words || []).filter((w) => w.char_type_name === "word");
-
-        if (!words.length) {
-          statusBox.textContent = "دا آیت ونه موندل شو، بله شمېره وټاکئ";
-          return;
-        }
-
-        wordButtons = words.map((w, idx) => {
-          const btn = document.createElement("button");
-          btn.className = "word-btn";
-          btn.dataset.clean = normalizeArabic(w.text_uthmani);
-          btn.dataset.pos = w.position;
-          btn.dataset.audio = w.audio_url || "";
-          btn.innerHTML = `<span class="ar">${w.text_uthmani}</span><span class="bar"></span>`;
-          btn.addEventListener("click", () => {
-            markCurrent(idx);
-            playWordAudio(btn.dataset.audio, currentSurah, currentAyah, w.position);
-            statusBox.textContent = `د کلمې غږ: ${w.text_uthmani}`;
-          });
-          wordsBox.appendChild(btn);
-          return btn;
-        });
-
-        markCurrent(0);
-        statusBox.textContent = "لومړۍ کلمه ټچ کړئ یا مایک چالان کړئ";
+        const json = await res.json();
+        const text = json.data?.text || "";
+        words = splitAyahToWords(text, currentSurah, currentAyah);
+        if (words.length) localStorage.setItem(key, JSON.stringify(words));
       } catch {
-        statusBox.textContent = "د انټرنېټ له امله آیت رانه غی";
+        const saved = localStorage.getItem(key);
+        if (saved) words = JSON.parse(saved);
       }
+
+      if (!words || !words.length) {
+        statusBox.textContent = "آیت ترلاسه نه شو؛ یو ځل په انټرنېټ کې بیا هڅه وکړئ";
+        return;
+      }
+
+      wordButtons = words.map((wordText, idx) => {
+        const pos = idx + 1;
+        const btn = document.createElement("button");
+        btn.className = "word-btn";
+        btn.dataset.clean = normalizeArabic(wordText);
+        btn.dataset.pos = pos;
+        btn.innerHTML = `<span class="ar">${wordText}</span><span class="bar"></span>`;
+        btn.addEventListener("click", () => {
+          markCurrent(idx);
+          playWordAudio(currentSurah, currentAyah, pos);
+          statusBox.textContent = `د کلمې غږ: ${wordText}`;
+        });
+        wordsBox.appendChild(btn);
+        return btn;
+      });
+
+      markCurrent(0);
+      statusBox.textContent = "کلمه ټچ کړئ، مایک وکاروئ، یا سمه/غلطه نښه کړئ";
     }
+
+    saveSurahBtn.addEventListener("click", async () => {
+      saveSurahBtn.disabled = true;
+      const cache = await caches.open(DATA_CACHE);
+      try {
+        statusBox.textContent = "بشپړ سورت ډاونلوډ کېږي...";
+        const res = await fetch(`https://alquran.cloud{currentSurah}/quran-uthmani`);
+        const json = await res.json();
+        const ayahs = json.data?.ayahs || [];
+        for (let i = 0; i < ayahs.length; i++) {
+          const aNum = ayahs[i].numberInSurah;
+          const words = splitAyahToWords(ayahs[i].text, currentSurah, aNum);
+          localStorage.setItem(`stoman_ayah_v2_${currentSurah}_${aNum}`, JSON.stringify(words));
+          statusBox.textContent = `سورت خوندي کېږي: آیت ${aNum} له ${ayahs.length}`;
+
+          const ayahAudio = `https://everyayah.com{pad3(currentSurah)}${pad3(aNum)}.mp3`;
+          cache.add(new Request(ayahAudio, { mode: "no-cors" })).catch(() => {});
+          for (let w = 1; w <= words.length; w++) {
+            cache.add(new Request(getWordAudioUrl(currentSurah, aNum, w), { mode: "no-cors" })).catch(() => {});
+          }
+        }
+        statusBox.textContent = "دا سورت د متن او غږونو سره بې انټرنېټه خوندي شو";
+      } catch {
+        statusBox.textContent = "د سورت خوندي کول بشپړ نه شول، انټرنېټ وګورئ";
+      }
+      saveSurahBtn.disabled = false;
+    });
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
@@ -311,42 +418,30 @@
         micBtn.classList.remove("listening");
         const activeBtn = wordButtons[targetIndex];
         if (!activeBtn) return;
-
         const expected = activeBtn.dataset.clean;
         const spokenList = Array.from(e.results[0]).map((r) => normalizeArabic(r.transcript));
         const matched = spokenList.some((s) => s && (s.includes(expected) || expected.includes(s)));
-
-        if (matched && expected.length > 0) {
-          activeBtn.classList.remove("wrong", "current");
-          activeBtn.classList.add("correct");
-          statusBox.textContent = "آفرین! سمه ده، بلې کلمې ته لاړ شئ";
-          if (targetIndex + 1 < wordButtons.length) {
-            markCurrent(targetIndex + 1);
-          }
-        } else {
-          activeBtn.classList.remove("correct");
-          activeBtn.classList.add("wrong");
-          playAlarmBeep();
-          statusBox.textContent = "غلطه شوه! سم غږ واورئ او بیا هڅه وکړئ";
-          playWordAudio(activeBtn.dataset.audio, currentSurah, currentAyah, activeBtn.dataset.pos);
-        }
+        setWordResult(matched && expected.length > 0);
       });
 
       rec.addEventListener("end", () => micBtn.classList.remove("listening"));
       rec.addEventListener("error", () => {
         micBtn.classList.remove("listening");
-        statusBox.textContent = "مایک کار ونه کړ، اجازه (Permission) وګورئ";
+        statusBox.textContent = "مایک کار ونه کړ؛ د سمه/غلطه تڼۍ وکاروئ";
       });
     } else {
       micBtn.addEventListener("click", () => {
-        statusBox.textContent = "دا براوزر د غږ پېژندنې ملاتړ نه کوي";
+        statusBox.textContent = "د سمه ده (شین) او غلطه ده (سور الارم) تڼۍ وکاروئ";
       });
     }
+
+    markOkBtn.addEventListener("click", () => setWordResult(true));
+    markBadBtn.addEventListener("click", () => setWordResult(false));
 
     fullAyahBtn.addEventListener("click", () => {
       player.src = `https://everyayah.com{pad3(currentSurah)}${pad3(currentAyah)}.mp3`;
       player.play().catch(() => {
-        statusBox.textContent = "د مکمل آیت غږ چل نه شو";
+        statusBox.textContent = "دا آیت لا آفلاین نه دی خوندي شوی";
       });
     });
 
