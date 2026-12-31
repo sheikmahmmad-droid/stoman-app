@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ستومان - قبله‌نما، سهار الارم او قرآن راډیو</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d2b22;
+      color: #ffffff;
+      font-family: Tahoma, Arial, sans-serif;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .shell {
+      width: 100%;
+      max-width: 460px;
+      background: #123c30;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .tab-btn.active {
+      background: #f5d061;
+      color: #102a22;
+    }
+    .panel { display: none; text-align: center; }
+    .panel.active { display: block; }
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .sub-btn {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .sub-btn.active {
+      background: #2b7de9;
+      border-color: #90caf9;
+    }
+    .dial-wrap {
+      width: 210px;
+      height: 210px;
+      margin: 10px auto 14px;
+      border-radius: 50%;
+      border: 5px solid #f5d061;
+      background: radial-gradient(circle, #184f3f 0%, #0d2b22 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .arrow-rotator {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      transition: transform 0.2s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14px;
+    }
+    .arrow-tip {
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-bottom: 38px solid #38bdf8;
+    }
+    .arrow-stem {
+      width: 10px;
+      height: 54px;
+      background: #38bdf8;
+      border-radius: 0 0 6px 6px;
+    }
+    .kaaba-badge {
+      font-size: 26px;
+      z-index: 2;
+      background: #091d17;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #f5d061;
+    }
+    .deg-text {
+      font-size: 26px;
+      font-weight: bold;
+      color: #f5d061;
+      margin: 6px 0;
+      direction: ltr;
+    }
+    .note {
+      font-size: 13px;
+      opacity: 0.9;
+      margin: 6px 0 12px;
+      line-height: 1.5;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #f5d061;
+      color: #102a22;
+      margin: 4px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.danger { background: #e53935; color: #ffffff; }
+    .btn.light { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .scan-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 210px;
+      margin: 10px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #081914;
+      border: 3px solid #38bdf8;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .scan-frame {
+      position: absolute;
+      inset: 18px;
+      border: 3px dashed #38bdf8;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #2bb673;
+      transition: width 0.2s;
+    }
+    .radio-card {
+      background: #0b241c;
+      border: 1px solid rgba(245, 208, 97, 0.35);
+      border-radius: 18px;
+      padding: 18px 14px;
+      margin: 10px 0;
+    }
+    .radio-icon { font-size: 46px; margin-bottom: 6px; }
+    .play-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background: #f5d061;
+      color: #102a22;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    select, input[type="time"] {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #102a22;
+      background: #ffffff;
+      margin: 6px;
+    }
+    .map-frame {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="qiblaPanel" type="button">قبله‌نما</button>
+      <button class="tab-btn" data-tab="fajrPanel" type="button">سهار الارم</button>
+      <button class="tab-btn" data-tab="radioPanel" type="button">قرآن راډیو</button>
+    </div>
+
+    <section class="panel active" id="qiblaPanel">
+      <div class="sub-tabs">
+        <button class="sub-btn active" data-mode="compass" type="button">قطب‌نما</button>
+        <button class="sub-btn" data-mode="arrow" type="button">غشی</button>
+        <button class="sub-btn" data-mode="map" type="button">نقشه</button>
+      </div>
+
+      <div id="qiblaVisual" class="dial-wrap">
+        <div class="arrow-rotator" id="qiblaRotator">
+          <div class="arrow-tip"></div>
+          <div class="arrow-stem"></div>
+        </div>
+        <div class="kaaba-badge">🕋</div>
+      </div>
+
+      <iframe id="qiblaMap" class="map-frame" title="د قبلې نقشه"></iframe>
+
+      <div class="deg-text" id="qiblaDeg">257.1° WSW</div>
+      <div class="note" id="qiblaStatus">د کوټې ډیفالټ زاویه فعاله ده (بې انټرنېټه هم کار کوي)</div>
+      <button class="btn" id="gpsBtn" type="button">زما دقیق GPS موقعیت واخله</button>
+      <button class="btn light" id="sensorBtn" type="button">قطب‌نما سینسر چالان کړئ</button>
+    </section>
+
+    <section class="panel" id="fajrPanel">
+      <div class="note">د سهار لمانځه وخت وټاکئ؛ کله چې الارم پیل شي، د بندولو لپاره جای‌نماز سکن کړئ.</div>
+      <div>
+        <input type="time" id="fajrTime" value="05:30" />
+        <button class="btn" id="saveAlarmBtn" type="button">الارم ثبت کړئ</button>
+        <button class="btn danger" id="testAlarmBtn" type="button">ازموینه (الارم پیل)</button>
+      </div>
+      <div class="note" id="alarmStatus">الارم لا نه دی فعال شوی</div>
+
+      <div class="scan-box">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <div class="scan-frame"></div>
+      </div>
+      <canvas id="scanCanvas" width="80" height="60" style="display:none;"></canvas>
+
+      <div class="progress-wrap"><div class="progress-bar" id="scanProgress"></div></div>
+      <div>
+        <button class="btn" id="startScanBtn" type="button">د جای‌نماز سکن پیل کړئ</button>
+        <button class="btn light" id="manualStopBtn" type="button">بېړنی بندول</button>
+      </div>
+    </section>
+
+    <section class="panel" id="radioPanel">
+      <div class="radio-card">
+        <div class="radio-icon">📻</div>
+        <select id="stationSelect" aria-label="د قرآن راډیو سټیشن">
+          <option value="https://qurango.net">تراتیل قرآن راډیو (۲۴ ساعته)</option>
+          <option value="https://qurango.net">شیخ مشاری العفاسی راډیو</option>
+          <option value="https://qurango.net">قاری عبدالباسط مجود راډیو</option>
+          <option value="https://everyayah.com">آفلاین نمونه: سورة الفاتحة</option>
+        </select>
+        <button class="play-circle" id="radioPlayBtn" type="button">▶</button>
+        <div class="note" id="radioStatus">د اورېدو لپاره تڼۍ کېکاږئ</div>
+      </div>
+      <audio id="radioAudio" preload="none"></audio>
+    </section>
+
+    <div style="text-align:center; margin-top:14px;">
+      <a class="btn light" href="index.html">بېرته اصلي پاڼې ته</a>
+    </div>
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const KAABA_LAT = 21.4225;
+    const KAABA_LNG = 39.8262;
+    let userLat = 30.1798;
+    let userLng = 66.9750;
+    let qiblaBearing = 257.1;
+    let headingDeg = 0;
+
+    const qiblaRotator = document.getElementById("qiblaRotator");
+    const qiblaDeg = document.getElementById("qiblaDeg");
+    const qiblaStatus = document.getElementById("qiblaStatus");
+    const qiblaVisual = document.getElementById("qiblaVisual");
+    const qiblaMap = document.getElementById("qiblaMap");
+
+    function toRad(d) { return d * Math.PI / 180; }
+    function toDeg(r) { return r * 180 / Math.PI; }
+
+    function calcQibla(lat, lng) {
+      const p1 = toRad(lat);
+      const p2 = toRad(KAABA_LAT);
+      const dl = toRad(KAABA_LNG - lng);
+      const y = Math.sin(dl) * Math.cos(p2);
+      const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+      return (toDeg(Math.atan2(y, x)) + 360) % 360;
+    }
+
+    function compassLabel(deg) {
+      const dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+      return dirs[Math.round(deg / 22.5) % 16];
+    }
+
+    function updateQiblaUI() {
+      const rel = (qiblaBearing - headingDeg + 360) % 360;
+      qiblaRotator.style.transform = "rotate(" + rel.toFixed(1) + "deg)";
+      qiblaDeg.textContent = qiblaBearing.toFixed(1) + "° " + compassLabel(qiblaBearing);
+    }
+
+    qiblaBearing = calcQibla(userLat, userLng);
+    updateQiblaUI();
+
+    document.querySelectorAll(".sub-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sub-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (btn.dataset.mode === "map") {
+          qiblaVisual.style.display = "none";
+          qiblaMap.style.display = "block";
+          qiblaMap.src = "https://openstreetmap.org" +
+            (userLng - 0.08) + "%2C" + (userLat - 0.08) + "%2C" +
+            (userLng + 0.08) + "%2C" + (userLat + 0.08) +
+            "&layer=mapnik&marker=" + userLat + "%2C" + userLng;
+        } else {
+          qiblaMap.style.display = "none";
+          qiblaVisual.style.display = "flex";
+        }
+      });
+    });
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        qiblaStatus.textContent = "دا موبایل GPS نه لري؛ ډیفالټ زاویه کارول کېږي";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLat = pos.coords.latitude;
+          userLng = pos.coords.longitude;
+          qiblaBearing = calcQibla(userLat, userLng);
+          updateQiblaUI();
+          qiblaStatus.textContent = "دقیق GPS موقعیت واخیستل شو";
+        },
+        () => {
+          qiblaStatus.textContent = "GPS اجازه ونه کړل شوه؛ د کوټې ډیفالټ زاویه روانه ده";
+        }
+      );
+    });
+
+    document.getElementById("sensorBtn").addEventListener("click", async () => {
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try { await DeviceOrientationEvent.requestPermission(); } catch {}
+      }
+      window.addEventListener("deviceorientation", (e) => {
+        if (typeof e.webkitCompassHeading === "number") {
+          headingDeg = e.webkitCompassHeading;
+          updateQiblaUI();
+        } else if (typeof e.alpha === "number") {
+          headingDeg = (360 - e.alpha) % 360;
+          updateQiblaUI();
+        }
+      });
+      qiblaStatus.textContent = "قطب‌نما سینسر فعال شو؛ موبایل هوار ونیسئ";
+    });
+
+    const fajrTime = document.getElementById("fajrTime");
+    const alarmStatus = document.getElementById("alarmStatus");
+    const camVideo = document.getElementById("camVideo");
+    const scanCanvas = document.getElementById("scanCanvas");
+    const scanProgress = document.getElementById("scanProgress");
+    let savedAlarm = localStorage.getItem("stoman_fajr_time") || "";
+    let alarmCtx = null;
+    let alarmTimer = null;
+    let camStream = null;
+    let scanTimer = null;
+    let lastTriggered = "";
+
+    if (savedAlarm) {
+      fajrTime.value = savedAlarm;
+      alarmStatus.textContent = "د سهار الارم ثبت دی: " + savedAlarm;
+    }
+
+    function startAlarmSound() {
+      if (alarmTimer) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        alarmCtx = new Ctx();
+        const beep = () => {
+          if (!alarmCtx) return;
+          const osc = alarmCtx.createOscillator();
+          const gain = alarmCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(760, alarmCtx.currentTime);
+          gain.gain.setValueAtTime(0.22, alarmCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, alarmCtx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(alarmCtx.destination);
+          osc.start();
+          osc.stop(alarmCtx.currentTime + 0.46);
+        };
+        beep();
+        alarmTimer = setInterval(beep, 900);
+      }
+      alarmStatus.textContent = "الارم روان دی! د بندولو لپاره جای‌نماز سکن کړئ";
+    }
+
+    function stopAlarmSound(msg) {
+      if (alarmTimer) {
+        clearInterval(alarmTimer);
+        alarmTimer = null;
+      }
+      if (alarmCtx) {
+        alarmCtx.close().catch(() => {});
+        alarmCtx = null;
+      }
+      if (scanTimer) {
+        clearInterval(scanTimer);
+        scanTimer = null;
+      }
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+      }
+      alarmStatus.textContent = msg;
+    }
+
+    document.getElementById("saveAlarmBtn").addEventListener("click", () => {
+      savedAlarm = fajrTime.value;
+      localStorage.setItem("stoman_fajr_time", savedAlarm);
+      alarmStatus.textContent = "د سهار الارم ثبت شو: " + savedAlarm;
+    });
+
+    document.getElementById("testAlarmBtn").addEventListener("click", startAlarmSound);
+    document.getElementById("manualStopBtn").addEventListener("click", () => {
+      scanProgress.style.width = "0%";
+      stopAlarmSound("الارم بند شو");
+    });
+
+    setInterval(() => {
+      if (!savedAlarm) return;
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      if (hhmm === savedAlarm && lastTriggered !== hhmm) {
+        lastTriggered = hhmm;
+        startAlarmSound();
+      }
+    }, 5000);
+
+    document.getElementById("startScanBtn").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alarmStatus.textContent = "دا براوزر کمره نه پرانیزي؛ په Chrome کې یې خلاص کړئ";
+        return;
+      }
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } }
+        });
+        camVideo.srcObject = camStream;
+        let pct = 0;
+        const ctx = scanCanvas.getContext("2d");
+        scanTimer = setInterval(() => {
+          if (camVideo.readyState < 2) return;
+          ctx.drawImage(camVideo, 0, 0, 80, 60);
+          const data = ctx.getImageData(0, 0, 80, 60).data;
+          let sum = 0;
+          let edges = 0;
+          for (let i = 0; i < data.length; i += 16) {
+            const lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
+            sum += lum;
+            if (i >= 16) {
+              const prev = (data[i - 16] + data[i - 15] + data[i - 14]) / 3;
+              if (Math.abs(lum - prev) > 12) edges++;
+            }
+          }
+          if (sum > 4000 && edges > 28) {
+            pct = Math.min(100, pct + 20);
+            scanProgress.style.width = pct + "%";
+            if (pct >= 100) {
+              stopAlarmSound("ماشاءالله! جای‌نماز تایید شو او الارم بند شو");
+            }
+          }
+        }, 350);
+      } catch {
+        alarmStatus.textContent = "د کمرې اجازه (Allow) ورکړئ";
+      }
+    });
+
+    const stationSelect = document.getElementById("stationSelect");
+    const radioPlayBtn = document.getElementById("radioPlayBtn");
+    const radioStatus = document.getElementById("radioStatus");
+    const radioAudio = document.getElementById("radioAudio");
+
+    radioPlayBtn.addEventListener("click", () => {
+      if (!radioAudio.paused) {
+        radioAudio.pause();
+        radioPlayBtn.textContent = "▶";
+        radioStatus.textContent = "راډیو ودرول شوه";
+        return;
+      }
+      radioAudio.src = stationSelect.value;
+      radioAudio.play()
+        .then(() => {
+          radioPlayBtn.textContent = "⏸";
+          radioStatus.textContent = "ژوندی تلاوت روان دی...";
+        })
+        .catch(() => {
+          radioPlayBtn.textContent = "▶";
+          radioStatus.textContent = "د ژوندۍ راډیو لپاره انټرنېټ وګورئ یا آفلاین نمونه وټاکئ";
+        });
+    });
+
+    stationSelect.addEventListener("change", () => {
+      if (!radioAudio.paused) {
+        radioAudio.src = stationSelect.value;
+        radioAudio.play().catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
