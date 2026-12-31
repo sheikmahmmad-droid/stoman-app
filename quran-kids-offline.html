@@ -177,7 +177,11 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    const DATA_CACHE = "stoman-quran-offline-v2";
+    const API_BASE = "https://alquran.cloud";
+    const WBW_BASE = "https://qurancdn.com";
+    const AYAH_BASE = "https://everyayah.com";
+    const DATA_CACHE = "stoman-quran-offline-v3";
+
     const surahSelect = document.getElementById("surahSelect");
     const ayahInput = document.getElementById("ayahInput");
     const loadBtn = document.getElementById("loadBtn");
@@ -196,7 +200,7 @@
     let currentSurah = 99;
     let currentAyah = 2;
     let maxAyahs = 8;
-    let chaptersMap = JSON.parse(localStorage.getItem("stoman_chapters_v2") || "{}");
+    let chaptersMap = JSON.parse(localStorage.getItem("stoman_chapters_v3") || "{}");
     let wordButtons = [];
     let targetIndex = 0;
 
@@ -225,13 +229,13 @@
 
     async function loadChapters() {
       try {
-        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const res = await fetch(API_BASE + "/surah");
         const json = await res.json();
         if (!Array.isArray(json.data)) return;
         json.data.forEach((s) => {
           chaptersMap[s.number] = { name: s.name, count: s.numberOfAyahs };
         });
-        localStorage.setItem("stoman_chapters_v2", JSON.stringify(chaptersMap));
+        localStorage.setItem("stoman_chapters_v3", JSON.stringify(chaptersMap));
         fillSurahs();
         maxAyahs = chaptersMap[currentSurah]?.count || 8;
         ayahInput.max = maxAyahs;
@@ -285,7 +289,11 @@
     }
 
     function getWordAudioUrl(surah, ayah, pos) {
-      return `https://qurancdn.com{pad3(surah)}_${pad3(ayah)}_${pad3(pos)}.mp3`;
+      return WBW_BASE + pad3(surah) + "_" + pad3(ayah) + "_" + pad3(pos) + ".mp3";
+    }
+
+    function getAyahAudioUrl(surah, ayah) {
+      return AYAH_BASE + pad3(surah) + pad3(ayah) + ".mp3";
     }
 
     function playWordAudio(surah, ayah, pos) {
@@ -332,12 +340,12 @@
       wordsBox.innerHTML = "";
       statusBox.textContent = "آیت راوړل کېږي...";
 
-      const key = `stoman_ayah_v2_${currentSurah}_${currentAyah}`;
+      const key = "stoman_ayah_v3_" + currentSurah + "_" + currentAyah;
       let words = null;
 
       try {
         const res = await fetch(
-          `https://alquran.cloud{currentSurah}:${currentAyah}/quran-uthmani`
+          API_BASE + "/ayah/" + currentSurah + ":" + currentAyah + "/quran-uthmani"
         );
         const json = await res.json();
         const text = json.data?.text || "";
@@ -363,7 +371,7 @@
         btn.addEventListener("click", () => {
           markCurrent(idx);
           playWordAudio(currentSurah, currentAyah, pos);
-          statusBox.textContent = `د کلمې غږ: ${wordText}`;
+          statusBox.textContent = "د کلمې غږ: " + wordText;
         });
         wordsBox.appendChild(btn);
         return btn;
@@ -378,17 +386,19 @@
       const cache = await caches.open(DATA_CACHE);
       try {
         statusBox.textContent = "بشپړ سورت ډاونلوډ کېږي...";
-        const res = await fetch(`https://alquran.cloud{currentSurah}/quran-uthmani`);
+        const res = await fetch(API_BASE + "/surah/" + currentSurah + "/quran-uthmani");
         const json = await res.json();
         const ayahs = json.data?.ayahs || [];
         for (let i = 0; i < ayahs.length; i++) {
           const aNum = ayahs[i].numberInSurah;
           const words = splitAyahToWords(ayahs[i].text, currentSurah, aNum);
-          localStorage.setItem(`stoman_ayah_v2_${currentSurah}_${aNum}`, JSON.stringify(words));
-          statusBox.textContent = `سورت خوندي کېږي: آیت ${aNum} له ${ayahs.length}`;
+          localStorage.setItem(
+            "stoman_ayah_v3_" + currentSurah + "_" + aNum,
+            JSON.stringify(words)
+          );
+          statusBox.textContent = "سورت خوندي کېږي: آیت " + aNum + " له " + ayahs.length;
 
-          const ayahAudio = `https://everyayah.com{pad3(currentSurah)}${pad3(aNum)}.mp3`;
-          cache.add(new Request(ayahAudio, { mode: "no-cors" })).catch(() => {});
+          cache.add(new Request(getAyahAudioUrl(currentSurah, aNum), { mode: "no-cors" })).catch(() => {});
           for (let w = 1; w <= words.length; w++) {
             cache.add(new Request(getWordAudioUrl(currentSurah, aNum, w), { mode: "no-cors" })).catch(() => {});
           }
@@ -439,7 +449,7 @@
     markBadBtn.addEventListener("click", () => setWordResult(false));
 
     fullAyahBtn.addEventListener("click", () => {
-      player.src = `https://everyayah.com{pad3(currentSurah)}${pad3(currentAyah)}.mp3`;
+      player.src = getAyahAudioUrl(currentSurah, currentAyah);
       player.play().catch(() => {
         statusBox.textContent = "دا آیت لا آفلاین نه دی خوندي شوی";
       });
