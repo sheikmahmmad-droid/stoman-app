@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stoman English Academy - غږیزه سپینه تخته</title>
+  <title>Stoman English Academy - زما غږیز عکس</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
     body {
@@ -19,11 +19,11 @@
     .board {
       width: 100%;
       max-width: 460px;
-      min-height: 455px;
+      min-height: 470px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 6px solid #cbd5e1;
       border-radius: 18px;
-      padding: 16px 14px 12px;
+      padding: 14px;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -34,40 +34,45 @@
     .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
       direction: ltr;
       padding-bottom: 10px;
       border-bottom: 2px solid #e2e8f0;
-      position: relative;
-      z-index: 2;
     }
+    .brand-left { display: flex; align-items: center; gap: 8px; }
     .logo-circle {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #1e3a8a;
       color: #facc15;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
+      font-size: 20px;
     }
-    .brand-title { font-size: 21px; font-weight: bold; color: #0f172a; line-height: 1.1; }
-    .brand-sub { font-size: 13px; color: #334155; }
+    .brand-title { font-size: 19px; font-weight: bold; color: #0f172a; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: #334155; }
+    .photo-btn {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
     .lesson-area {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
-      padding: 14px 4px;
-      position: relative;
-      z-index: 2;
+      gap: 12px;
+      padding: 12px 0;
     }
     .pair {
-      background: rgba(255, 255, 255, 0.9);
+      background: #ffffff;
       border: 2px solid #e2e8f0;
       border-radius: 12px;
       padding: 10px 12px;
@@ -77,64 +82,76 @@
     .pair.speaking {
       border-color: #0284c7;
       box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
-      transform: scale(1.01);
     }
     .en {
       direction: ltr;
       text-align: left;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: bold;
       color: #0f172a;
-      min-height: 30px;
+      min-height: 28px;
     }
     .ps {
       direction: rtl;
       text-align: right;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: bold;
       color: #1e3a8a;
       margin-top: 4px;
     }
-    .teacher-img {
-      position: absolute;
-      right: -8px;
-      bottom: 0;
-      width: 145px;
-      max-height: 205px;
-      object-fit: contain;
-      z-index: 1;
-      pointer-events: none;
-      transition: transform 0.25s ease;
+    .speaker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      color: #fde047;
+      padding: 8px 10px;
+      border-radius: 14px;
     }
-    .board.talking .teacher-img {
-      transform: translateY(-4px) scale(1.03);
+    .avatar-ring {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 3px solid #475569;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .board.talking .avatar-ring {
+      border-color: #facc15;
+      box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.28);
+      animation: pulseTalk 0.55s infinite alternate;
+    }
+    @keyframes pulseTalk {
+      from { transform: scale(1) translateY(0); }
+      to { transform: scale(1.06) translateY(-2px); }
     }
     .talk-status {
-      position: relative;
-      z-index: 2;
-      background: rgba(15, 23, 42, 0.88);
-      color: #fde047;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: bold;
-      padding: 6px 10px;
-      border-radius: 8px;
-      text-align: center;
+      line-height: 1.5;
+      flex: 1;
     }
-    .controls {
+    .controls, .nav-row {
       width: 100%;
       max-width: 460px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
-    .nav-row {
-      width: 100%;
-      max-width: 460px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    button {
+    .controls { grid-template-columns: 1fr 1fr; }
+    .nav-row { grid-template-columns: repeat(3, 1fr); }
+    button.act {
       background: #0ea5e9;
       color: #041d4d;
       border: none;
@@ -171,33 +188,42 @@
 <body>
   <div class="board" id="board">
     <div class="brand">
-      <div class="logo-circle">🎓</div>
-      <div>
-        <div class="brand-title">Stoman</div>
-        <div class="brand-sub">English Academy</div>
+      <div class="brand-left">
+        <div class="logo-circle">🎓</div>
+        <div>
+          <div class="brand-title">Stoman</div>
+          <div class="brand-sub">English Academy</div>
+        </div>
       </div>
+      <button type="button" class="photo-btn" onclick="document.getElementById('myPhotoInput').click()">📷 زما عکس</button>
+      <input type="file" id="myPhotoInput" accept="image/*" style="display:none" onchange="loadMyPhoto(event)">
     </div>
 
     <div class="lesson-area" id="lessonArea"></div>
-    <div class="talk-status" id="talkStatus">د درس پیلولو لپاره لاندې تڼۍ ووهئ</div>
-    <img class="teacher-img" src="teacher.png" alt="" onerror="this.remove()">
+
+    <div class="speaker-row">
+      <div class="avatar-ring" id="avatarBox">
+        <img id="myAvatar" src="me.jpg" alt="" onerror="this.remove(); document.getElementById('avatarBox').textContent='🧑';">
+      </div>
+      <div class="talk-status" id="talkStatus">پورته پر «📷 زما عکس» خپل عکس وټاکئ او بیا «▶ درس پیل کړه» ووهئ</div>
+    </div>
   </div>
 
   <div class="controls">
-    <button type="button" class="gold" onclick="startAutoLesson()">▶ درس پیل کړه (خبرې کوي)</button>
-    <button type="button" class="mic" onclick="practiceSpeaking()">🎤 ته یې ووایه (تمرین)</button>
+    <button type="button" class="act gold" onclick="startAutoLesson()">▶ درس پیل کړه</button>
+    <button type="button" class="act mic" onclick="practiceSpeaking()">🎤 ته یې ووایه</button>
   </div>
 
   <div class="nav-row">
-    <button type="button" class="secondary" onclick="changeLesson(-1)">→ مخکنی</button>
-    <button type="button" onclick="speakSlow()">🐢 ورو تلفظ</button>
-    <button type="button" class="secondary" onclick="changeLesson(1)">بل درس ←</button>
+    <button type="button" class="act secondary" onclick="changeLesson(-1)">→ مخکنی</button>
+    <button type="button" class="act" onclick="speakSlow()">🐢 ورو تلفظ</button>
+    <button type="button" class="act secondary" onclick="changeLesson(1)">بل درس ←</button>
   </div>
 
   <div class="add-box">
     <input id="newEn" type="text" dir="ltr" placeholder="نوې انګلیسي جمله ولیکئ (مثلاً: Open the door.)">
     <input id="newPs" type="text" placeholder="پښتو ژباړه ولیکئ (مثلاً: دروازه خلاصه کړه.)">
-    <button type="button" class="secondary" onclick="addCustomSentence()">+ پر سپینه تخته یې واچوه</button>
+    <button type="button" class="act secondary" onclick="addCustomSentence()">+ پر سپینه تخته یې واچوه</button>
   </div>
 
   <script>
@@ -223,10 +249,33 @@
     let index = 0;
     let activePair = 0;
 
-    function pickEnglishVoice() {
+    function loadMyPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const box = document.getElementById("avatarBox");
+        box.innerHTML = `<img id="myAvatar" src="${e.target.result}" alt="">`;
+        try {
+          localStorage.setItem("stoman_my_photo", e.target.result);
+        } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    }
+
+    (function restoreSavedPhoto() {
+      try {
+        const saved = localStorage.getItem("stoman_my_photo");
+        if (saved) {
+          document.getElementById("avatarBox").innerHTML = `<img id="myAvatar" src="${saved}" alt="">`;
+        }
+      } catch (err) {}
+    })();
+
+    function pickMaleEnglishVoice() {
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
       return (
-        voices.find(v => v.lang === "en-US" && /female|zira|samantha|google/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-US" && /male|david|mark|daniel|google us english/i.test(v.name)) ||
         voices.find(v => v.lang && v.lang.startsWith("en")) ||
         null
       );
@@ -242,7 +291,7 @@
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "en-US";
         utter.rate = rate;
-        const voice = pickEnglishVoice();
+        const voice = pickMaleEnglishVoice();
         if (voice) utter.voice = voice;
         utter.onend = () => resolve();
         utter.onerror = () => resolve();
@@ -267,12 +316,12 @@
       const board = document.getElementById("board");
       const status = document.getElementById("talkStatus");
       board.classList.add("talking");
-      status.textContent = "🔊 لوستل کېږي: " + item.en;
+      status.textContent = "🔊 ستاسو عکس وایي: " + item.en;
       render(i);
       await speakPromise(item.en, rate);
       board.classList.remove("talking");
       render(-1);
-      status.textContent = "اوس پر «ته یې ووایه» کلیک وکړئ او جمله تکرار کړئ";
+      status.textContent = "اوس پر «🎤 ته یې ووایه» کلیک وکړئ او جمله تکرار کړئ";
     }
 
     async function startAutoLesson() {
@@ -285,19 +334,20 @@
         render(i);
         const enBox = document.getElementById("en-" + i);
         enBox.textContent = "";
-        status.textContent = "✍ تخته لیکل کېږي: " + item.ps;
+        status.textContent = "✍ لیکل کېږي: " + item.ps;
         for (const ch of item.en) {
           enBox.textContent += ch;
           await new Promise(r => setTimeout(r, 45));
         }
+        status.textContent = "🔊 ستاسو عکس وایي: " + item.en;
         await speakPromise(item.en, 0.92);
         await new Promise(r => setTimeout(r, 350));
         await speakPromise(item.en, 0.72);
-        await new Promise(r => setTimeout(r, 400));
+        await new Promise(r => setTimeout(r, 350));
       }
       board.classList.remove("talking");
       render(-1);
-      status.textContent = "✅ درس بشپړ شو — اوس یې پخپله په غږ تمرین کړئ";
+      status.textContent = "✅ درس بشپړ شو — اوس یې په غږ تمرین کړئ";
     }
 
     function speakSlow() {
@@ -330,7 +380,7 @@
         }
       };
       rec.onerror = () => {
-        status.textContent = "غږ ونه نیول شو — مایکروفون ته اجازه ورکړئ او بیا کلیک وکړئ";
+        status.textContent = "غږ ونه نیول شو — مایکروفون ته اجازه ورکړئ";
       };
       rec.start();
     }
@@ -356,7 +406,7 @@
     }
 
     if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = pickEnglishVoice;
+      window.speechSynthesis.onvoiceschanged = pickMaleEnglishVoice;
     }
     render(-1);
   </script>
