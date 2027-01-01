@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stoman English Academy - 20,000 جملې</title>
+  <title>Stoman English Academy</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
     body {
@@ -19,11 +19,12 @@
     .board {
       width: 100%;
       max-width: 460px;
-      height: 455px;
+      min-height: 495px;
+      height: auto;
       background: linear-gradient(180deg, #fbfdff 0%, #eef2f7 100%);
       border: 8px solid #cbd5e1;
       border-radius: 16px;
-      padding: 16px 16px 0;
+      padding: 14px 14px 12px;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -38,7 +39,7 @@
       direction: ltr;
       padding-bottom: 10px;
       position: relative;
-      z-index: 3;
+      z-index: 4;
     }
     .logo-circle {
       width: 50px;
@@ -73,13 +74,14 @@
     }
     .lesson-area {
       flex: 1;
-      width: 55%;
+      width: 56%;
       margin-right: auto;
+      margin-left: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 20px;
-      padding: 6px 0 26px 8px;
+      gap: 14px;
+      padding: 6px 6px 14px 4px;
       position: relative;
       z-index: 3;
     }
@@ -93,9 +95,9 @@
     .pointer-hand {
       display: none;
       position: absolute;
-      right: -26px;
-      top: 10px;
-      font-size: 23px;
+      right: -24px;
+      top: 8px;
+      font-size: 22px;
       animation: pointBob 0.55s infinite alternate;
     }
     .pair.speaking .pointer-hand { display: inline-block; }
@@ -106,27 +108,40 @@
     .en {
       direction: ltr;
       text-align: left;
-      font-size: 19px;
+      font-size: 16.5px;
       font-weight: bold;
       color: #0f172a;
       line-height: 1.28;
-      min-height: 26px;
+      min-height: 22px;
     }
     .ps {
       direction: rtl;
       text-align: right;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: bold;
       color: #1e293b;
-      margin-top: 4px;
-      line-height: 1.38;
+      margin-top: 3px;
+      line-height: 1.4;
+      padding-left: 6px;
+    }
+    .presenter-stage {
+      position: absolute;
+      right: -4px;
+      bottom: 0;
+      width: 170px;
+      height: 265px;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
     .presenter-img {
       position: absolute;
-      right: -6px;
+      right: 0;
       bottom: 0;
-      width: 172px;
-      height: 268px;
+      width: 165px;
+      height: 255px;
       object-fit: cover;
       object-position: top center;
       border-top-left-radius: 90px;
@@ -134,16 +149,42 @@
       border-top: 3px solid #cbd5e1;
       border-left: 3px solid #cbd5e1;
       box-shadow: -6px 0 20px rgba(15, 23, 42, 0.22);
-      z-index: 2;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .board.talking .presenter-img {
-      transform: translateY(-4px) scale(1.02);
+      transform: translateY(-3px) scale(1.02);
       box-shadow: -6px 0 26px rgba(14, 165, 233, 0.35);
+    }
+    /* د سټوډیو مایکروفون جوړښت */
+    .studio-mic {
+      position: absolute;
+      left: 6px;
+      bottom: 0;
+      width: 74px;
+      height: 112px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .mic-wave {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid #0ea5e9;
+      transform: translateX(-50%) scale(0.8);
+      opacity: 0;
+    }
+    .board.talking .mic-wave {
+      animation: micPulse 0.9s infinite ease-out;
+    }
+    @keyframes micPulse {
+      0% { transform: translateX(-50%) scale(0.75); opacity: 0.9; border-color: #facc15; }
+      100% { transform: translateX(-50%) scale(1.65); opacity: 0; border-color: #0ea5e9; }
     }
     .talk-status {
       width: 100%;
@@ -171,7 +212,7 @@
       font-size: 12px;
     }
     .jump-bar input {
-      width: 84px;
+      width: 80px;
       padding: 5px 7px;
       border-radius: 7px;
       border: 1px solid #475569;
@@ -244,7 +285,22 @@
     </div>
 
     <div class="lesson-area" id="lessonArea"></div>
-    <img class="presenter-img" src="me.jpg" alt="" draggable="false">
+
+    <div class="presenter-stage">
+      <img class="presenter-img" src="me.jpg" alt="" draggable="false">
+      <div class="studio-mic" aria-hidden="true">
+        <span class="mic-wave"></span>
+        <svg viewBox="0 0 80 120" width="66" height="102">
+          <rect x="26" y="14" width="28" height="44" rx="14" fill="#1e293b" stroke="#facc15" stroke-width="2.5"></rect>
+          <line x1="30" y1="26" x2="50" y2="26" stroke="#94a3b8" stroke-width="2"></line>
+          <line x1="30" y1="34" x2="50" y2="34" stroke="#94a3b8" stroke-width="2"></line>
+          <line x1="30" y1="42" x2="50" y2="42" stroke="#94a3b8" stroke-width="2"></line>
+          <path d="M18 42 C18 68, 62 68, 62 42" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"></path>
+          <line x1="40" y1="62" x2="40" y2="108" stroke="#0f172a" stroke-width="5"></line>
+          <rect x="18" y="106" width="44" height="10" rx="5" fill="#0f172a"></rect>
+        </svg>
+      </div>
+    </div>
   </div>
 
   <div class="talk-status" id="talkStatus">ټولې ۲۰,۰۰۰ جملې چمتو دي — «▶ درس پیل کړه» ووهئ</div>
@@ -275,9 +331,6 @@
   </div>
 
   <script>
-    try { localStorage.removeItem("stoman_my_photo"); } catch (e) {}
-
-    // 5 فاعلونه × 20 عملونه × 20 ځایونه × 10 وختونه = 20,000 سمې انګلیسي ـ پښتو جملې
     const subjects = [
       { en: "I", be: "am", ps: "زه", end: "یم" },
       { en: "We", be: "are", ps: "موږ", end: "یو" },
@@ -345,8 +398,8 @@
       { en: "at this moment", ps: "په دې شېبه کې" }
     ];
 
-    const TOTAL_SENTENCES = subjects.length * actions.length * places.length * times.length; // 20,000
-    const TOTAL_LESSONS = TOTAL_SENTENCES / 2; // 10,000 درسونه
+    const TOTAL_SENTENCES = subjects.length * actions.length * places.length * times.length;
+    const TOTAL_LESSONS = TOTAL_SENTENCES / 2;
     const customLessons = [];
 
     let lessonIndex = 0;
@@ -376,57 +429,7 @@
       return customLessons[safe - TOTAL_LESSONS];
     }
 
-    function pickMaleEnglishVoice() {
-      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-      return (
-        voices.find(v => v.lang === "en-US" && /male|david|mark|daniel|google us english/i.test(v.name)) ||
-        voices.find(v => v.lang && v.lang.startsWith("en")) ||
-        null
-      );
-    }
-
-    function speakPromise(text, rate) {
-      return new Promise(resolve => {
-        if (!("speechSynthesis" in window)) {
-          resolve();
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        utter.rate = rate;
-        const voice = pickMaleEnglishVoice();
-        if (voice) utter.voice = voice;
-        utter.onend = () => resolve();
-        utter.onerror = () => resolve();
-        window.speechSynthesis.speak(utter);
-      });
-    }
-
-    function render(highlightIdx = -1) {
-      const maxLessons = TOTAL_LESSONS + customLessons.length;
-      const safe = ((lessonIndex % maxLessons) + maxLessons) % maxLessons;
-      const pairList = getCurrentPairList();
-      const area = document.getElementById("lessonArea");
-      area.innerHTML = pairList.map((item, i) => `
-        <div class="pair ${i === highlightIdx ? "speaking" : ""}" onclick="saySingle(${i}, 0.9)">
-          <span class="pointer-hand">👆</span>
-          <div class="en" id="en-${i}">${item.en}</div>
-          <div class="ps">${item.ps}</div>
-        </div>
-      `).join("");
-
-      const counter = document.getElementById("counterLabel");
-      if (safe < TOTAL_LESSONS) {
-        const s1 = safe * 2 + 1;
-        const s2 = s1 + 1;
-        counter.textContent = `درس ${safe + 1} / ${TOTAL_LESSONS} (جمله ${s1}–${s2} / ${TOTAL_SENTENCES})`;
-      } else {
-        counter.textContent = `ستاسو اضافه شوی درس #${safe - TOTAL_LESSONS + 1}`;
-      }
-      document.getElementById("jumpInput").value = safe + 1;
-    }
-     function pickVoiceForLang(langPrefix) {
+    function pickVoiceForLang(langPrefix) {
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
       if (langPrefix === "en") {
         return (
@@ -463,6 +466,30 @@
       });
     }
 
+    function render(highlightIdx = -1) {
+      const maxLessons = TOTAL_LESSONS + customLessons.length;
+      const safe = ((lessonIndex % maxLessons) + maxLessons) % maxLessons;
+      const pairList = getCurrentPairList();
+      const area = document.getElementById("lessonArea");
+      area.innerHTML = pairList.map((item, i) => `
+        <div class="pair ${i === highlightIdx ? "speaking" : ""}" onclick="saySingle(${i}, 0.9)">
+          <span class="pointer-hand">👆</span>
+          <div class="en" id="en-${i}">${item.en}</div>
+          <div class="ps">${item.ps}</div>
+        </div>
+      `).join("");
+
+      const counter = document.getElementById("counterLabel");
+      if (safe < TOTAL_LESSONS) {
+        const s1 = safe * 2 + 1;
+        const s2 = s1 + 1;
+        counter.textContent = `درس ${safe + 1} / ${TOTAL_LESSONS} (جمله ${s1}–${s2} / ${TOTAL_SENTENCES})`;
+      } else {
+        counter.textContent = `ستاسو اضافه شوی درس #${safe - TOTAL_LESSONS + 1}`;
+      }
+      document.getElementById("jumpInput").value = safe + 1;
+    }
+
     async function saySingle(i, rate) {
       activePair = i;
       const item = getCurrentPairList()[i];
@@ -471,10 +498,10 @@
       const status = document.getElementById("talkStatus");
       board.classList.add("talking");
       render(i);
-      status.textContent = "🔊 انګلیسي: " + item.en;
+      status.textContent = "🎙️ انګلیسي: " + item.en;
       await speakPromise(item.en, rate, "en-US");
       await new Promise(r => setTimeout(r, 260));
-      status.textContent = "🔊 پښتو مانا: " + item.ps;
+      status.textContent = "🎙️ پښتو مانا: " + item.ps;
       await speakPromise(item.ps, 0.92, "ps-AF");
       board.classList.remove("talking");
       render(-1);
@@ -497,55 +524,13 @@
           enBox.textContent += ch;
           await new Promise(r => setTimeout(r, 38));
         }
-        status.textContent = "🔊 انګلیسي: " + item.en;
+        status.textContent = "🎙️ انګلیسي: " + item.en;
         await speakPromise(item.en, 0.92, "en-US");
         await new Promise(r => setTimeout(r, 250));
-        status.textContent = "🔊 پښتو مانا: " + item.ps;
+        status.textContent = "🎙️ پښتو مانا: " + item.ps;
         await speakPromise(item.ps, 0.92, "ps-AF");
         await new Promise(r => setTimeout(r, 250));
         await speakPromise(item.en, 0.72, "en-US");
-        await new Promise(r => setTimeout(r, 320));
-      }
-      board.classList.remove("talking");
-      render(-1);
-      status.textContent = "✅ درس بشپړ شو — اوس یې په غږ تمرین کړئ";
-    }
-   
-    async function saySingle(i, rate) {
-      activePair = i;
-      const item = getCurrentPairList()[i];
-      if (!item) return;
-      const board = document.getElementById("board");
-      const status = document.getElementById("talkStatus");
-      board.classList.add("talking");
-      status.textContent = "🔊 لوستل کېږي: " + item.en;
-      render(i);
-      await speakPromise(item.en, rate);
-      board.classList.remove("talking");
-      render(-1);
-      status.textContent = "اوس پر «🎤 ته یې ووایه» کلیک وکړئ او جمله تکرار کړئ";
-    }
-
-    async function startAutoLesson() {
-      const pairList = getCurrentPairList();
-      const board = document.getElementById("board");
-      const status = document.getElementById("talkStatus");
-      board.classList.add("talking");
-      for (let i = 0; i < pairList.length; i++) {
-        activePair = i;
-        const item = pairList[i];
-        render(i);
-        const enBox = document.getElementById("en-" + i);
-        enBox.textContent = "";
-        status.textContent = "✍ لیکل کېږي: " + item.ps;
-        for (const ch of item.en) {
-          enBox.textContent += ch;
-          await new Promise(r => setTimeout(r, 38));
-        }
-        status.textContent = "🔊 لوستل کېږي: " + item.en;
-        await speakPromise(item.en, 0.92);
-        await new Promise(r => setTimeout(r, 320));
-        await speakPromise(item.en, 0.72);
         await new Promise(r => setTimeout(r, 320));
       }
       board.classList.remove("talking");
@@ -578,7 +563,7 @@
         const spoken = event.results[0][0].transcript;
         if (normalizeText(spoken) === normalizeText(target.en)) {
           status.textContent = "✅ آفرین! سمه دې وویله: " + spoken;
-          speakPromise("Great job!", 0.95);
+          speakPromise("Great job!", 0.95, "en-US");
         } else {
           status.textContent = "🔁 تا وویل: «" + spoken + "» — بیا هڅه وکړه: " + target.en;
         }
@@ -621,7 +606,10 @@
     }
 
     if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = pickMaleEnglishVoice;
+      window.speechSynthesis.onvoiceschanged = () => {
+        pickVoiceForLang("en");
+        pickVoiceForLang("ps");
+      };
     }
     render(-1);
   </script>
