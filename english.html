@@ -16,6 +16,28 @@
       align-items: center;
       gap: 9px;
     }
+    .stage-tabs {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .stage-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1.5px solid #334155;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .stage-btn.active {
+      background: #facc15;
+      color: #0f172a;
+      border-color: #facc15;
+    }
     .board {
       width: 100%;
       max-width: 460px;
@@ -83,9 +105,9 @@
     }
     .pair {
       position: relative;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 2px solid #e2e8f0;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease;
@@ -98,16 +120,20 @@
     .en {
       direction: ltr;
       text-align: left;
-      font-size: 19px;
+      font-size: 19.5px;
       font-weight: bold;
       color: #0f172a;
       line-height: 1.3;
-      min-height: 24px;
+      min-height: 26px;
+    }
+    .en.big-symbol {
+      font-size: 28px;
+      color: #0f172a;
     }
     .ps {
       direction: rtl;
       text-align: right;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: bold;
       color: #1e3a8a;
       margin-top: 5px;
@@ -172,7 +198,7 @@
       font-size: 12px;
     }
     .jump-bar input {
-      width: 80px;
+      width: 82px;
       padding: 5px 7px;
       border-radius: 7px;
       border: 1px solid #475569;
@@ -234,6 +260,12 @@
   </style>
 </head>
 <body>
+  <div class="stage-tabs">
+    <button type="button" class="stage-btn active" id="tab-abc" onclick="switchStage('abc')">۱. ABC توري</button>
+    <button type="button" class="stage-btn" id="tab-num" onclick="switchStage('num')">۲. حساب (1–100)</button>
+    <button type="button" class="stage-btn" id="tab-sent" onclick="switchStage('sent')">۳. 100,000 جملې</button>
+  </div>
+
   <div class="board" id="board">
     <div class="brand">
       <div class="logo-circle">🎓</div>
@@ -250,14 +282,14 @@
       <div class="avatar-circle" aria-hidden="true">
         <img src="me.jpg" alt="" draggable="false">
       </div>
-      <div class="talk-status" id="talkStatus">ټولې ۲۰,۰۰۰ انګلیسي او پښتو جملې چمتو دي — «▶ درس پیل کړه» ووهئ</div>
+      <div class="talk-status" id="talkStatus">لومړی پړاو: د انګلیسي الفبا (ABC) زده کړه — «▶ درس پیل کړه» ووهئ</div>
     </div>
   </div>
 
   <div class="jump-bar">
-    <span id="counterLabel">درس 1 / 10000 (جمله 1–2 / 20000)</span>
+    <span id="counterLabel">ABC درس 1 / 13 (توري 1–2 / 26)</span>
     <div style="display:flex;gap:5px;align-items:center;">
-      <input id="jumpInput" type="number" min="1" max="10000" value="1">
+      <input id="jumpInput" type="number" min="1" max="13" value="1">
       <button type="button" class="small-go" onclick="jumpToLesson()">ورشه</button>
     </div>
   </div>
@@ -280,6 +312,78 @@
   </div>
 
   <script>
+    const alphabetItems = [
+      { display: "A a  —  Apple", speakEn: "A. Apple.", ps: "اې — مڼه" },
+      { display: "B b  —  Book", speakEn: "B. Book.", ps: "بي — کتاب" },
+      { display: "C c  —  Cat", speakEn: "C. Cat.", ps: "سي — پیشو" },
+      { display: "D d  —  Door", speakEn: "D. Door.", ps: "ډي — دروازه" },
+      { display: "E e  —  Egg", speakEn: "E. Egg.", ps: "ای — هګۍ" },
+      { display: "F f  —  Fish", speakEn: "F. Fish.", ps: "اېف — کب" },
+      { display: "G g  —  Glass", speakEn: "G. Glass.", ps: "جي — ګیلاس" },
+      { display: "H h  —  Home", speakEn: "H. Home.", ps: "اېچ — کور" },
+      { display: "I i  —  Ink", speakEn: "I. Ink.", ps: "آی — رنګ (سیاهي)" },
+      { display: "J j  —  Juice", speakEn: "J. Juice.", ps: "جې — شربت" },
+      { display: "K k  —  Key", speakEn: "K. Key.", ps: "کې — کیلي" },
+      { display: "L l  —  Lamp", speakEn: "L. Lamp.", ps: "اېل — څراغ" },
+      { display: "M m  —  Milk", speakEn: "M. Milk.", ps: "اېم — شیدې" },
+      { display: "N n  —  Name", speakEn: "N. Name.", ps: "اېن — نوم" },
+      { display: "O o  —  Orange", speakEn: "O. Orange.", ps: "او — نارنج" },
+      { display: "P p  —  Pen", speakEn: "P. Pen.", ps: "پي — قلم" },
+      { display: "Q q  —  Queen", speakEn: "Q. Queen.", ps: "کیو — ملکه" },
+      { display: "R r  —  Rain", speakEn: "R. Rain.", ps: "آر — باران" },
+      { display: "S s  —  Sun", speakEn: "S. Sun.", ps: "اېس — لمر" },
+      { display: "T t  —  Tea", speakEn: "T. Tea.", ps: "ټي — چای" },
+      { display: "U u  —  Umbrella", speakEn: "U. Umbrella.", ps: "یو — چترۍ" },
+      { display: "V v  —  Voice", speakEn: "V. Voice.", ps: "وي — غږ" },
+      { display: "W w  —  Water", speakEn: "W. Water.", ps: "ډبلیو — اوبه" },
+      { display: "X x  —  Box", speakEn: "X. Box.", ps: "اېکس — بکس" },
+      { display: "Y y  —  Year", speakEn: "Y. Year.", ps: "وای — کال" },
+      { display: "Z z  —  Zero", speakEn: "Z. Zero.", ps: "زیډ — صفر" }
+    ];
+
+    const enOnes = [
+      "", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+      "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen",
+      "Sixteen", "Seventeen", "Eighteen", "Nineteen"
+    ];
+    const enTens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+    const psOnes = [
+      "", "يو", "دوه", "درې", "څلور", "پنځه", "شپږ", "اووه", "اته", "نهه",
+      "لس", "يوولس", "دولس", "ديارلس", "څوارلس", "پنځلس",
+      "شپاړس", "اوولس", "اتلس", "نولس"
+    ];
+    const psTens = ["", "", "شل", "دېرش", "څلوېښت", "پنځوس", "شپېته", "اويا", "اتيا", "نوي"];
+
+    function numberToEn(n) {
+      if (n === 100) return "One hundred";
+      if (n < 20) return enOnes[n];
+      const t = Math.floor(n / 10);
+      const r = n % 10;
+      return r ? `${enTens[t]}-${enOnes[r].toLowerCase()}` : enTens[t];
+    }
+
+    function cleanNumberToPs(n) {
+      if (n === 100) return "سل";
+      if (n < 20) return psOnes[n];
+      const t = Math.floor(n / 10);
+      const r = n % 10;
+      if (!r) return psTens[t];
+      return `${psOnes[r]} او ${psTens[t]}`;
+    }
+
+    const numberItems = Array.from({ length: 100 }, (_, idx) => {
+      const n = idx + 1;
+      const enWord = numberToEn(n);
+      const psWord = cleanNumberToPs(n);
+      return {
+        display: `${n}  —  ${enWord}`,
+        speakEn: `${n}. ${enWord}.`,
+        ps: `${n} — ${psWord}`
+      };
+    });
+
+    // 5 × 25 × 20 × 10 × 4 = 100,000 سمې انګلیسي ـ پښتو جملې (50,000 درسونه)
     const subjects = [
       { en: "I", be: "am", ps: "زه", end: "یم" },
       { en: "We", be: "are", ps: "موږ", end: "یو" },
@@ -308,7 +412,12 @@
       { en: "planning the trip", ps: "د سفر په پلانولو بوخت" },
       { en: "saving money", ps: "د پیسو په سپما بوخت" },
       { en: "teaching beginners", ps: "نویو زده کوونکو ته تدریس کوونکی" },
-      { en: "reviewing words", ps: "د لغتونو په تکرار بوخت" }
+      { en: "reviewing words", ps: "د لغتونو په تکرار بوخت" },
+      { en: "counting numbers", ps: "د شمېرو په شمېرلو بوخت" },
+      { en: "packing a bag", ps: "د بکس په تړلو بوخت" },
+      { en: "calling family", ps: "کورنۍ ته په زنګ وهلو بوخت" },
+      { en: "cooking dinner", ps: "د ماښامنۍ په پخولو بوخت" },
+      { en: "cleaning the room", ps: "د کوټې په پاکولو بوخت" }
     ];
 
     const places = [
@@ -347,12 +456,33 @@
       { en: "at this moment", ps: "په دې شېبه کې" }
     ];
 
-    const TOTAL_SENTENCES = subjects.length * actions.length * places.length * times.length;
-    const TOTAL_LESSONS = TOTAL_SENTENCES / 2;
+    const forms = [
+      {
+        enOf: s => s.be,
+        psTail: s => s.end
+      },
+      {
+        enOf: s => `${s.be} not`,
+        psTail: s => `نه ${s.end}`
+      },
+      {
+        enOf: s => (s.en === "I" || s.en === "He" || s.en === "She" ? "was" : "were"),
+        psTail: s => (s.en === "I" ? "وم" : s.en === "We" ? "وو" : s.en === "You" ? "وې" : s.en === "He" ? "و" : "وه")
+      },
+      {
+        enOf: () => "will be",
+        psTail: s => `به ${s.end}`
+      }
+    ];
+
+    const TOTAL_SENTENCES = subjects.length * actions.length * places.length * times.length * forms.length;
+    const TOTAL_SENT_LESSONS = TOTAL_SENTENCES / 2;
     const customLessons = [];
 
-    let lessonIndex = 0;
+    let currentStage = "abc";
+    const stagePositions = { abc: 0, num: 0, sent: 0 };
     let activePair = 0;
+    let lessonRunToken = 0;
 
     function buildSentenceById(id) {
       const n = ((id % TOTAL_SENTENCES) + TOTAL_SENTENCES) % TOTAL_SENTENCES;
@@ -363,19 +493,55 @@
       const p = places[q2 % places.length];
       const q3 = Math.floor(q2 / places.length);
       const t = times[q3 % times.length];
+      const q4 = Math.floor(q3 / times.length);
+      const f = forms[q4 % forms.length];
+      const text = `${s.en} ${f.enOf(s)} ${a.en} ${p.en} ${t.en}.`;
       return {
-        en: `${s.en} ${s.be} ${a.en} ${p.en} ${t.en}.`,
-        ps: `${s.ps} ${t.ps} ${p.ps} ${a.ps} ${s.end}.`
+        display: text,
+        speakEn: text,
+        ps: `${s.ps} ${t.ps} ${p.ps} ${a.ps} ${f.psTail(s)}.`
       };
     }
 
+    function getStageTotalLessons() {
+      if (currentStage === "abc") return alphabetItems.length / 2;
+      if (currentStage === "num") return numberItems.length / 2;
+      return TOTAL_SENT_LESSONS + customLessons.length;
+    }
+
     function getCurrentPairList() {
-      const maxLessons = TOTAL_LESSONS + customLessons.length;
-      const safe = ((lessonIndex % maxLessons) + maxLessons) % maxLessons;
-      if (safe < TOTAL_LESSONS) {
-        return [buildSentenceById(safe * 2), buildSentenceById(safe * 2 + 1)];
+      const total = getStageTotalLessons();
+      const idx = ((stagePositions[currentStage] % total) + total) % total;
+      if (currentStage === "abc") {
+        return [alphabetItems[idx * 2], alphabetItems[idx * 2 + 1]];
       }
-      return customLessons[safe - TOTAL_LESSONS];
+      if (currentStage === "num") {
+        return [numberItems[idx * 2], numberItems[idx * 2 + 1]];
+      }
+      if (idx < TOTAL_SENT_LESSONS) {
+        return [buildSentenceById(idx * 2), buildSentenceById(idx * 2 + 1)];
+      }
+      return customLessons[idx - TOTAL_SENT_LESSONS];
+    }
+
+    function switchStage(stage) {
+      ++lessonRunToken;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("board").classList.remove("talking");
+      currentStage = stage;
+      activePair = 0;
+      document.querySelectorAll(".stage-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.id === "tab-" + stage);
+      });
+      render(-1);
+      const status = document.getElementById("talkStatus");
+      if (stage === "abc") {
+        status.textContent = "لومړی پړاو: د انګلیسي الفبا (ABC) زده کړه — «▶ درس پیل کړه» ووهئ";
+      } else if (stage === "num") {
+        status.textContent = "دوهم پړاو: انګلیسي او پښتو حساب (1–100) — «▶ درس پیل کړه» ووهئ";
+      } else {
+        status.textContent = "درېیم پړاو: 100,000 انګلیسي او پښتو جملې — «▶ درس پیل کړه» ووهئ";
+      }
     }
 
     function pickVoiceForLang(langPrefix) {
@@ -416,29 +582,50 @@
     }
 
     function render(highlightIdx = -1) {
-      const maxLessons = TOTAL_LESSONS + customLessons.length;
-      const safe = ((lessonIndex % maxLessons) + maxLessons) % maxLessons;
+      const total = getStageTotalLessons();
+      const safe = ((stagePositions[currentStage] % total) + total) % total;
       const pairList = getCurrentPairList();
       const area = document.getElementById("lessonArea");
-      area.innerHTML = pairList.map((item, i) => `
-        <div class="pair ${i === highlightIdx ? "speaking" : ""}" onclick="saySingle(${i}, 0.9)">
-          <div class="en" id="en-${i}">${item.en}</div>
-          <div class="ps">${item.ps}</div>
-        </div>
-      `).join("");
+      area.innerHTML = "";
+      pairList.forEach((item, i) => {
+        const pair = document.createElement("div");
+        pair.className = "pair" + (i === highlightIdx ? " speaking" : "");
+        pair.onclick = () => saySingle(i, 0.9);
+
+        const enDiv = document.createElement("div");
+        enDiv.className = "en" + (currentStage !== "sent" ? " big-symbol" : "");
+        enDiv.id = "en-" + i;
+        enDiv.textContent = item.display;
+
+        const psDiv = document.createElement("div");
+        psDiv.className = "ps";
+        psDiv.textContent = item.ps;
+
+        pair.appendChild(enDiv);
+        pair.appendChild(psDiv);
+        area.appendChild(pair);
+      });
 
       const counter = document.getElementById("counterLabel");
-      if (safe < TOTAL_LESSONS) {
-        const s1 = safe * 2 + 1;
-        const s2 = s1 + 1;
-        counter.textContent = `درس ${safe + 1} / ${TOTAL_LESSONS} (جمله ${s1}–${s2} / ${TOTAL_SENTENCES})`;
+      const jumpInput = document.getElementById("jumpInput");
+      jumpInput.max = total;
+      jumpInput.value = safe + 1;
+
+      const s1 = safe * 2 + 1;
+      const s2 = s1 + 1;
+      if (currentStage === "abc") {
+        counter.textContent = `ABC درس ${safe + 1} / ${total} (توري ${s1}–${s2} / 26)`;
+      } else if (currentStage === "num") {
+        counter.textContent = `حساب درس ${safe + 1} / ${total} (شمېرې ${s1}–${s2} / 100)`;
+      } else if (safe < TOTAL_SENT_LESSONS) {
+        counter.textContent = `درس ${safe + 1} / ${TOTAL_SENT_LESSONS} (جمله ${s1}–${s2} / ${TOTAL_SENTENCES})`;
       } else {
-        counter.textContent = `ستاسو اضافه شوی درس #${safe - TOTAL_LESSONS + 1}`;
+        counter.textContent = `ستاسو اضافه شوی درس #${safe - TOTAL_SENT_LESSONS + 1}`;
       }
-      document.getElementById("jumpInput").value = safe + 1;
     }
 
     async function saySingle(i, rate) {
+      const myToken = ++lessonRunToken;
       activePair = i;
       const item = getCurrentPairList()[i];
       if (!item) return;
@@ -446,39 +633,50 @@
       const status = document.getElementById("talkStatus");
       board.classList.add("talking");
       render(i);
-      status.textContent = "🔊 انګلیسي: " + item.en;
-      await speakPromise(item.en, rate, "en-US");
+      status.textContent = "🔊 انګلیسي: " + item.display;
+      await speakPromise(item.speakEn, rate, "en-US");
+      if (myToken !== lessonRunToken) return;
       await new Promise(r => setTimeout(r, 260));
+      if (myToken !== lessonRunToken) return;
       status.textContent = "🔊 پښتو مانا: " + item.ps;
       await speakPromise(item.ps, 0.92, "ps-AF");
+      if (myToken !== lessonRunToken) return;
       board.classList.remove("talking");
       render(-1);
       status.textContent = "✅ درس بشپړ شو — اوس یې په غږ تمرین کړئ";
     }
 
     async function startAutoLesson() {
+      const myToken = ++lessonRunToken;
       const pairList = getCurrentPairList();
       const board = document.getElementById("board");
       const status = document.getElementById("talkStatus");
       board.classList.add("talking");
       for (let i = 0; i < pairList.length; i++) {
+        if (myToken !== lessonRunToken) return;
         activePair = i;
         const item = pairList[i];
         render(i);
         const enBox = document.getElementById("en-" + i);
         enBox.textContent = "";
         status.textContent = "✍ لیکل کېږي: " + item.ps;
-        for (const ch of item.en) {
+        for (const ch of item.display) {
+          if (myToken !== lessonRunToken) return;
           enBox.textContent += ch;
-          await new Promise(r => setTimeout(r, 38));
+          await new Promise(r => setTimeout(r, 42));
         }
-        status.textContent = "🔊 انګلیسي: " + item.en;
-        await speakPromise(item.en, 0.92, "en-US");
+        status.textContent = "🔊 انګلیسي: " + item.display;
+        await speakPromise(item.speakEn, 0.9, "en-US");
+        if (myToken !== lessonRunToken) return;
         await new Promise(r => setTimeout(r, 250));
+        if (myToken !== lessonRunToken) return;
         status.textContent = "🔊 پښتو مانا: " + item.ps;
         await speakPromise(item.ps, 0.92, "ps-AF");
+        if (myToken !== lessonRunToken) return;
         await new Promise(r => setTimeout(r, 250));
-        await speakPromise(item.en, 0.72, "en-US");
+        if (myToken !== lessonRunToken) return;
+        await speakPromise(item.speakEn, 0.72, "en-US");
+        if (myToken !== lessonRunToken) return;
         await new Promise(r => setTimeout(r, 320));
       }
       board.classList.remove("talking");
@@ -495,6 +693,9 @@
     }
 
     function practiceSpeaking() {
+      ++lessonRunToken;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("board").classList.remove("talking");
       const status = document.getElementById("talkStatus");
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
@@ -506,14 +707,14 @@
       const rec = new SR();
       rec.lang = "en-US";
       rec.interimResults = false;
-      status.textContent = "اوس ووایه: " + target.en;
+      status.textContent = "اوس ووایه: " + target.speakEn;
       rec.onresult = event => {
         const spoken = event.results[0][0].transcript;
-        if (normalizeText(spoken) === normalizeText(target.en)) {
+        if (normalizeText(spoken) && normalizeText(target.speakEn).includes(normalizeText(spoken))) {
           status.textContent = "✅ آفرین! سمه دې وویله: " + spoken;
           speakPromise("Great job!", 0.95, "en-US");
         } else {
-          status.textContent = "🔁 تا وویل: «" + spoken + "» — بیا هڅه وکړه: " + target.en;
+          status.textContent = "🔁 تا وویل: «" + spoken + "» — بیا هڅه وکړه: " + target.speakEn;
         }
       };
       rec.onerror = () => {
@@ -523,21 +724,28 @@
     }
 
     function jumpToLesson() {
+      ++lessonRunToken;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("board").classList.remove("talking");
       const val = parseInt(document.getElementById("jumpInput").value, 10);
       if (Number.isNaN(val)) return;
-      const maxLessons = TOTAL_LESSONS + customLessons.length;
-      lessonIndex = Math.max(0, Math.min(maxLessons - 1, val - 1));
+      const total = getStageTotalLessons();
+      stagePositions[currentStage] = Math.max(0, Math.min(total - 1, val - 1));
       activePair = 0;
       render(-1);
-      document.getElementById("talkStatus").textContent = "درس #" + (lessonIndex + 1) + " خلاص شو";
+      document.getElementById("talkStatus").textContent = "✅ درس بشپړ شو — اوس یې په غږ تمرین کړئ";
     }
 
     function addCustomSentence() {
       const en = document.getElementById("newEn").value.trim();
       const ps = document.getElementById("newPs").value.trim();
       if (!en || !ps) return;
-      customLessons.push([{ en, ps }]);
-      lessonIndex = TOTAL_LESSONS + customLessons.length - 1;
+      customLessons.push([{ display: en, speakEn: en, ps }]);
+      currentStage = "sent";
+      document.querySelectorAll(".stage-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.id === "tab-sent");
+      });
+      stagePositions.sent = TOTAL_SENT_LESSONS + customLessons.length - 1;
       activePair = 0;
       document.getElementById("newEn").value = "";
       document.getElementById("newPs").value = "";
@@ -546,11 +754,14 @@
     }
 
     function changeLesson(step) {
-      const maxLessons = TOTAL_LESSONS + customLessons.length;
-      lessonIndex = (lessonIndex + step + maxLessons) % maxLessons;
+      ++lessonRunToken;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("board").classList.remove("talking");
+      const total = getStageTotalLessons();
+      stagePositions[currentStage] = (stagePositions[currentStage] + step + total) % total;
       activePair = 0;
       render(-1);
-      document.getElementById("talkStatus").textContent = "نوی درس چمتو دی — «▶ درس پیل کړه» ووهئ";
+      document.getElementById("talkStatus").textContent = "✅ درس بشپړ شو — اوس یې په غږ تمرین کړئ";
     }
 
     if ("speechSynthesis" in window) {
