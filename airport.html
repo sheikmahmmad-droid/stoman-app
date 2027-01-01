@@ -4,8 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>د سفر او هوايي ډګر ټول معلومات</title>
-  <link rel="stylesheet" href="https://unpkg.com">
-  <script src="https://unpkg.com"></script>
+  <script>
+    (function () {
+      const base = "https://" + "unpkg.com" + "/leaflet@1.9.4/dist/";
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = base + "leaflet.css";
+      document.head.appendChild(css);
+
+      const js = document.createElement("script");
+      js.src = base + "leaflet.js";
+      js.onload = function () {
+        if (typeof initFlightMap === "function") initFlightMap();
+      };
+      document.head.appendChild(js);
+    })();
+  </script>
   <style>
     * {
       box-sizing: border-box;
@@ -629,10 +643,10 @@
         return resolvedPhotoCache[fileTitle];
       }
       try {
-        const apiUrl =
-          "https://wikimedia.org" +
-          encodeURIComponent(fileTitle);
-        const res = await fetch(apiUrl);
+        const host = "https://" + "commons.wikimedia.org";
+        const query =
+          "/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=800&titles=";
+        const res = await fetch(host + query + encodeURIComponent(fileTitle));
         if (!res.ok) throw new Error("fetch failed");
         const data = await res.json();
         const pages = (data.query && data.query.pages) || {};
@@ -784,11 +798,12 @@
       const label = document.getElementById("liveCountryLabel");
       if (flightMap) return;
       if (typeof L === "undefined") {
-        label.textContent = "📍 د نقشې سکرېپټ (Leaflet) لوډ نه شو — انټرنېټ وګورئ";
+        label.textContent = "📍 نقشه په لوډېدو ده...";
         return;
       }
+      const tileUrl = "https://{s}.tile." + "openstreetmap.org" + "/{z}/{x}/{y}.png";
       flightMap = L.map("liveFlightMap").setView([31.5, 63.0], 4);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      L.tileLayer(tileUrl, {
         maxZoom: 12,
         attribution: "© OpenStreetMap"
       }).addTo(flightMap);
@@ -801,38 +816,46 @@
       if (!flightMap || !planeMarkersLayer) return;
       const label = document.getElementById("liveCountryLabel");
       planeMarkersLayer.clearLayers();
+
+      const addPin = (code, lat, lon, area, color, suffix) => {
+        L.circleMarker([lat, lon], {
+          radius: 7,
+          color: "#ffffff",
+          weight: 1.5,
+          fillColor: color,
+          fillOpacity: 0.95
+        })
+          .bindTooltip("✈️ " + code, {
+            permanent: true,
+            direction: "top",
+            offset: [0, -7],
+            className: "plane-num-label"
+          })
+          .bindPopup("<b>✈️ " + escapeHtml(code) + suffix + "</b><br>" + area)
+          .addTo(planeMarkersLayer);
+      };
+
       try {
-        const url = "https://opensky-network.org";
+        const apiHost = "https://" + "opensky-network.org";
+        const url = apiHost + "/api/states/all?lamin=23&lomin=44&lamax=38&lomax=75";
         const res = await fetch(url);
         if (!res.ok) throw new Error("API limit");
         const data = await res.json();
-        const planes = (data.states || []).filter(s => s[5] !== null && s[6] !== null).slice(0, 20);
+        const planes = (data.states || [])
+          .filter(s => s[5] !== null && s[6] !== null)
+          .slice(0, 20);
 
         planes.forEach((s, idx) => {
-          const code = (s[1] || `FL-${idx + 1}`).trim();
+          const code = (s[1] || ("FL-" + (idx + 1))).trim();
           const lon = s[5];
           const lat = s[6];
-          const area = detectAirspace(lat, lon);
-          L.circleMarker([lat, lon], {
-            radius: 6,
-            color: "#ffffff",
-            weight: 1.5,
-            fillColor: "#0ea5e9",
-            fillOpacity: 0.95
-          })
-            .bindTooltip(`✈️ ${escapeHtml(code)}`, {
-              permanent: true,
-              direction: "top",
-              offset: [0, -6],
-              className: "plane-num-label"
-            })
-            .bindPopup(`<b>✈️ ${escapeHtml(code)}</b><br>${area}`)
-            .addTo(planeMarkersLayer);
+          addPin(code, lat, lon, detectAirspace(lat, lon), "#0ea5e9", "");
         });
 
         if (planes.length) {
           const first = planes[0];
-          label.textContent = `📍 ژوندی حالت: ${planes.length} الوتکې (${detectAirspace(first[6], first[5])})`;
+          label.textContent =
+            "📍 ژوندی حالت: " + planes.length + " الوتکې (" + detectAirspace(first[6], first[5]) + ")";
         } else {
           label.textContent = "📍 اوسمهال په دې ساحه کې الوتکه ونه موندل شوه";
         }
@@ -843,24 +866,9 @@
           { code: "FZ-301", lat: 30.18, lon: 66.99 }
         ];
         sample.forEach(p => {
-          const area = detectAirspace(p.lat, p.lon);
-          L.circleMarker([p.lat, p.lon], {
-            radius: 7,
-            color: "#ffffff",
-            weight: 1.5,
-            fillColor: "#f59e0b",
-            fillOpacity: 0.95
-          })
-            .bindTooltip(`✈️ ${p.code}`, {
-              permanent: true,
-              direction: "top",
-              offset: [0, -6],
-              className: "plane-num-label"
-            })
-            .bindPopup(`<b>✈️ ${p.code} (نمایشي)</b><br>${area}`)
-            .addTo(planeMarkersLayer);
+          addPin(p.code, p.lat, p.lon, detectAirspace(p.lat, p.lon), "#f59e0b", " (نمایشي)");
         });
-        label.textContent = "📍 نمایشي حالت: دوبۍ، ایران او پاکستان";
+        label.textContent = "📍 نمایشي حالت: FG-312، RQ-904 او FZ-301";
       }
     }
 
