@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stoman English Academy - غږیزه سپینه تخته</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .board {
+      width: 100%;
+      max-width: 460px;
+      min-height: 455px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 6px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 14px 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      position: relative;
+      z-index: 2;
+    }
+    .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1e3a8a;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 21px; font-weight: bold; color: #0f172a; line-height: 1.1; }
+    .brand-sub { font-size: 13px; color: #334155; }
+    .lesson-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 4px;
+      position: relative;
+      z-index: 2;
+    }
+    .pair {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pair.speaking {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+      transform: scale(1.01);
+    }
+    .en {
+      direction: ltr;
+      text-align: left;
+      font-size: 23px;
+      font-weight: bold;
+      color: #0f172a;
+      min-height: 30px;
+    }
+    .ps {
+      direction: rtl;
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-top: 4px;
+    }
+    .teacher-img {
+      position: absolute;
+      right: -8px;
+      bottom: 0;
+      width: 145px;
+      max-height: 205px;
+      object-fit: contain;
+      z-index: 1;
+      pointer-events: none;
+      transition: transform 0.25s ease;
+    }
+    .board.talking .teacher-img {
+      transform: translateY(-4px) scale(1.03);
+    }
+    .talk-status {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .controls {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .nav-row {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    button {
+      background: #0ea5e9;
+      color: #041d4d;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.gold { background: #facc15; color: #0f172a; }
+    button.mic { background: #22c55e; color: #052e16; }
+    button.secondary { background: #334155; color: #f8fafc; }
+    .add-box {
+      width: 100%;
+      max-width: 460px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      gap: 7px;
+    }
+    .add-box input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="board" id="board">
+    <div class="brand">
+      <div class="logo-circle">🎓</div>
+      <div>
+        <div class="brand-title">Stoman</div>
+        <div class="brand-sub">English Academy</div>
+      </div>
+    </div>
+
+    <div class="lesson-area" id="lessonArea"></div>
+    <div class="talk-status" id="talkStatus">د درس پیلولو لپاره لاندې تڼۍ ووهئ</div>
+    <img class="teacher-img" src="teacher.png" alt="" onerror="this.remove()">
+  </div>
+
+  <div class="controls">
+    <button type="button" class="gold" onclick="startAutoLesson()">▶ درس پیل کړه (خبرې کوي)</button>
+    <button type="button" class="mic" onclick="practiceSpeaking()">🎤 ته یې ووایه (تمرین)</button>
+  </div>
+
+  <div class="nav-row">
+    <button type="button" class="secondary" onclick="changeLesson(-1)">→ مخکنی</button>
+    <button type="button" onclick="speakSlow()">🐢 ورو تلفظ</button>
+    <button type="button" class="secondary" onclick="changeLesson(1)">بل درس ←</button>
+  </div>
+
+  <div class="add-box">
+    <input id="newEn" type="text" dir="ltr" placeholder="نوې انګلیسي جمله ولیکئ (مثلاً: Open the door.)">
+    <input id="newPs" type="text" placeholder="پښتو ژباړه ولیکئ (مثلاً: دروازه خلاصه کړه.)">
+    <button type="button" class="secondary" onclick="addCustomSentence()">+ پر سپینه تخته یې واچوه</button>
+  </div>
+
+  <script>
+    const lessons = [
+      [
+        { en: "I am busy.", ps: "زه مصروف یم." },
+        { en: "Come here.", ps: "دلته راشه." }
+      ],
+      [
+        { en: "Wait a moment.", ps: "یوه شېبه صبر وکړه." },
+        { en: "How are you?", ps: "ته څنګه یې؟" }
+      ],
+      [
+        { en: "Thank you very much.", ps: "ډېره مننه." },
+        { en: "See you tomorrow.", ps: "سبا به سره وګورو." }
+      ],
+      [
+        { en: "Where are you going?", ps: "ته چیرته روان یې؟" },
+        { en: "Please speak slowly.", ps: "مهرباني وکړئ ورو خبرې وکړئ." }
+      ]
+    ];
+
+    let index = 0;
+    let activePair = 0;
+
+    function pickEnglishVoice() {
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      return (
+        voices.find(v => v.lang === "en-US" && /female|zira|samantha|google/i.test(v.name)) ||
+        voices.find(v => v.lang && v.lang.startsWith("en")) ||
+        null
+      );
+    }
+
+    function speakPromise(text, rate) {
+      return new Promise(resolve => {
+        if (!("speechSynthesis" in window)) {
+          resolve();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = rate;
+        const voice = pickEnglishVoice();
+        if (voice) utter.voice = voice;
+        utter.onend = () => resolve();
+        utter.onerror = () => resolve();
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    function render(highlightIdx = -1) {
+      const area = document.getElementById("lessonArea");
+      area.innerHTML = lessons[index].map((item, i) => `
+        <div class="pair ${i === highlightIdx ? "speaking" : ""}" onclick="saySingle(${i}, 0.9)">
+          <div class="en" id="en-${i}">${item.en}</div>
+          <div class="ps">${item.ps}</div>
+        </div>
+      `).join("");
+    }
+
+    async function saySingle(i, rate) {
+      activePair = i;
+      const item = lessons[index][i];
+      if (!item) return;
+      const board = document.getElementById("board");
+      const status = document.getElementById("talkStatus");
+      board.classList.add("talking");
+      status.textContent = "🔊 لوستل کېږي: " + item.en;
+      render(i);
+      await speakPromise(item.en, rate);
+      board.classList.remove("talking");
+      render(-1);
+      status.textContent = "اوس پر «ته یې ووایه» کلیک وکړئ او جمله تکرار کړئ";
+    }
+
+    async function startAutoLesson() {
+      const board = document.getElementById("board");
+      const status = document.getElementById("talkStatus");
+      board.classList.add("talking");
+      for (let i = 0; i < lessons[index].length; i++) {
+        activePair = i;
+        const item = lessons[index][i];
+        render(i);
+        const enBox = document.getElementById("en-" + i);
+        enBox.textContent = "";
+        status.textContent = "✍ تخته لیکل کېږي: " + item.ps;
+        for (const ch of item.en) {
+          enBox.textContent += ch;
+          await new Promise(r => setTimeout(r, 45));
+        }
+        await speakPromise(item.en, 0.92);
+        await new Promise(r => setTimeout(r, 350));
+        await speakPromise(item.en, 0.72);
+        await new Promise(r => setTimeout(r, 400));
+      }
+      board.classList.remove("talking");
+      render(-1);
+      status.textContent = "✅ درس بشپړ شو — اوس یې پخپله په غږ تمرین کړئ";
+    }
+
+    function speakSlow() {
+      saySingle(activePair, 0.65);
+    }
+
+    function normalizeText(t) {
+      return String(t || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+    }
+
+    function practiceSpeaking() {
+      const status = document.getElementById("talkStatus");
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        status.textContent = "ستاسو براوزر مایکروفون نه مني — په Chrome کې یې خلاص کړئ";
+        return;
+      }
+      const target = lessons[index][activePair] || lessons[index][0];
+      const rec = new SR();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      status.textContent = "🎤 اوس ووایه: " + target.en;
+      rec.onresult = event => {
+        const spoken = event.results[0][0].transcript;
+        if (normalizeText(spoken) === normalizeText(target.en)) {
+          status.textContent = "✅ آفرین! سمه دې وویله: " + spoken;
+          speakPromise("Great job!", 0.95);
+        } else {
+          status.textContent = "🔁 تا وویل: «" + spoken + "» — بیا هڅه وکړه: " + target.en;
+        }
+      };
+      rec.onerror = () => {
+        status.textContent = "غږ ونه نیول شو — مایکروفون ته اجازه ورکړئ او بیا کلیک وکړئ";
+      };
+      rec.start();
+    }
+
+    function addCustomSentence() {
+      const en = document.getElementById("newEn").value.trim();
+      const ps = document.getElementById("newPs").value.trim();
+      if (!en || !ps) return;
+      lessons.push([{ en, ps }]);
+      index = lessons.length - 1;
+      activePair = 0;
+      document.getElementById("newEn").value = "";
+      document.getElementById("newPs").value = "";
+      render(0);
+      startAutoLesson();
+    }
+
+    function changeLesson(step) {
+      index = (index + step + lessons.length) % lessons.length;
+      activePair = 0;
+      render(-1);
+      document.getElementById("talkStatus").textContent = "نوی درس چمتو دی — «▶ درس پیل کړه» ووهئ";
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = pickEnglishVoice;
+    }
+    render(-1);
+  </script>
+</body>
+</html>
