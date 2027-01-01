@@ -239,8 +239,34 @@
       line-height: 1.4;
     }
 
+    .airport-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 12px;
+      padding-bottom: 4px;
+    }
+
+    .ap-btn {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 45, 105, 0.75);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ap-btn.active {
+      background: #facc15;
+      color: #041d4d;
+      border-color: #facc15;
+    }
+
     .details-box {
-      margin-top: 14px;
+      margin-top: 10px;
       background: rgba(255, 255, 255, 0.06);
       border-right: 4px solid #38bdf8;
       border-radius: 12px;
@@ -324,7 +350,7 @@
 
     .media-wrap {
       width: 100%;
-      height: 140px;
+      height: 155px;
       position: relative;
       overflow: hidden;
       background: #0b2559;
@@ -458,15 +484,15 @@
   <button class="main-travel-btn" type="button" onclick="toggleTravelPanel()">
     <div>
       <span>✈️ د سفر او هوايي ډګر ژوندي معلومات</span>
-      <span class="sub">د کابل هوايي ډګر (KBL) ریښتینی راتګ، تګ او پاتې وخت</span>
+      <span class="sub">کابل، کوېټه، کندهار، هرات او مزار — ریښتینی راتګ او تګ</span>
     </div>
     <span id="btnArrow">▲</span>
   </button>
 
   <div class="travel-panel open" id="travelPanel">
     <div class="panel-header">
-      <h2>د کابل نړیوال هوايي ډګر (KBL)</h2>
-      <p>نوم، شمېره، نېټه، ساعت او د مسافر پاتې وخت</p>
+      <h2 id="airportHeading">د کابل نړیوال هوايي ډګر (KBL)</h2>
+      <p>نوم، عکس، شمېره، نېټه، ساعت او د مسافر پاتې وخت</p>
     </div>
 
     <div class="checker-box">
@@ -483,11 +509,20 @@
     </div>
 
     <div class="services-grid" id="servicesGrid"></div>
+
+    <div class="airport-bar" id="airportBar">
+      <button type="button" class="ap-btn active" data-ap="KBL" onclick="selectAirport('KBL')">کابل (KBL)</button>
+      <button type="button" class="ap-btn" data-ap="UET" onclick="selectAirport('UET')">کوېټه (UET)</button>
+      <button type="button" class="ap-btn" data-ap="KDH" onclick="selectAirport('KDH')">کندهار (KDH)</button>
+      <button type="button" class="ap-btn" data-ap="HEA" onclick="selectAirport('HEA')">هرات (HEA)</button>
+      <button type="button" class="ap-btn" data-ap="MZR" onclick="selectAirport('MZR')">مزار (MZR)</button>
+    </div>
+
     <div class="details-box" id="detailsBox"></div>
 
     <div class="radar-box">
       <div class="radar-header">
-        <strong id="liveCountryLabel" class="radar-label">📍 نقشه: چمتو ده</strong>
+        <strong id="liveCountryLabel" class="radar-label">📍 نقشه: هوايي ډګرونه</strong>
         <button type="button" class="radar-btn" onclick="refreshLiveRadar()">🔄 رادار تازه کول</button>
       </div>
       <div id="liveFlightMap"></div>
@@ -496,7 +531,15 @@
 
   <script>
     const WORKER_URL = "https://" + "restless-tree-56c2.sheikmahmmad.workers.dev";
-    const AIRPORT_CODE = "KBL";
+    let AIRPORT_CODE = "KBL";
+
+    const airportNames = {
+      KBL: "د کابل نړیوال هوايي ډګر (KBL)",
+      UET: "د کوېټې نړیوال هوايي ډګر (UET)",
+      KDH: "د کندهار هوايي ډګر (KDH)",
+      HEA: "د هرات هوايي ډګر (HEA)",
+      MZR: "د مزارشریف هوايي ډګر (MZR)"
+    };
 
     const flightsData = {
       arrivals: [],
@@ -564,10 +607,10 @@
       {
         id: "airport",
         icon: "🏛️",
-        title: "د کابل نړیوال هوايي ډګر",
+        title: "د هوايي ډګر عمومي معلومات",
         points: [
-          "اداره: د ټرانسپورټ او هوايي چلند وزارت.",
-          "خدمات: کورنۍ او نړیوالې الوتنې، د معلوماتو مېز، امنیتي او ګمرکي اسانتیاوې."
+          "کورنۍ او نړیوالې الوتنې، د معلوماتو مېز، امنیتي او ګمرکي خدمات.",
+          "له پورتنۍ پټې څخه کابل، کوېټه، کندهار، هرات یا مزار وټاکئ."
         ]
       }
     ];
@@ -576,6 +619,7 @@
     let searchQuery = "";
     let flightMap = null;
     let planeMarkersLayer = null;
+    const wikiPhotoCache = {};
 
     function escapeHtml(text) {
       return String(text)
@@ -585,12 +629,17 @@
         .replace(/"/g, "&quot;");
     }
 
-    function guessPlanePhoto(airline) {
-      const name = String(airline || "").toLowerCase();
-      if (name.includes("ariana")) return "ariana.jpg";
-      if (name.includes("kam")) return "kamair.jpg";
-      if (name.includes("flydubai")) return "flydubai.jpg";
-      return "";
+    function airportOffset(code) {
+      return code === "UET" ? "+05:00" : "+04:30";
+    }
+
+    function selectAirport(code) {
+      AIRPORT_CODE = code;
+      document.getElementById("airportHeading").textContent = airportNames[code] || code;
+      document.querySelectorAll("#airportBar .ap-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ap === code);
+      });
+      renderFlightsBox();
     }
 
     function makePlaneBanner(label, color1, color2) {
@@ -600,6 +649,62 @@
             <path d="M120 105 L255 82 L330 28 L355 32 L305 80 L425 72 L465 52 L485 58 L455 88 L480 98 L458 108 L420 98 L302 106 L348 154 L322 158 L250 108 L120 115 Z" fill="#ffffff" opacity="0.96"></path>
           </svg>
           <div class="plane-banner-label">${escapeHtml(label)}</div>
+        </div>
+      `;
+    }
+
+    async function fetchAirlinePhoto(airline) {
+      const key = String(airline || "").trim();
+      if (!key) return "";
+      if (wikiPhotoCache[key] !== undefined) return wikiPhotoCache[key];
+      try {
+        const host = "https://" + "commons.wikimedia.org";
+        const path =
+          "/w/api.php?action=query&format=json&origin=*&generator=search" +
+          "&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&gsrsearch=";
+        const res = await fetch(host + path + encodeURIComponent(key + " aircraft"));
+        if (!res.ok) throw new Error("photo");
+        const data = await res.json();
+        const pages = Object.values((data.query && data.query.pages) || {});
+        const hit = pages.find(p => {
+          const info = p.imageinfo && p.imageinfo[0];
+          return info && info.mime && (info.mime === "image/jpeg" || info.mime === "image/png");
+        });
+        const url = hit ? (hit.imageinfo[0].thumburl || hit.imageinfo[0].url) : "";
+        wikiPhotoCache[key] = url;
+        return url;
+      } catch (e) {
+        wikiPhotoCache[key] = "";
+        return "";
+      }
+    }
+
+    async function hydrateAirlinePhotos() {
+      const imgs = document.querySelectorAll("img.flight-photo[data-airline]");
+      for (const img of imgs) {
+        const airline = img.getAttribute("data-airline");
+        const url = await fetchAirlinePhoto(airline);
+        if (url) {
+          img.src = url;
+        } else {
+          img.remove();
+        }
+      }
+    }
+
+    function buildFlightMedia(flight) {
+      const fallback = makePlaneBanner(flight.bannerLabel, flight.color1, flight.color2);
+      const cached = wikiPhotoCache[flight.airline] || "";
+      return `
+        <div class="media-wrap">
+          ${fallback}
+          <img
+            class="flight-photo"
+            ${cached ? `src="${escapeHtml(cached)}"` : ""}
+            data-airline="${escapeHtml(flight.airline)}"
+            alt="${escapeHtml(flight.airline)}"
+            onerror="this.remove()"
+          >
         </div>
       `;
     }
@@ -718,24 +823,10 @@
       renderFlightCardsOnly();
     }
 
-    function buildFlightMedia(flight) {
-      const fallback = makePlaneBanner(flight.bannerLabel, flight.color1, flight.color2);
-      const photo = (flight.photoUrl || "").trim();
-      if (!photo) {
-        return `<div class="media-wrap">${fallback}</div>`;
-      }
-      return `
-        <div class="media-wrap">
-          ${fallback}
-          <img class="flight-photo" src="${escapeHtml(photo)}" alt="${escapeHtml(flight.airline)}" onerror="this.remove()">
-        </div>
-      `;
-    }
-
     async function loadRealAirportBoard(type) {
       const box = document.getElementById("flightCardsList");
       if (!box) return;
-      box.innerHTML = "<p>د کابل هوايي ډګر (KBL) تازه مهالوېش راغوښتل کېږي...</p>";
+      box.innerHTML = `<p>د ${escapeHtml(AIRPORT_CODE)} تازه مهالوېش راغوښتل کېږي...</p>`;
       try {
         const url = `${WORKER_URL}?type=${encodeURIComponent(type)}&airport=${encodeURIComponent(AIRPORT_CODE)}`;
         const res = await fetch(url);
@@ -744,14 +835,14 @@
           box.innerHTML = `<p>د API پیغام: ${escapeHtml(payload.error)}</p>`;
           return;
         }
+        const tz = airportOffset(AIRPORT_CODE);
         flightsData[type] = (payload.flights || [])
           .filter(f => f.targetISO)
           .map(f => ({
             id: f.id,
             airline: f.airline,
             route: f.route,
-            targetISO: f.targetISO,
-            photoUrl: guessPlanePhoto(f.airline),
+            targetISO: String(f.targetISO).replace(/([+-]\d{2}:\d{2}|Z)$/i, tz),
             bannerLabel: `${f.airline} - ${f.id}`,
             color1: type === "arrivals" ? "#0f3d91" : "#1e3a8a",
             color2: type === "arrivals" ? "#0284c7" : "#2563eb",
@@ -799,6 +890,8 @@
             `;
           }).join("")
         : `<p>همدا شېبه په دې برخه کې کومه ثبت شوې الوتنه ونه موندل شوه.</p>`;
+
+      hydrateAirlinePhotos();
     }
 
     function renderFlightsBox() {
@@ -864,6 +957,30 @@
       const label = document.getElementById("liveCountryLabel");
       planeMarkersLayer.clearLayers();
 
+      const hubs = [
+        { code: "KBL", lat: 34.565, lon: 69.212 },
+        { code: "UET", lat: 30.251, lon: 66.938 },
+        { code: "KDH", lat: 31.506, lon: 65.848 },
+        { code: "HEA", lat: 34.210, lon: 62.228 },
+        { code: "MZR", lat: 36.707, lon: 67.210 }
+      ];
+      hubs.forEach(h => {
+        L.circleMarker([h.lat, h.lon], {
+          radius: 5,
+          color: "#ffffff",
+          weight: 1.5,
+          fillColor: "#facc15",
+          fillOpacity: 0.95
+        })
+          .bindTooltip(h.code, {
+            permanent: true,
+            direction: "top",
+            offset: [0, -6],
+            className: "plane-num-label"
+          })
+          .addTo(planeMarkersLayer);
+      });
+
       try {
         const apiHost = "https://" + "api.adsb.lol";
         const res = await fetch(apiHost + "/v2/point/30.2/66.9/250");
@@ -871,7 +988,7 @@
         const data = await res.json();
         const planes = (data.ac || [])
           .filter(a => a.lat != null && a.lon != null && a.alt_baro !== "ground")
-          .slice(0, 20);
+          .slice(0, 15);
 
         planes.forEach(a => {
           const code = (a.flight || a.hex || "FL").trim();
@@ -882,17 +999,12 @@
             fillColor: "#0ea5e9",
             fillOpacity: 0.95
           })
-            .bindTooltip(code, {
-              permanent: true,
-              direction: "top",
-              offset: [0, -7],
-              className: "plane-num-label"
-            })
+            .bindTooltip(code, { direction: "top", offset: [0, -7], className: "plane-num-label" })
             .addTo(planeMarkersLayer);
         });
         label.textContent = `📍 ژوندی رادار: ${planes.length} الوتکې`;
       } catch (e) {
-        label.textContent = "📍 ژوندی رادار دا مهال ځواب ورنه کړ";
+        label.textContent = "📍 نقشه: KBL، UET، KDH، HEA او MZR";
       }
     }
 
