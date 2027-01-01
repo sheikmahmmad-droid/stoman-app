@@ -811,8 +811,7 @@
       setTimeout(() => flightMap.invalidateSize(), 200);
       refreshLiveRadar();
     }
-
-    async function refreshLiveRadar() {
+        async function refreshLiveRadar() {
       if (!flightMap || !planeMarkersLayer) return;
       const label = document.getElementById("liveCountryLabel");
       planeMarkersLayer.clearLayers();
@@ -825,7 +824,7 @@
           fillColor: color,
           fillOpacity: 0.95
         })
-          .bindTooltip("✈️ " + code, {
+          .bindTooltip("✈️ " + code + " • " + area, {
             permanent: true,
             direction: "top",
             offset: [0, -7],
@@ -895,3 +894,6 @@
   </script>
 </body>
 </html>
+
+    
+
