@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stoman English Academy - زما غږیز عکس</title>
+  <title>Stoman English Academy</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
     body {
@@ -19,129 +19,147 @@
     .board {
       width: 100%;
       max-width: 460px;
-      min-height: 470px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 6px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 14px;
+      height: 455px;
+      background: linear-gradient(180deg, #fbfdff 0%, #eef2f7 100%);
+      border: 8px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px 18px 0;
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
     .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 12px;
       direction: ltr;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      position: relative;
+      z-index: 3;
     }
-    .brand-left { display: flex; align-items: center; gap: 8px; }
     .logo-circle {
-      width: 40px;
-      height: 40px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: #1e3a8a;
       color: #facc15;
+      border: 2px solid #eab308;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 26px;
+      flex-shrink: 0;
     }
-    .brand-title { font-size: 19px; font-weight: bold; color: #0f172a; line-height: 1.1; }
-    .brand-sub { font-size: 12px; color: #334155; }
-    .photo-btn {
-      background: #1e3a8a;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 11.5px;
+    .brand-divider {
+      width: 2.5px;
+      height: 46px;
+      background: #0f172a;
+    }
+    .brand-title {
+      font-size: 27px;
       font-weight: bold;
-      cursor: pointer;
+      color: #0f172a;
+      line-height: 1.05;
+      font-family: Georgia, Tahoma, serif;
+    }
+    .brand-sub {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1e293b;
+      margin-top: 2px;
     }
     .lesson-area {
       flex: 1;
+      width: 63%;
+      margin-right: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 12px;
-      padding: 12px 0;
+      gap: 24px;
+      padding: 8px 0 28px;
+      position: relative;
+      z-index: 3;
     }
     .pair {
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
+      position: relative;
+      padding: 6px 4px;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: transform 0.2s ease;
     }
     .pair.speaking {
-      border-color: #0284c7;
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+      transform: scale(1.03);
+    }
+    .pointer-hand {
+      display: none;
+      position: absolute;
+      right: -28px;
+      top: 12px;
+      font-size: 24px;
+      animation: pointBob 0.55s infinite alternate;
+    }
+    .pair.speaking .pointer-hand {
+      display: inline-block;
+    }
+    @keyframes pointBob {
+      from { transform: translate(0, 0) rotate(-18deg); }
+      to { transform: translate(-5px, -4px) rotate(-12deg); }
     }
     .en {
       direction: ltr;
       text-align: left;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
       color: #0f172a;
-      min-height: 28px;
+      line-height: 1.25;
+      min-height: 30px;
     }
     .ps {
       direction: rtl;
       text-align: right;
-      font-size: 19px;
+      font-size: 21px;
       font-weight: bold;
-      color: #1e3a8a;
+      color: #1e293b;
       margin-top: 4px;
+      line-height: 1.35;
     }
-    .speaker-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #0f172a;
-      color: #fde047;
-      padding: 8px 10px;
-      border-radius: 14px;
-    }
-    .avatar-ring {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      border: 3px solid #475569;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
+    .presenter-img {
+      position: absolute;
+      right: -6px;
+      bottom: 0;
+      width: 175px;
+      height: 270px;
       object-fit: cover;
-      display: block;
+      object-position: top center;
+      border-top-left-radius: 90px;
+      border-top-right-radius: 36px;
+      border-top: 3px solid #cbd5e1;
+      border-left: 3px solid #cbd5e1;
+      box-shadow: -6px 0 20px rgba(15, 23, 42, 0.22);
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .board.talking .avatar-ring {
-      border-color: #facc15;
-      box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.28);
-      animation: pulseTalk 0.55s infinite alternate;
-    }
-    @keyframes pulseTalk {
-      from { transform: scale(1) translateY(0); }
-      to { transform: scale(1.06) translateY(-2px); }
+    .board.talking .presenter-img {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: -6px 0 26px rgba(14, 165, 233, 0.35);
     }
     .talk-status {
+      width: 100%;
+      max-width: 460px;
+      background: #1e293b;
+      color: #fde047;
+      border: 1px solid #334155;
       font-size: 12.5px;
       font-weight: bold;
-      line-height: 1.5;
-      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
     }
     .controls, .nav-row {
       width: 100%;
@@ -188,26 +206,19 @@
 <body>
   <div class="board" id="board">
     <div class="brand">
-      <div class="brand-left">
-        <div class="logo-circle">🎓</div>
-        <div>
-          <div class="brand-title">Stoman</div>
-          <div class="brand-sub">English Academy</div>
-        </div>
+      <div class="logo-circle">🎓</div>
+      <div class="brand-divider"></div>
+      <div>
+        <div class="brand-title">Stoman</div>
+        <div class="brand-sub">English Academy</div>
       </div>
-      <button type="button" class="photo-btn" onclick="document.getElementById('myPhotoInput').click()">📷 زما عکس</button>
-      <input type="file" id="myPhotoInput" accept="image/*" style="display:none" onchange="loadMyPhoto(event)">
     </div>
 
     <div class="lesson-area" id="lessonArea"></div>
-
-    <div class="speaker-row">
-      <div class="avatar-ring" id="avatarBox">
-        <img id="myAvatar" src="me.jpg" alt="" onerror="this.remove(); document.getElementById('avatarBox').textContent='🧑';">
-      </div>
-      <div class="talk-status" id="talkStatus">پورته پر «📷 زما عکس» خپل عکس وټاکئ او بیا «▶ درس پیل کړه» ووهئ</div>
-    </div>
+    <img class="presenter-img" src="me.jpg" alt="" draggable="false">
   </div>
+
+  <div class="talk-status" id="talkStatus">د درس پیلولو لپاره «▶ درس پیل کړه» ووهئ</div>
 
   <div class="controls">
     <button type="button" class="act gold" onclick="startAutoLesson()">▶ درس پیل کړه</button>
@@ -227,6 +238,8 @@
   </div>
 
   <script>
+    try { localStorage.removeItem("stoman_my_photo"); } catch (e) {}
+
     const lessons = [
       [
         { en: "I am busy.", ps: "زه مصروف یم." },
@@ -248,29 +261,6 @@
 
     let index = 0;
     let activePair = 0;
-
-    function loadMyPhoto(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const box = document.getElementById("avatarBox");
-        box.innerHTML = `<img id="myAvatar" src="${e.target.result}" alt="">`;
-        try {
-          localStorage.setItem("stoman_my_photo", e.target.result);
-        } catch (err) {}
-      };
-      reader.readAsDataURL(file);
-    }
-
-    (function restoreSavedPhoto() {
-      try {
-        const saved = localStorage.getItem("stoman_my_photo");
-        if (saved) {
-          document.getElementById("avatarBox").innerHTML = `<img id="myAvatar" src="${saved}" alt="">`;
-        }
-      } catch (err) {}
-    })();
 
     function pickMaleEnglishVoice() {
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
@@ -303,6 +293,7 @@
       const area = document.getElementById("lessonArea");
       area.innerHTML = lessons[index].map((item, i) => `
         <div class="pair ${i === highlightIdx ? "speaking" : ""}" onclick="saySingle(${i}, 0.9)">
+          <span class="pointer-hand">👆</span>
           <div class="en" id="en-${i}">${item.en}</div>
           <div class="ps">${item.ps}</div>
         </div>
@@ -316,7 +307,7 @@
       const board = document.getElementById("board");
       const status = document.getElementById("talkStatus");
       board.classList.add("talking");
-      status.textContent = "🔊 ستاسو عکس وایي: " + item.en;
+      status.textContent = "🔊 لوستل کېږي: " + item.en;
       render(i);
       await speakPromise(item.en, rate);
       board.classList.remove("talking");
@@ -339,7 +330,7 @@
           enBox.textContent += ch;
           await new Promise(r => setTimeout(r, 45));
         }
-        status.textContent = "🔊 ستاسو عکس وایي: " + item.en;
+        status.textContent = "🔊 لوستل کېږي: " + item.en;
         await speakPromise(item.en, 0.92);
         await new Promise(r => setTimeout(r, 350));
         await speakPromise(item.en, 0.72);
