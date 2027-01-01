@@ -426,7 +426,91 @@
       }
       document.getElementById("jumpInput").value = safe + 1;
     }
+     function pickVoiceForLang(langPrefix) {
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      if (langPrefix === "en") {
+        return (
+          voices.find(v => v.lang === "en-US" && /male|david|mark|daniel|google us english/i.test(v.name)) ||
+          voices.find(v => v.lang && v.lang.startsWith("en")) ||
+          null
+        );
+      }
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ps")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ur")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fa")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar")) ||
+        null
+      );
+    }
 
+    function speakPromise(text, rate, lang = "en-US") {
+      return new Promise(resolve => {
+        if (!("speechSynthesis" in window) || !text) {
+          resolve();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const prefix = lang.startsWith("en") ? "en" : "ps";
+        const voice = pickVoiceForLang(prefix);
+        utter.lang = voice ? voice.lang : lang;
+        utter.rate = rate;
+        if (voice) utter.voice = voice;
+        utter.onend = () => resolve();
+        utter.onerror = () => resolve();
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    async function saySingle(i, rate) {
+      activePair = i;
+      const item = getCurrentPairList()[i];
+      if (!item) return;
+      const board = document.getElementById("board");
+      const status = document.getElementById("talkStatus");
+      board.classList.add("talking");
+      render(i);
+      status.textContent = "🔊 انګلیسي: " + item.en;
+      await speakPromise(item.en, rate, "en-US");
+      await new Promise(r => setTimeout(r, 260));
+      status.textContent = "🔊 پښتو مانا: " + item.ps;
+      await speakPromise(item.ps, 0.92, "ps-AF");
+      board.classList.remove("talking");
+      render(-1);
+      status.textContent = "اوس پر «🎤 ته یې ووایه» کلیک وکړئ او جمله تکرار کړئ";
+    }
+
+    async function startAutoLesson() {
+      const pairList = getCurrentPairList();
+      const board = document.getElementById("board");
+      const status = document.getElementById("talkStatus");
+      board.classList.add("talking");
+      for (let i = 0; i < pairList.length; i++) {
+        activePair = i;
+        const item = pairList[i];
+        render(i);
+        const enBox = document.getElementById("en-" + i);
+        enBox.textContent = "";
+        status.textContent = "✍ لیکل کېږي: " + item.ps;
+        for (const ch of item.en) {
+          enBox.textContent += ch;
+          await new Promise(r => setTimeout(r, 38));
+        }
+        status.textContent = "🔊 انګلیسي: " + item.en;
+        await speakPromise(item.en, 0.92, "en-US");
+        await new Promise(r => setTimeout(r, 250));
+        status.textContent = "🔊 پښتو مانا: " + item.ps;
+        await speakPromise(item.ps, 0.92, "ps-AF");
+        await new Promise(r => setTimeout(r, 250));
+        await speakPromise(item.en, 0.72, "en-US");
+        await new Promise(r => setTimeout(r, 320));
+      }
+      board.classList.remove("talking");
+      render(-1);
+      status.textContent = "✅ درس بشپړ شو — اوس یې په غږ تمرین کړئ";
+    }
+   
     async function saySingle(i, rate) {
       activePair = i;
       const item = getCurrentPairList()[i];
