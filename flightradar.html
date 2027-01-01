@@ -646,12 +646,12 @@
       }).bindTooltip(f.to.city + " (" + f.to.code + ")").addTo(mapLayer);
 
       const nearby = [
-        { lat: 33.95, lon: 67.85, rot: 300 },
-        { lat: 33.15, lon: 67.55, rot: 215 },
-        { lat: 32.85, lon: 67.95, rot: 145 },
-        { lat: 31.85, lon: 68.75, rot: 50 },
-        { lat: 33.40, lon: 69.95, rot: 85 },
-        { lat: 30.25, lon: 66.95, rot: 15 }
+        { code: "FG409", lat: 33.95, lon: 67.85, rot: 300 },
+        { code: "RQ104", lat: 33.15, lon: 67.55, rot: 215 },
+        { code: "FZ302", lat: 32.85, lon: 67.95, rot: 145 },
+        { code: "PK322", lat: 31.85, lon: 68.75, rot: 50 },
+        { code: "FG703", lat: 33.40, lon: 69.95, rot: 85 },
+        { code: "UET12", lat: 30.25, lon: 66.95, rot: 15 }
       ];
       nearby.forEach(n => {
         const yIcon = L.divIcon({
@@ -660,7 +660,9 @@
           iconSize: [20, 20],
           iconAnchor: [10, 10]
         });
-        L.marker([n.lat, n.lon], { icon: yIcon }).addTo(mapLayer);
+        L.marker([n.lat, n.lon], { icon: yIcon })
+          .bindTooltip(n.code, { permanent: true, direction: "top", offset: [0, -8] })
+          .addTo(mapLayer);
       });
 
       const planeIcon = L.divIcon({
@@ -668,10 +670,11 @@
         html: `<div style="font-size:24px;color:#ea580c;text-shadow:0 0 2px #000;transform:rotate(${f.track - 90}deg)">✈</div>`,
         iconSize: [24, 24],
         iconAnchor: [12, 12]
-      });
+             });
       L.marker([f.cur.lat, f.cur.lon], { icon: planeIcon })
-        .bindTooltip(f.num, { direction: "top", offset: [0, -10] })
+        .bindTooltip(f.num, { permanent: true, direction: "top", offset: [0, -10] })
         .addTo(mapLayer);
+
 
       if (mode === "route") {
         map.fitBounds([[f.from.lat, f.from.lon], [f.cur.lat, f.cur.lon], [f.to.lat, f.to.lon]], { padding: [26, 26] });
