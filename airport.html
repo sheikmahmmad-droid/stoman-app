@@ -636,22 +636,32 @@
       searchQuery = val;
       renderFlightCardsOnly();
     }
-
-    async function fetchCommonsThumb(fileTitle) {
+        async function fetchCommonsThumb(fileTitle) {
       if (!fileTitle) return "";
       if (resolvedPhotoCache[fileTitle] !== undefined) {
         return resolvedPhotoCache[fileTitle];
       }
       try {
+        let searchTerm = "Ariana Afghan Airlines aircraft";
+        if (fileTitle.includes("Kam Air")) {
+          searchTerm = "Kam Air aircraft";
+        } else if (fileTitle.includes("FlyDubai")) {
+          searchTerm = "flydubai Boeing 737";
+        }
+
         const host = "https://" + "commons.wikimedia.org";
         const query =
-          "/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=800&titles=";
-        const res = await fetch(host + query + encodeURIComponent(fileTitle));
+          "/w/api.php?action=query&format=json&origin=*&generator=search" +
+          "&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url|mime&iiurlwidth=800&gsrsearch=";
+        const res = await fetch(host + query + encodeURIComponent(searchTerm));
         if (!res.ok) throw new Error("fetch failed");
         const data = await res.json();
-        const pages = (data.query && data.query.pages) || {};
-        const firstKey = Object.keys(pages)[0];
-        const info = firstKey && pages[firstKey].imageinfo && pages[firstKey].imageinfo[0];
+        const pages = Object.values((data.query && data.query.pages) || {});
+        const hit = pages.find(p => {
+          const info = p.imageinfo && p.imageinfo[0];
+          return info && info.mime && info.mime.startsWith("image/");
+        });
+        const info = hit && hit.imageinfo[0];
         const url = (info && (info.thumburl || info.url)) || "";
         resolvedPhotoCache[fileTitle] = url;
         return url;
@@ -660,7 +670,6 @@
         return "";
       }
     }
-
     async function hydrateFlightPhotos() {
       const imgs = document.querySelectorAll("img.flight-photo[data-commons]");
       for (const img of imgs) {
