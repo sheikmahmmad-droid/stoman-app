@@ -366,6 +366,7 @@
       border: 1px solid rgba(56, 189, 248, 0.45);
       overflow: hidden;
       background: #0b2559;
+      direction: ltr;
     }
   </style>
 </head>
@@ -780,13 +781,19 @@
     }
 
     function initFlightMap() {
-      if (flightMap || typeof L === "undefined") return;
+      const label = document.getElementById("liveCountryLabel");
+      if (flightMap) return;
+      if (typeof L === "undefined") {
+        label.textContent = "📍 د نقشې سکرېپټ (Leaflet) لوډ نه شو — انټرنېټ وګورئ";
+        return;
+      }
       flightMap = L.map("liveFlightMap").setView([31.5, 63.0], 4);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 12,
         attribution: "© OpenStreetMap"
       }).addTo(flightMap);
       planeMarkersLayer = L.layerGroup().addTo(flightMap);
+      setTimeout(() => flightMap.invalidateSize(), 200);
       refreshLiveRadar();
     }
 
