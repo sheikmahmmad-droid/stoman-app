@@ -652,8 +652,7 @@
         </div>
       `;
     }
-
-    async function fetchAirlinePhoto(airline) {
+       async function fetchAirlinePhoto(airline) {
       const key = String(airline || "").trim();
       if (!key) return "";
       if (wikiPhotoCache[key] !== undefined) return wikiPhotoCache[key];
@@ -661,14 +660,14 @@
         const host = "https://" + "commons.wikimedia.org";
         const path =
           "/w/api.php?action=query&format=json&origin=*&generator=search" +
-          "&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&gsrsearch=";
-        const res = await fetch(host + path + encodeURIComponent(key + " aircraft"));
+          "&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&gsrsearch=";
+        const res = await fetch(host + path + encodeURIComponent(key + " Boeing OR Airbus"));
         if (!res.ok) throw new Error("photo");
         const data = await res.json();
         const pages = Object.values((data.query && data.query.pages) || {});
         const hit = pages.find(p => {
           const info = p.imageinfo && p.imageinfo[0];
-          return info && info.mime && (info.mime === "image/jpeg" || info.mime === "image/png");
+          return info && info.mime === "image/jpeg";
         });
         const url = hit ? (hit.imageinfo[0].thumburl || hit.imageinfo[0].url) : "";
         wikiPhotoCache[key] = url;
@@ -700,9 +699,11 @@
           ${fallback}
           <img
             class="flight-photo"
+            style="display:${cached ? "block" : "none"}"
             ${cached ? `src="${escapeHtml(cached)}"` : ""}
             data-airline="${escapeHtml(flight.airline)}"
-            alt="${escapeHtml(flight.airline)}"
+            alt=""
+            onload="this.style.display='block'"
             onerror="this.remove()"
           >
         </div>
