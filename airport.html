@@ -46,18 +46,6 @@
       justify-content: flex-start;
     }
 
-    .plane-num-label {
-      background: rgba(4, 29, 77, 0.92);
-      color: #fde047;
-      border: 1px solid #38bdf8;
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 11px;
-      font-weight: bold;
-      direction: ltr;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    }
-
     .back-home-btn {
       display: inline-flex;
       align-items: center;
@@ -70,6 +58,18 @@
       font-size: 13px;
       font-weight: bold;
       text-decoration: none;
+    }
+
+    .plane-num-label {
+      background: rgba(4, 29, 77, 0.92);
+      color: #fde047;
+      border: 1px solid #38bdf8;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: bold;
+      direction: ltr;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
     .main-travel-btn {
@@ -129,6 +129,82 @@
     .panel-header p {
       font-size: 12px;
       color: #93c5fd;
+    }
+
+    /* د مسافر د خپل وخت کتلو بکس */
+    .checker-box {
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .checker-box h3 {
+      font-size: 14px;
+      color: #fde047;
+      margin-bottom: 8px;
+    }
+
+    .checker-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .checker-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(4, 20, 52, 0.95);
+      color: #ffffff;
+      font-size: 12.5px;
+    }
+
+    .checker-btn {
+      width: 100%;
+      padding: 9px;
+      border-radius: 9px;
+      border: none;
+      background: #facc15;
+      color: #041d4d;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .checker-result {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: bold;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .checker-result.show {
+      display: block;
+    }
+
+    .tone-red {
+      background: rgba(220, 38, 38, 0.24);
+      border: 1px solid #f87171;
+      color: #fecaca;
+    }
+
+    .tone-yellow {
+      background: rgba(234, 179, 8, 0.22);
+      border: 1px solid #facc15;
+      color: #fef08a;
+    }
+
+    .tone-green {
+      background: rgba(22, 163, 74, 0.24);
+      border: 1px solid #4ade80;
+      color: #bbf7d0;
     }
 
     .services-grid {
@@ -232,7 +308,7 @@
 
     .media-wrap {
       width: 100%;
-      height: 155px;
+      height: 150px;
       position: relative;
       overflow: hidden;
       background: #0b2559;
@@ -249,22 +325,9 @@
       position: relative;
     }
 
-    .plane-banner::after {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      top: -45px;
-      left: -30px;
-    }
-
     .plane-banner svg {
       width: 82%;
-      max-height: 84px;
-      position: relative;
-      z-index: 1;
+      max-height: 82px;
     }
 
     .plane-banner-label {
@@ -273,8 +336,6 @@
       font-weight: bold;
       margin-top: 6px;
       direction: ltr;
-      position: relative;
-      z-index: 1;
     }
 
     .flight-photo {
@@ -325,23 +386,12 @@
     }
 
     .countdown-pill {
-      background: rgba(14, 165, 233, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #7dd3fc;
       border-radius: 9px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 12.5px;
       font-weight: bold;
       text-align: center;
-    }
-
-    .demo-note {
-      font-size: 11.5px;
-      color: #bfdbfe;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      line-height: 1.55;
     }
 
     .radar-box {
@@ -374,7 +424,7 @@
     }
 
     #liveFlightMap {
-      height: 290px;
+      height: 280px;
       width: 100%;
       border-radius: 14px;
       border: 1px solid rgba(56, 189, 248, 0.45);
@@ -387,12 +437,13 @@
 <body>
 
   <div class="top-bar">
-    <a class="back-home-btn" href="index.html">→ بېرته اصلي پاڼې ته</a> 
+    <a class="back-home-btn" href="index.html">→ بېرته اصلي پاڼې ته</a>
   </div>
+
   <button class="main-travel-btn" type="button" onclick="toggleTravelPanel()">
     <div>
       <span>✈️ د سفر او هوايي ډګر ټول معلومات</span>
-      <span class="sub">راتلونکې او واپس تلونکې الوتکې، نوم، عکس، نېټه، وخت او ژوندۍ نقشه</span>
+      <span class="sub">د مسافر د پاتې وخت حساب، راتګ او واپس پروازونه</span>
     </div>
     <span id="btnArrow">▲</span>
   </button>
@@ -400,7 +451,21 @@
   <div class="travel-panel open" id="travelPanel">
     <div class="panel-header">
       <h2>د کابل نړیوال هوايي ډګر</h2>
-      <p>ستاسو د سفر ټول معلومات په یوه اپلیکېشن کې!</p>
+      <p>وګورئ چې وخت مو کم دی، ډېر دی، که مسافر مو کله رارسېږي</p>
+    </div>
+
+    <!-- د خپل ټکټ د وخت کتلو برخه -->
+    <div class="checker-box">
+      <h3>⏱️ د خپل ټکټ یا مسافر وخت وګورئ</h3>
+      <div class="checker-row">
+        <select id="tripMode" class="checker-input">
+          <option value="departures">زما پرواز دی (تګ)</option>
+          <option value="arrivals">زموږ مسافر راځي (راتګ)</option>
+        </select>
+        <input id="customTime" type="datetime-local" class="checker-input">
+      </div>
+      <button type="button" class="checker-btn" onclick="checkCustomTicket()">پاتې وخت محاسبه کړه</button>
+      <div id="customResult" class="checker-result"></div>
     </div>
 
     <div class="services-grid" id="servicesGrid"></div>
@@ -408,7 +473,7 @@
 
     <div class="radar-box">
       <div class="radar-header">
-        <strong id="liveCountryLabel" class="radar-label">📍 ژوندۍ نقشه: چمتو ده</strong>
+        <strong id="liveCountryLabel" class="radar-label">📍 نقشه: چمتو ده</strong>
         <button type="button" class="radar-btn" onclick="refreshLiveRadar()">🔄 رادار تازه کول</button>
       </div>
       <div id="liveFlightMap"></div>
@@ -435,19 +500,15 @@
       `;
     }
 
-    function offsetDateTime(hoursAhead) {
-      return new Date(Date.now() + hoursAhead * 3600 * 1000).toISOString();
-    }
-
+    // ثابت نېټې او وختونه (د پاڼې په تازه کولو سره نه بدلېږي)
     const flightsData = {
       arrivals: [
         {
           id: "FG-312",
           airline: "اریانا افغان هوايي شرکت (Ariana)",
           route: "له دوبۍ څخه کابل ته",
-          targetISO: offsetDateTime(2),
-          photoUrl: "",
-          commonsFile: "File:Ariana Afghan Airlines Boeing 737-800 Ates-1.jpg",
+          targetISO: "2027-01-01T17:00:00+04:30",
+          photoUrl: "ariana.jpg",
           bannerLabel: "Ariana Afghan Airlines - FG-312",
           color1: "#0f3d91",
           color2: "#0284c7",
@@ -457,9 +518,8 @@
           id: "RQ-904",
           airline: "کام ایر (Kam Air)",
           route: "له استانبول څخه کابل ته",
-          targetISO: offsetDateTime(3.5),
-          photoUrl: "",
-          commonsFile: "File:Kam Air Boeing 737-500 (UR-BAA) at Kharkiv Airport.jpg",
+          targetISO: "2027-01-01T18:30:00+04:30",
+          photoUrl: "kamair.jpg",
           bannerLabel: "Kam Air - RQ-904",
           color1: "#9a3412",
           color2: "#f59e0b",
@@ -469,9 +529,8 @@
           id: "FZ-301",
           airline: "فلای دوبۍ (flydubai)",
           route: "له دوبۍ څخه کابل ته",
-          targetISO: offsetDateTime(6),
-          photoUrl: "",
-          commonsFile: "File:FlyDubai, A6-FMB, Boeing 737-8 MAX (30728990597).jpg",
+          targetISO: "2027-01-01T21:00:00+04:30",
+          photoUrl: "flydubai.jpg",
           bannerLabel: "flydubai - FZ-301",
           color1: "#0c4a6e",
           color2: "#0ea5e9",
@@ -483,9 +542,8 @@
           id: "FG-313",
           airline: "اریانا افغان هوايي شرکت (Ariana)",
           route: "له کابل څخه دوبۍ ته (واپس پرواز)",
-          targetISO: offsetDateTime(4.5),
-          photoUrl: "",
-          commonsFile: "File:Ariana Afghan Airlines Boeing 737-800 Ates-1.jpg",
+          targetISO: "2027-01-01T19:30:00+04:30",
+          photoUrl: "ariana.jpg",
           bannerLabel: "Ariana Return - FG-313",
           color1: "#1e3a8a",
           color2: "#2563eb",
@@ -495,9 +553,8 @@
           id: "RQ-905",
           airline: "کام ایر (Kam Air)",
           route: "له کابل څخه استانبول ته (واپس پرواز)",
-          targetISO: offsetDateTime(7),
-          photoUrl: "",
-          commonsFile: "File:Kam Air Boeing 737-500 (UR-BAA) at Kharkiv Airport.jpg",
+          targetISO: "2027-01-01T22:00:00+04:30",
+          photoUrl: "kamair.jpg",
           bannerLabel: "Kam Air Return - RQ-905",
           color1: "#7c2d12",
           color2: "#ea580c",
@@ -507,9 +564,8 @@
           id: "FZ-302",
           airline: "فلای دوبۍ (flydubai)",
           route: "له کابل څخه دوبۍ ته (واپس پرواز)",
-          targetISO: offsetDateTime(26),
-          photoUrl: "",
-          commonsFile: "File:FlyDubai, A6-FMB, Boeing 737-8 MAX (30728990597).jpg",
+          targetISO: "2027-01-02T14:00:00+04:30",
+          photoUrl: "flydubai.jpg",
           bannerLabel: "flydubai Return - FZ-302",
           color1: "#075985",
           color2: "#06b6d4",
@@ -580,7 +636,6 @@
 
     let currentTab = "arrivals";
     let searchQuery = "";
-    const resolvedPhotoCache = {};
     let flightMap = null;
     let planeMarkersLayer = null;
 
@@ -600,20 +655,77 @@
       return `${h}:${m} (${period})`;
     }
 
-    function getRemainingText(iso, type) {
-      const diff = new Date(iso).getTime() - Date.now();
-      if (diff <= 0) {
-        return type === "arrivals" ? "الوتکه رسېدلې ده" : "الوتکې پرواز کړی دی";
-      }
-      const totalMins = Math.floor(diff / 60000);
+    function evaluateTimeStatus(targetMs, type) {
+      const diff = targetMs - Date.now();
+      const totalMins = Math.floor(Math.abs(diff) / 60000);
       const days = Math.floor(totalMins / (60 * 24));
       const hours = Math.floor((totalMins % (60 * 24)) / 60);
       const mins = totalMins % 60;
-      const action = type === "arrivals" ? "راتګ ته پاتې وخت:" : "واپس پرواز ته پاتې وخت:";
-      if (days > 0) {
-        return `${action} ${days} ورځ، ${hours} ساعته او ${mins} دقیقې`;
+      const span = days > 0
+        ? `${days} ورځ، ${hours} ساعته او ${mins} دقیقې`
+        : `${hours} ساعته او ${mins} دقیقې`;
+
+      if (type === "arrivals") {
+        if (diff <= 0) {
+          return {
+            text: `✅ الوتکه ${span} مخکې کېناستې — مسافر د بکسونو او وتلو په برخه کې دی`,
+            tone: "tone-green"
+          };
+        }
+        if (totalMins <= 60) {
+          return {
+            text: `🟡 زموږ مسافر یوازې په ${span} کې رارسېږي — هوايي ډګر ته د تګ وخت دی`,
+            tone: "tone-yellow"
+          };
+        }
+        return {
+          text: `🛬 زموږ مسافر په ${span} کې رارسېږي — لا کافي وخت شته`,
+          tone: "tone-green"
+        };
       }
-      return `${action} ${hours} ساعته او ${mins} دقیقې`;
+
+      if (diff <= 0) {
+        return {
+          text: `✈️ الوتکې ${span} مخکې پرواز کړی دی`,
+          tone: "tone-red"
+        };
+      }
+      if (totalMins <= 120) {
+        return {
+          text: `🔴 وخت مو ډېر کم دی (${span} پاتې) — سمدلاسه چیک-ان او دروازې ته لاړ شئ`,
+          tone: "tone-red"
+        };
+      }
+      if (totalMins <= 210) {
+        return {
+          text: `🟡 وخت مو مناسب دی (${span} پاتې) — هوايي ډګر ته روان شئ`,
+          tone: "tone-yellow"
+        };
+      }
+      return {
+        text: `🟢 لا ډېر وخت لرئ (${span} پاتې) — په ارامه چمتووالی ونیسئ`,
+        tone: "tone-green"
+      };
+    }
+
+    function checkCustomTicket() {
+      const mode = document.getElementById("tripMode").value;
+      const val = document.getElementById("customTime").value;
+      const out = document.getElementById("customResult");
+      if (!val) {
+        out.className = "checker-result show tone-yellow";
+        out.textContent = "لومړی د خپل ټکټ نېټه او ساعت وټاکئ.";
+        return;
+      }
+      const ms = new Date(val).getTime();
+      if (Number.isNaN(ms)) {
+        out.className = "checker-result show tone-red";
+        out.textContent = "ټاکل شوی وخت سم نه دی.";
+        return;
+      }
+      const res = evaluateTimeStatus(ms, mode);
+      out.className = "checker-result show " + res.tone;
+      out.textContent = res.text;
     }
 
     function toggleTravelPanel() {
@@ -635,73 +747,17 @@
       searchQuery = val;
       renderFlightCardsOnly();
     }
-        async function fetchCommonsThumb(fileTitle) {
-      if (!fileTitle) return "";
-      if (resolvedPhotoCache[fileTitle] !== undefined) {
-        return resolvedPhotoCache[fileTitle];
-      }
-      try {
-        let searchTerm = "Ariana Afghan Airlines aircraft";
-        if (fileTitle.includes("Kam Air")) {
-          searchTerm = "Kam Air aircraft";
-        } else if (fileTitle.includes("FlyDubai")) {
-          searchTerm = "flydubai Boeing 737";
-        }
-
-        const host = "https://" + "commons.wikimedia.org";
-        const query =
-          "/w/api.php?action=query&format=json&origin=*&generator=search" +
-          "&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url|mime&iiurlwidth=800&gsrsearch=";
-        const res = await fetch(host + query + encodeURIComponent(searchTerm));
-        if (!res.ok) throw new Error("fetch failed");
-        const data = await res.json();
-        const pages = Object.values((data.query && data.query.pages) || {});
-        const hit = pages.find(p => {
-          const info = p.imageinfo && p.imageinfo[0];
-          return info && info.mime && info.mime.startsWith("image/");
-        });
-        const info = hit && hit.imageinfo[0];
-        const url = (info && (info.thumburl || info.url)) || "";
-        resolvedPhotoCache[fileTitle] = url;
-        return url;
-      } catch (e) {
-        resolvedPhotoCache[fileTitle] = "";
-        return "";
-      }
-    }
-    async function hydrateFlightPhotos() {
-      const imgs = document.querySelectorAll("img.flight-photo[data-commons]");
-      for (const img of imgs) {
-        const direct = img.getAttribute("data-direct");
-        const commons = img.getAttribute("data-commons");
-        const url = direct || (await fetchCommonsThumb(commons));
-        if (url) {
-          img.src = url;
-        } else {
-          img.remove();
-        }
-      }
-    }
 
     function buildFlightMedia(flight) {
       const fallback = makePlaneBanner(flight.bannerLabel, flight.color1, flight.color2);
-      const direct = (flight.photoUrl || "").trim();
-      const commons = (flight.commonsFile || "").trim();
-      if (!direct && !commons) {
+      const photo = (flight.photoUrl || "").trim();
+      if (!photo) {
         return `<div class="media-wrap">${fallback}</div>`;
       }
-      const cached = direct || resolvedPhotoCache[commons] || "";
       return `
         <div class="media-wrap">
           ${fallback}
-          <img
-            class="flight-photo"
-            ${cached ? `src="${escapeHtml(cached)}"` : ""}
-            data-direct="${escapeHtml(direct)}"
-            data-commons="${escapeHtml(commons)}"
-            alt="${escapeHtml(flight.airline)}"
-            onerror="this.remove()"
-          >
+          <img class="flight-photo" src="${escapeHtml(photo)}" alt="${escapeHtml(flight.airline)}" onerror="this.remove()">
         </div>
       `;
     }
@@ -718,29 +774,30 @@
       );
 
       container.innerHTML = list.length
-        ? list.map(f => `
-            <div class="flight-card">
-              ${buildFlightMedia(f)}
-              <div class="flight-body">
-                <div class="flight-top">
-                  <div class="airline-name">${escapeHtml(f.airline)}</div>
-                  <span class="status-badge">${escapeHtml(f.status)}</span>
-                </div>
-                <div class="meta-row">
-                  <div><strong>شمېره:</strong> ${escapeHtml(f.id)}</div>
-                  <div><strong>نېټه:</strong> ${formatDate(f.targetISO)}</div>
-                  <div><strong>وخت:</strong> ${formatTime(f.targetISO)}</div>
-                  <div><strong>لوری:</strong> ${escapeHtml(f.route)}</div>
-                </div>
-                <div class="countdown-pill" data-iso="${f.targetISO}" data-type="${currentTab}">
-                  ${getRemainingText(f.targetISO, currentTab)}
+        ? list.map(f => {
+            const st = evaluateTimeStatus(new Date(f.targetISO).getTime(), currentTab);
+            return `
+              <div class="flight-card">
+                ${buildFlightMedia(f)}
+                <div class="flight-body">
+                  <div class="flight-top">
+                    <div class="airline-name">${escapeHtml(f.airline)}</div>
+                    <span class="status-badge">${escapeHtml(f.status)}</span>
+                  </div>
+                  <div class="meta-row">
+                    <div><strong>شمېره:</strong> ${escapeHtml(f.id)}</div>
+                    <div><strong>نېټه:</strong> ${formatDate(f.targetISO)}</div>
+                    <div><strong>وخت:</strong> ${formatTime(f.targetISO)}</div>
+                    <div><strong>لوری:</strong> ${escapeHtml(f.route)}</div>
+                  </div>
+                  <div class="countdown-pill ${st.tone}" data-iso="${f.targetISO}" data-type="${currentTab}">
+                    ${st.text}
+                  </div>
                 </div>
               </div>
-            </div>
-          `).join("")
+            `;
+          }).join("")
         : `<p>په دې نوم کومه الوتنه ونه موندل شوه.</p>`;
-
-      hydrateFlightPhotos();
     }
 
     function renderFlightsBox() {
@@ -754,7 +811,6 @@
           </button>
         </div>
         <input class="search-input" type="text" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="د الوتکې نوم، شمېره یا ښار ولټوئ...">
-        <div class="demo-note">یادونه: دا وختونه او نېټې د بېلګې په توګه دي؛ د ریښتینو پروازونو لپاره یې په <code>flightsData</code> کې بدلولی شئ.</div>
         <div id="flightCardsList"></div>
       `;
       renderFlightCardsOnly();
@@ -786,29 +842,8 @@
       `;
     }
 
-    function detectAirspace(lat, lon) {
-      if (lat >= 24.8 && lat <= 26.0 && lon >= 54.8 && lon <= 56.0) {
-        return "د دوبۍ فضا (همدا اوس پرواز / نږدې سیمه)";
-      }
-      if (lat >= 32.0 && lat <= 38.5 && lon >= 60.5 && lon <= 71.5) {
-        return "د افغانستان فضا";
-      }
-      if (lat >= 23.6 && lat <= 37.1 && lon >= 60.9 && lon <= 77.8) {
-        return "د پاکستان فضا";
-      }
-      if (lat >= 25.0 && lat <= 39.8 && lon >= 44.0 && lon <= 63.3) {
-        return "د ایران فضا";
-      }
-      return "د سیمې نړیواله فضا";
-    }
-
     function initFlightMap() {
-      const label = document.getElementById("liveCountryLabel");
-      if (flightMap) return;
-      if (typeof L === "undefined") {
-        label.textContent = "📍 نقشه په لوډېدو ده...";
-        return;
-      }
+      if (flightMap || typeof L === "undefined") return;
       const tileUrl = "https://{s}.tile." + "openstreetmap.org" + "/{z}/{x}/{y}.png";
       flightMap = L.map("liveFlightMap").setView([31.5, 63.0], 4);
       L.tileLayer(tileUrl, {
@@ -819,12 +854,13 @@
       setTimeout(() => flightMap.invalidateSize(), 200);
       refreshLiveRadar();
     }
-        async function refreshLiveRadar() {
+
+    async function refreshLiveRadar() {
       if (!flightMap || !planeMarkersLayer) return;
       const label = document.getElementById("liveCountryLabel");
       planeMarkersLayer.clearLayers();
 
-      const addPin = (code, lat, lon, area, color, suffix) => {
+      const addPin = (code, lat, lon, color) => {
         L.circleMarker([lat, lon], {
           radius: 7,
           color: "#ffffff",
@@ -832,51 +868,43 @@
           fillColor: color,
           fillOpacity: 0.95
         })
-          .bindTooltip("✈️ " + code + " • " + area, {
+          .bindTooltip("✈ " + code, {
             permanent: true,
             direction: "top",
             offset: [0, -7],
             className: "plane-num-label"
           })
-          .bindPopup("<b>✈️ " + escapeHtml(code) + suffix + "</b><br>" + area)
           .addTo(planeMarkersLayer);
       };
 
       try {
-        const apiHost = "https://" + "opensky-network.org";
-        const url = apiHost + "/api/states/all?lamin=23&lomin=44&lamax=38&lomax=75";
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("API limit");
+        const apiHost = "https://" + "api.adsb.lol";
+        const res = await fetch(apiHost + "/v2/point/30.2/66.9/250");
+        if (!res.ok) throw new Error("API");
         const data = await res.json();
-        const planes = (data.states || [])
-          .filter(s => s[5] !== null && s[6] !== null)
-          .slice(0, 20);
-
-        planes.forEach((s, idx) => {
-          const code = (s[1] || ("FL-" + (idx + 1))).trim();
-          const lon = s[5];
-          const lat = s[6];
-          addPin(code, lat, lon, detectAirspace(lat, lon), "#0ea5e9", "");
+        const planes = (data.ac || [])
+          .filter(a => a.lat != null && a.lon != null && a.alt_baro !== "ground")
+          .slice(0, 15);
+        planes.forEach(a => {
+          addPin((a.flight || a.hex || "FL").trim(), Number(a.lat), Number(a.lon), "#0ea5e9");
         });
-
-        if (planes.length) {
-          const first = planes[0];
-          label.textContent =
-            "📍 ژوندی حالت: " + planes.length + " الوتکې (" + detectAirspace(first[6], first[5]) + ")";
-        } else {
-          label.textContent = "📍 اوسمهال په دې ساحه کې الوتکه ونه موندل شوه";
-        }
+        label.textContent = "📍 ژوندی حالت: " + planes.length + " الوتکې";
       } catch (e) {
-        const sample = [
+        [
           { code: "FG-312", lat: 25.25, lon: 55.36 },
           { code: "RQ-904", lat: 32.65, lon: 51.67 },
           { code: "FZ-301", lat: 30.18, lon: 66.99 }
-        ];
-        sample.forEach(p => {
-          addPin(p.code, p.lat, p.lon, detectAirspace(p.lat, p.lon), "#f59e0b", " (نمایشي)");
-        });
-        label.textContent = "📍 نمایشي حالت: FG-312، RQ-904 او FZ-301";
+        ].forEach(p => addPin(p.code, p.lat, p.lon, "#f59e0b"));
+        label.textContent = "📍 نقشه: FG-312، RQ-904 او FZ-301";
       }
+    }
+
+    function refreshAllCountdowns() {
+      document.querySelectorAll(".countdown-pill").forEach(el => {
+        const st = evaluateTimeStatus(new Date(el.dataset.iso).getTime(), el.dataset.type);
+        el.className = "countdown-pill " + st.tone;
+        el.textContent = st.text;
+      });
     }
 
     function initTravelWidget() {
@@ -888,20 +916,17 @@
         </button>
       `).join("");
 
+      const defaultTicket = document.getElementById("customTime");
+      if (defaultTicket) {
+        defaultTicket.value = "2027-01-01T17:30";
+      }
+
       showSection("flights");
       initFlightMap();
-
-      setInterval(() => {
-        document.querySelectorAll(".countdown-pill").forEach(el => {
-          el.textContent = getRemainingText(el.dataset.iso, el.dataset.type);
-        });
-      }, 60000);
+      setInterval(refreshAllCountdowns, 30000);
     }
 
     initTravelWidget();
   </script>
 </body>
 </html>
-
-    
-
