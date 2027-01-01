@@ -20,7 +20,6 @@
       width: 100%;
       max-width: 460px;
       min-height: 495px;
-      height: auto;
       background: linear-gradient(180deg, #fbfdff 0%, #eef2f7 100%);
       border: 8px solid #cbd5e1;
       border-radius: 16px;
@@ -29,6 +28,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
     .brand {
@@ -38,8 +39,7 @@
       gap: 12px;
       direction: ltr;
       padding-bottom: 10px;
-      position: relative;
-      z-index: 4;
+      border-bottom: 2px solid #e2e8f0;
     }
     .logo-circle {
       width: 50px;
@@ -74,129 +74,126 @@
     }
     .lesson-area {
       flex: 1;
-      width: 56%;
-      margin-right: auto;
-      margin-left: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 14px;
-      padding: 6px 6px 14px 4px;
-      position: relative;
-      z-index: 3;
+      padding: 6px 4px;
     }
     .pair {
       position: relative;
-      padding: 5px 4px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #e2e8f0;
       cursor: pointer;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .pair.speaking { transform: scale(1.03); }
-    .pointer-hand {
-      display: none;
-      position: absolute;
-      right: -24px;
-      top: 8px;
-      font-size: 22px;
-      animation: pointBob 0.55s infinite alternate;
-    }
-    .pair.speaking .pointer-hand { display: inline-block; }
-    @keyframes pointBob {
-      from { transform: translate(0, 0) rotate(-18deg); }
-      to { transform: translate(-5px, -4px) rotate(-12deg); }
+    .pair.speaking {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+      transform: scale(1.01);
     }
     .en {
       direction: ltr;
       text-align: left;
-      font-size: 16.5px;
+      font-size: 19px;
       font-weight: bold;
       color: #0f172a;
-      line-height: 1.28;
-      min-height: 22px;
+      line-height: 1.3;
+      min-height: 24px;
     }
     .ps {
       direction: rtl;
       text-align: right;
-      font-size: 15px;
+      font-size: 17px;
       font-weight: bold;
-      color: #1e293b;
-      margin-top: 3px;
-      line-height: 1.4;
-      padding-left: 6px;
+      color: #1e3a8a;
+      margin-top: 5px;
+      line-height: 1.45;
     }
-    .presenter-stage {
-      position: absolute;
-      right: -4px;
-      bottom: 0;
-      width: 170px;
-      height: 265px;
-      z-index: 2;
-      pointer-events: none;
+    /* تور بکس: ستاسو ګرد قفل شوی عکس + سټوډیو مایک + پښتو پیغام */
+    .speaker-card {
+      background: #0f172a;
+      border: 1.5px solid #1e293b;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       user-select: none;
       -webkit-user-select: none;
-      -webkit-touch-callout: none;
     }
-    .presenter-img {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 165px;
-      height: 255px;
+    .avatar-mic-wrap {
+      position: relative;
+      width: 82px;
+      height: 76px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      pointer-events: none;
+    }
+    .avatar-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2.5px solid #64748b;
+      overflow: hidden;
+      background: #1e293b;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: top center;
-      border-top-left-radius: 90px;
-      border-top-right-radius: 36px;
-      border-top: 3px solid #cbd5e1;
-      border-left: 3px solid #cbd5e1;
-      box-shadow: -6px 0 20px rgba(15, 23, 42, 0.22);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: block;
+      pointer-events: none;
+      -webkit-touch-callout: none;
     }
-    .board.talking .presenter-img {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: -6px 0 26px rgba(14, 165, 233, 0.35);
+    .board.talking .avatar-circle {
+      border-color: #facc15;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.28);
+      transform: scale(1.04);
     }
-    /* د سټوډیو مایکروفون جوړښت */
-    .studio-mic {
+    .mic-badge {
       position: absolute;
-      left: 6px;
+      left: 0;
       bottom: 0;
-      width: 74px;
-      height: 112px;
-      z-index: 4;
+      width: 34px;
+      height: 44px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: center;
     }
     .mic-wave {
       position: absolute;
-      top: 10px;
+      top: 4px;
       left: 50%;
-      width: 44px;
-      height: 44px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      border: 2.5px solid #0ea5e9;
-      transform: translateX(-50%) scale(0.8);
+      border: 2px solid #facc15;
+      transform: translateX(-50%) scale(0.75);
       opacity: 0;
     }
     .board.talking .mic-wave {
-      animation: micPulse 0.9s infinite ease-out;
+      animation: micPulse 0.85s infinite ease-out;
     }
     @keyframes micPulse {
-      0% { transform: translateX(-50%) scale(0.75); opacity: 0.9; border-color: #facc15; }
-      100% { transform: translateX(-50%) scale(1.65); opacity: 0; border-color: #0ea5e9; }
+      0% { transform: translateX(-50%) scale(0.75); opacity: 0.95; border-color: #facc15; }
+      100% { transform: translateX(-50%) scale(1.75); opacity: 0; border-color: #0ea5e9; }
     }
     .talk-status {
-      width: 100%;
-      max-width: 460px;
-      background: #1e293b;
+      flex: 1;
       color: #fde047;
-      border: 1px solid #334155;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: bold;
-      padding: 8px 10px;
-      border-radius: 10px;
-      text-align: center;
+      line-height: 1.55;
+      text-align: right;
+      direction: rtl;
     }
     .jump-bar {
       width: 100%;
@@ -286,24 +283,27 @@
 
     <div class="lesson-area" id="lessonArea"></div>
 
-    <div class="presenter-stage">
-      <img class="presenter-img" src="me.jpg" alt="" draggable="false">
-      <div class="studio-mic" aria-hidden="true">
-        <span class="mic-wave"></span>
-        <svg viewBox="0 0 80 120" width="66" height="102">
-          <rect x="26" y="14" width="28" height="44" rx="14" fill="#1e293b" stroke="#facc15" stroke-width="2.5"></rect>
-          <line x1="30" y1="26" x2="50" y2="26" stroke="#94a3b8" stroke-width="2"></line>
-          <line x1="30" y1="34" x2="50" y2="34" stroke="#94a3b8" stroke-width="2"></line>
-          <line x1="30" y1="42" x2="50" y2="42" stroke="#94a3b8" stroke-width="2"></line>
-          <path d="M18 42 C18 68, 62 68, 62 42" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"></path>
-          <line x1="40" y1="62" x2="40" y2="108" stroke="#0f172a" stroke-width="5"></line>
-          <rect x="18" y="106" width="44" height="10" rx="5" fill="#0f172a"></rect>
-        </svg>
+    <div class="speaker-card">
+      <div class="avatar-mic-wrap" aria-hidden="true">
+        <div class="avatar-circle">
+          <img src="me.jpg" alt="" draggable="false">
+        </div>
+        <div class="mic-badge">
+          <span class="mic-wave"></span>
+          <svg viewBox="0 0 40 54" width="28" height="38">
+            <rect x="12" y="4" width="16" height="24" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="2.4"></rect>
+            <line x1="15" y1="11" x2="25" y2="11" stroke="#cbd5e1" stroke-width="1.6"></line>
+            <line x1="15" y1="16" x2="25" y2="16" stroke="#cbd5e1" stroke-width="1.6"></line>
+            <line x1="15" y1="21" x2="25" y2="21" stroke="#cbd5e1" stroke-width="1.6"></line>
+            <path d="M7 20 C7 34, 33 34, 33 20" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"></path>
+            <line x1="20" y1="31" x2="20" y2="47" stroke="#facc15" stroke-width="3"></line>
+            <rect x="10" y="46" width="20" height="5" rx="2.5" fill="#facc15"></rect>
+          </svg>
+        </div>
       </div>
+      <div class="talk-status" id="talkStatus">ټولې ۲۰,۰۰۰ انګلیسي او پښتو جملې چمتو دي — «▶ درس پیل کړه» ووهئ</div>
     </div>
   </div>
-
-  <div class="talk-status" id="talkStatus">ټولې ۲۰,۰۰۰ جملې چمتو دي — «▶ درس پیل کړه» ووهئ</div>
 
   <div class="jump-bar">
     <span id="counterLabel">درس 1 / 10000 (جمله 1–2 / 20000)</span>
@@ -473,7 +473,6 @@
       const area = document.getElementById("lessonArea");
       area.innerHTML = pairList.map((item, i) => `
         <div class="pair ${i === highlightIdx ? "speaking" : ""}" onclick="saySingle(${i}, 0.9)">
-          <span class="pointer-hand">👆</span>
           <div class="en" id="en-${i}">${item.en}</div>
           <div class="ps">${item.ps}</div>
         </div>
@@ -505,7 +504,7 @@
       await speakPromise(item.ps, 0.92, "ps-AF");
       board.classList.remove("talking");
       render(-1);
-      status.textContent = "اوس پر «🎤 ته یې ووایه» کلیک وکړئ او جمله تکرار کړئ";
+      status.textContent = "✅ درس بشپړ شو — اوس یې په غږ تمرین کړئ";
     }
 
     async function startAutoLesson() {
