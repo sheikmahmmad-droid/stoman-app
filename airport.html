@@ -652,7 +652,12 @@
         </div>
       `;
     }
-       async function fetchAirlinePhoto(airline) {
+      async function fetchAirlinePhoto(airline) {
+      const low = String(airline || "").toLowerCase();
+      if (low.includes("ariana")) return "ariana.jpg";
+      if (low.includes("kam")) return "kamair.jpg";
+      if (low.includes("flydubai")) return "flydubai.jpg";
+
       const key = String(airline || "").trim();
       if (!key) return "";
       if (wikiPhotoCache[key] !== undefined) return wikiPhotoCache[key];
