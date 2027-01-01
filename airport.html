@@ -16,10 +16,32 @@
       background: linear-gradient(180deg, #041d4d 0%, #07388a 100%);
       color: #ffffff;
       min-height: 100vh;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 45, 105, 0.9);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
     }
 
     .main-travel-btn {
@@ -36,6 +58,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      text-align: right;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
@@ -137,7 +160,6 @@
       margin-bottom: 6px;
     }
 
-    /* د راتګ او تګ ټبونه */
     .flight-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -180,12 +202,61 @@
       margin-bottom: 12px;
     }
 
-    .flight-img {
+    .media-wrap {
       width: 100%;
-      height: 135px;
+      height: 155px;
+      position: relative;
+      overflow: hidden;
+      background: #0b2559;
+    }
+
+    .plane-banner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      position: relative;
+    }
+
+    .plane-banner::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      top: -45px;
+      left: -30px;
+    }
+
+    .plane-banner svg {
+      width: 82%;
+      max-height: 84px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .plane-banner-label {
+      color: #f0f9ff;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 6px;
+      direction: ltr;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flight-photo {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
-      background: #0b2559;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
     }
 
     .flight-body {
@@ -201,7 +272,7 @@
     }
 
     .airline-name {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: bold;
       color: #ffffff;
     }
@@ -248,7 +319,10 @@
 </head>
 <body>
 
-  <!-- اصلي تڼۍ -->
+  <div class="top-bar">
+    <a class="back-home-btn" href="index.html">→ بېرته اصلي پاڼې ته</a>
+  </div>
+
   <button class="main-travel-btn" type="button" onclick="toggleTravelPanel()">
     <div>
       <span>✈️ د سفر او هوايي ډګر ټول معلومات</span>
@@ -257,7 +331,6 @@
     <span id="btnArrow">▲</span>
   </button>
 
-  <!-- مکمل پینل -->
   <div class="travel-panel open" id="travelPanel">
     <div class="panel-header">
       <h2>د کابل نړیوال هوايي ډګر</h2>
@@ -269,31 +342,21 @@
   </div>
 
   <script>
-    // که عکس لوډ نه شي، نو دا ځای‌نیونکې الوتکه ښکاري
-    function makePlaneFallback(label, color1, color2) {
-      const svg = `
-        <svg xmlns="http://w3.org" width="600" height="240" viewBox="0 0 600 240">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${color1}"/>
-              <stop offset="100%" stop-color="${color2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="240" fill="url(#g)"/>
-          <circle cx="510" cy="55" r="70" fill="rgba(255,255,255,0.08)"/>
-          <path d="M120 135 L255 112 L330 58 L355 62 L305 110 L425 102 L465 82 L485 88 L455 118 L480 128 L458 138 L420 128 L302 136 L348 184 L322 188 L250 138 L120 145 Z" fill="#ffffff" opacity="0.95"/>
-          <text x="30" y="212" fill="#e0f2fe" font-family="Tahoma, Arial" font-size="22" font-weight="bold">${label}</text>
-        </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    function makePlaneBanner(label, color1, color2) {
+      return `
+        <div class="plane-banner" style="background: linear-gradient(135deg, ${color1}, ${color2});">
+          <svg viewBox="0 0 600 180" aria-hidden="true">
+            <path d="M120 105 L255 82 L330 28 L355 32 L305 80 L425 72 L465 52 L485 58 L455 88 L480 98 L458 108 L420 98 L302 106 L348 154 L322 158 L250 108 L120 115 Z" fill="#ffffff" opacity="0.96"></path>
+          </svg>
+          <div class="plane-banner-label">${escapeHtml(label)}</div>
+        </div>
+      `;
     }
 
-    // د بېلګې نېټه او وخت جوړول (له اوس څخه څو ساعته وروسته)
     function offsetDateTime(hoursAhead) {
-      const d = new Date(Date.now() + hoursAhead * 3600 * 1000);
-      return d.toISOString();
+      return new Date(Date.now() + hoursAhead * 3600 * 1000).toISOString();
     }
 
-    // د بېلګې الوتنې: دلته خپل ریښتیني نومونه، نېټې، وختونه او د عکس لینکونه بدلولی شئ
     const flightsData = {
       arrivals: [
         {
@@ -301,7 +364,11 @@
           airline: "اریانا افغان هوايي شرکت (Ariana)",
           route: "له دوبۍ څخه کابل ته",
           targetISO: offsetDateTime(2),
-          image: makePlaneFallback("Ariana Afghan Airlines • FG-312", "#0f3d91", "#0284c7"),
+          photoUrl: "",
+          commonsFile: "File:Ariana Afghan Airlines Boeing 737-800 Ates-1.jpg",
+          bannerLabel: "Ariana Afghan Airlines - FG-312",
+          color1: "#0f3d91",
+          color2: "#0284c7",
           status: "په لاره ده"
         },
         {
@@ -309,7 +376,11 @@
           airline: "کام ایر (Kam Air)",
           route: "له استانبول څخه کابل ته",
           targetISO: offsetDateTime(3.5),
-          image: makePlaneFallback("Kam Air • RQ-904", "#9a3412", "#f59e0b"),
+          photoUrl: "",
+          commonsFile: "File:Kam Air Boeing 737-500 (UR-BAA) at Kharkiv Airport.jpg",
+          bannerLabel: "Kam Air - RQ-904",
+          color1: "#9a3412",
+          color2: "#f59e0b",
           status: "پر وخت"
         },
         {
@@ -317,7 +388,11 @@
           airline: "فلای دوبۍ (flydubai)",
           route: "له دوبۍ څخه کابل ته",
           targetISO: offsetDateTime(6),
-          image: makePlaneFallback("flydubai • FZ-301", "#0c4a6e", "#0ea5e9"),
+          photoUrl: "",
+          commonsFile: "File:FlyDubai, A6-FMB, Boeing 737-8 MAX (30728990597).jpg",
+          bannerLabel: "flydubai - FZ-301",
+          color1: "#0c4a6e",
+          color2: "#0ea5e9",
           status: "مهالوېش شوې"
         }
       ],
@@ -327,7 +402,11 @@
           airline: "اریانا افغان هوايي شرکت (Ariana)",
           route: "له کابل څخه دوبۍ ته (واپس پرواز)",
           targetISO: offsetDateTime(4.5),
-          image: makePlaneFallback("Ariana Return • FG-313", "#1e3a8a", "#2563eb"),
+          photoUrl: "",
+          commonsFile: "File:Ariana Afghan Airlines Boeing 737-800 Ates-1.jpg",
+          bannerLabel: "Ariana Return - FG-313",
+          color1: "#1e3a8a",
+          color2: "#2563eb",
           status: "چیک-ان خلاص دی"
         },
         {
@@ -335,7 +414,11 @@
           airline: "کام ایر (Kam Air)",
           route: "له کابل څخه استانبول ته (واپس پرواز)",
           targetISO: offsetDateTime(7),
-          image: makePlaneFallback("Kam Air Return • RQ-905", "#7c2d12", "#ea580c"),
+          photoUrl: "",
+          commonsFile: "File:Kam Air Boeing 737-500 (UR-BAA) at Kharkiv Airport.jpg",
+          bannerLabel: "Kam Air Return - RQ-905",
+          color1: "#7c2d12",
+          color2: "#ea580c",
           status: "پر وخت"
         },
         {
@@ -343,7 +426,11 @@
           airline: "فلای دوبۍ (flydubai)",
           route: "له کابل څخه دوبۍ ته (واپس پرواز)",
           targetISO: offsetDateTime(26),
-          image: makePlaneFallback("flydubai Return • FZ-302", "#075985", "#06b6d4"),
+          photoUrl: "",
+          commonsFile: "File:FlyDubai, A6-FMB, Boeing 737-8 MAX (30728990597).jpg",
+          bannerLabel: "flydubai Return - FZ-302",
+          color1: "#075985",
+          color2: "#06b6d4",
           status: "د سبا پرواز"
         }
       ]
@@ -412,6 +499,15 @@
     let currentSection = "flights";
     let currentTab = "arrivals";
     let searchQuery = "";
+    const resolvedPhotoCache = {};
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function formatDate(iso) {
       const d = new Date(iso);
@@ -422,7 +518,9 @@
       const d = new Date(iso);
       let h = d.getHours();
       const m = String(d.getMinutes()).padStart(2, "0");
-      const period = h >= 12 ? "ماښام/غرمه" : "سهار";
+      let period = "سهار";
+      if (h >= 12 && h < 17) period = "غرمه";
+      else if (h >= 17) period = "ماښام/شپه";
       h = h % 12 || 12;
       return `${h}:${m} (${period})`;
     }
@@ -437,7 +535,9 @@
       const hours = Math.floor((totalMins % (60 * 24)) / 60);
       const mins = totalMins % 60;
       const action = type === "arrivals" ? "راتګ ته پاتې وخت:" : "واپس پرواز ته پاتې وخت:";
-      if (days > 0) return `${action} ${days} ورځ، ${hours} ساعته او ${mins} دقیقې`;
+      if (days > 0) {
+        return `${action} ${days} ورځ، ${hours} ساعته او ${mins} دقیقې`;
+      }
       return `${action} ${hours} ساعته او ${mins} دقیقې`;
     }
 
@@ -454,31 +554,96 @@
     }
 
     function updateSearch(val) {
-      searchQuery = val.trim().toLowerCase();
-      renderFlightsBox();
+      searchQuery = val;
+      renderFlightCardsOnly();
     }
 
-    function renderFlightsBox() {
+    async function fetchCommonsThumb(fileTitle) {
+      if (!fileTitle) return "";
+      if (resolvedPhotoCache[fileTitle] !== undefined) {
+        return resolvedPhotoCache[fileTitle];
+      }
+      try {
+        const apiUrl =
+          "https://wikimedia.org" +
+          encodeURIComponent(fileTitle);
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        const pages = (data.query && data.query.pages) || {};
+        const firstKey = Object.keys(pages)[0];
+        const info = firstKey && pages[firstKey].imageinfo && pages[firstKey].imageinfo[0];
+        const url = (info && (info.thumburl || info.url)) || "";
+        resolvedPhotoCache[fileTitle] = url;
+        return url;
+      } catch (e) {
+        resolvedPhotoCache[fileTitle] = "";
+        return "";
+      }
+    }
+
+    async function hydrateFlightPhotos() {
+      const imgs = document.querySelectorAll("img.flight-photo[data-commons]");
+      for (const img of imgs) {
+        const direct = img.getAttribute("data-direct");
+        const commons = img.getAttribute("data-commons");
+        const url = direct || (await fetchCommonsThumb(commons));
+        if (url) {
+          img.src = url;
+        } else {
+          img.remove();
+        }
+      }
+    }
+
+    function buildFlightMedia(flight) {
+      const fallback = makePlaneBanner(flight.bannerLabel, flight.color1, flight.color2);
+      const direct = (flight.photoUrl || "").trim();
+      const commons = (flight.commonsFile || "").trim();
+      if (!direct && !commons) {
+        return `<div class="media-wrap">${fallback}</div>`;
+      }
+      const cached = direct || resolvedPhotoCache[commons] || "";
+      return `
+        <div class="media-wrap">
+          ${fallback}
+          <img
+            class="flight-photo"
+            ${cached ? `src="${escapeHtml(cached)}"` : ""}
+            data-direct="${escapeHtml(direct)}"
+            data-commons="${escapeHtml(commons)}"
+            alt="${escapeHtml(flight.airline)}"
+            onerror="this.remove()"
+          >
+        </div>
+      `;
+    }
+
+    function renderFlightCardsOnly() {
+      const container = document.getElementById("flightCardsList");
+      if (!container) return;
+
+      const q = searchQuery.trim().toLowerCase();
       const list = flightsData[currentTab].filter(f =>
-        f.airline.toLowerCase().includes(searchQuery) ||
-        f.id.toLowerCase().includes(searchQuery) ||
-        f.route.toLowerCase().includes(searchQuery)
+        f.airline.toLowerCase().includes(q) ||
+        f.id.toLowerCase().includes(q) ||
+        f.route.toLowerCase().includes(q)
       );
 
-      const cardsHtml = list.length
+      container.innerHTML = list.length
         ? list.map(f => `
             <div class="flight-card">
-              <img class="flight-img" src="${f.image}" alt="${f.airline}">
+              ${buildFlightMedia(f)}
               <div class="flight-body">
                 <div class="flight-top">
-                  <div class="airline-name">${f.airline}</div>
-                  <span class="status-badge">${f.status}</span>
+                  <div class="airline-name">${escapeHtml(f.airline)}</div>
+                  <span class="status-badge">${escapeHtml(f.status)}</span>
                 </div>
                 <div class="meta-row">
-                  <div><strong>شمېره:</strong> ${f.id}</div>
+                  <div><strong>شمېره:</strong> ${escapeHtml(f.id)}</div>
                   <div><strong>نېټه:</strong> ${formatDate(f.targetISO)}</div>
                   <div><strong>وخت:</strong> ${formatTime(f.targetISO)}</div>
-                  <div><strong>لوری:</strong> ${f.route}</div>
+                  <div><strong>لوری:</strong> ${escapeHtml(f.route)}</div>
                 </div>
                 <div class="countdown-pill" data-iso="${f.targetISO}" data-type="${currentTab}">
                   ${getRemainingText(f.targetISO, currentTab)}
@@ -488,6 +653,10 @@
           `).join("")
         : `<p>په دې نوم کومه الوتنه ونه موندل شوه.</p>`;
 
+      hydrateFlightPhotos();
+    }
+
+    function renderFlightsBox() {
       document.getElementById("detailsBox").innerHTML = `
         <div class="flight-tabs">
           <button type="button" class="tab-btn ${currentTab === "arrivals" ? "active" : ""}" onclick="switchFlightTab('arrivals')">
@@ -497,10 +666,11 @@
             🛫 واپس تلونکې الوتکې
           </button>
         </div>
-        <input class="search-input" type="text" value="${searchQuery}" oninput="updateSearch(this.value)" placeholder="د الوتکې نوم، شمېره یا ښار ولټوئ...">
-        <div class="demo-note">یادونه: دا وختونه او نېټې د بېلګې په توګه دي؛ د ریښتینو پروازونو لپاره یې په <code>flightsData</code> کې بدلولی یا له API سره نښلولی شئ.</div>
-        ${cardsHtml}
+        <input class="search-input" type="text" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="د الوتکې نوم، شمېره یا ښار ولټوئ...">
+        <div class="demo-note">یادونه: دا وختونه او نېټې د بېلګې په توګه دي؛ د ریښتینو پروازونو لپاره یې په <code>flightsData</code> کې بدلولی شئ.</div>
+        <div id="flightCardsList"></div>
       `;
+      renderFlightCardsOnly();
     }
 
     function showSection(id) {
@@ -523,9 +693,9 @@
 
       const item = travelSections.find(s => s.id === id);
       if (!item) return;
-      const listHtml = item.points.map(p => `<li>${p}</li>`).join("");
+      const listHtml = item.points.map(p => `<li>${escapeHtml(p)}</li>`).join("");
       document.getElementById("detailsBox").innerHTML = `
-        <h3>${item.icon} ${item.title}</h3>
+        <h3>${item.icon} ${escapeHtml(item.title)}</h3>
         <ul>${listHtml}</ul>
       `;
     }
@@ -535,13 +705,12 @@
       grid.innerHTML = travelSections.map(item => `
         <button type="button" class="service-card" data-id="${item.id}" onclick="showSection('${item.id}')">
           <span class="service-icon">${item.icon}</span>
-          <span class="service-title">${item.title}</span>
+          <span class="service-title">${escapeHtml(item.title)}</span>
         </button>
       `).join("");
 
       showSection("flights");
 
-      // هره دقیقه پاتې وخت په اتومات ډول تازه کوي
       setInterval(() => {
         document.querySelectorAll(".countdown-pill").forEach(el => {
           el.textContent = getRemainingText(el.dataset.iso, el.dataset.type);
