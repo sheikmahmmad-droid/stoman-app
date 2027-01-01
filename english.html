@@ -110,12 +110,22 @@
       background: rgba(255, 255, 255, 0.94);
       border: 2px solid #e2e8f0;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .pair.speaking {
       border-color: #0284c7;
       box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
       transform: scale(1.01);
+    }
+    .pair.is-correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+    .pair.is-wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
     }
     .en {
       direction: ltr;
@@ -141,7 +151,7 @@
     }
     .speaker-card {
       background: #0f172a;
-      border: 1.5px solid #1e293b;
+      border: 2px solid #1e293b;
       border-radius: 16px;
       padding: 10px 12px;
       display: flex;
@@ -149,6 +159,21 @@
       gap: 12px;
       user-select: none;
       -webkit-user-select: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .speaker-card.is-correct {
+      background: #14532d;
+      border-color: #22c55e;
+    }
+    .speaker-card.is-correct .talk-status {
+      color: #bbf7d0;
+    }
+    .speaker-card.is-wrong {
+      background: #7f1d1d;
+      border-color: #ef4444;
+    }
+    .speaker-card.is-wrong .talk-status {
+      color: #fecaca;
     }
     .avatar-circle {
       width: 72px;
@@ -278,7 +303,7 @@
 
     <div class="lesson-area" id="lessonArea"></div>
 
-    <div class="speaker-card">
+    <div class="speaker-card" id="speakerCard">
       <div class="avatar-circle" aria-hidden="true">
         <img src="me.jpg" alt="" draggable="false">
       </div>
@@ -483,6 +508,23 @@
     let activePair = 0;
     let lessonRunToken = 0;
 
+    function clearResultColors() {
+      const card = document.getElementById("speakerCard");
+      if (card) card.classList.remove("is-correct", "is-wrong");
+      document.querySelectorAll(".pair").forEach(el => {
+        el.classList.remove("is-correct", "is-wrong");
+      });
+    }
+
+    function applyResultColor(pairIdx, isCorrect) {
+      clearResultColors();
+      const cls = isCorrect ? "is-correct" : "is-wrong";
+      const card = document.getElementById("speakerCard");
+      if (card) card.classList.add(cls);
+      const pairs = document.querySelectorAll(".pair");
+      if (pairs[pairIdx]) pairs[pairIdx].classList.add(cls);
+    }
+
     function buildSentenceById(id) {
       const n = ((id % TOTAL_SENTENCES) + TOTAL_SENTENCES) % TOTAL_SENTENCES;
       const s = subjects[n % subjects.length];
@@ -527,6 +569,7 @@
       ++lessonRunToken;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("board").classList.remove("talking");
+      clearResultColors();
       currentStage = stage;
       activePair = 0;
       document.querySelectorAll(".stage-btn").forEach(btn => {
@@ -625,6 +668,7 @@
 
     async function saySingle(i, rate) {
       const myToken = ++lessonRunToken;
+      clearResultColors();
       activePair = i;
       const item = getCurrentPairList()[i];
       if (!item) return;
@@ -647,6 +691,7 @@
 
     async function startAutoLesson() {
       const myToken = ++lessonRunToken;
+      clearResultColors();
       const pairList = getCurrentPairList();
       const board = document.getElementById("board");
       const status = document.getElementById("talkStatus");
@@ -695,6 +740,7 @@
       ++lessonRunToken;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("board").classList.remove("talking");
+      clearResultColors();
       const status = document.getElementById("talkStatus");
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
@@ -702,22 +748,28 @@
         return;
       }
       const list = getCurrentPairList();
-      const target = list[activePair] || list[0];
+      const targetIdx = list[activePair] ? activePair : 0;
+      const target = list[targetIdx];
       const rec = new SR();
       rec.lang = "en-US";
       rec.interimResults = false;
       status.textContent = "اوس ووایه: " + target.speakEn;
       rec.onresult = event => {
         const spoken = event.results[0][0].transcript;
-        if (normalizeText(spoken) && normalizeText(target.speakEn).includes(normalizeText(spoken))) {
-          status.textContent = "✅ آفرین! سمه دې وویله: " + spoken;
+        const cleanSpoken = normalizeText(spoken);
+        const cleanTarget = normalizeText(target.speakEn);
+        if (cleanSpoken && (cleanSpoken === cleanTarget || cleanTarget.includes(cleanSpoken))) {
+          applyResultColor(targetIdx, true);
+          status.textContent = "✅ سم دی! آفرین: " + spoken;
           speakPromise("Great job!", 0.95, "en-US");
         } else {
-          status.textContent = "🔁 تا وویل: «" + spoken + "» — بیا هڅه وکړه: " + target.speakEn;
+          applyResultColor(targetIdx, false);
+          status.textContent = "❌ غلط شو! تا وویل: «" + spoken + "» — سم تلفظ: " + target.speakEn;
         }
       };
       rec.onerror = () => {
-        status.textContent = "غږ ونه نیول شو — براوزر ته د غږ اجازه ورکړئ";
+        applyResultColor(targetIdx, false);
+        status.textContent = "❌ غږ ونه نیول شو — براوزر ته د غږ اجازه ورکړئ";
       };
       rec.start();
     }
@@ -726,6 +778,7 @@
       ++lessonRunToken;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("board").classList.remove("talking");
+      clearResultColors();
       const val = parseInt(document.getElementById("jumpInput").value, 10);
       if (Number.isNaN(val)) return;
       const total = getStageTotalLessons();
@@ -739,6 +792,7 @@
       const en = document.getElementById("newEn").value.trim();
       const ps = document.getElementById("newPs").value.trim();
       if (!en || !ps) return;
+      clearResultColors();
       customLessons.push([{ display: en, speakEn: en, ps }]);
       currentStage = "sent";
       document.querySelectorAll(".stage-btn").forEach(btn => {
@@ -756,6 +810,7 @@
       ++lessonRunToken;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("board").classList.remove("talking");
+      clearResultColors();
       const total = getStageTotalLessons();
       stagePositions[currentStage] = (stagePositions[currentStage] + step + total) % total;
       activePair = 0;
