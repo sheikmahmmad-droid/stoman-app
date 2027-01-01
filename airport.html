@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>د سفر او هوايي ډګر ټول معلومات</title>
+  <link rel="stylesheet" href="https://unpkg.com">
+  <script src="https://unpkg.com"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -28,6 +30,18 @@
       margin-bottom: 12px;
       display: flex;
       justify-content: flex-start;
+    }
+
+    .plane-num-label {
+      background: rgba(4, 29, 77, 0.92);
+      color: #fde047;
+      border: 1px solid #38bdf8;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: bold;
+      direction: ltr;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
     .back-home-btn {
@@ -315,6 +329,44 @@
       border-radius: 8px;
       margin-bottom: 10px;
     }
+
+    .radar-box {
+      margin-top: 14px;
+    }
+
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .radar-label {
+      font-size: 12.5px;
+      color: #7dd3fc;
+    }
+
+    .radar-btn {
+      background: #0ea5e9;
+      color: #041d4d;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #liveFlightMap {
+      height: 290px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      overflow: hidden;
+      background: #0b2559;
+    }
   </style>
 </head>
 <body>
@@ -326,7 +378,7 @@
   <button class="main-travel-btn" type="button" onclick="toggleTravelPanel()">
     <div>
       <span>✈️ د سفر او هوايي ډګر ټول معلومات</span>
-      <span class="sub">راتلونکې او واپس تلونکې الوتکې، نوم، عکس، نېټه او وخت</span>
+      <span class="sub">راتلونکې او واپس تلونکې الوتکې، نوم، عکس، نېټه، وخت او ژوندۍ نقشه</span>
     </div>
     <span id="btnArrow">▲</span>
   </button>
@@ -339,9 +391,25 @@
 
     <div class="services-grid" id="servicesGrid"></div>
     <div class="details-box" id="detailsBox"></div>
+
+    <div class="radar-box">
+      <div class="radar-header">
+        <strong id="liveCountryLabel" class="radar-label">📍 ژوندۍ نقشه: چمتو ده</strong>
+        <button type="button" class="radar-btn" onclick="refreshLiveRadar()">🔄 رادار تازه کول</button>
+      </div>
+      <div id="liveFlightMap"></div>
+    </div>
   </div>
 
   <script>
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function makePlaneBanner(label, color1, color2) {
       return `
         <div class="plane-banner" style="background: linear-gradient(135deg, ${color1}, ${color2});">
@@ -496,18 +564,11 @@
       }
     ];
 
-    let currentSection = "flights";
     let currentTab = "arrivals";
     let searchQuery = "";
     const resolvedPhotoCache = {};
-
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    let flightMap = null;
+    let planeMarkersLayer = null;
 
     function formatDate(iso) {
       const d = new Date(iso);
@@ -546,6 +607,9 @@
       const arrow = document.getElementById("btnArrow");
       const isOpen = panel.classList.toggle("open");
       arrow.textContent = isOpen ? "▲" : "▼";
+      if (isOpen && flightMap) {
+        setTimeout(() => flightMap.invalidateSize(), 150);
+      }
     }
 
     function switchFlightTab(tab) {
@@ -674,7 +738,6 @@
     }
 
     function showSection(id) {
-      currentSection = id;
       document.querySelectorAll(".service-card").forEach(card => {
         card.classList.toggle("active", card.dataset.id === id);
       });
@@ -700,6 +763,100 @@
       `;
     }
 
+    function detectAirspace(lat, lon) {
+      if (lat >= 24.8 && lat <= 26.0 && lon >= 54.8 && lon <= 56.0) {
+        return "د دوبۍ فضا (همدا اوس پرواز / نږدې سیمه)";
+      }
+      if (lat >= 32.0 && lat <= 38.5 && lon >= 60.5 && lon <= 71.5) {
+        return "د افغانستان فضا";
+      }
+      if (lat >= 23.6 && lat <= 37.1 && lon >= 60.9 && lon <= 77.8) {
+        return "د پاکستان فضا";
+      }
+      if (lat >= 25.0 && lat <= 39.8 && lon >= 44.0 && lon <= 63.3) {
+        return "د ایران فضا";
+      }
+      return "د سیمې نړیواله فضا";
+    }
+
+    function initFlightMap() {
+      if (flightMap || typeof L === "undefined") return;
+      flightMap = L.map("liveFlightMap").setView([31.5, 63.0], 4);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 12,
+        attribution: "© OpenStreetMap"
+      }).addTo(flightMap);
+      planeMarkersLayer = L.layerGroup().addTo(flightMap);
+      refreshLiveRadar();
+    }
+
+    async function refreshLiveRadar() {
+      if (!flightMap || !planeMarkersLayer) return;
+      const label = document.getElementById("liveCountryLabel");
+      planeMarkersLayer.clearLayers();
+      try {
+        const url = "https://opensky-network.org";
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("API limit");
+        const data = await res.json();
+        const planes = (data.states || []).filter(s => s[5] !== null && s[6] !== null).slice(0, 20);
+
+        planes.forEach((s, idx) => {
+          const code = (s[1] || `FL-${idx + 1}`).trim();
+          const lon = s[5];
+          const lat = s[6];
+          const area = detectAirspace(lat, lon);
+          L.circleMarker([lat, lon], {
+            radius: 6,
+            color: "#ffffff",
+            weight: 1.5,
+            fillColor: "#0ea5e9",
+            fillOpacity: 0.95
+          })
+            .bindTooltip(`✈️ ${escapeHtml(code)}`, {
+              permanent: true,
+              direction: "top",
+              offset: [0, -6],
+              className: "plane-num-label"
+            })
+            .bindPopup(`<b>✈️ ${escapeHtml(code)}</b><br>${area}`)
+            .addTo(planeMarkersLayer);
+        });
+
+        if (planes.length) {
+          const first = planes[0];
+          label.textContent = `📍 ژوندی حالت: ${planes.length} الوتکې (${detectAirspace(first[6], first[5])})`;
+        } else {
+          label.textContent = "📍 اوسمهال په دې ساحه کې الوتکه ونه موندل شوه";
+        }
+      } catch (e) {
+        const sample = [
+          { code: "FG-312", lat: 25.25, lon: 55.36 },
+          { code: "RQ-904", lat: 32.65, lon: 51.67 },
+          { code: "FZ-301", lat: 30.18, lon: 66.99 }
+        ];
+        sample.forEach(p => {
+          const area = detectAirspace(p.lat, p.lon);
+          L.circleMarker([p.lat, p.lon], {
+            radius: 7,
+            color: "#ffffff",
+            weight: 1.5,
+            fillColor: "#f59e0b",
+            fillOpacity: 0.95
+          })
+            .bindTooltip(`✈️ ${p.code}`, {
+              permanent: true,
+              direction: "top",
+              offset: [0, -6],
+              className: "plane-num-label"
+            })
+            .bindPopup(`<b>✈️ ${p.code} (نمایشي)</b><br>${area}`)
+            .addTo(planeMarkersLayer);
+        });
+        label.textContent = "📍 نمایشي حالت: دوبۍ، ایران او پاکستان";
+      }
+    }
+
     function initTravelWidget() {
       const grid = document.getElementById("servicesGrid");
       grid.innerHTML = travelSections.map(item => `
@@ -710,6 +867,7 @@
       `).join("");
 
       showSection("flights");
+      initFlightMap();
 
       setInterval(() => {
         document.querySelectorAll(".countdown-pill").forEach(el => {
