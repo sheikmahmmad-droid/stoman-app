@@ -103,16 +103,32 @@
       position: relative;
       width: 100%;
       height: 205px;
-      background: #5b7594;
+      background: linear-gradient(180deg, #4f7298 0%, #7d9ab8 100%);
       overflow: hidden;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .hero-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      display: none;
+      position: relative;
+      z-index: 2;
     }
+    .hero-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      z-index: 1;
+    }
+    .hero-fallback svg { width: 72%; max-height: 115px; opacity: 0.94; }
     .hero-dots {
       position: absolute;
       bottom: 10px;
@@ -120,6 +136,7 @@
       transform: translateX(-50%);
       display: flex;
       gap: 8px;
+      z-index: 3;
     }
     .hero-dot {
       width: 9px;
@@ -135,6 +152,20 @@
       color: #ffffff;
       font-size: 11px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      z-index: 3;
+    }
+    .pick-photo-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 4;
+      background: rgba(0, 0, 0, 0.58);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
     }
 
     .route-box {
@@ -313,7 +344,14 @@
     </div>
 
     <div class="hero-wrap" onclick="nextPhoto()">
-      <img id="heroImg" alt="Aircraft photo">
+      <div class="hero-fallback">
+        <svg viewBox="0 0 600 180" aria-hidden="true">
+          <path d="M120 105 L255 82 L330 28 L355 32 L305 80 L425 72 L465 52 L485 58 L455 88 L480 98 L458 108 L420 98 L302 106 L348 154 L322 158 L250 108 L120 115 Z" fill="#ffffff"></path>
+        </svg>
+      </div>
+      <img id="heroImg" alt="Aircraft photo" onload="this.style.display='block'" onerror="this.style.display='none'">
+      <button type="button" class="pick-photo-btn" onclick="event.stopPropagation(); document.getElementById('photoPicker').click()">📷 Photo</button>
+      <input type="file" id="photoPicker" accept="image/*" style="display:none" onchange="useLocalPhoto(event)">
       <span class="hero-credit" id="heroCredit">© Ariana Afghan Airlines</span>
       <div class="hero-dots" id="heroDots"></div>
     </div>
@@ -500,6 +538,21 @@
     let map = null;
     let mapLayer = null;
 
+    function useLocalPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const entry = { url: dataUrl, credit: "© " + curFlight.airline };
+        photoList = [entry].concat(photoList);
+        photoCache[curFlight.searchQuery] = photoList;
+        photoIdx = 0;
+        renderPhoto();
+      };
+      reader.readAsDataURL(file);
+    }
+
     async function fetchPhotos(query, fallbackLabel) {
       if (photoCache[query]) {
         photoList = photoCache[query];
@@ -507,6 +560,10 @@
         renderPhoto();
         return;
       }
+      photoList = [];
+      document.getElementById("heroImg").style.display = "none";
+      document.getElementById("heroCredit").textContent = "© " + fallbackLabel;
+      document.getElementById("heroDots").innerHTML = "";
       try {
         const host = "https://" + "commons.wikimedia.org";
         const path =
@@ -535,7 +592,8 @@
     function renderPhoto() {
       if (!photoList.length) return;
       const item = photoList[photoIdx];
-      document.getElementById("heroImg").src = item.url;
+      const img = document.getElementById("heroImg");
+      img.src = item.url;
       document.getElementById("heroCredit").textContent = item.credit;
       document.getElementById("heroDots").innerHTML = photoList
         .map((_, i) => `<span class="hero-dot ${i === photoIdx ? "active" : ""}"></span>`)
@@ -586,6 +644,24 @@
         fillColor: "#38bdf8",
         fillOpacity: 1
       }).bindTooltip(f.to.city + " (" + f.to.code + ")").addTo(mapLayer);
+
+      const nearby = [
+        { lat: 33.95, lon: 67.85, rot: 300 },
+        { lat: 33.15, lon: 67.55, rot: 215 },
+        { lat: 32.85, lon: 67.95, rot: 145 },
+        { lat: 31.85, lon: 68.75, rot: 50 },
+        { lat: 33.40, lon: 69.95, rot: 85 },
+        { lat: 30.25, lon: 66.95, rot: 15 }
+      ];
+      nearby.forEach(n => {
+        const yIcon = L.divIcon({
+          className: "",
+          html: `<div style="font-size:19px;color:#f5b400;text-shadow:0 0 2px #000;transform:rotate(${n.rot - 90}deg)">✈</div>`,
+          iconSize: [20, 20],
+          iconAnchor: [10, 10]
+        });
+        L.marker([n.lat, n.lon], { icon: yIcon }).addTo(mapLayer);
+      });
 
       const planeIcon = L.divIcon({
         className: "",
