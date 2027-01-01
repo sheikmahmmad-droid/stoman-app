@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stoman English Academy</title>
+  <title>Stoman English Academy - 20,000 جملې</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
     body {
@@ -14,7 +14,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
     .board {
       width: 100%;
@@ -23,7 +23,7 @@
       background: linear-gradient(180deg, #fbfdff 0%, #eef2f7 100%);
       border: 8px solid #cbd5e1;
       border-radius: 16px;
-      padding: 18px 18px 0;
+      padding: 16px 16px 0;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -36,13 +36,13 @@
       justify-content: center;
       gap: 12px;
       direction: ltr;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       position: relative;
       z-index: 3;
     }
     .logo-circle {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: #1e3a8a;
       color: #facc15;
@@ -50,59 +50,55 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 25px;
       flex-shrink: 0;
     }
     .brand-divider {
       width: 2.5px;
-      height: 46px;
+      height: 44px;
       background: #0f172a;
     }
     .brand-title {
-      font-size: 27px;
+      font-size: 26px;
       font-weight: bold;
       color: #0f172a;
       line-height: 1.05;
       font-family: Georgia, Tahoma, serif;
     }
     .brand-sub {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: bold;
       color: #1e293b;
       margin-top: 2px;
     }
     .lesson-area {
       flex: 1;
-      width: 63%;
+      width: 55%;
       margin-right: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 24px;
-      padding: 8px 0 28px;
+      gap: 20px;
+      padding: 6px 0 26px 8px;
       position: relative;
       z-index: 3;
     }
     .pair {
       position: relative;
-      padding: 6px 4px;
+      padding: 5px 4px;
       cursor: pointer;
       transition: transform 0.2s ease;
     }
-    .pair.speaking {
-      transform: scale(1.03);
-    }
+    .pair.speaking { transform: scale(1.03); }
     .pointer-hand {
       display: none;
       position: absolute;
-      right: -28px;
-      top: 12px;
-      font-size: 24px;
+      right: -26px;
+      top: 10px;
+      font-size: 23px;
       animation: pointBob 0.55s infinite alternate;
     }
-    .pair.speaking .pointer-hand {
-      display: inline-block;
-    }
+    .pair.speaking .pointer-hand { display: inline-block; }
     @keyframes pointBob {
       from { transform: translate(0, 0) rotate(-18deg); }
       to { transform: translate(-5px, -4px) rotate(-12deg); }
@@ -110,27 +106,27 @@
     .en {
       direction: ltr;
       text-align: left;
-      font-size: 24px;
+      font-size: 19px;
       font-weight: bold;
       color: #0f172a;
-      line-height: 1.25;
-      min-height: 30px;
+      line-height: 1.28;
+      min-height: 26px;
     }
     .ps {
       direction: rtl;
       text-align: right;
-      font-size: 21px;
+      font-size: 17px;
       font-weight: bold;
       color: #1e293b;
       margin-top: 4px;
-      line-height: 1.35;
+      line-height: 1.38;
     }
     .presenter-img {
       position: absolute;
       right: -6px;
       bottom: 0;
-      width: 175px;
-      height: 270px;
+      width: 172px;
+      height: 268px;
       object-fit: cover;
       object-position: top center;
       border-top-left-radius: 90px;
@@ -155,10 +151,33 @@
       background: #1e293b;
       color: #fde047;
       border: 1px solid #334155;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: bold;
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
+      text-align: center;
+    }
+    .jump-bar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .jump-bar input {
+      width: 84px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12.5px;
       text-align: center;
     }
     .controls, .nav-row {
@@ -176,6 +195,16 @@
       border-radius: 10px;
       padding: 11px 8px;
       font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.small-go {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -218,7 +247,15 @@
     <img class="presenter-img" src="me.jpg" alt="" draggable="false">
   </div>
 
-  <div class="talk-status" id="talkStatus">د درس پیلولو لپاره «▶ درس پیل کړه» ووهئ</div>
+  <div class="talk-status" id="talkStatus">ټولې ۲۰,۰۰۰ جملې چمتو دي — «▶ درس پیل کړه» ووهئ</div>
+
+  <div class="jump-bar">
+    <span id="counterLabel">درس 1 / 10000 (جمله 1–2 / 20000)</span>
+    <div style="display:flex;gap:5px;align-items:center;">
+      <input id="jumpInput" type="number" min="1" max="10000" value="1">
+      <button type="button" class="small-go" onclick="jumpToLesson()">ورشه</button>
+    </div>
+  </div>
 
   <div class="controls">
     <button type="button" class="act gold" onclick="startAutoLesson()">▶ درس پیل کړه</button>
@@ -240,27 +277,104 @@
   <script>
     try { localStorage.removeItem("stoman_my_photo"); } catch (e) {}
 
-    const lessons = [
-      [
-        { en: "I am busy.", ps: "زه مصروف یم." },
-        { en: "Come here.", ps: "دلته راشه." }
-      ],
-      [
-        { en: "Wait a moment.", ps: "یوه شېبه صبر وکړه." },
-        { en: "How are you?", ps: "ته څنګه یې؟" }
-      ],
-      [
-        { en: "Thank you very much.", ps: "ډېره مننه." },
-        { en: "See you tomorrow.", ps: "سبا به سره وګورو." }
-      ],
-      [
-        { en: "Where are you going?", ps: "ته چیرته روان یې؟" },
-        { en: "Please speak slowly.", ps: "مهرباني وکړئ ورو خبرې وکړئ." }
-      ]
+    // 5 فاعلونه × 20 عملونه × 20 ځایونه × 10 وختونه = 20,000 سمې انګلیسي ـ پښتو جملې
+    const subjects = [
+      { en: "I", be: "am", ps: "زه", end: "یم" },
+      { en: "We", be: "are", ps: "موږ", end: "یو" },
+      { en: "You", be: "are", ps: "ته", end: "یې" },
+      { en: "He", be: "is", ps: "هغه (نارینه)", end: "دی" },
+      { en: "She", be: "is", ps: "هغه (ښځینه)", end: "ده" }
     ];
 
-    let index = 0;
+    const actions = [
+      { en: "studying English", ps: "د انګلیسي په زده کړه بوخت" },
+      { en: "reading a book", ps: "د کتاب په لوستلو بوخت" },
+      { en: "writing a lesson", ps: "د درس په لیکلو بوخت" },
+      { en: "working carefully", ps: "په دقت کار کوونکی" },
+      { en: "waiting quietly", ps: "په ارامه منتظر" },
+      { en: "speaking clearly", ps: "په روښانه توګه غږېدونکی" },
+      { en: "listening well", ps: "په ښه توګه اورېدونکی" },
+      { en: "learning fast", ps: "په چټکۍ زده کوونکی" },
+      { en: "helping friends", ps: "له ملګرو سره مرسته کوونکی" },
+      { en: "preparing notes", ps: "د یادښتونو په چمتو کولو بوخت" },
+      { en: "checking tickets", ps: "د ټکټونو په کتلو بوخت" },
+      { en: "buying fruit", ps: "د مېوې په اخیستلو بوخت" },
+      { en: "drinking warm tea", ps: "د ګرمو چایو په څښلو بوخت" },
+      { en: "practicing speaking", ps: "د خبرو په تمرین بوخت" },
+      { en: "asking a question", ps: "د پوښتنې په کولو بوخت" },
+      { en: "answering politely", ps: "په ادب ځواب ورکوونکی" },
+      { en: "planning the trip", ps: "د سفر په پلانولو بوخت" },
+      { en: "saving money", ps: "د پیسو په سپما بوخت" },
+      { en: "teaching beginners", ps: "نویو زده کوونکو ته تدریس کوونکی" },
+      { en: "reviewing words", ps: "د لغتونو په تکرار بوخت" }
+    ];
+
+    const places = [
+      { en: "at home", ps: "په کور کې" },
+      { en: "in class", ps: "په ټولګي کې" },
+      { en: "at the airport", ps: "په هوايي ډګر کې" },
+      { en: "in the market", ps: "په بازار کې" },
+      { en: "at the office", ps: "په دفتر کې" },
+      { en: "in the library", ps: "په کتابتون کې" },
+      { en: "at the hospital", ps: "په روغتون کې" },
+      { en: "in the garden", ps: "په باغ کې" },
+      { en: "at school", ps: "په ښوونځي کې" },
+      { en: "in Kabul", ps: "په کابل کې" },
+      { en: "in Quetta", ps: "په کوېټه کې" },
+      { en: "in Kandahar", ps: "په کندهار کې" },
+      { en: "in Herat", ps: "په هرات کې" },
+      { en: "at the station", ps: "په تمځای کې" },
+      { en: "in the shop", ps: "په دوکان کې" },
+      { en: "at the desk", ps: "د مېز تر څنګ" },
+      { en: "in the room", ps: "په کوټه کې" },
+      { en: "at the gate", ps: "د دروازې مخې ته" },
+      { en: "in the city", ps: "په ښار کې" },
+      { en: "at the academy", ps: "په اکاډمۍ کې" }
+    ];
+
+    const times = [
+      { en: "today", ps: "نن" },
+      { en: "right now", ps: "همدا اوس" },
+      { en: "this morning", ps: "نن سهار" },
+      { en: "this afternoon", ps: "نن غرمه" },
+      { en: "this evening", ps: "نن ماښام" },
+      { en: "tonight", ps: "نن شپه" },
+      { en: "every day", ps: "هره ورځ" },
+      { en: "every morning", ps: "هر سهار" },
+      { en: "this week", ps: "دا اونۍ" },
+      { en: "at this moment", ps: "په دې شېبه کې" }
+    ];
+
+    const TOTAL_SENTENCES = subjects.length * actions.length * places.length * times.length; // 20,000
+    const TOTAL_LESSONS = TOTAL_SENTENCES / 2; // 10,000 درسونه
+    const customLessons = [];
+
+    let lessonIndex = 0;
     let activePair = 0;
+
+    function buildSentenceById(id) {
+      const n = ((id % TOTAL_SENTENCES) + TOTAL_SENTENCES) % TOTAL_SENTENCES;
+      const s = subjects[n % subjects.length];
+      const q1 = Math.floor(n / subjects.length);
+      const a = actions[q1 % actions.length];
+      const q2 = Math.floor(q1 / actions.length);
+      const p = places[q2 % places.length];
+      const q3 = Math.floor(q2 / places.length);
+      const t = times[q3 % times.length];
+      return {
+        en: `${s.en} ${s.be} ${a.en} ${p.en} ${t.en}.`,
+        ps: `${s.ps} ${t.ps} ${p.ps} ${a.ps} ${s.end}.`
+      };
+    }
+
+    function getCurrentPairList() {
+      const maxLessons = TOTAL_LESSONS + customLessons.length;
+      const safe = ((lessonIndex % maxLessons) + maxLessons) % maxLessons;
+      if (safe < TOTAL_LESSONS) {
+        return [buildSentenceById(safe * 2), buildSentenceById(safe * 2 + 1)];
+      }
+      return customLessons[safe - TOTAL_LESSONS];
+    }
 
     function pickMaleEnglishVoice() {
       const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
@@ -290,19 +404,32 @@
     }
 
     function render(highlightIdx = -1) {
+      const maxLessons = TOTAL_LESSONS + customLessons.length;
+      const safe = ((lessonIndex % maxLessons) + maxLessons) % maxLessons;
+      const pairList = getCurrentPairList();
       const area = document.getElementById("lessonArea");
-      area.innerHTML = lessons[index].map((item, i) => `
+      area.innerHTML = pairList.map((item, i) => `
         <div class="pair ${i === highlightIdx ? "speaking" : ""}" onclick="saySingle(${i}, 0.9)">
           <span class="pointer-hand">👆</span>
           <div class="en" id="en-${i}">${item.en}</div>
           <div class="ps">${item.ps}</div>
         </div>
       `).join("");
+
+      const counter = document.getElementById("counterLabel");
+      if (safe < TOTAL_LESSONS) {
+        const s1 = safe * 2 + 1;
+        const s2 = s1 + 1;
+        counter.textContent = `درس ${safe + 1} / ${TOTAL_LESSONS} (جمله ${s1}–${s2} / ${TOTAL_SENTENCES})`;
+      } else {
+        counter.textContent = `ستاسو اضافه شوی درس #${safe - TOTAL_LESSONS + 1}`;
+      }
+      document.getElementById("jumpInput").value = safe + 1;
     }
 
     async function saySingle(i, rate) {
       activePair = i;
-      const item = lessons[index][i];
+      const item = getCurrentPairList()[i];
       if (!item) return;
       const board = document.getElementById("board");
       const status = document.getElementById("talkStatus");
@@ -316,25 +443,26 @@
     }
 
     async function startAutoLesson() {
+      const pairList = getCurrentPairList();
       const board = document.getElementById("board");
       const status = document.getElementById("talkStatus");
       board.classList.add("talking");
-      for (let i = 0; i < lessons[index].length; i++) {
+      for (let i = 0; i < pairList.length; i++) {
         activePair = i;
-        const item = lessons[index][i];
+        const item = pairList[i];
         render(i);
         const enBox = document.getElementById("en-" + i);
         enBox.textContent = "";
         status.textContent = "✍ لیکل کېږي: " + item.ps;
         for (const ch of item.en) {
           enBox.textContent += ch;
-          await new Promise(r => setTimeout(r, 45));
+          await new Promise(r => setTimeout(r, 38));
         }
         status.textContent = "🔊 لوستل کېږي: " + item.en;
         await speakPromise(item.en, 0.92);
-        await new Promise(r => setTimeout(r, 350));
+        await new Promise(r => setTimeout(r, 320));
         await speakPromise(item.en, 0.72);
-        await new Promise(r => setTimeout(r, 350));
+        await new Promise(r => setTimeout(r, 320));
       }
       board.classList.remove("talking");
       render(-1);
@@ -356,7 +484,8 @@
         status.textContent = "ستاسو براوزر مایکروفون نه مني — په Chrome کې یې خلاص کړئ";
         return;
       }
-      const target = lessons[index][activePair] || lessons[index][0];
+      const list = getCurrentPairList();
+      const target = list[activePair] || list[0];
       const rec = new SR();
       rec.lang = "en-US";
       rec.interimResults = false;
@@ -376,12 +505,22 @@
       rec.start();
     }
 
+    function jumpToLesson() {
+      const val = parseInt(document.getElementById("jumpInput").value, 10);
+      if (Number.isNaN(val)) return;
+      const maxLessons = TOTAL_LESSONS + customLessons.length;
+      lessonIndex = Math.max(0, Math.min(maxLessons - 1, val - 1));
+      activePair = 0;
+      render(-1);
+      document.getElementById("talkStatus").textContent = "درس #" + (lessonIndex + 1) + " خلاص شو";
+    }
+
     function addCustomSentence() {
       const en = document.getElementById("newEn").value.trim();
       const ps = document.getElementById("newPs").value.trim();
       if (!en || !ps) return;
-      lessons.push([{ en, ps }]);
-      index = lessons.length - 1;
+      customLessons.push([{ en, ps }]);
+      lessonIndex = TOTAL_LESSONS + customLessons.length - 1;
       activePair = 0;
       document.getElementById("newEn").value = "";
       document.getElementById("newPs").value = "";
@@ -390,7 +529,8 @@
     }
 
     function changeLesson(step) {
-      index = (index + step + lessons.length) % lessons.length;
+      const maxLessons = TOTAL_LESSONS + customLessons.length;
+      lessonIndex = (lessonIndex + step + maxLessons) % maxLessons;
       activePair = 0;
       render(-1);
       document.getElementById("talkStatus").textContent = "نوی درس چمتو دی — «▶ درس پیل کړه» ووهئ";
