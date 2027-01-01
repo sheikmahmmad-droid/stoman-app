@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>د سفر او هوايي ډګر ټول معلومات</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #041d4d 0%, #07388a 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .main-travel-btn {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+      color: #ffffff;
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .main-travel-btn .sub {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    .travel-panel {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      margin-top: 14px;
+      background: rgba(6, 24, 61, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .travel-panel.open {
+      display: block;
+    }
+
+    .panel-header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 14px;
+    }
+
+    .panel-header h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .panel-header p {
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .service-card {
+      background: rgba(15, 45, 105, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 13px;
+      padding: 12px 8px;
+      color: #ffffff;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .service-card.active {
+      background: #0284c7;
+      border-color: #bae6fd;
+    }
+
+    .service-icon {
+      font-size: 23px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .service-title {
+      font-size: 12.5px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .details-box {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-right: 4px solid #38bdf8;
+      border-radius: 12px;
+      padding: 13px;
+      line-height: 1.65;
+      font-size: 13.5px;
+    }
+
+    .details-box h3 {
+      font-size: 15.5px;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .details-box ul {
+      padding-right: 18px;
+    }
+
+    .details-box li {
+      margin-bottom: 6px;
+    }
+
+    /* د راتګ او تګ ټبونه */
+    .flight-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 45, 105, 0.7);
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #0ea5e9;
+      color: #041d4d;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(4, 20, 52, 0.9);
+      color: #ffffff;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .flight-card {
+      background: rgba(8, 32, 82, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .flight-img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      display: block;
+      background: #0b2559;
+    }
+
+    .flight-body {
+      padding: 12px;
+    }
+
+    .flight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .airline-name {
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: #0ea5e9;
+      color: #041d4d;
+      white-space: nowrap;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin-bottom: 8px;
+    }
+
+    .countdown-pill {
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .demo-note {
+      font-size: 11.5px;
+      color: #bfdbfe;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- اصلي تڼۍ -->
+  <button class="main-travel-btn" type="button" onclick="toggleTravelPanel()">
+    <div>
+      <span>✈️ د سفر او هوايي ډګر ټول معلومات</span>
+      <span class="sub">راتلونکې او واپس تلونکې الوتکې، نوم، عکس، نېټه او وخت</span>
+    </div>
+    <span id="btnArrow">▲</span>
+  </button>
+
+  <!-- مکمل پینل -->
+  <div class="travel-panel open" id="travelPanel">
+    <div class="panel-header">
+      <h2>د کابل نړیوال هوايي ډګر</h2>
+      <p>ستاسو د سفر ټول معلومات په یوه اپلیکېشن کې!</p>
+    </div>
+
+    <div class="services-grid" id="servicesGrid"></div>
+    <div class="details-box" id="detailsBox"></div>
+  </div>
+
+  <script>
+    // که عکس لوډ نه شي، نو دا ځای‌نیونکې الوتکه ښکاري
+    function makePlaneFallback(label, color1, color2) {
+      const svg = `
+        <svg xmlns="http://w3.org" width="600" height="240" viewBox="0 0 600 240">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${color1}"/>
+              <stop offset="100%" stop-color="${color2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="240" fill="url(#g)"/>
+          <circle cx="510" cy="55" r="70" fill="rgba(255,255,255,0.08)"/>
+          <path d="M120 135 L255 112 L330 58 L355 62 L305 110 L425 102 L465 82 L485 88 L455 118 L480 128 L458 138 L420 128 L302 136 L348 184 L322 188 L250 138 L120 145 Z" fill="#ffffff" opacity="0.95"/>
+          <text x="30" y="212" fill="#e0f2fe" font-family="Tahoma, Arial" font-size="22" font-weight="bold">${label}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // د بېلګې نېټه او وخت جوړول (له اوس څخه څو ساعته وروسته)
+    function offsetDateTime(hoursAhead) {
+      const d = new Date(Date.now() + hoursAhead * 3600 * 1000);
+      return d.toISOString();
+    }
+
+    // د بېلګې الوتنې: دلته خپل ریښتیني نومونه، نېټې، وختونه او د عکس لینکونه بدلولی شئ
+    const flightsData = {
+      arrivals: [
+        {
+          id: "FG-312",
+          airline: "اریانا افغان هوايي شرکت (Ariana)",
+          route: "له دوبۍ څخه کابل ته",
+          targetISO: offsetDateTime(2),
+          image: makePlaneFallback("Ariana Afghan Airlines • FG-312", "#0f3d91", "#0284c7"),
+          status: "په لاره ده"
+        },
+        {
+          id: "RQ-904",
+          airline: "کام ایر (Kam Air)",
+          route: "له استانبول څخه کابل ته",
+          targetISO: offsetDateTime(3.5),
+          image: makePlaneFallback("Kam Air • RQ-904", "#9a3412", "#f59e0b"),
+          status: "پر وخت"
+        },
+        {
+          id: "FZ-301",
+          airline: "فلای دوبۍ (flydubai)",
+          route: "له دوبۍ څخه کابل ته",
+          targetISO: offsetDateTime(6),
+          image: makePlaneFallback("flydubai • FZ-301", "#0c4a6e", "#0ea5e9"),
+          status: "مهالوېش شوې"
+        }
+      ],
+      departures: [
+        {
+          id: "FG-313",
+          airline: "اریانا افغان هوايي شرکت (Ariana)",
+          route: "له کابل څخه دوبۍ ته (واپس پرواز)",
+          targetISO: offsetDateTime(4.5),
+          image: makePlaneFallback("Ariana Return • FG-313", "#1e3a8a", "#2563eb"),
+          status: "چیک-ان خلاص دی"
+        },
+        {
+          id: "RQ-905",
+          airline: "کام ایر (Kam Air)",
+          route: "له کابل څخه استانبول ته (واپس پرواز)",
+          targetISO: offsetDateTime(7),
+          image: makePlaneFallback("Kam Air Return • RQ-905", "#7c2d12", "#ea580c"),
+          status: "پر وخت"
+        },
+        {
+          id: "FZ-302",
+          airline: "فلای دوبۍ (flydubai)",
+          route: "له کابل څخه دوبۍ ته (واپس پرواز)",
+          targetISO: offsetDateTime(26),
+          image: makePlaneFallback("flydubai Return • FZ-302", "#075985", "#06b6d4"),
+          status: "د سبا پرواز"
+        }
+      ]
+    };
+
+    const travelSections = [
+      { id: "flights", icon: "🛫", title: "د الوتنو معلومات" },
+      { id: "schedule", icon: "📅", title: "د راتګ او واپس تګ وختونه" },
+      {
+        id: "guide",
+        icon: "🧳",
+        title: "د مسافرو لارښود",
+        points: [
+          "معتبر پاسپورټ، ویزه او د الوتنې ټکټ له ځان سره ولرئ.",
+          "له پروازه لږ تر لږه ۳ ساعته مخکې هوايي ډګر ته ورشئ.",
+          "د لاسي او لوی بکس د وزن حد د خپل هوايي شرکت د اصولو له مخې وګورئ."
+        ]
+      },
+      {
+        id: "lost",
+        icon: "🔍",
+        title: "د ورکو شویو توکو موندل",
+        points: [
+          "د بکس نه رسېدو په صورت کې سمدلاسه د ورکو شویو توکو مېز ته مراجعه وکړئ.",
+          "د بکس ټګ (Baggage Tag) او د ټکټ شمېره له ځان سره وساتئ."
+        ]
+      },
+      {
+        id: "currency",
+        icon: "💱",
+        title: "د اسعارو تبادله",
+        points: [
+          "په ترمینل کې د افغانۍ، ډالر، یورو او نورو اسعارو رسمي صرافۍ شته.",
+          "د تبادلې پر مهال تل رسمي رسید ترلاسه کړئ."
+        ]
+      },
+      {
+        id: "transport",
+        icon: "🚌",
+        title: "ترانسپورتي اسانتیاوې",
+        points: [
+          "له ترمینل بهر ښار ته ټکسي او مسافر وړونکي موټر شتون لري.",
+          "د سپرېدو مخکې د کرایې او منزل هوکړه وکړئ."
+        ]
+      },
+      {
+        id: "parking",
+        icon: "🅿️",
+        title: "د موټرو تمځای",
+        points: [
+          "د لنډمهاله او اوږدمهاله درېدو لپاره جلا تمځایونه شته.",
+          "د ننوتلو ټکټ تر وتلو پورې له ځان سره وساتئ."
+        ]
+      },
+      {
+        id: "airport",
+        icon: "🏛️",
+        title: "د کابل نړیوال هوايي ډګر",
+        points: [
+          "اداره: د ټرانسپورټ او هوايي چلند وزارت.",
+          "خدمات: کورنۍ او نړیوالې الوتنې، د معلوماتو مېز، امنیتي او ګمرکي اسانتیاوې."
+        ]
+      }
+    ];
+
+    let currentSection = "flights";
+    let currentTab = "arrivals";
+    let searchQuery = "";
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatTime(iso) {
+      const d = new Date(iso);
+      let h = d.getHours();
+      const m = String(d.getMinutes()).padStart(2, "0");
+      const period = h >= 12 ? "ماښام/غرمه" : "سهار";
+      h = h % 12 || 12;
+      return `${h}:${m} (${period})`;
+    }
+
+    function getRemainingText(iso, type) {
+      const diff = new Date(iso).getTime() - Date.now();
+      if (diff <= 0) {
+        return type === "arrivals" ? "الوتکه رسېدلې ده" : "الوتکې پرواز کړی دی";
+      }
+      const totalMins = Math.floor(diff / 60000);
+      const days = Math.floor(totalMins / (60 * 24));
+      const hours = Math.floor((totalMins % (60 * 24)) / 60);
+      const mins = totalMins % 60;
+      const action = type === "arrivals" ? "راتګ ته پاتې وخت:" : "واپس پرواز ته پاتې وخت:";
+      if (days > 0) return `${action} ${days} ورځ، ${hours} ساعته او ${mins} دقیقې`;
+      return `${action} ${hours} ساعته او ${mins} دقیقې`;
+    }
+
+    function toggleTravelPanel() {
+      const panel = document.getElementById("travelPanel");
+      const arrow = document.getElementById("btnArrow");
+      const isOpen = panel.classList.toggle("open");
+      arrow.textContent = isOpen ? "▲" : "▼";
+    }
+
+    function switchFlightTab(tab) {
+      currentTab = tab;
+      renderFlightsBox();
+    }
+
+    function updateSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderFlightsBox();
+    }
+
+    function renderFlightsBox() {
+      const list = flightsData[currentTab].filter(f =>
+        f.airline.toLowerCase().includes(searchQuery) ||
+        f.id.toLowerCase().includes(searchQuery) ||
+        f.route.toLowerCase().includes(searchQuery)
+      );
+
+      const cardsHtml = list.length
+        ? list.map(f => `
+            <div class="flight-card">
+              <img class="flight-img" src="${f.image}" alt="${f.airline}">
+              <div class="flight-body">
+                <div class="flight-top">
+                  <div class="airline-name">${f.airline}</div>
+                  <span class="status-badge">${f.status}</span>
+                </div>
+                <div class="meta-row">
+                  <div><strong>شمېره:</strong> ${f.id}</div>
+                  <div><strong>نېټه:</strong> ${formatDate(f.targetISO)}</div>
+                  <div><strong>وخت:</strong> ${formatTime(f.targetISO)}</div>
+                  <div><strong>لوری:</strong> ${f.route}</div>
+                </div>
+                <div class="countdown-pill" data-iso="${f.targetISO}" data-type="${currentTab}">
+                  ${getRemainingText(f.targetISO, currentTab)}
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : `<p>په دې نوم کومه الوتنه ونه موندل شوه.</p>`;
+
+      document.getElementById("detailsBox").innerHTML = `
+        <div class="flight-tabs">
+          <button type="button" class="tab-btn ${currentTab === "arrivals" ? "active" : ""}" onclick="switchFlightTab('arrivals')">
+            🛬 راتلونکې الوتکې
+          </button>
+          <button type="button" class="tab-btn ${currentTab === "departures" ? "active" : ""}" onclick="switchFlightTab('departures')">
+            🛫 واپس تلونکې الوتکې
+          </button>
+        </div>
+        <input class="search-input" type="text" value="${searchQuery}" oninput="updateSearch(this.value)" placeholder="د الوتکې نوم، شمېره یا ښار ولټوئ...">
+        <div class="demo-note">یادونه: دا وختونه او نېټې د بېلګې په توګه دي؛ د ریښتینو پروازونو لپاره یې په <code>flightsData</code> کې بدلولی یا له API سره نښلولی شئ.</div>
+        ${cardsHtml}
+      `;
+    }
+
+    function showSection(id) {
+      currentSection = id;
+      document.querySelectorAll(".service-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.id === id);
+      });
+
+      if (id === "flights") {
+        currentTab = "arrivals";
+        renderFlightsBox();
+        return;
+      }
+
+      if (id === "schedule") {
+        currentTab = "departures";
+        renderFlightsBox();
+        return;
+      }
+
+      const item = travelSections.find(s => s.id === id);
+      if (!item) return;
+      const listHtml = item.points.map(p => `<li>${p}</li>`).join("");
+      document.getElementById("detailsBox").innerHTML = `
+        <h3>${item.icon} ${item.title}</h3>
+        <ul>${listHtml}</ul>
+      `;
+    }
+
+    function initTravelWidget() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = travelSections.map(item => `
+        <button type="button" class="service-card" data-id="${item.id}" onclick="showSection('${item.id}')">
+          <span class="service-icon">${item.icon}</span>
+          <span class="service-title">${item.title}</span>
+        </button>
+      `).join("");
+
+      showSection("flights");
+
+      // هره دقیقه پاتې وخت په اتومات ډول تازه کوي
+      setInterval(() => {
+        document.querySelectorAll(".countdown-pill").forEach(el => {
+          el.textContent = getRemainingText(el.dataset.iso, el.dataset.type);
+        });
+      }, 60000);
+    }
+
+    initTravelWidget();
+  </script>
+</body>
+</html>
