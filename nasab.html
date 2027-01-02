@@ -60,13 +60,29 @@
       height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 16px 16px 14px;
+      padding: 14px 16px 14px;
       z-index: 1;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 2px;
+    }
+
+    .back-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 3px 11px;
     }
 
     .header {
       text-align: center;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
     }
 
     .header .salawat {
@@ -244,6 +260,34 @@
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
     }
 
+    .finale-banner {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: 92%;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .finale-banner.show {
+      opacity: 1;
+    }
+
+    .finale-banner strong {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+
+    .finale-banner span {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
     .note-bar {
       text-align: center;
       font-size: 0.84rem;
@@ -286,6 +330,10 @@
   <div class="stars"></div>
 
   <main class="app">
+    <div class="top-nav">
+      <a class="back-link" href="./index.html">← اصلي پاڼه</a>
+    </div>
+
     <header class="header">
       <div class="salawat">د نبي کریم ﷺ</div>
       <h1>نسب‌نامه</h1>
@@ -299,6 +347,10 @@
     <section class="stage" id="stage">
       <div class="spine"></div>
       <div class="focus-rings"></div>
+      <div class="finale-banner" id="finaleBanner">
+        <strong>۸۱ نسلونه</strong>
+        <span>له حضرت محمد ﷺ څخه تر حضرت آدم عليه السلام پورې</span>
+      </div>
     </section>
 
     <div class="note-bar" id="noteBar"></div>
@@ -307,7 +359,7 @@
       <button type="button" id="prevBtn">مخکېنی</button>
       <button type="button" class="primary" id="autoBtn">اتومات حرکت</button>
       <button type="button" id="jumpAdnanBtn">عدنان (۲۲)</button>
-      <button type="button" id="jumpAdamBtn">آدم ﷺ (۸۱)</button>
+      <button type="button" id="jumpAdamBtn">آدم عليه السلام (۸۱)</button>
       <button type="button" id="nextBtn">بل نسل</button>
     </footer>
   </main>
@@ -338,6 +390,7 @@
       { name: "نزار", bin: true, era: "لرغوني عرب", note: "" },
       { name: "معد", bin: true, era: "لرغوني عرب", note: "" },
       { name: "عدنان", bin: true, era: "د متفق نسب پای", note: "دلته متفق‌علیه سلسله پای ته رسېږي." },
+      { name: "ادد", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
       { name: "عواد", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
       { name: "سلمان", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
       { name: "اوس", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
@@ -395,7 +448,7 @@
       { name: "قینان", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
       { name: "انوش", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
       { name: "شیث عليه السلام", bin: true, prophet: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
-      { name: "آدم عليه السلام", bin: false, prophet: true, era: "پیل · ابو البشر", note: "له حضرت محمد ﷺ څخه تر حضرت آدم عليه السلام پورې (د انځورونو ۸۱ نسله لړۍ)." }
+      { name: "آدم عليه السلام", bin: false, prophet: true, era: "پیل · ابو البشر", note: "له حضرت محمد ﷺ څخه تر حضرت آدم عليه السلام پورې (۸۱ نسله لړۍ)." }
     ];
 
     const stage = document.getElementById("stage");
@@ -403,6 +456,7 @@
     const progressFill = document.getElementById("progressFill");
     const eraLabel = document.getElementById("eraLabel");
     const noteBar = document.getElementById("noteBar");
+    const finaleBanner = document.getElementById("finaleBanner");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const autoBtn = document.getElementById("autoBtn");
@@ -451,6 +505,7 @@
 
       const current = LINEAGE[activeIndex];
       document.body.classList.toggle("prophet-theme", Boolean(current.prophet));
+      finaleBanner.classList.toggle("show", activeIndex === LINEAGE.length - 1);
       counter.textContent = (activeIndex + 1) + " / " + LINEAGE.length;
       eraLabel.textContent = current.era;
       noteBar.textContent = current.note || "";
