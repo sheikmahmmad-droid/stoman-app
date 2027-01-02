@@ -174,7 +174,20 @@
     .status {
       text-align: center;
       color: var(--muted);
-      padding: 36px 12px;
+      padding: 28px 12px;
+      width: 100%;
+    }
+
+    .retry-btn {
+      margin-top: 12px;
+      background: var(--btn-green);
+      color: var(--btn-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .bottom-dock {
@@ -353,9 +366,10 @@
   <audio id="audio" preload="none"></audio>
 
   <script>
-    const QURAN_API = "https://quran.com";
-    const WORD_AUDIO_BASE = "https://qurancdn.com";
+    const QURAN_API = "https://api.quran.com/api/v4";
+    const WORD_AUDIO_BASE = "https://audio.qurancdn.com/";
     const ALQURAN_API = "https://alquran.cloud";
+    const AYAH_AUDIO_BASE = "https://islamic.network";
 
     const BAR_COLORS = [
       "#4ea885",
@@ -368,11 +382,11 @@
 
     const state = {
       chapters: [],
-      surah: Number(localStorage.getItem("wbwSurah")) || 1,
-      ayahIndex: Number(localStorage.getItem("wbwAyahIdx")) || 0,
+      surah: Math.min(114, Math.max(1, Number(localStorage.getItem("wbwSurah")) || 1)),
+      ayahIndex: Math.max(0, Number(localStorage.getItem("wbwAyahIdx")) || 0),
       verses: [],
       pashtoAyahs: [],
-      pashtoEdition: "",
+      pashtoEdition: "ps.abdulwali",
       words: [],
       wordIndex: 0,
       autoAdvance: false
@@ -399,28 +413,54 @@
       audio: document.getElementById("audio")
     };
 
+    async function fetchJson(url, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function buildWordAudioUrl(rawUrl) {
+      if (!rawUrl) return "";
+      if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) return rawUrl;
+      if (rawUrl.startsWith("//")) return `https:${rawUrl}`;
+      return `${WORD_AUDIO_BASE}${rawUrl.replace(/^\/+/, "")}`;
+    }
+
     async function initPashtoEdition() {
       try {
-        const res = await fetch(`${ALQURAN_API}/edition/language/ps`);
-        if (!res.ok) return;
-        const json = await res.json();
+        const json = await fetchJson(`${ALQURAN_API}/edition/language/ps`);
         const found = (json.data || []).find((e) => e.format === "text");
-        state.pashtoEdition = found ? found.identifier : "";
+        if (found && found.identifier) state.pashtoEdition = found.identifier;
       } catch (e) {
-        state.pashtoEdition = "";
+        state.pashtoEdition = "ps.abdulwali";
       }
     }
 
     async function loadChapters() {
       try {
-        const res = await fetch(`${QURAN_API}/chapters?language=en`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
+        const json = await fetchJson(`${QURAN_API}/chapters?language=en`);
         state.chapters = json.chapters || [];
-        renderChapters();
       } catch (e) {
-        el.surahList.innerHTML = `<div class="status">د انټرنیټ اړیکه وګورئ.</div>`;
+        try {
+          const fallback = await fetchJson(`${ALQURAN_API}/surah`);
+          state.chapters = (fallback.data || []).map((s) => ({
+            id: s.number,
+            name_arabic: s.name,
+            name_simple: s.englishName,
+            verses_count: s.numberOfAyahs
+          }));
+        } catch (err) {
+          el.surahList.innerHTML = `<div class="status">د سورتونو لړلیک بار نه شو.</div>`;
+          return;
+        }
       }
+      renderChapters();
     }
 
     function renderChapters() {
@@ -460,28 +500,48 @@
       el.wordsContainer.innerHTML = `<div class="status">د ${num} سورت کلمې راوړل کېږي...</div>`;
       el.pashtoBox.textContent = "";
 
+      const psPromise = fetchJson(`${ALQURAN_API}/surah/${num}/${state.pashtoEdition}`).catch(() => null);
+      let loadedVerses = [];
+
       try {
-        const wbwRes = await fetch(
+        const wbwJson = await fetchJson(
           `${QURAN_API}/verses/by_chapter/${num}?language=en&words=true&word_fields=text_uthmani&per_page=300`
         );
-        if (!wbwRes.ok) throw new Error(`HTTP ${wbwRes.status}`);
-
-        const psPromise = state.pashtoEdition
-          ? fetch(`${ALQURAN_API}/surah/${num}/${state.pashtoEdition}`)
-              .then((r) => (r.ok ? r.json() : null))
-              .catch(() => null)
-          : Promise.resolve(null);
-
-        const [wbwJson, psJson] = await Promise.all([wbwRes.json(), psPromise]);
-        state.verses = wbwJson.verses || [];
-        state.pashtoAyahs = psJson && psJson.data ? psJson.data.ayahs || [] : [];
-
-        if (state.ayahIndex >= state.verses.length) state.ayahIndex = 0;
-        renderChapters();
-        renderAyah(state.ayahIndex);
+        loadedVerses = wbwJson.verses || [];
       } catch (e) {
-        el.wordsContainer.innerHTML = `<div class="status">د معلوماتو په راوړلو کې ستونزه راغله (${e.message}).</div>`;
+        try {
+          const arFallback = await fetchJson(`${ALQURAN_API}/surah/${num}/quran-uthmani`);
+          const ayahs = (arFallback.data && arFallback.data.ayahs) || [];
+          loadedVerses = ayahs.map((a) => ({
+            verse_number: a.numberInSurah,
+            words: a.text.split(/\s+/).filter(Boolean).map((token) => ({
+              char_type_name: "word",
+              text_uthmani: token,
+              audio_url: `${AYAH_AUDIO_BASE}${a.number}.mp3`,
+              transliteration: { text: `Ayah ${a.numberInSurah}` },
+              translation: { text: "د بشپړ آیت تلاوت" }
+            }))
+          }));
+        } catch (err) {
+          el.wordsContainer.innerHTML = `
+            <div class="status">
+              <div>د انټرنیټ اړیکه وګورئ او بیا هڅه وکړئ.</div>
+              <button type="button" class="retry-btn" id="retryLoad">بیا هڅه</button>
+            </div>
+          `;
+          const retry = document.getElementById("retryLoad");
+          if (retry) retry.addEventListener("click", () => loadSurah(num));
+          return;
+        }
       }
+
+      const psJson = await psPromise;
+      state.verses = loadedVerses;
+      state.pashtoAyahs = (psJson && psJson.data && psJson.data.ayahs) || [];
+
+      if (state.ayahIndex >= state.verses.length) state.ayahIndex = 0;
+      renderChapters();
+      renderAyah(state.ayahIndex);
     }
 
     function renderAyah(idx) {
@@ -541,12 +601,10 @@
       el.dockMeaning.textContent = meaning;
 
       if (shouldPlay && word.audio_url) {
-        const cleanPath = word.audio_url.replace(/^\/+/, "");
-        const src = word.audio_url.startsWith("http")
-          ? word.audio_url
-          : WORD_AUDIO_BASE + cleanPath;
-        el.audio.src = src;
-        el.audio.play().catch(() => {});
+        el.audio.src = buildWordAudioUrl(word.audio_url);
+        el.audio.play().catch(() => {
+          el.playWordBtn.textContent = "▶";
+        });
         el.playWordBtn.textContent = "❚❚";
       }
     }
