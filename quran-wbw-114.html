@@ -26,14 +26,14 @@
       font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
       display: flex;
       justify-content: center;
-      padding: 12px;
-      min-height: 100vh;
+      padding: 8px;
+      min-height: 100dvh;
     }
 
     .app {
       width: 100%;
       max-width: 420px;
-      min-height: calc(100vh - 24px);
+      min-height: calc(100dvh - 16px);
       background: var(--bg-card);
       border: 1px solid rgba(169, 146, 90, 0.45);
       border-radius: 22px;
@@ -49,7 +49,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 14px 16px 8px;
+      padding: 12px 14px 6px;
       direction: ltr;
     }
 
@@ -71,7 +71,7 @@
       border: none;
       color: var(--text-main);
       font-family: 'Inter', 'Noto Naskh Arabic', sans-serif;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
@@ -79,12 +79,10 @@
       border-radius: 10px;
     }
 
-    .title-btn:hover { background: rgba(255, 255, 255, 0.06); }
-
     .selector-bar {
       display: none;
       gap: 8px;
-      padding: 8px 14px 10px;
+      padding: 6px 14px 8px;
       background: rgba(9, 16, 20, 0.65);
       border-bottom: 1px solid rgba(169, 146, 90, 0.28);
     }
@@ -96,7 +94,7 @@
       color: var(--text-main);
       border: 1px solid rgba(169, 146, 90, 0.45);
       border-radius: 10px;
-      padding: 7px 8px;
+      padding: 6px 8px;
       font-size: 13px;
       font-family: 'Noto Naskh Arabic', sans-serif;
       outline: none;
@@ -107,14 +105,14 @@
 
     .quran-frame {
       flex: 1;
-      margin: 6px 14px 14px;
-      padding: 24px 12px 28px;
+      margin: 6px 12px 10px;
+      padding: 18px 10px 24px;
       border: 1px solid rgba(169, 146, 90, 0.35);
       border-radius: 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 28px;
+      overflow-y: auto;
     }
 
     .words-wrap {
@@ -122,19 +120,18 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: flex-end;
-      gap: 28px 10px;
+      gap: 24px 8px;
       direction: rtl;
     }
 
     .word-box {
       position: relative;
-      min-width: 66px;
-      padding: 8px 10px 10px;
+      min-width: 62px;
+      padding: 6px 9px 9px;
       border-radius: 10px;
       border-bottom: 2px solid transparent;
       text-align: center;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
     .word-box.active {
@@ -144,24 +141,24 @@
 
     .arabic {
       font-family: 'Amiri Quran', 'Noto Naskh Arabic', serif;
-      font-size: 31px;
-      line-height: 1.85;
+      font-size: 29px;
+      line-height: 1.8;
       display: block;
     }
 
     .underline {
       display: block;
       height: 5px;
-      width: 54px;
-      margin: 6px auto 0;
+      width: 50px;
+      margin: 5px auto 0;
       border-radius: 99px;
     }
 
     .speaker {
       display: none;
       position: absolute;
-      top: 4px;
-      left: 5px;
+      top: 3px;
+      left: 4px;
       font-size: 11px;
       color: var(--accent);
     }
@@ -170,16 +167,16 @@
       display: none;
       position: absolute;
       left: 50%;
-      bottom: -18px;
+      bottom: -17px;
       transform: translateX(-50%);
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #18362c;
       border: 1.5px solid var(--accent);
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .word-box.active .speaker,
@@ -191,41 +188,52 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 14px;
-      padding: 20px 10px;
+      padding: 16px 10px;
+    }
+
+    .retry-btn {
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(99, 197, 145, 0.14);
+      color: var(--text-main);
+      font-family: 'Noto Naskh Arabic', sans-serif;
+      cursor: pointer;
     }
 
     .player {
       background: linear-gradient(180deg, #273e3c 0%, #1c2f30 100%);
       border-top: 1px solid rgba(169, 146, 90, 0.45);
       border-radius: 20px 20px 0 0;
-      padding: 16px 16px 20px;
+      padding: 12px 14px 16px;
       text-align: center;
     }
 
     .translit {
       font-family: 'Inter', sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       direction: ltr;
     }
 
     .meaning {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      margin-bottom: 8px;
-      min-height: 20px;
+      margin-bottom: 6px;
+      min-height: 18px;
     }
 
     .ayah-translation {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #d8e2df;
       background: rgba(0, 0, 0, 0.18);
       border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 14px;
-      line-height: 1.65;
-      max-height: 68px;
+      padding: 6px 9px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+      max-height: 54px;
       overflow-y: auto;
     }
 
@@ -246,12 +254,12 @@
     }
 
     .play-btn {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--accent);
       color: #0e1d17;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -263,10 +271,9 @@
     <div>
       <div class="topbar">
         <button class="circle-btn" id="prevAyahBtn" title="مخکینی آیت">←</button>
-        <button class="title-btn" id="toggleMenuBtn">Al-Fatihah · Ayah 1 ▾</button>
+        <button class="title-btn" id="toggleMenuBtn">Az-Zumar · Ayah 10 ▾</button>
         <button class="circle-btn" id="nextAyahBtn" title="بل آیت">→</button>
       </div>
-
       <div class="selector-bar open" id="selectorBar">
         <select id="surahSelect" aria-label="سورت وټاکئ"></select>
         <select id="ayahSelect" aria-label="آیت وټاکئ"></select>
@@ -274,15 +281,13 @@
     </div>
 
     <div class="quran-frame">
-      <div class="words-wrap" id="wordsWrap">
-        <div class="status-note">سورتونه راپورته کېږي...</div>
-      </div>
+      <div class="words-wrap" id="wordsWrap"></div>
     </div>
 
     <div class="player">
       <div class="translit" id="translitText">—</div>
       <div class="meaning" id="meaningText">د کلمې د اورېدو لپاره پرې کلیک وکړئ</div>
-      <div class="ayah-translation" id="ayahTranslation"></div>
+      <div class="ayah-translation" id="ayahTranslation" style="display:none;"></div>
       <div class="controls">
         <button class="ctrl-btn" id="prevWordBtn" title="مخکینۍ کلمه">⏮</button>
         <button class="play-btn" id="playBtn" title="غږول / درول">▶</button>
@@ -292,11 +297,42 @@
   </div>
 
   <script>
+    const SURAH_DATA = [
+      ["الفاتحة","Al-Fatihah",7],["البقرة","Al-Baqarah",286],["آل عمران","Ali 'Imran",200],["النساء","An-Nisa",176],
+      ["المائدة","Al-Ma'idah",120],["الأنعام","Al-An'am",165],["الأعراف","Al-A'raf",206],["الأنفال","Al-Anfal",75],
+      ["التوبة","At-Tawbah",129],["يونس","Yunus",109],["هود","Hud",123],["يوسف","Yusuf",111],
+      ["الرعد","Ar-Ra'd",43],["إبراهيم","Ibrahim",52],["الحجر","Al-Hijr",99],["النحل","An-Nahl",128],
+      ["الإسراء","Al-Isra",111],["الكهف","Al-Kahf",110],["مريم","Maryam",98],["طه","Taha",135],
+      ["الأنبياء","Al-Anbiya",112],["الحج","Al-Hajj",78],["المؤمنون","Al-Mu'minun",118],["النور","An-Nur",64],
+      ["الفرقان","Al-Furqan",77],["الشعراء","Ash-Shu'ara",227],["النمل","An-Naml",93],["القصص","Al-Qasas",88],
+      ["العنكبوت","Al-'Ankabut",69],["الروم","Ar-Rum",60],["لقمان","Luqman",34],["السجدة","As-Sajdah",30],
+      ["الأحزاب","Al-Ahzab",73],["سبأ","Saba",54],["فاطر","Fatir",45],["يس","Ya-Sin",83],
+      ["الصافات","As-Saffat",182],["ص","Sad",88],["الزمر","Az-Zumar",75],["غافر","Ghafir",85],
+      ["فصلت","Fussilat",54],["الشورى","Ash-Shuraa",53],["الزخرف","Az-Zukhruf",89],["الدخان","Ad-Dukhan",59],
+      ["الجاثية","Al-Jathiyah",37],["الأحقاف","Al-Ahqaf",35],["محمد","Muhammad",38],["الفتح","Al-Fath",29],
+      ["الحجرات","Al-Hujurat",18],["ق","Qaf",45],["الذاريات","Adh-Dhariyat",60],["الطور","At-Tur",49],
+      ["النجم","An-Najm",62],["القمر","Al-Qamar",55],["الرحمن","Ar-Rahman",78],["الواقعة","Al-Waqi'ah",96],
+      ["الحديد","Al-Hadid",29],["المجادلة","Al-Mujadila",22],["الحشر","Al-Hashr",24],["الممتحنة","Al-Mumtahanah",13],
+      ["الصف","As-Saf",14],["الجمعة","Al-Jumu'ah",11],["المنافقون","Al-Munafiqun",11],["التغابن","At-Taghabun",18],
+      ["الطلاق","At-Talaq",12],["التحريم","At-Tahrim",12],["الملك","Al-Mulk",30],["القلم","Al-Qalam",52],
+      ["الحاقة","Al-Haqqah",52],["المعارج","Al-Ma'arij",44],["نوح","Nuh",28],["الجن","Al-Jinn",28],
+      ["المزمل","Al-Muzzammil",20],["المدثر","Al-Muddaththir",56],["القيامة","Al-Qiyamah",40],["الإنسان","Al-Insan",31],
+      ["المرسلات","Al-Mursalat",50],["النبأ","An-Naba",40],["النازعات","An-Nazi'at",46],["عبس","Abasa",42],
+      ["التكوير","At-Takwir",29],["الانفطار","Al-Infitar",19],["المطففين","Al-Mutaffifin",36],["الانشقاق","Al-Inshiqaq",25],
+      ["البروج","Al-Buruj",22],["الطارق","At-Tariq",17],["الأعلى","Al-A'la",19],["الغاشية","Al-Ghashiyah",26],
+      ["الفجر","Al-Fajr",30],["البلد","Al-Balad",20],["الشمس","Ash-Shams",15],["الليل","Al-Layl",21],
+      ["الضحى","Ad-Duhaa",11],["الشرح","Ash-Sharh",8],["التين","At-Tin",8],["العلق","Al-'Alaq",19],
+      ["القدر","Al-Qadr",5],["البينة","Al-Bayyinah",8],["الزلزلة","Az-Zalzalah",8],["العاديات","Al-'Adiyat",11],
+      ["القارعة","Al-Qari'ah",11],["التكاثر","At-Takathur",8],["العصر","Al-'Asr",3],["الهمزة","Al-Humazah",9],
+      ["الفيل","Al-Fil",5],["قريش","Quraysh",4],["الماعون","Al-Ma'un",7],["الكوثر","Al-Kawthar",3],
+      ["الكافرون","Al-Kafirun",6],["النصر","An-Nasr",3],["المسد","Al-Masad",5],["الإخلاص","Al-Ikhlas",4],
+      ["الفلق","Al-Falaq",5],["الناس","An-Nas",6]
+    ].map((x, i) => ({ number: i + 1, name: x[0], englishName: x[1], numberOfAyahs: x[2] }));
+
     const BAR_COLORS = ["#8c6eb8", "#5cb896", "#6a95cb", "#d5a24a", "#56a88a"];
-    const AUDIO_CDN = "https://audio.qurancdn.com/";
+    const AUDIO_CDN = "https://qurancdn.com";
 
     const state = {
-      surahs: [],
       surah: 39,
       ayah: 10,
       words: [],
@@ -320,30 +356,32 @@
     }
 
     function wordAudioPath(surah, ayah, pos) {
-      return `${AUDIO_CDN}wbw/${pad3(surah)}_${pad3(ayah)}_${pad3(pos)}.mp3`;
+      return AUDIO_CDN + "wbw/" + pad3(surah) + "_" + pad3(ayah) + "_" + pad3(pos) + ".mp3";
     }
 
-    async function loadSurahList() {
-      const cached = localStorage.getItem("quran_114_surahs");
-      if (cached) {
-        state.surahs = JSON.parse(cached);
-      } else {
-        const res = await fetch("https://alquran.cloud");
-        const json = await res.json();
-        state.surahs = json.data;
-        localStorage.setItem("quran_114_surahs", JSON.stringify(state.surahs));
+    async function fetchJsonWithTimeout(url, ms = 7000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
       }
+    }
 
-      surahSelect.innerHTML = state.surahs
+    function initSelectors() {
+      surahSelect.innerHTML = SURAH_DATA
         .map(s => `<option value="${s.number}">${s.number}. ${s.name} (${s.englishName})</option>`)
         .join("");
       surahSelect.value = String(state.surah);
       populateAyahSelect();
-      await loadAyah(state.surah, state.ayah);
+      loadAyah(state.surah, state.ayah);
     }
 
     function populateAyahSelect() {
-      const meta = state.surahs.find(s => s.number === state.surah);
+      const meta = SURAH_DATA[state.surah - 1];
       const count = meta ? meta.numberOfAyahs : 1;
       ayahSelect.innerHTML = Array.from({ length: count }, (_, i) => {
         const n = i + 1;
@@ -357,58 +395,90 @@
       state.ayah = ayah;
       state.wordIndex = 0;
 
-      const meta = state.surahs.find(s => s.number === surah);
-      const title = meta ? `${meta.englishName} · Ayah ${ayah}` : `Surah ${surah} · Ayah ${ayah}`;
-      toggleMenuBtn.textContent = `${title} ▾`;
+      const meta = SURAH_DATA[surah - 1];
+      toggleMenuBtn.textContent = `${meta.englishName} · Ayah ${ayah} ▾`;
       wordsWrap.innerHTML = `<div class="status-note">آیت راپورته کېږي...</div>`;
 
-      const cacheKey = `ayah_v2_${surah}_${ayah}`;
-      let payload = null;
-      const saved = localStorage.getItem(cacheKey);
-      if (saved) {
-        payload = JSON.parse(saved);
-      } else {
-        const [wbwRes, psRes] = await Promise.allSettled([
-          fetch(`https://quran.com{surah}:${ayah}?language=en&words=true&word_fields=text_uthmani,audio_url,translation,transliteration`),
-          fetch(`https://alquran.cloud{surah}:${ayah}/ps.abdulwali`)
-        ]);
-
-        let words = [];
-        if (wbwRes.status === "fulfilled" && wbwRes.value.ok) {
-          const wJson = await wbwRes.value.json();
-          words = (wJson.verse?.words || [])
-            .filter(w => w.char_type_name === "word")
-            .map((w, i) => ({
-              ar: w.text_uthmani,
-              tr: w.transliteration?.text || "",
-              mean: w.translation?.text || "",
-              audio: w.audio_url ? `${AUDIO_CDN}${w.audio_url.replace(/^\/+/, "")}` : wordAudioPath(surah, ayah, i + 1)
-            }));
+      const cacheKey = `ayah_v3_${surah}_${ayah}`;
+      try {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          applyAyahData(JSON.parse(cached));
+          return;
         }
+      } catch (_) {}
 
-        if (!words.length) {
-          const fbRes = await fetch(`https://alquran.cloud{surah}:${ayah}/quran-uthmani`);
-          const fbJson = await fbRes.json();
-          words = fbJson.data.text.split(/\s+/).filter(Boolean).map((ar, i) => ({
+      let words = [];
+      let psText = "";
+
+      try {
+        const wJson = await fetchJsonWithTimeout(
+          `https://quran.com{surah}:${ayah}?language=en&words=true&word_fields=text_uthmani,audio_url,translation,transliteration`
+        );
+        words = (wJson.verse?.words || [])
+          .filter(w => w.char_type_name === "word")
+          .map((w, i) => ({
+            ar: w.text_uthmani,
+            tr: w.transliteration?.text || "",
+            mean: w.translation?.text || "",
+            audio: w.audio_url
+              ? AUDIO_CDN + String(w.audio_url).replace(/^\/+/, "")
+              : wordAudioPath(surah, ayah, i + 1)
+          }));
+      } catch (_) {}
+
+      if (!words.length) {
+        try {
+          const fb = await fetchJsonWithTimeout(`https://alquran.cloud{surah}:${ayah}/quran-uthmani`);
+          const txt = fb.data?.text || "";
+          words = txt.split(/\s+/).filter(Boolean).map((ar, i) => ({
             ar,
             tr: `کلمه ${i + 1}`,
-            mean: meta ? meta.name : "",
+            mean: meta.name,
             audio: wordAudioPath(surah, ayah, i + 1)
           }));
-        }
-
-        let psText = "";
-        if (psRes.status === "fulfilled" && psRes.value.ok) {
-          const pJson = await psRes.value.json();
-          psText = pJson.data?.text || "";
-        }
-
-        payload = { words, psText };
-        try {
-          localStorage.setItem(cacheKey, JSON.stringify(payload));
         } catch (_) {}
       }
 
+      if (!words.length) {
+        try {
+          const cdn = await fetchJsonWithTimeout(`https://jsdelivr.net{surah}.json`);
+          const verseObj = (cdn.verses || []).find(v => v.id === ayah);
+          if (verseObj?.text) {
+            words = verseObj.text.split(/\s+/).filter(Boolean).map((ar, i) => ({
+              ar,
+              tr: `کلمه ${i + 1}`,
+              mean: meta.name,
+              audio: wordAudioPath(surah, ayah, i + 1)
+            }));
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const pJson = await fetchJsonWithTimeout(`https://alquran.cloud{surah}:${ayah}/ps.abdulwali`, 5000);
+        psText = pJson.data?.text || "";
+      } catch (_) {}
+
+      if (!words.length) {
+        wordsWrap.innerHTML = `
+          <div class="status-note">
+            د انټرنېټ اړیکه ونه نیول شوه.<br>
+            <button class="retry-btn" id="retryBtn">بیا هڅه وکړئ</button>
+          </div>
+        `;
+        document.getElementById("retryBtn").onclick = () => loadAyah(surah, ayah);
+        return;
+      }
+
+      const payload = { words, psText };
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(payload));
+      } catch (_) {}
+      applyAyahData(payload);
+    }
+
+    function applyAyahData(payload) {
       state.words = payload.words;
       ayahTranslation.textContent = payload.psText || "";
       ayahTranslation.style.display = payload.psText ? "block" : "none";
@@ -499,8 +569,7 @@
         loadAyah(state.surah, state.ayah - 1);
       } else if (state.surah > 1) {
         state.surah -= 1;
-        const prevMeta = state.surahs.find(s => s.number === state.surah);
-        state.ayah = prevMeta ? prevMeta.numberOfAyahs : 1;
+        state.ayah = SURAH_DATA[state.surah - 1].numberOfAyahs;
         surahSelect.value = String(state.surah);
         populateAyahSelect();
         loadAyah(state.surah, state.ayah);
@@ -508,8 +577,7 @@
     };
 
     document.getElementById("nextAyahBtn").onclick = () => {
-      const meta = state.surahs.find(s => s.number === state.surah);
-      const total = meta ? meta.numberOfAyahs : 1;
+      const total = SURAH_DATA[state.surah - 1].numberOfAyahs;
       if (state.ayah < total) {
         ayahSelect.value = String(state.ayah + 1);
         loadAyah(state.surah, state.ayah + 1);
@@ -537,7 +605,7 @@
       selectorBar.classList.toggle("open");
     };
 
-    loadSurahList();
+    initSelectors();
   </script>
 </body>
 </html>
