@@ -1504,8 +1504,7 @@
         <button id="hifzReciteBtn" class="hifz-recite-pill" onclick="setHifzRecording(true)">🎤 Click to Recite</button>
       </div>
     </section>
-
-    <!-- 6. LEARN QAIDA (LESSONS 01–24) -->
+    <!-- 6. LEARN QAIDA (LESSONS 01-24) -->
     <section id="screen-qaida" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
@@ -1526,4 +1525,678 @@
       <div class="stats-row">
         <div class="surface-card" style="margin-bottom:0;">
           <div style="font-size:13px;color:#9ca3af;">Learned Words</div>
-          <div
+          <div class="stat-num-green">20</div>
+        </div>
+        <div class="surface-card" style="margin-bottom:0;">
+          <div style="font-size:13px;color:#9ca3af;">Mistakes</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <span class="stat-num-red">04</span>
+            <button class="fix-btn" style="color:#c084fc;border-color:rgba(192,132,252,0.3);" onclick="showToast('Reviewing 4 Qaida mistakes')">Fix Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span>Resume Learning</span></div>
+      <div class="qaida-resume" onclick="switchTab('alphabet')">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+          <strong style="font-size:16px;">Heavy &amp; Light Ra Exercise</strong>
+          <span>›</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:12.5px;color:#cbd5e1;">Progress</span>
+          <div class="progress-bar-track" style="margin-top:0;flex:1;"><div class="progress-bar-fill" style="width:0%;"></div></div>
+          <span style="font-size:12.5px;color:#cbd5e1;">0%</span>
+        </div>
+      </div>
+
+      <h3 class="qaida-section-title" style="margin-top:0;">Letter Recognition &amp; Indications</h3>
+      <div id="qaidaLessonsList"></div>
+
+      <div class="cert-card">
+        <div>
+          <div style="font-size:15.5px;font-weight:700;color:#94a3b8;">Qaida Completion Certificate.</div>
+          <div style="font-size:12.5px;color:#64748b;margin-top:4px;">Score 80% to unlock this certificate.</div>
+          <button class="claim-btn" disabled>Claim</button>
+        </div>
+        <div class="cert-seal">✦</div>
+      </div>
+    </section>
+
+    <!-- 7. ALPHABETS MAKHRAJ (ALL 29 LETTERS) -->
+    <section id="screen-alphabet" class="screen">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <button class="back-btn" onclick="switchTab('qaida')">‹</button>
+          <h2 style="font-size:20px;font-weight:700;">Alphabets</h2>
+        </div>
+        <div class="top-actions">
+          <div class="streak-pill" style="font-size:14px;"><span class="streak-badge">✦</span><span>05</span></div>
+          <button class="icon-pill-btn" onclick="showToast('Makhraj guide info')">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-track" style="margin-bottom:14px;">
+        <div class="progress-bar-fill" style="width:14%;background:linear-gradient(90deg,#16a34a,#dc2626);"></div>
+      </div>
+
+      <div class="makhraj-card">
+        <div class="makhraj-stage">
+          <span id="resultPill" class="result-pill"><span id="resultDot" style="color:#22c55e;">●</span> Result</span>
+          <div id="makhrajGlyph" style="font-family:'Amiri',serif;font-size:74px;margin-left:26px;color:#14b8a6;">ا</div>
+          <svg width="150" height="165" viewBox="0 0 150 165" aria-label="Vocal tract diagram">
+            <path d="M55 20 C95 16, 132 45, 132 95 L132 152 L72 152 L72 112 C52 110, 40 96, 40 80 L28 70 L42 56 C42 36, 46 24, 55 20 Z" fill="#2e2f30" stroke="#7c6848" stroke-width="2" />
+            <path d="M44 74 C64 70, 92 70, 98 96 L88 102 C74 88, 56 90, 44 84 Z" fill="#2b5558" />
+            <circle id="makhrajCircle" cx="108" cy="132" r="23" fill="rgba(124,58,237,0.22)" stroke="#3b82f6" stroke-width="1.8" />
+          </svg>
+        </div>
+        <div class="makhraj-footer">
+          <span id="makhrajIndex" style="color:#9ca3af;font-size:13.5px;font-weight:600;">1/29</span>
+          <strong id="makhrajName" style="font-size:19px;">alif</strong>
+          <button class="speaker-btn" onclick="playAyahAudio(1, 1)">🔊</button>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:14.5px;font-weight:700;">💡 Pronunciation Tip</span>
+          <button class="lang-chip" onclick="showToast('Language: Arabic')">🌐 Arabic</button>
+        </div>
+        <p id="makhrajTip" style="font-family:'Amiri',serif;font-size:17px;line-height:1.7;color:#cbd5e1;direction:rtl;text-align:right;"></p>
+      </div>
+
+      <div id="alphabetTilesRow" class="letter-tiles-scroll"></div>
+
+      <div class="mic-wrap">
+        <button class="mic-btn" onclick="toggleMic()">🎤</button>
+        <span style="font-size:14.5px;color:#cbd5e1;font-weight:600;">Click to Recite</span>
+      </div>
+    </section>
+
+    <!-- 8. QURAN READING (SURAH / JUZ) -->
+    <section id="screen-reading" class="screen">
+      <div class="top-bar">
+        <h2 style="font-size:22px;font-weight:800;">Quran</h2>
+        <div class="top-actions">
+          <button class="icon-pill-btn" onclick="switchTab('learn');toggleSearch();">⌕</button>
+          <button class="icon-pill-btn" onclick="showToast('Favorite Surahs')">♡</button>
+        </div>
+      </div>
+
+      <div class="segmented-row">
+        <div class="seg-tabs">
+          <button id="tabSurahBtn" class="seg-btn active" onclick="setQuranMode('surah')">Surah</button>
+          <button id="tabJuzBtn" class="seg-btn" onclick="setQuranMode('juz')">Juz</button>
+        </div>
+        <button class="reciter-trigger" onclick="openReciterModal(true)">
+          <span id="activeReciterInitials" class="reciter-mini-avatar">KH</span>
+          <span>⌄</span>
+        </button>
+      </div>
+
+      <div id="readingListContainer"></div>
+
+      <button class="resume-fab" onclick="openAyat(0)">
+        <span style="color:#a3e635;font-size:18px;">↻</span>
+        <span style="text-align:left;line-height:1.15;">
+          <strong style="display:block;font-size:14px;">Al-Faatihah</strong>
+          <small style="color:#bef264;font-size:11.5px;">Resume</small>
+        </span>
+      </button>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span style="font-size:18px;">⌂</span><span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="reading" onclick="switchTab('reading')">
+        <span style="font-size:18px;">📖</span><span>Reading</span>
+      </button>
+      <button class="nav-btn" data-tab="hifz" onclick="switchTab('hifz')">
+        <span style="font-size:18px;">⊞</span><span>Ibadaat</span>
+      </button>
+      <button class="nav-btn" data-tab="learn" onclick="switchTab('learn')">
+        <span style="font-size:18px;">▮▮</span><span>Progress</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" onclick="window.location.href='./index.html'">
+        <span style="font-size:18px;">⚙</span><span>Settings</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Select Reciter Modal -->
+  <div id="reciterModal" class="reciter-modal-backdrop" onclick="if(event.target===this)openReciterModal(false)">
+    <div class="reciter-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-size:19px;font-weight:700;">Select Reciter</h3>
+        <button class="back-btn" onclick="openReciterModal(false)">✕</button>
+      </div>
+      <div id="reciterListContainer"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const palette = [
+      { color: "#9c6ade", bg: "#241f30" },
+      { color: "#4da39c", bg: "#1a2829" },
+      { color: "#3d9960", bg: "#17261f" },
+      { color: "#d45d2a", bg: "#2c1e18" },
+      { color: "#b58d26", bg: "#282316" },
+      { color: "#5579b8", bg: "#1b2230" },
+      { color: "#8ba632", bg: "#232818" },
+      { color: "#8f756a", bg: "#242020" },
+      { color: "#cc6c4c", bg: "#2b1f1c" },
+      { color: "#b84d5e", bg: "#291c20" }
+    ];
+
+    const surahs = [
+      ["01","Al-Faatihah",7,"الفَاتِحَة",57],["02","Al-Baqarah",286,"البَقَرَة"],["03","Aal-i-Imraan",200,"آل عِمْرَان"],
+      ["04","An-Nisaa",176,"النِّسَاء"],["05","Al-Maaidah",120,"المَائِدَة"],["06","Al-An'aam",165,"الأَنْعَام"],
+      ["07","Al-Araaf",206,"الأَعْرَاف"],["08","Al-Anfaal",75,"الأَنْفَال"],["09","At-Tawbah",129,"التَّوْبَة"],
+      ["10","Yunus",109,"يُونُس"],["11","Hud",123,"هُود"],["12","Yusuf",111,"يُوسُف"],
+      ["13","Ar-Rad",43,"الرَّعْد"],["14","Ibrahim",52,"إِبْرَاهِيم"],["15","Al-Hijr",99,"الحِجْر"],
+      ["16","An-Nahl",128,"النَّحْل"],["17","Al-Israa",111,"بَنِي إِسْرَائِيل"],["18","Al-Kahf",110,"الكَهْف"],
+      ["19","Maryam",98,"مَرْيَم"],["20","Taa-Haa",135,"طه"],["21","Al-Anbiyaa",112,"الأَنْبِيَاء"],
+      ["22","Al-Hajj",78,"الحَجّ"],["23","Al-Muminoon",118,"المُؤْمِنُون"],["24","An-Noor",64,"النُّور"],
+      ["25","Al-Furqaan",77,"الفُرْقَان"],["26","Ash-Shuaraa",227,"الشُّعَرَاء"],["27","An-Naml",93,"النَّمْل"],
+      ["28","Al-Qasas",88,"القَصَص"],["29","Al-Ankaboot",69,"العَنْكَبُوت"],["30","Ar-Room",60,"الرُّوم"],
+      ["31","Luqman",34,"لُقْمَان"],["32","As-Sajdah",30,"السَّجْدَة"],["33","Al-Ahzaab",73,"الأَحْزَاب"],
+      ["34","Saba",54,"سَبَأ"],["35","Faatir",45,"فَاطِر"],["36","Yaseen",83,"يس"],
+      ["37","As-Saaffaat",182,"الصَّافَّات"],["38","Saad",88,"ص",1],["39","Az-Zumar",75,"الزُّمَر"],
+      ["40","Al-Munin",85,"المُؤْمِن"],["41","Fussilat",54,"فُصِّلَت"],["42","Ash-Shura",53,"الشُّورَى"],
+      ["43","Az-Zukhruf",89,"الزُّخْرُف"],["44","Ad-Dukhaan",59,"الدُّخَان"],["45","Al-Jaathiyah",37,"الجَاثِيَة"],
+      ["46","Al-Ahqaf",35,"الأَحْقَاف"],["47","Muhammad",38,"مُحَمَّد"],["48","Al-Fath",29,"الفَتْح"],
+      ["49","Al-Hujuraat",18,"الحُجُرَات"],["50","Qaaf",45,"ق"],["51","Adh-Dhaariyat",60,"الذَّارِيَات"],
+      ["52","At-Tur",49,"الطُّور"],["53","An-Najm",62,"النَّجْم"],["54","Al-Qamar",55,"القَمَر"],
+      ["55","Ar-Rahmaan",78,"الرَّحْمٰن",6],["56","Al-Waaqiah",96,"الوَاقِعَة"],["57","Al-Hadid",29,"الحَدِيد"],
+      ["58","Al-Mujaadalah",22,"المُجَادَلَة"],["59","Al-Hashr",24,"الحَشْر"],["60","Al-Mumtahinah",13,"المُمْتَحَنَة"],
+      ["61","As-Saff",14,"الصَّفّ"],["62","Al-Jumuah",11,"الجُمُعَة"],["63","Al-Munaafiqoon",11,"المُنَافِقُون"],
+      ["64","At-Taghaabun",18,"التَّغَابُن"],["65","At-Talaaq",12,"الطَّلَاق"],["66","At-Tahrim",12,"التَّحْرِيم"],
+      ["67","Al-Mulk",30,"المُلْك"],["68","Al-Qalam",52,"القَلَم"],["69","Al-Haaqqah",52,"الحَاقَّة"],
+      ["70","Al-Maaarij",44,"المَعَارِج"],["71","Nooh",28,"نُوح"],["72","Al-Jinn",28,"الجِنّ"],
+      ["73","Al-Muzzammil",20,"المُزَّمِّل"],["74","Al-Muddaththir",56,"المُدَّثِّر"],["75","Al-Qiyaamah",40,"القِيَامَة"],
+      ["76","Ad-Dahr",31,"الدَّهْر"],["77","Al-Mursalaat",50,"المُرْسَلَات"],["78","An-Naba",40,"النَّبَأ"],
+      ["79","An-Naaziaat",46,"النَّازِعَات"],["80","Abasa",42,"عَبَسَ"],["81","At-Takwir",29,"التَّكْوِير"],
+      ["82","Al-Infitaar",19,"الِانْفِطَار"],["83","Al-Mutaffifin",36,"المُطَفِّفِين"],["84","Al-Inshiqaaq",25,"الِانْشِقَاق"],
+      ["85","Al-Burooj",22,"البُرُوج"],["86","At-Taariq",17,"الطَّارِق"],["87","Al-Alaa",19,"الأَعْلَى"],
+      ["88","Al-Ghaashiyah",26,"الغَاشِيَة"],["89","Al-Fajr",30,"الفَجْر"],["90","Al-Balad",20,"البَلَد"],
+      ["91","Ash-Shams",15,"الشَّمْس"],["92","Al-Lail",21,"اللَّيْل"],["93","Ad-Dhuhaa",11,"الضُّحَى"],
+      ["94","Ash-Sharh",8,"الشَّرْح"],["95","At-Tin",8,"التِّين"],["96","Al-Alaq",19,"العَلَق"],
+      ["97","Al-Qadr",5,"القَدْر"],["98","Al-Bayyinah",8,"البَيِّنَة"],["99","Az-Zilzaal",8,"الزِّلْزَال"],
+      ["100","Al-Aadiyaat",11,"العَادِيَات"],["101","Al-Qaariah",11,"القَارِعَة"],["102","At-Takaathur",8,"التَّكَاثُر"],
+      ["103","Al-Asr",3,"العَصْر"],["104","Al-Humazah",9,"الهُمَزَة"],["105","Al-Fil",5,"الفِيل"],
+      ["106","Quraish",4,"قُرَيْش"],["107","Al-Maaun",7,"المَاعُون"],["108","Al-Kawthar",3,"الكَوْثَر"],
+      ["109","Al-Kaafiroon",6,"الكَافِرُون"],["110","An-Nasr",3,"النَّصْر"],["111","Al-Masad",5,"المَسَد"],
+      ["112","Al-Ikhlaas",4,"الإِخْلَاص"],["113","Al-Falaq",5,"الفَلَق"],["114","An-Naas",6,"النَّاس",16]
+    ].map(([num, en, ayat, ar, progress], i) => {
+      const theme = i === 0 ? { color: "#e85d75", bg: "#2b1d24" } : palette[(i - 1) % palette.length];
+      return { num, en, ayat, ar, progress, ...theme };
+    });
+
+    const ayahAudio = new Audio();
+    ayahAudio.preload = "none";
+    let isPlaying = false;
+    let activeAudioKey = null;
+    const everyAyahFolders = [
+      "Husary_128kbps",
+      "AbdulSamad_64kbps_QuranExplorer.Com",
+      "Alafasy_128kbps",
+      "Husary_64kbps"
+    ];
+
+    function playAyahAudio(surahNum, ayahNum) {
+      const s = String(surahNum).padStart(3, "0");
+      const a = String(ayahNum).padStart(3, "0");
+      const folder = everyAyahFolders[selectedReciterIndex] || "Husary_128kbps";
+      const url = "https://everyayah.com" + "/data/" + folder + "/" + s + a + ".mp3";
+      const homeBtn = document.getElementById("audioToggleBtn");
+
+      if (activeAudioKey === url && !ayahAudio.paused) {
+        ayahAudio.pause();
+        isPlaying = false;
+        if (homeBtn) homeBtn.textContent = "▶";
+        showToast("تلاوت ودرول شو");
+        return;
+      }
+
+      ayahAudio.src = url;
+      activeAudioKey = url;
+      ayahAudio.play()
+        .then(() => {
+          isPlaying = true;
+          if (homeBtn) homeBtn.textContent = "❚❚";
+          showToast(`سورت ${s} آیت ${a} غږول کېږي`);
+        })
+        .catch(() => {
+          isPlaying = false;
+          if (homeBtn) homeBtn.textContent = "▶";
+          showToast("غږ خلاص نه شو؛ انټرنېټ وګورئ");
+        });
+    }
+    ayahAudio.addEventListener("ended", () => {
+      isPlaying = false;
+      const homeBtn = document.getElementById("audioToggleBtn");
+      if (homeBtn) homeBtn.textContent = "▶";
+    });
+
+    function toggleAudio() {
+      playAyahAudio(2, 1);
+    }
+
+    function renderSurahs(filter = "") {
+      const q = filter.trim().toLowerCase();
+      document.getElementById("surahList").innerHTML = surahs
+        .filter((s) => s.en.toLowerCase().includes(q) || s.num.includes(q) || s.ar.includes(q))
+        .map((s) => {
+          const control = s.progress
+            ? `<div style="display:flex;align-items:center;gap:10px;width:210px;">
+                 <span style="font-size:12.5px;color:#9ca3af;">Progress</span>
+                 <div class="progress-bar-track" style="margin-top:0;flex:1;"><div class="progress-bar-fill" style="width:${s.progress}%;"></div></div>
+                 <span style="font-size:12.5px;font-weight:700;color:#c084fc;">${s.progress}%</span>
+               </div>`
+            : `<button class="start-btn" style="--btn-bg:${s.bg};--btn-color:${s.color};--btn-border:${s.color}28;" onclick="openAyat(0)">Start</button>`;
+          return `
+            <div class="surah-card">
+              <div>
+                <div class="surah-meta">
+                  <div class="surah-badge"><strong>${s.num}</strong><span>SURAH</span></div>
+                  <div>
+                    <div class="surah-en">${s.en}</div>
+                    <div class="surah-ayat">${s.ayat} Ayat</div>
+                  </div>
+                </div>
+                ${control}
+              </div>
+              <div class="surah-ar" style="color:${s.color};">${s.ar}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    const fatihahAyat = [
+      { ar: 'بِسْمِ <span class="word-highlight">اللّٰهِ</span> الرَّحْمٰنِ الرَّحِيْمِ ۝١', en: "In the name of Allāh, the Entirely Merciful, the Especially Merciful." },
+      { ar: "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝٢", en: "All praise is due to Allāh, Lord of the worlds." },
+      { ar: "الرَّحْمٰنِ الرَّحِيْمِ ۝٣", en: "The Entirely Merciful, the Especially Merciful." },
+      { ar: "مٰلِكِ يَوْمِ الدِّيْنِ ۝٤", en: "Sovereign of the Day of Recompense." },
+      { ar: "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝٥", en: "It is You we worship and You we ask for help." },
+      { ar: "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝٦", en: "Guide us to the straight path." },
+      { ar: "صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ۝٧", en: "The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray." }
+    ];
+
+    let currentAyat = 0;
+    function renderFatihahList() {
+      document.getElementById("fatihahAyatContainer").innerHTML = fatihahAyat
+        .map((a, i) => `
+          <div class="ayat-list-card" onclick="openAyat(${i})">
+            <div style="display:flex;justify-content:space-between;color:#a855f7;font-size:14px;font-weight:700;margin-bottom:10px;">
+              <span>Ayat# ${i + 1}</span><span>›</span>
+            </div>
+            <div class="recite-ar" style="font-size:24px;">${a.ar}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function openAyat(index) {
+      currentAyat = index;
+      document.getElementById("reciteArabic").innerHTML = fatihahAyat[index].ar;
+      document.getElementById("reciteTranslation").textContent = fatihahAyat[index].en;
+      document.getElementById("ayatCounter").textContent = `Ayat ${index + 1}/${fatihahAyat.length}`;
+      switchTab("recite");
+    }
+
+    function stepAyat(dir) {
+      openAyat((currentAyat + dir + fatihahAyat.length) % fatihahAyat.length);
+    }
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let userVoiceUrl = null;
+
+    async function toggleMic() {
+      const btn = document.getElementById("micBtn");
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        if (btn) btn.classList.remove("recording");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("براوزر مایکروفون نه ملاتړ کوي");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: "audio/webm" });
+          if (userVoiceUrl) URL.revokeObjectURL(userVoiceUrl);
+          userVoiceUrl = URL.createObjectURL(blob);
+          stream.getTracks().forEach((t) => t.stop());
+          showToast("غږ ثبت شو — اوس My voice ووهئ");
+        };
+        mediaRecorder.start();
+        if (btn) btn.classList.add("recording");
+        showToast("تلاوت ثبتېږي...");
+      } catch {
+        showToast("د مایکروفون اجازه ورکړئ");
+      }
+    }
+
+    function setHifzRecording(recording) {
+      document.getElementById("hifzWaveBar").style.display = recording ? "flex" : "none";
+      document.getElementById("hifzStopBtn").style.display = recording ? "grid" : "none";
+      document.getElementById("hifzReciteBtn").style.display = recording ? "none" : "flex";
+    }
+
+    const qaidaGroups = [
+      {
+        heading: "",
+        items: [
+          { num: "01", en: "Alphabets", sub: "Single Lesson", ar: "ا ب", color: "#a855f7", bg: "#241f30", progress: 13 },
+          { num: "02", en: "Alphabet Shapes", sub: "Single Lesson", ar: "لا", color: "#22c55e", bg: "#17261f", progress: 3 },
+          { num: "03", en: "Harakat", sub: "Multiple Lessons", ar: "أَ", color: "#c49438", bg: "#292318" },
+          { num: "04", en: "Long Voices", sub: "Multiple Lessons", ar: "بُ", color: "#5c85b8", bg: "#1b232e" },
+          { num: "05", en: "Tanween", sub: "Multiple Lessons", ar: "أً", color: "#d45d2a", bg: "#2c1e18" },
+          { num: "06", en: "Sukoon", sub: "Multiple Lessons", ar: "أَبْ", color: "#8f756a", bg: "#242020" },
+          { num: "07", en: "Shaddah", sub: "Multiple Lessons", ar: "أَبَّ", color: "#3d947c", bg: "#182624" }
+        ]
+      },
+      {
+        heading: "Word Formations",
+        items: [
+          { num: "08", en: "Qalqalah Letters", sub: "Single Lesson", ar: "عَدْنٍ", color: "#3d9960", bg: "#17261f" },
+          { num: "09", en: "Madd", sub: "Multiple Lessons", ar: "بَا", color: "#9c6ade", bg: "#241f30" },
+          { num: "10", en: "Leen Letters", sub: "Single Lesson", ar: "بَوْ", color: "#8ba632", bg: "#232818" },
+          { num: "11", en: "Heavy Letters", sub: "Single Lesson", ar: "طَبَقٍ", color: "#9c6ade", bg: "#241f30" },
+          { num: "12", en: "Heavy and Light Alif", sub: "Single Lesson", ar: "ثَجَّاجًا", color: "#3d9960", bg: "#17261f" },
+          { num: "13", en: "Heavy and Light Laam", sub: "Single Lesson", ar: "اللّٰهُ", color: "#c49438", bg: "#292318" },
+          { num: "14", en: "Heavy and Light Raa", sub: "Single Lesson", ar: "أَمَرَ", color: "#5c85b8", bg: "#1b232e", progress: 56 },
+          { num: "15", en: "Ghunnah", sub: "Single Lesson", ar: "يَظُنُّ", color: "#d45d2a", bg: "#2c1e18" }
+        ]
+      },
+      {
+        heading: "Recitation Preparations",
+        items: [
+          { num: "16", en: "Huroof e Muqataat", sub: "Single Lesson", ar: "يٰس", color: "#8f756a", bg: "#242020" },
+          { num: "17", en: "Similar Voices", sub: "Single Lesson", ar: "تَا طَا", color: "#9c6ade", bg: "#241f30" },
+          { num: "18", en: "Waqf", sub: "Single Lesson", ar: "أَظْلَمُ", color: "#c49438", bg: "#292318" },
+          { num: "19", en: "Harakat & Long Voices Exercise", sub: "Single Lesson", ar: "إِبِلِ", color: "#5c85b8", bg: "#1b232e" },
+          { num: "20", en: "Qalqalah Exercise", sub: "Single Lesson", ar: "أَقْ", color: "#d45d2a", bg: "#2c1e18" },
+          { num: "21", en: "Madd Exercise", sub: "Single Lesson", ar: "خَافَ", color: "#8f756a", bg: "#242020" },
+          { num: "22", en: "Leen Exercise", sub: "Single Lesson", ar: "حَوْلَ", color: "#3d947c", bg: "#182624" },
+          { num: "23", en: "Heavy & Light Ra Exercise", sub: "Single Lesson", ar: "غَافِرِ", color: "#9c6ade", bg: "#241f30" },
+          { num: "24", en: "Ghunnah & Non-Ghunnah Exercise", sub: "Single Lesson", ar: "مَنَّ", color: "#8ba632", bg: "#232818" }
+        ]
+      }
+    ];
+
+    function renderQaidaLessons() {
+      document.getElementById("qaidaLessonsList").innerHTML = qaidaGroups
+        .map((group) => `
+          ${group.heading ? `<h3 class="qaida-section-title">${group.heading}</h3>` : ""}
+          ${group.items.map((item) => {
+            const control = item.progress
+              ? `<div style="display:flex;align-items:center;gap:10px;width:210px;">
+                   <span style="font-size:12.5px;color:#9ca3af;">Progress</span>
+                   <div class="progress-bar-track" style="margin-top:0;flex:1;"><div class="progress-bar-fill" style="width:${item.progress}%;background:linear-gradient(90deg,#16a34a,#dc2626);"></div></div>
+                   <span style="font-size:12.5px;font-weight:700;color:#c084fc;">${item.progress}%</span>
+                 </div>`
+              : `<button class="start-btn" style="--btn-bg:${item.bg};--btn-color:${item.color};--btn-border:${item.color}28;" onclick="switchTab('alphabet')">Start</button>`;
+            return `
+              <div class="surah-card" onclick="switchTab('alphabet')" style="cursor:pointer;">
+                <div>
+                  <div class="surah-meta">
+                    <div class="surah-badge"><strong>${item.num}</strong><span>LESSON</span></div>
+                    <div>
+                      <div class="surah-en">${item.en}</div>
+                      <div class="surah-ayat">${item.sub}</div>
+                    </div>
+                  </div>
+                  ${control}
+                </div>
+                <div class="surah-ar" style="color:${item.color};">${item.ar}</div>
+              </div>
+            `;
+          }).join("")}
+        `)
+        .join("");
+    }
+
+    const alphabetSamples = [
+      { glyph: "ا", idx: "1/29", name: "alif", color: "#14b8a6", status: "green", cx: 108, cy: 132, r: 23, tip: "اقرأ من أسفل الحلق، و لا تطل أ، واقرأ لِ مع فْ بعدها مباشرة." },
+      { glyph: "ب", idx: "2/29", name: "ba", color: "#ffffff", status: "green", cx: 40, cy: 80, r: 21, tip: "اطباق الشفتين المبللتين بقوة، واقرأه بصوت رقيق." },
+      { glyph: "ت", idx: "3/29", name: "ta", color: "#14b8a6", status: "red", cx: 48, cy: 82, r: 22, tip: "اضغط رأس اللسان عند جذور الثنايا العليا، واقرأ بصوت رقيق." },
+      { glyph: "ث", idx: "4/29", name: "tha", color: "#14b8a6", status: "red", cx: 42, cy: 79, r: 22, tip: "ضع رأس اللسان على اطراف الثنايا العليا من الداخل ، واقرأ بصوت لطيف." },
+      { glyph: "ج", idx: "5/29", name: "jeem", color: "#14b8a6", status: "none", cx: 74, cy: 78, r: 34, tip: "اضغط وسط اللسان على الحنك بقوة، ولا تخلط صوت تش." },
+      { glyph: "ح", idx: "6/29", name: "Ha", color: "#14b8a6", status: "none", cx: 106, cy: 118, r: 23, tip: "يخرج صوت الحاء من وسط الحلق، مع النفس ." },
+      { glyph: "خ", idx: "7/29", name: "kha", color: "#ffffff", status: "none", cx: 104, cy: 92, r: 24, tip: "ارفع أقصى الحلق نحو الحنك، واقرأ بصوت فخيم من دون شخير." },
+      { glyph: "د", idx: "8/29", name: "daal", color: "#14b8a6", status: "none", cx: 48, cy: 82, r: 22, tip: "ضع رأس اللسان عند جذور الثنايا العليا بشدة، واقرأ بصوت رقيق." },
+      { glyph: "ذ", idx: "9/29", name: "zhaal", color: "#14b8a6", status: "none", cx: 44, cy: 80, r: 22, tip: "ضع رأس اللسان على اطراف الثنايا العليا من الداخل، واقرأ بصوت رقيق." },
+      { glyph: "ر", idx: "10/29", name: "ra", color: "#14b8a6", status: "none", cx: 48, cy: 80, r: 22, tip: "اضغط طرف اللسان مع ما يحاذيه من اللثة العليا مع انحراف يسير." },
+      { glyph: "ز", idx: "11/29", name: "zaa", color: "#14b8a6", status: "none", cx: 46, cy: 80, r: 22, tip: "ضع طرف اللسان قرب أطراف الثنايا السفلى مع صفير رقيق." },
+      { glyph: "س", idx: "12/29", name: "seen", color: "#14b8a6", status: "none", cx: 46, cy: 80, r: 22, tip: "ضع طرف اللسان فوق الثنايا السفلى مع جريان النفس والصفير." },
+      { glyph: "ش", idx: "13/29", name: "sheen", color: "#14b8a6", status: "none", cx: 70, cy: 78, r: 28, tip: "ارفع وسط اللسان نحو الحنك الأعلى مع انتشار الهواء (التفشي)." },
+      { glyph: "ص", idx: "14/29", name: "Saad", color: "#14b8a6", status: "none", cx: 48, cy: 80, r: 22, tip: "اضغط طرف اللسان باطراف الثنايا السفلى، مع رفع وسط اللسان وآخره، وبصوت فخيم مع صفير." },
+      { glyph: "ض", idx: "15/29", name: "dhaad", color: "#14b8a6", status: "none", cx: 80, cy: 78, r: 24, tip: "اضغط حافة اللسان بجذور الاضراس العليا برفق، مع رفع وسط اللسان وآخره، وبصوت فخيم مع الاستطالة." },
+      { glyph: "ط", idx: "16/29", name: "Ta", color: "#14b8a6", status: "none", cx: 50, cy: 80, r: 24, tip: "اضغط رأس اللسان بجذور الثنايا العليا، مع رفع وسط اللسان وآخره، وبصوت فخيم." },
+      { glyph: "ظ", idx: "17/29", name: "Zha", color: "#14b8a6", status: "none", cx: 48, cy: 79, r: 22, tip: "اضغط رأس اللسان باطراف الثنايا العليا من الداخل برفق، مع رفع وسط اللسان وآخره، وبصوت فخيم." },
+      { glyph: "ع", idx: "18/29", name: "Ain", color: "#14b8a6", status: "none", cx: 106, cy: 100, r: 24, tip: "يخرج صوت العين من وسط الحلق، بصوت رقيق." },
+      { glyph: "غ", idx: "19/29", name: "ghain", color: "#14b8a6", status: "none", cx: 106, cy: 96, r: 24, tip: "ارفع ادنى الحلق نحو الحنك، واقرأ بصوت فخيم." },
+      { glyph: "ف", idx: "20/29", name: "fa", color: "#14b8a6", status: "none", cx: 48, cy: 80, r: 24, tip: "ضع اطراف الثنايا العليا على الشفة السفلى مع اخراج النفس." },
+      { glyph: "ق", idx: "21/29", name: "qaaf", color: "#14b8a6", status: "none", cx: 96, cy: 82, r: 26, tip: "اضغط أقصى الحلق مع الحنك الاعلى الناعم بقوة مع التفخيم." },
+      { glyph: "ك", idx: "22/29", name: "kaaf", color: "#14b8a6", status: "none", cx: 90, cy: 76, r: 26, tip: "اضغط أقصى الحلق مع الحنك الاعلى الصلب مع الترقيق." },
+      { glyph: "ل", idx: "23/29", name: "laam", color: "#14b8a6", status: "none", cx: 48, cy: 80, r: 24, tip: "ضع طرف اللسان يلمس اللثة العليا من الثنايا و الرباعي و الانياب و الضواحك." },
+      { glyph: "م", idx: "24/29", name: "meem", color: "#14b8a6", status: "none", cx: 40, cy: 80, r: 22, tip: "اطبق الجزء الجاف من الشفتين اطباقا لطيفا" },
+      { glyph: "ن", idx: "25/29", name: "noon", color: "#14b8a6", status: "none", cx: 46, cy: 80, r: 22, tip: "اطبق الجزء الجاف من الشفتين اطباقا لطيفا" },
+      { glyph: "و", idx: "26/29", name: "waaw", color: "#14b8a6", status: "none", cx: 42, cy: 80, r: 22, tip: "انضمام الشفتين انضماما كاملا." },
+      { glyph: "ه", idx: "27/29", name: "ha", color: "#14b8a6", status: "none", cx: 108, cy: 132, r: 23, tip: "يخرج من أقصى الحلق (اسفل الحلق قريب من الصدر) ." },
+      { glyph: "ء", idx: "28/29", name: "hamzah", color: "#14b8a6", status: "none", cx: 108, cy: 132, r: 23, tip: "يخرج من أقصى الحلق (اسفل الحلق قريب من الصدر) ." },
+      { glyph: "ي", idx: "29/29", name: "ya", color: "#14b8a6", status: "none", cx: 74, cy: 78, r: 26, tip: "ارتفاع وسط اللسان الى الحنك الاعلى مع صوت رقيق." }
+    ];
+
+    function renderAlphabetTiles(activeIndex = 0) {
+      const row = document.getElementById("alphabetTilesRow");
+      row.innerHTML = alphabetSamples
+        .map((item, i) => {
+          const dotColor = item.status === "green" ? "#22c55e" : item.status === "red" ? "#ef4444" : "";
+          const dot = dotColor ? `<span class="status-dot" style="background:${dotColor};"></span>` : "";
+          return `<button class="letter-tile ${i === activeIndex ? "active" : ""}" onclick="selectLetter(${i})">${dot}${item.glyph}</button>`;
+        })
+        .join("") + `
+        <button class="letter-tile" style="font-family:inherit;font-size:13px;font-weight:700;color:#9f7aea;gap:4px;" onclick="switchTab('qaida')">
+          <span style="font-size:18px;">‹</span><span>Next Lesson</span>
+        </button>`;
+    }
+
+    function selectLetter(index) {
+      const item = alphabetSamples[index];
+      const glyphEl = document.getElementById("makhrajGlyph");
+      glyphEl.textContent = item.glyph;
+      glyphEl.style.color = item.color;
+      document.getElementById("makhrajIndex").textContent = item.idx;
+      document.getElementById("makhrajName").textContent = item.name;
+      document.getElementById("makhrajTip").textContent = item.tip;
+      const circle = document.getElementById("makhrajCircle");
+      circle.setAttribute("cx", item.cx);
+      circle.setAttribute("cy", item.cy);
+      circle.setAttribute("r", item.r);
+      const pill = document.getElementById("resultPill");
+      const dot = document.getElementById("resultDot");
+      if (item.status === "none") {
+        pill.style.display = "none";
+      } else {
+        pill.style.display = "inline-flex";
+        dot.style.color = item.status === "green" ? "#22c55e" : "#ef4444";
+      }
+      renderAlphabetTiles(index);
+    }
+
+    const juzItems = [
+      { num: 1, en: "Alif Laam Meem", ayat: 148, ar: "الٓمّٓ", color: "#e85d75" },
+      { num: 2, en: "Sayaqūl", ayat: 111, ar: "سَيَقُولُ", color: "#9c6ade" },
+      { num: 3, en: "Tilka -r-rusul", ayat: 125, ar: "تِلْكَ الرُّسُلُ", color: "#4da39c" },
+      { num: 4, en: "Lan Tana Lu", ayat: 132, ar: "لَنْ تَنَالُوا", color: "#3d9960" }
+    ];
+
+    const reciters = [
+      { name: "Khalil Al-Hussary (Teacher)", origin: "Egyptian", initials: "KH" },
+      { name: "Abdul Basit 'Abd us-Samad", origin: "Egyptian", initials: "AB" },
+      { name: "Abdul Rahman Al-Sudais", origin: "Saudi", initials: "AS" },
+      { name: "Muhammad Siddiq Al Minshawi", origin: "Egyptian", initials: "MM" },
+      { name: "Yasir al-Dawsari", origin: "Saudi", initials: "YD" },
+      { name: "Khalil Al-Hussary", origin: "Egyptian", initials: "KH" }
+    ];
+
+    let selectedReciterIndex = 0;
+
+    function toggleFav(btn, name) {
+      const saved = btn.textContent === "♥";
+      btn.textContent = saved ? "♡" : "♥";
+      btn.style.color = saved ? "#a855f7" : "#f43f5e";
+      showToast(saved ? `${name} له خوښو لرې شو` : `${name} په خوښو کې خوندي شو`);
+    }
+
+    function setQuranMode(mode) {
+      document.getElementById("tabSurahBtn").classList.toggle("active", mode === "surah");
+      document.getElementById("tabJuzBtn").classList.toggle("active", mode === "juz");
+      const container = document.getElementById("readingListContainer");
+      if (mode === "surah") {
+        container.innerHTML = surahs
+          .map((s) => `
+            <div class="surah-card" style="flex-direction:column;align-items:stretch;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <div class="surah-en">${Number(s.num)}. ${s.en}</div>
+                  <div class="surah-ayat">${s.ayat} Ayat</div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="circle-action" onclick="toggleFav(this, '${s.en}')">♡</button>
+                  <a class="circle-action" style="text-decoration:none;" href="https://everyayah.com{s.num.padStart(3, "0")}001.mp3" download="${s.en}.mp3">↓</a>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                <div style="display:flex;gap:10px;">
+                  <button class="action-pill-sm play-pill" onclick="playAyahAudio(${Number(s.num)}, 1)">▶ Play</button>
+                  <button class="action-pill-sm read-pill" onclick="openAyat(0)">📖 Read</button>
+                </div>
+                <div class="surah-ar" style="color:${s.color};">${s.ar}</div>
+              </div>
+            </div>
+          `)
+          .join("");
+      } else {
+        container.innerHTML = juzItems
+          .map((j) => `
+            <div class="surah-card" onclick="openAyat(0)" style="cursor:pointer;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="juz-star">${j.num}</div>
+                <div>
+                  <div class="surah-en">${j.en}</div>
+                  <div class="surah-ayat">${j.ayat} Ayat</div>
+                </div>
+              </div>
+              <div class="surah-ar" style="color:${j.color};">${j.ar}</div>
+            </div>
+          `)
+          .join("");
+      }
+    }
+
+    function renderReciters() {
+      document.getElementById("reciterListContainer").innerHTML = reciters
+        .map((r, i) => `
+          <button class="reciter-item ${i === selectedReciterIndex ? "selected" : ""}" onclick="pickReciter(${i})">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="audio-avatar">${r.initials}</div>
+              <div>
+                <div style="font-size:15px;font-weight:700;">${r.name}</div>
+                <div style="font-size:12.5px;color:#9ca3af;margin-top:2px;">${r.origin}</div>
+              </div>
+            </div>
+            ${i === selectedReciterIndex ? '<span class="check-circle">✓</span>' : ""}
+          </button>
+        `)
+        .join("");
+    }
+
+    function pickReciter(index) {
+      selectedReciterIndex = index;
+      document.getElementById("activeReciterInitials").textContent = reciters[index].initials;
+      renderReciters();
+      openReciterModal(false);
+      showToast(`Reciter: ${reciters[index].name}`);
+    }
+
+    function openReciterModal(open) {
+      document.getElementById("reciterModal").classList.toggle("open", open);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+      const target = document.getElementById(`screen-${tab}`);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleSearch() {
+      const box = document.getElementById("surahSearch");
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) box.focus();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    document.querySelectorAll(".my-voice-btn").forEach((btn) => {
+      btn.onclick = () => {
+        if (!userVoiceUrl) {
+          showToast("لومړی مایک ووهئ او خپل غږ ثبت کړئ");
+          return;
+        }
+        new Audio(userVoiceUrl).play().catch(() => showToast("غږ ونه غږېد"));
+      };
+    });
+
+    document.querySelectorAll(".verse-card .round-icon-btn, .dua-card .round-icon-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const card = btn.closest(".verse-card, .dua-card");
+        const text = card ? card.innerText.replace("↗", "").trim() : "";
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).then(() => showToast("متن کاپي شو"));
+        }
+      };
+    });
+
+    document.querySelectorAll(".customize-btn").forEach((btn) => {
+      btn.onclick = () => {
+        window.location.href = "./index.html";
+      };
+    });
+
+    renderSurahs();
+    renderFatihahList();
+    renderQaidaLessons();
+    selectLetter(0);
+    setQuranMode("surah");
+    renderReciters();
+  </script>
+</body>
+</html>
+
+    
