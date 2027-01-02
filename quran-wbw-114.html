@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg: #0f1621;
-      --frame: #151e2c;
+      --frame: #162030;
       --gold: #c9a85c;
       --text: #f3f5f7;
       --muted: #9eb0c2;
@@ -59,7 +59,7 @@
       border-radius: 999px;
       padding: 6px 13px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
@@ -85,41 +85,55 @@
       background: var(--frame);
       border: 1.5px solid var(--gold);
       border-radius: 20px;
-      padding: 24px 16px 26px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      padding: 26px 14px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
       position: relative;
     }
 
     .mushaf-card::before {
       content: "";
       position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(201, 168, 92, 0.28);
-      border-radius: 15px;
+      inset: 7px;
+      border: 1px solid rgba(201, 168, 92, 0.34);
+      border-radius: 14px;
       pointer-events: none;
     }
+
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid rgba(201, 168, 92, 0.72);
+      pointer-events: none;
+    }
+
+    .corner.tl { top: 11px; left: 11px; border-right: none; border-bottom: none; border-top-left-radius: 6px; }
+    .corner.tr { top: 11px; right: 11px; border-left: none; border-bottom: none; border-top-right-radius: 6px; }
+    .corner.bl { bottom: 11px; left: 11px; border-right: none; border-top: none; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: 11px; right: 11px; border-left: none; border-top: none; border-bottom-right-radius: 6px; }
 
     .words-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 20px 14px;
-      padding: 8px 4px;
+      gap: 22px 10px;
+      padding: 10px 4px;
       position: relative;
       z-index: 1;
     }
 
     .word-tile {
+      position: relative;
       background: transparent;
       border: 1.5px solid transparent;
       border-radius: 12px;
-      padding: 8px 10px 10px;
+      padding: 10px 9px 12px;
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 68px;
+      min-width: 66px;
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
 
@@ -133,16 +147,44 @@
       transform: translateY(-2px);
     }
 
+    .word-tile.active::before {
+      content: "♪";
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      font-size: 0.72rem;
+      color: #8ee5bc;
+      font-family: system-ui, sans-serif;
+    }
+
+    .word-tile.active::after {
+      content: "●";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #102a22;
+      border: 1.5px solid var(--active-border);
+      color: var(--active-border);
+      font-size: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .word-ar {
       font-family: "Amiri Quran", "Noto Naskh Arabic", serif;
-      font-size: 2.15rem;
+      font-size: 2rem;
       line-height: 1.9;
       margin-bottom: 6px;
     }
 
     .word-bar {
       width: 100%;
-      min-width: 46px;
+      min-width: 44px;
       height: 5px;
       border-radius: 999px;
       background: var(--bar-color, #4f9e83);
@@ -150,15 +192,16 @@
     }
 
     .ps-ayah-box {
-      margin-top: 18px;
+      margin-top: 20px;
       padding-top: 14px;
-      border-top: 1px dashed rgba(201, 168, 92, 0.32);
+      border-top: 1px dashed rgba(201, 168, 92, 0.34);
       text-align: center;
       font-size: 1rem;
       line-height: 1.95;
       color: #dbe4ee;
       position: relative;
       z-index: 1;
+      min-height: 28px;
     }
 
     .ayah-nav {
@@ -197,8 +240,8 @@
       transform: translateX(-50%);
       width: calc(100% - 20px);
       max-width: 520px;
-      background: linear-gradient(180deg, rgba(25, 42, 48, 0.97), rgba(16, 26, 36, 0.98));
-      border: 1px solid rgba(78, 201, 139, 0.35);
+      background: linear-gradient(180deg, rgba(25, 44, 48, 0.97), rgba(15, 25, 34, 0.98));
+      border: 1px solid rgba(78, 201, 139, 0.38);
       border-radius: 22px;
       padding: 14px 16px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
@@ -330,6 +373,10 @@
     </header>
 
     <main class="mushaf-card">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
       <div id="wordsContainer" class="words-grid">
         <div class="status">کلمې راوړل کېږي...</div>
       </div>
@@ -366,8 +413,8 @@
   <audio id="audio" preload="none"></audio>
 
   <script>
-    const QURAN_API = "https://api.quran.com/api/v4";
-    const WORD_AUDIO_BASE = "https://audio.qurancdn.com/";
+    const QURAN_API = "https://quran.com";
+    const WORD_AUDIO_BASE = "https://qurancdn.com";
     const ALQURAN_API = "https://alquran.cloud";
     const AYAH_AUDIO_BASE = "https://islamic.network";
 
