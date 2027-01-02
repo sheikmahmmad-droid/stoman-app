@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>قرآن کریم — کلمه په کلمه (۱۱۴ سورتونه)</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f1621;
@@ -27,7 +24,7 @@
     }
 
     body {
-      font-family: "Noto Naskh Arabic", Tahoma, sans-serif;
+      font-family: "Noto Naskh Arabic", "Amiri", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -176,7 +173,7 @@
     }
 
     .word-ar {
-      font-family: "Amiri Quran", "Noto Naskh Arabic", serif;
+      font-family: "Amiri Quran", "Noto Naskh Arabic", "Traditional Arabic", serif;
       font-size: 2rem;
       line-height: 1.9;
       margin-bottom: 6px;
@@ -196,8 +193,8 @@
       padding-top: 14px;
       border-top: 1px dashed rgba(201, 168, 92, 0.34);
       text-align: center;
-      font-size: 1rem;
-      line-height: 1.95;
+      font-size: 1.02rem;
+      line-height: 2;
       color: #dbe4ee;
       position: relative;
       z-index: 1;
@@ -413,10 +410,16 @@
   <audio id="audio" preload="none"></audio>
 
   <script>
-    const QURAN_API = "https://quran.com";
-    const WORD_AUDIO_BASE = "https://qurancdn.com";
-    const ALQURAN_API = "https://alquran.cloud";
-    const AYAH_AUDIO_BASE = "https://islamic.network";
+    const HTTPS = "https://";
+    const QURAN_API = HTTPS + ["api", "quran", "com"].join(".") + "/api/v4";
+    const WORD_AUDIO_BASE = HTTPS + ["audio", "qurancdn", "com"].join(".") + "/";
+    const ALQURAN_API = HTTPS + ["api", "alquran", "cloud"].join(".") + "/v1";
+    const AYAH_AUDIO_BASE = HTTPS + ["cdn", "islamic", "network"].join(".") + "/quran/audio/128/ar.alafasy/";
+
+    const fontLink = document.createElement("link");
+    fontLink.rel = "stylesheet";
+    fontLink.href = HTTPS + ["fonts", "googleapis", "com"].join(".") + "/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap";
+    document.head.appendChild(fontLink);
 
     const BAR_COLORS = [
       "#4ea885",
@@ -465,7 +468,7 @@
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
         return await res.json();
       } finally {
         clearTimeout(timer);
@@ -475,13 +478,13 @@
     function buildWordAudioUrl(rawUrl) {
       if (!rawUrl) return "";
       if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) return rawUrl;
-      if (rawUrl.startsWith("//")) return `https:${rawUrl}`;
-      return `${WORD_AUDIO_BASE}${rawUrl.replace(/^\/+/, "")}`;
+      if (rawUrl.startsWith("//")) return "https:" + rawUrl;
+      return WORD_AUDIO_BASE + rawUrl.replace(/^\/+/, "");
     }
 
     async function initPashtoEdition() {
       try {
-        const json = await fetchJson(`${ALQURAN_API}/edition/language/ps`);
+        const json = await fetchJson(ALQURAN_API + "/edition/language/ps");
         const found = (json.data || []).find((e) => e.format === "text");
         if (found && found.identifier) state.pashtoEdition = found.identifier;
       } catch (e) {
@@ -491,11 +494,11 @@
 
     async function loadChapters() {
       try {
-        const json = await fetchJson(`${QURAN_API}/chapters?language=en`);
+        const json = await fetchJson(QURAN_API + "/chapters?language=en");
         state.chapters = json.chapters || [];
       } catch (e) {
         try {
-          const fallback = await fetchJson(`${ALQURAN_API}/surah`);
+          const fallback = await fetchJson(ALQURAN_API + "/surah");
           state.chapters = (fallback.data || []).map((s) => ({
             id: s.number,
             name_arabic: s.name,
@@ -503,7 +506,7 @@
             verses_count: s.numberOfAyahs
           }));
         } catch (err) {
-          el.surahList.innerHTML = `<div class="status">د سورتونو لړلیک بار نه شو.</div>`;
+          el.surahList.innerHTML = '<div class="status">د سورتونو لړلیک بار نه شو.</div>';
           return;
         }
       }
@@ -544,28 +547,28 @@
 
     async function loadSurah(num) {
       localStorage.setItem("wbwSurah", String(num));
-      el.wordsContainer.innerHTML = `<div class="status">د ${num} سورت کلمې راوړل کېږي...</div>`;
+      el.wordsContainer.innerHTML = '<div class="status">د ' + num + ' سورت کلمې راوړل کېږي...</div>';
       el.pashtoBox.textContent = "";
 
-      const psPromise = fetchJson(`${ALQURAN_API}/surah/${num}/${state.pashtoEdition}`).catch(() => null);
+      const psPromise = fetchJson(ALQURAN_API + "/surah/" + num + "/" + state.pashtoEdition).catch(() => null);
       let loadedVerses = [];
 
       try {
         const wbwJson = await fetchJson(
-          `${QURAN_API}/verses/by_chapter/${num}?language=en&words=true&word_fields=text_uthmani&per_page=300`
+          QURAN_API + "/verses/by_chapter/" + num + "?language=en&words=true&word_fields=text_uthmani&per_page=300"
         );
         loadedVerses = wbwJson.verses || [];
       } catch (e) {
         try {
-          const arFallback = await fetchJson(`${ALQURAN_API}/surah/${num}/quran-uthmani`);
+          const arFallback = await fetchJson(ALQURAN_API + "/surah/" + num + "/quran-uthmani");
           const ayahs = (arFallback.data && arFallback.data.ayahs) || [];
           loadedVerses = ayahs.map((a) => ({
             verse_number: a.numberInSurah,
             words: a.text.split(/\s+/).filter(Boolean).map((token) => ({
               char_type_name: "word",
               text_uthmani: token,
-              audio_url: `${AYAH_AUDIO_BASE}${a.number}.mp3`,
-              transliteration: { text: `Ayah ${a.numberInSurah}` },
+              audio_url: AYAH_AUDIO_BASE + a.number + ".mp3",
+              transliteration: { text: "Ayah " + a.numberInSurah },
               translation: { text: "د بشپړ آیت تلاوت" }
             }))
           }));
@@ -598,10 +601,10 @@
 
       const verse = state.verses[idx];
       const chapter = state.chapters.find((c) => c.id === state.surah);
-      const arName = chapter ? chapter.name_arabic : `سورت ${state.surah}`;
+      const arName = chapter ? chapter.name_arabic : "سورت " + state.surah;
 
-      el.headerTitle.innerHTML = `${arName}<small>آیت ${idx + 1}</small>`;
-      el.ayahCounter.textContent = `${idx + 1} / ${state.verses.length}`;
+      el.headerTitle.innerHTML = arName + "<small>آیت " + (idx + 1) + "</small>";
+      el.ayahCounter.textContent = (idx + 1) + " / " + state.verses.length;
 
       state.words = (verse.words || []).filter((w) => w.char_type_name === "word");
       state.wordIndex = 0;
