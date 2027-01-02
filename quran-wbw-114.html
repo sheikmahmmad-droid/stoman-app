@@ -11,14 +11,11 @@
     :root {
       --bg: #0f1621;
       --frame: #151e2c;
-      --frame-border: #3a3d3b;
       --gold: #c9a85c;
       --text: #f3f5f7;
       --muted: #9eb0c2;
       --active-bg: rgba(58, 168, 118, 0.24);
       --active-border: #48c78e;
-      --panel: #192632;
-      --panel-soft: #223542;
       --btn-green: #4ec98b;
       --btn-dark: #0e1720;
     }
@@ -405,6 +402,7 @@
     async function initPashtoEdition() {
       try {
         const res = await fetch(`${ALQURAN_API}/edition/language/ps`);
+        if (!res.ok) return;
         const json = await res.json();
         const found = (json.data || []).find((e) => e.format === "text");
         state.pashtoEdition = found ? found.identifier : "";
@@ -416,6 +414,7 @@
     async function loadChapters() {
       try {
         const res = await fetch(`${QURAN_API}/chapters?language=en`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         state.chapters = json.chapters || [];
         renderChapters();
@@ -462,17 +461,18 @@
       el.pashtoBox.textContent = "";
 
       try {
-        const wbwPromise = fetch(
+        const wbwRes = await fetch(
           `${QURAN_API}/verses/by_chapter/${num}?language=en&words=true&word_fields=text_uthmani&per_page=300`
-        ).then((r) => r.json());
+        );
+        if (!wbwRes.ok) throw new Error(`HTTP ${wbwRes.status}`);
 
         const psPromise = state.pashtoEdition
           ? fetch(`${ALQURAN_API}/surah/${num}/${state.pashtoEdition}`)
-              .then((r) => r.json())
+              .then((r) => (r.ok ? r.json() : null))
               .catch(() => null)
           : Promise.resolve(null);
 
-        const [wbwJson, psJson] = await Promise.all([wbwPromise, psPromise]);
+        const [wbwJson, psJson] = await Promise.all([wbwRes.json(), psPromise]);
         state.verses = wbwJson.verses || [];
         state.pashtoAyahs = psJson && psJson.data ? psJson.data.ayahs || [] : [];
 
@@ -480,7 +480,7 @@
         renderChapters();
         renderAyah(state.ayahIndex);
       } catch (e) {
-        el.wordsContainer.innerHTML = `<div class="status">د معلوماتو په راوړلو کې ستونزه راغله.</div>`;
+        el.wordsContainer.innerHTML = `<div class="status">د معلوماتو په راوړلو کې ستونزه راغله (${e.message}).</div>`;
       }
     }
 
@@ -541,9 +541,10 @@
       el.dockMeaning.textContent = meaning;
 
       if (shouldPlay && word.audio_url) {
+        const cleanPath = word.audio_url.replace(/^\/+/, "");
         const src = word.audio_url.startsWith("http")
           ? word.audio_url
-          : WORD_AUDIO_BASE + word.audio_url;
+          : WORD_AUDIO_BASE + cleanPath;
         el.audio.src = src;
         el.audio.play().catch(() => {});
         el.playWordBtn.textContent = "❚❚";
