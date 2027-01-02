@@ -460,7 +460,7 @@
       audio: document.getElementById("audio")
     };
 
-    async function fetchJson(url, timeoutMs = 10000) {
+    async function fetchJson(url, timeoutMs = 12000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
