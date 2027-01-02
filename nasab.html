@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>د نبي کریم ﷺ بشپړه نسب‌نامه (۸۱ نسلونه)</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #101018;
+      --gold: #e7c57a;
+      --gold-dim: rgba(231, 197, 122, 0.28);
+      --glow: rgba(214, 174, 96, 0.28);
+      --text: #f7f4ec;
+      --muted: #b7ad98;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Naskh Arabic", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 50% 44%, var(--glow) 0%, rgba(20, 22, 24, 0.94) 35%, var(--bg-top) 78%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      transition: background 0.45s ease;
+    }
+
+    body.prophet-theme {
+      background:
+        radial-gradient(circle at 50% 44%, rgba(72, 168, 118, 0.24) 0%, rgba(16, 26, 24, 0.94) 36%, #0d1314 78%);
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.2px 1.2px at 14% 22%, rgba(255, 243, 210, 0.45), transparent),
+        radial-gradient(1px 1px at 78% 18%, rgba(255, 243, 210, 0.35), transparent),
+        radial-gradient(1.4px 1.4px at 32% 68%, rgba(255, 243, 210, 0.3), transparent),
+        radial-gradient(1px 1px at 84% 74%, rgba(255, 243, 210, 0.4), transparent),
+        radial-gradient(1.2px 1.2px at 62% 38%, rgba(255, 243, 210, 0.25), transparent),
+        radial-gradient(1px 1px at 22% 84%, rgba(255, 243, 210, 0.32), transparent);
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 14px;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    .header .salawat {
+      font-size: 0.96rem;
+      color: var(--gold);
+    }
+
+    .header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .header .counter {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      margin: 0 auto 8px;
+      width: 92%;
+    }
+
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 2%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .era-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      margin: 4px 0;
+      touch-action: pan-y;
+    }
+
+    .spine {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        rgba(231, 197, 122, 0.12),
+        var(--gold) 44%,
+        rgba(255, 255, 255, 0.24) 60%,
+        rgba(255, 255, 255, 0.1)
+      );
+    }
+
+    .focus-rings {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 152px;
+      height: 152px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(231, 197, 122, 0.26);
+      box-shadow: 0 0 70px 24px rgba(214, 174, 96, 0.2);
+      pointer-events: none;
+    }
+
+    .focus-rings::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(231, 197, 122, 0.22);
+    }
+
+    .node {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 76px;
+      transform: translateY(-50%);
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr;
+      align-items: center;
+      transition: top 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      cursor: pointer;
+    }
+
+    .dot {
+      grid-column: 2;
+      justify-self: center;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .node.active .dot {
+      width: 13px;
+      height: 13px;
+      background: #fff8e6;
+      box-shadow: 0 0 16px 4px var(--gold);
+    }
+
+    .label-box {
+      padding: 0 16px;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+
+    .node.side-right .label-box {
+      grid-column: 1;
+      text-align: left;
+    }
+
+    .node.side-left .label-box {
+      grid-column: 3;
+      text-align: right;
+    }
+
+    .bin-tag {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: -4px;
+    }
+
+    .name-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .node.prophet .name-text {
+      color: var(--gold);
+    }
+
+    .node.active .label-box {
+      color: var(--text);
+    }
+
+    .node.active .bin-tag {
+      display: block;
+    }
+
+    .node.active .name-text {
+      font-size: 1.55rem;
+      font-weight: 700;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .note-bar {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      min-height: 28px;
+      padding: 4px 8px 8px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--gold);
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #17140d;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="app">
+    <header class="header">
+      <div class="salawat">د نبي کریم ﷺ</div>
+      <h1>نسب‌نامه</h1>
+      <div class="counter" id="counter">1 / 81</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="era-label" id="eraLabel">مکه مکرمه · خاتم النبیین</div>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="spine"></div>
+      <div class="focus-rings"></div>
+    </section>
+
+    <div class="note-bar" id="noteBar"></div>
+
+    <footer class="controls">
+      <button type="button" id="prevBtn">مخکېنی</button>
+      <button type="button" class="primary" id="autoBtn">اتومات حرکت</button>
+      <button type="button" id="jumpAdnanBtn">عدنان (۲۲)</button>
+      <button type="button" id="jumpAdamBtn">آدم ﷺ (۸۱)</button>
+      <button type="button" id="nextBtn">بل نسل</button>
+    </footer>
+  </main>
+
+  <script>
+    const PRE_ADNAN_NOTE = "له عدنان څخه پورته نومونه د انځورونو د ۸۱ نسله لړۍ له مخې دي؛ په تاریخي روایتونو کې یې شمېر او تلفظ توپیر لري.";
+
+    const LINEAGE = [
+      { name: "محمد ﷺ", bin: false, prophet: true, era: "مکه مکرمه · خاتم النبیین", note: "تر عدنان پورې ۲۲ نسلونه د سیرت په معتبرو سرچینو کې متفق‌علیه دي." },
+      { name: "عبدالله", bin: true, era: "مکه مکرمه · قریش", note: "د نبي کریم ﷺ پلار" },
+      { name: "عبدالمطلب", bin: true, era: "مکه مکرمه · قریش", note: "اصلي نوم یې شیبه و" },
+      { name: "هاشم", bin: true, era: "مکه مکرمه · قریش", note: "اصلي نوم یې عمرو و" },
+      { name: "عبدمناف", bin: true, era: "مکه مکرمه · قریش", note: "اصلي نوم یې مغیره و" },
+      { name: "قصي", bin: true, era: "مکه مکرمه · قریش", note: "اصلي نوم یې زید و" },
+      { name: "کلاب", bin: true, era: "مکه مکرمه · قریش", note: "" },
+      { name: "مره", bin: true, era: "مکه مکرمه · قریش", note: "" },
+      { name: "کعب", bin: true, era: "مکه مکرمه · قریش", note: "" },
+      { name: "لؤي", bin: true, era: "مکه مکرمه · قریش", note: "" },
+      { name: "غالب", bin: true, era: "مکه مکرمه · قریش", note: "" },
+      { name: "فهر", bin: true, era: "مکه مکرمه · قریش", note: "د قریشو مشهور لقب ورته منسوب دی" },
+      { name: "مالک", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "نضر", bin: true, era: "لرغوني عرب", note: "په ځینو روایتونو کې قریش همدغه ته ویل شوي" },
+      { name: "کنانه", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "خزیمه", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "مدرکه", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "الیاس", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "مضر", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "نزار", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "معد", bin: true, era: "لرغوني عرب", note: "" },
+      { name: "عدنان", bin: true, era: "د متفق نسب پای", note: "دلته متفق‌علیه سلسله پای ته رسېږي." },
+      { name: "عواد", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "سلمان", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "اوس", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "بوز", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "قموال", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ابی", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "عوام", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ناشد", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "هزه", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "بلداس", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "یدلاف", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "طابخ", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "جاحم", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ناهش", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ماخی", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "عیفی", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "عبقر", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "عبید", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "الدعا", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "حمدان", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "سنبر", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "یثربي", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "یحزن", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "یلحان", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ارعوی", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "عیدی", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ذیشان", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ایسر", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "اخناد", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ایهام", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "مقصر", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ناهط", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "زارح", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "سامی", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ماضی", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "عوض", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "ارم", bin: true, era: "له عدنان څخه مخکې", note: PRE_ADNAN_NOTE },
+      { name: "قیدار", bin: true, era: "د حضرت ابراهیم عليه السلام دور", note: PRE_ADNAN_NOTE },
+      { name: "اسماعیل عليه السلام", bin: true, prophet: true, era: "د حضرت ابراهیم عليه السلام دور", note: "د حضرت ابراهیم عليه السلام زوی" },
+      { name: "ابراهیم عليه السلام", bin: true, prophet: true, era: "د حضرت ابراهیم عليه السلام دور", note: "خلیل الله عليه السلام" },
+      { name: "آزر", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "ناحور", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "سروج", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "راعو", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "فالج", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "عابر", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "ارفخشاد", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "سام", bin: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "نوح عليه السلام", bin: true, prophet: true, era: "لرغونې نړۍ", note: PRE_ADNAN_NOTE },
+      { name: "لمک", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "متوشلخ", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "ادریس عليه السلام", bin: true, prophet: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "یارد", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "مهلائیل", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "قینان", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "انوش", bin: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "شیث عليه السلام", bin: true, prophet: true, era: "لومړني نسلونه", note: PRE_ADNAN_NOTE },
+      { name: "آدم عليه السلام", bin: false, prophet: true, era: "پیل · ابو البشر", note: "له حضرت محمد ﷺ څخه تر حضرت آدم عليه السلام پورې (د انځورونو ۸۱ نسله لړۍ)." }
+    ];
+
+    const stage = document.getElementById("stage");
+    const counter = document.getElementById("counter");
+    const progressFill = document.getElementById("progressFill");
+    const eraLabel = document.getElementById("eraLabel");
+    const noteBar = document.getElementById("noteBar");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const autoBtn = document.getElementById("autoBtn");
+    const jumpAdnanBtn = document.getElementById("jumpAdnanBtn");
+    const jumpAdamBtn = document.getElementById("jumpAdamBtn");
+
+    let activeIndex = 0;
+    let timerId = null;
+    let touchStartY = null;
+
+    const nodes = LINEAGE.map((item, idx) => {
+      const el = document.createElement("div");
+      el.className =
+        "node " +
+        (idx % 2 === 0 ? "side-right" : "side-left") +
+        (item.prophet ? " prophet" : "");
+      el.innerHTML =
+        '<div class="label-box">' +
+        (item.bin ? '<span class="bin-tag">بن</span>' : "") +
+        '<div class="name-text">' + item.name + "</div>" +
+        "</div>" +
+        '<div class="dot"></div>';
+      el.addEventListener("click", () => goTo(idx));
+      stage.appendChild(el);
+      return el;
+    });
+
+    function render() {
+      const stageHeight = stage.clientHeight || 520;
+      const centerY = stageHeight * 0.44;
+      const step = 90;
+
+      nodes.forEach((node, idx) => {
+        const diff = idx - activeIndex;
+        node.style.top = (centerY + diff * step) + "px";
+        node.classList.toggle("active", diff === 0);
+
+        const dist = Math.abs(diff);
+        if (dist === 0) node.style.opacity = "1";
+        else if (dist === 1) node.style.opacity = "0.78";
+        else if (dist === 2) node.style.opacity = "0.5";
+        else if (dist === 3) node.style.opacity = "0.26";
+        else node.style.opacity = "0";
+        node.style.pointerEvents = dist <= 3 ? "auto" : "none";
+      });
+
+      const current = LINEAGE[activeIndex];
+      document.body.classList.toggle("prophet-theme", Boolean(current.prophet));
+      counter.textContent = (activeIndex + 1) + " / " + LINEAGE.length;
+      eraLabel.textContent = current.era;
+      noteBar.textContent = current.note || "";
+      progressFill.style.width = (((activeIndex + 1) / LINEAGE.length) * 100).toFixed(1) + "%";
+    }
+
+    function goTo(idx) {
+      activeIndex = Math.max(0, Math.min(LINEAGE.length - 1, idx));
+      render();
+    }
+
+    function stopAuto() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      autoBtn.textContent = "اتومات حرکت";
+    }
+
+    prevBtn.addEventListener("click", () => {
+      stopAuto();
+      goTo(activeIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      stopAuto();
+      goTo(activeIndex + 1);
+    });
+
+    jumpAdnanBtn.addEventListener("click", () => {
+      stopAuto();
+      goTo(21);
+    });
+
+    jumpAdamBtn.addEventListener("click", () => {
+      stopAuto();
+      goTo(LINEAGE.length - 1);
+    });
+
+    autoBtn.addEventListener("click", () => {
+      if (timerId) {
+        stopAuto();
+        return;
+      }
+      autoBtn.textContent = "درول";
+      timerId = setInterval(() => {
+        if (activeIndex + 1 < LINEAGE.length) {
+          goTo(activeIndex + 1);
+        } else {
+          goTo(0);
+        }
+      }, 1500);
+    });
+
+    stage.addEventListener("touchstart", (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    stage.addEventListener("touchend", (e) => {
+      if (touchStartY === null) return;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartY = null;
+      if (Math.abs(dy) < 28) return;
+      stopAuto();
+      goTo(dy < 0 ? activeIndex + 1 : activeIndex - 1);
+    }, { passive: true });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        stopAuto();
+        goTo(activeIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        stopAuto();
+        goTo(activeIndex - 1);
+      }
+    });
+
+    window.addEventListener("resize", render);
+    render();
+  </script>
+</body>
+</html>
