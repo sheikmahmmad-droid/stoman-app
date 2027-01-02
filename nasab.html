@@ -66,7 +66,8 @@
 
     .top-nav {
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 2px;
     }
 
@@ -78,6 +79,12 @@
       border: 1px solid var(--gold-dim);
       border-radius: 999px;
       padding: 3px 11px;
+    }
+
+    .voice-toggle.on {
+      background: rgba(231, 197, 122, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .header {
@@ -336,6 +343,7 @@
   <main class="app">
     <div class="top-nav">
       <a class="back-link" href="./index.html">← اصلي پاڼه</a>
+      <button type="button" id="voiceBtn" class="voice-toggle on">غږ: فعال</button>
     </div>
 
     <header class="header">
@@ -361,12 +369,14 @@
 
     <footer class="controls">
       <button type="button" id="prevBtn">مخکېنی</button>
-      <button type="button" class="primary" id="autoBtn">اتومات</button>
+      <button type="button" class="primary" id="autoBtn">غږول</button>
       <button type="button" id="jumpAdnanBtn">عدنان (۲۲)</button>
       <button type="button" id="jumpAdamBtn">آدم (۸۱)</button>
       <button type="button" id="nextBtn">بل</button>
     </footer>
   </main>
+
+  <audio id="voiceAudio" src="./nasab.mp3" preload="metadata"></audio>
 
   <script>
     const PRE_ADNAN_NOTE = "له عدنان څخه پورته نومونه د انځورونو د ۸۱ نسله لړۍ له مخې دي؛ په تاریخي روایتونو کې یې شمېر او تلفظ توپیر لري.";
@@ -466,10 +476,57 @@
     const autoBtn = document.getElementById("autoBtn");
     const jumpAdnanBtn = document.getElementById("jumpAdnanBtn");
     const jumpAdamBtn = document.getElementById("jumpAdamBtn");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceAudio = document.getElementById("voiceAudio");
 
     let activeIndex = 0;
-    let timerId = null;
     let touchStartY = null;
+    let voiceEnabled = true;
+    let pendingSeekIndex = null;
+
+    function applySeek(idx) {
+      const dur = voiceAudio.duration;
+      if (Number.isFinite(dur) && dur > 0) {
+        const target = (idx / LINEAGE.length) * dur;
+        voiceAudio.currentTime = Math.max(0, Math.min(dur - 0.1, target));
+        pendingSeekIndex = null;
+      } else {
+        pendingSeekIndex = idx;
+      }
+    }
+
+    voiceAudio.addEventListener("loadedmetadata", () => {
+      if (pendingSeekIndex !== null) {
+        applySeek(pendingSeekIndex);
+      }
+    });
+
+    voiceAudio.addEventListener("timeupdate", () => {
+      const dur = voiceAudio.duration;
+      if (!Number.isFinite(dur) || dur <= 0 || voiceAudio.paused) return;
+      const computed = Math.min(
+        LINEAGE.length - 1,
+        Math.floor((voiceAudio.currentTime / dur) * LINEAGE.length)
+      );
+      if (computed !== activeIndex) {
+        activeIndex = computed;
+        render();
+      }
+    });
+
+    voiceAudio.addEventListener("play", () => {
+      autoBtn.textContent = "درول";
+    });
+
+    voiceAudio.addEventListener("pause", () => {
+      autoBtn.textContent = "غږول";
+    });
+
+    voiceAudio.addEventListener("ended", () => {
+      activeIndex = LINEAGE.length - 1;
+      render();
+      autoBtn.textContent = "غږول";
+    });
 
     const nodes = LINEAGE.map((item, idx) => {
       const el = document.createElement("div");
@@ -483,7 +540,7 @@
         '<div class="name-text">' + item.name + "</div>" +
         "</div>" +
         '<div class="dot"></div>';
-      el.addEventListener("click", () => goTo(idx));
+      el.addEventListener("click", () => goTo(idx, true));
       stage.appendChild(el);
       return el;
     });
@@ -516,52 +573,43 @@
       progressFill.style.width = (((activeIndex + 1) / LINEAGE.length) * 100).toFixed(1) + "%";
     }
 
-    function goTo(idx) {
+    function goTo(idx, syncAudio = false) {
       activeIndex = Math.max(0, Math.min(LINEAGE.length - 1, idx));
       render();
-    }
-
-    function stopAuto() {
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
+      if (syncAudio && voiceEnabled) {
+        applySeek(activeIndex);
+        voiceAudio.play().catch(() => {});
       }
-      autoBtn.textContent = "اتومات";
     }
 
-    prevBtn.addEventListener("click", () => {
-      stopAuto();
-      goTo(activeIndex - 1);
+    voiceBtn.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      voiceAudio.muted = !voiceEnabled;
+      voiceBtn.classList.toggle("on", voiceEnabled);
+      voiceBtn.textContent = voiceEnabled ? "غږ: فعال" : "غږ: بند";
+      if (!voiceEnabled) {
+        voiceAudio.pause();
+      }
     });
 
-    nextBtn.addEventListener("click", () => {
-      stopAuto();
-      goTo(activeIndex + 1);
-    });
-
-    jumpAdnanBtn.addEventListener("click", () => {
-      stopAuto();
-      goTo(21);
-    });
-
-    jumpAdamBtn.addEventListener("click", () => {
-      stopAuto();
-      goTo(LINEAGE.length - 1);
-    });
+    prevBtn.addEventListener("click", () => goTo(activeIndex - 1, true));
+    nextBtn.addEventListener("click", () => goTo(activeIndex + 1, true));
+    jumpAdnanBtn.addEventListener("click", () => goTo(21, true));
+    jumpAdamBtn.addEventListener("click", () => goTo(LINEAGE.length - 1, true));
 
     autoBtn.addEventListener("click", () => {
-      if (timerId) {
-        stopAuto();
+      if (!voiceAudio.paused) {
+        voiceAudio.pause();
         return;
       }
-      autoBtn.textContent = "درول";
-      timerId = setInterval(() => {
-        if (activeIndex + 1 < LINEAGE.length) {
-          goTo(activeIndex + 1);
-        } else {
-          goTo(0);
-        }
-      }, 1500);
+      if (!voiceEnabled) {
+        voiceEnabled = true;
+        voiceAudio.muted = false;
+        voiceBtn.classList.add("on");
+        voiceBtn.textContent = "غږ: فعال";
+      }
+      applySeek(activeIndex);
+      voiceAudio.play().catch(() => {});
     });
 
     stage.addEventListener("touchstart", (e) => {
@@ -573,17 +621,14 @@
       const dy = e.changedTouches[0].clientY - touchStartY;
       touchStartY = null;
       if (Math.abs(dy) < 28) return;
-      stopAuto();
-      goTo(dy < 0 ? activeIndex + 1 : activeIndex - 1);
+      goTo(dy < 0 ? activeIndex + 1 : activeIndex - 1, true);
     }, { passive: true });
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") {
-        stopAuto();
-        goTo(activeIndex + 1);
+        goTo(activeIndex + 1, true);
       } else if (e.key === "ArrowUp") {
-        stopAuto();
-        goTo(activeIndex - 1);
+        goTo(activeIndex - 1, true);
       }
     });
 
